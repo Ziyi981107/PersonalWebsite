@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorkDetailPage from '../../components/pages/WorkDetailPage.astro';
+import { getWorks, type WorkEntry } from '../../lib/works';
+
+export async function getStaticPaths() {
+  const works = await getWorks('en');
+  return works.map((work, index) => ({
+    params: { slug: work.data.slug },
+    props: { work, prev: works[index - 1], next: works[index + 1] },
+  }));
+}
+
+interface Props {
+  work: WorkEntry;
+  prev?: WorkEntry;
+  next?: WorkEntry;
+}
+
+const { work, prev, next } = Astro.props;
+---
+
+<BaseLayout locale="en" title={`${work.data.title} — Albert`} description={work.data.summary}>
+  <WorkDetailPage work={work} locale="en" prev={prev} next={next} />
+</BaseLayout>

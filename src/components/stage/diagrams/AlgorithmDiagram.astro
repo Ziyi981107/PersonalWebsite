@@ -1,0 +1,88 @@
+---
+/**
+ * AlgorithmDiagram — 800×500 interactive algorithm figure (stage: algorithm-lab).
+ * Hotspot coordinates in the work frontmatter are percentages of this box.
+ */
+const fieldNodes = Array.from({ length: 6 * 6 }, (_, i) => ({
+  x: 62 + (i % 6) * 27,
+  y: 88 + Math.floor(i / 6) * 27,
+}));
+
+const rules = ['R1  area ≥ 24 m²', 'R2  span ≤ 7.2 m', 'R3  daylight ≥ 0.4', 'R4  circulation ≤ 18 m', 'R5  cost ≤ budget'];
+
+const bars = [18, 32, 44, 52, 58, 61, 62, 62];
+---
+
+<svg viewBox="0 0 800 500" role="img" aria-label="Algorithm diagram: field, rules, solver loop, output">
+  <g stroke="var(--pw-fig-guide)" stroke-width="0.5">
+    <line x1="40" y1="40" x2="760" y2="40" />
+    <line x1="40" y1="460" x2="760" y2="460" />
+  </g>
+
+  {/* INPUT FIELD */}
+  <rect x="40" y="60" width="180" height="200" fill="var(--pw-fig-face-top)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+  <g fill="var(--pw-fig-edge)">
+    {fieldNodes.map((n) => (
+      <circle cx={n.x} cy={n.y} r="1.8" />
+    ))}
+  </g>
+  <path d="M 55 220 C 90 160, 150 190, 205 110" fill="none" stroke="var(--pw-d-computational)" stroke-width="1.25" />
+  <path d="M 55 250 C 100 200, 160 230, 205 160" fill="none" stroke="var(--pw-d-computational)" stroke-width="0.75" stroke-dasharray="4 3" />
+  <text x="52" y="78" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">01 INPUT FIELD</text>
+  <text x="52" y="252" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">8 × 8 samples</text>
+
+  {/* RULE SET */}
+  <rect x="260" y="60" width="200" height="200" fill="var(--pw-fig-face-top)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+  <text x="272" y="78" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">02 RULE SET</text>
+  {rules.map((rule, i) => (
+    <g>
+      <rect x="272" y={96 + i * 30} width="8" height="8" fill="none" stroke="var(--pw-d-computational)" stroke-width="1" />
+      <line x1="288" y1={100 + i * 30} x2="440" y2={100 + i * 30} stroke="var(--pw-fig-guide)" stroke-width="0.5" />
+      <text x="292" y={103.5 + i * 30} font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-edge)">{rule}</text>
+    </g>
+  ))}
+
+  {/* SOLVER LOOP */}
+  <rect x="260" y="300" width="280" height="150" fill="var(--pw-fig-face-top)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+  <text x="272" y="318" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">03 SOLVER LOOP</text>
+  <circle cx="330" cy="380" r="40" fill="none" stroke="var(--pw-d-computational)" stroke-width="1.25" stroke-dasharray="6 4" />
+  <path d="M 330 340 L 340 352 L 326 356 Z" fill="var(--pw-d-computational)" />
+  <path d="M 330 420 L 320 408 L 334 404 Z" fill="var(--pw-d-computational)" />
+  <text x="330" y="384" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-edge)">relax</text>
+  <g>
+    {bars.map((h, i) => (
+      <rect x={400 + i * 15} y={430 - h} width="9" height={h} fill="none" stroke="var(--pw-fig-edge)" stroke-width="0.75" />
+    ))}
+  </g>
+  <text x="400" y="444" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">iter 120 · converged</text>
+
+  {/* OUTPUT */}
+  <rect x="540" y="60" width="220" height="200" fill="var(--pw-fig-face-top)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+  <text x="552" y="78" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">04 OUTPUT</text>
+  <g stroke="var(--pw-fig-edge)" stroke-width="1" fill="none">
+    <polygon points="560,240 560,110 700,110 740,150 740,240" />
+    <line x1="560" y1="180" x2="740" y2="180" stroke-width="0.75" />
+    <line x1="630" y1="110" x2="630" y2="240" stroke-width="0.75" />
+    <line x1="700" y1="110" x2="700" y2="240" stroke-width="0.75" />
+  </g>
+  <g fill="var(--pw-d-computational)">
+    <rect x="568" y="118" width="54" height="54" fill="none" stroke="var(--pw-d-computational)" stroke-width="1.25" />
+    <rect x="638" y="188" width="54" height="44" fill="none" stroke="var(--pw-d-computational)" stroke-width="1.25" />
+  </g>
+  <text x="552" y="252" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">score 0.62</text>
+
+  {/* Connectors */}
+  <g stroke="var(--pw-fig-edge)" stroke-width="1" fill="none">
+    <path d="M 220 160 L 252 160" />
+    <path d="M 460 160 L 532 160" />
+    <path d="M 360 260 L 360 292" />
+    <path d="M 540 375 L 500 375 L 500 260" />
+  </g>
+  <g fill="var(--pw-fig-edge)">
+    <polygon points="260,160 250,156 250,164" />
+    <polygon points="540,160 530,156 530,164" />
+    <polygon points="360,300 356,290 364,290" />
+  </g>
+
+  <text x="40" y="30" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">#02 — ALGORITHM LAB</text>
+</svg>

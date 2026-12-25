@@ -1,0 +1,42 @@
+---
+import Journey from './Journey.astro';
+import WorkCard from './WorkCard.astro';
+import { getWorks, DISCIPLINE_ORDER } from '../lib/works';
+import { t, type Locale } from '../i18n/ui';
+import { localePath } from '../i18n/routes';
+interface Props {locale: Locale; preview?: boolean}
+const {locale,preview} = Astro.props;
+const en = locale==='en';
+const dict = t(locale).works;
+const all = await getWorks(locale);
+const works = preview ? DISCIPLINE_ORDER.flatMap(d => all.filter(w=>w.data.discipline===d).slice(0,1)) : all;
+const colors = { GREEN:'#00FF41', AMBER:'#FFB000', CYAN:'#00F0FF', ICE:'#E2F1FF', CRIMSON:'#FF3366' };
+const Heading = preview?'h2':'h1';
+---
+<section class="shell archive" id="works">
+  <div class="archive-body">
+    <div class="archive-heading">
+      <div>
+        <p class="label">// {en?'Portfolio':'作品集'} &nbsp; [0{works.length}]</p>
+        <Heading>{preview?(en?'Selected work':'精选作品'):dict.title}</Heading>
+      </div>
+    </div>
+    <p class="note">{preview?(en?'Four tracks · Synthetic samples':'四个方向 · 合成样板'):dict.lead}</p>
+    {preview ? <Journey works={works} locale={locale} /> : <div class="cards">{works.map(work=><WorkCard work={work} locale={locale}/>)}</div>}
+    {preview && <a class="index-link" href={localePath(locale,'/works/')}>{en?'All works':'全部作品'} →</a>}
+  </div>
+  <aside class="rail">
+    <div class="rain-track">
+      <canvas data-rain aria-hidden="true"></canvas>
+      <div class="colors" role="group" aria-label={en?'Code rain color':'代码雨配色'}>
+        {Object.entries(colors).map(([name,hex],i)=>{
+          const label = en ? name : ['矩阵绿','琥珀','青蓝','冰白','绯红'][i];
+          return <button data-color={hex} aria-label={label} title={label} style={'--swatch:'+hex} aria-pressed={i===0}></button>
+        })}
+      </div>
+    </div>
+  </aside>
+</section>
+<script>
+  import '../scripts/rain';
+</script>

@@ -1,0 +1,36 @@
+---
+import Intro from '../Intro.astro';
+import WorksGrid from '../WorksGrid.astro';
+import type { Locale } from '../../i18n/ui';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const en = locale === 'en';
+const meta = en ? [
+  ['Background','Architecture'],['Focus','AI systems & tools'],['Practice','Code + fabrication']
+] : [
+  ['专业背景','建筑设计'],['研究方向','AI 系统与工具'],['实践方式','编程与实体制作']
+];
+---
+<Intro locale={locale}/>
+<section class="hero shell">
+  <canvas data-trail aria-hidden="true"></canvas>
+  <div class="identity">
+    <div class="prompt"><strong>~/albert</strong> $ whoami<span class="cursor"></span></div>
+    <h1><span class="sr-only">Albert</span><canvas data-title aria-hidden="true"></canvas></h1>
+    <h2>{en?'Architect turned ':'从建筑师到 '}<em>{en?'AI builder':'AI 开发者'}</em>{en?'.':'。'}</h2>
+    <p>{en?'I build tools that connect the spaces we design, the hardware we make and the software we run.':'我用代码把空间设计、硬件制作和软件开发串在一起，探索 AI 如何改变设计工具。'}</p>
+    <div class="actions">
+      <a href="#works" class="primary">{en?'View work':'浏览作品'} <span>↓</span></a>
+      <button data-replay><span>↻</span> {en?'Replay intro':'重玩序幕'}</button>
+    </div>
+  </div>
+  <figure class="sculpture">
+    <canvas data-knot role="img" aria-label={en?'Interactive ASCII trefoil knot':'可交互的 ASCII 三叶结'}></canvas>
+    <figcaption><button data-freeze aria-label={en?'Pause rotation':'暂停旋转'} data-resume={en?'Resume rotation':'继续旋转'}>Ⅱ</button> TREFOIL.TS <span>/</span> {en?'Move to rotate':'移动指针旋转'}</figcaption>
+  </figure>
+  <dl class="strip">{meta.map(([k,v])=><div><dt><span aria-hidden="true">// </span>{k}</dt><dd>{v}</dd></div>)}</dl>
+</section>
+<WorksGrid locale={locale} preview />
+<script>
+  import '../../scripts/hero';
+</script>

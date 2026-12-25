@@ -1,0 +1,33 @@
+---
+import type {Locale} from '../i18n/ui';
+interface Props {locale:Locale}
+const en = Astro.props.locale==='en';
+---
+<dialog id="intro" aria-labelledby="intro-title" aria-describedby="instructions">
+  <canvas aria-hidden="true"></canvas>
+  <div class="hud">
+    <h2 id="intro-title"><span>&gt;_</span> {en?'Midnight grid':'午夜矩阵'}</h2>
+    <button data-skip autofocus>[ {en?'SKIP / ENTER':'跳过 / 进入'} ]</button>
+  </div>
+  <div class="guide" id="instructions">
+    <strong>{en?'Walk into the portal':'走进传送门'}</strong>
+    <div class="keys"><kbd>W A S D</kbd> <span>/</span> <kbd>← ↑ ↓ →</kbd> {en?'to move':'移动'}</div>
+    <div class="touch">
+      <span>{en?'Tap to move':'轻触移动'}</span>
+      <button data-tilt data-on={en?'Tilt on':'倾斜已开启'} data-off={en?'Tilt unavailable':'倾斜不可用'} aria-pressed="false">{en?'Enable tilt':'开启倾斜'}</button>
+    </div>
+  </div>
+</dialog>
+<script is:inline>
+  try {
+    if (!sessionStorage.getItem('pw-intro') && !location.hash) {
+      const dialog = document.getElementById('intro');
+      dialog.showModal();
+      // Keep the page reachable even if the animation bundle fails to load.
+      dialog.querySelector('[data-skip]').onclick = () => dialog.close();
+    }
+  } catch {}
+</script>
+<script>
+  import '../scripts/intro';
+</script>

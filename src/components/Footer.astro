@@ -1,0 +1,11 @@
+---
+import type { Locale } from '../i18n/ui';
+import { localePath } from '../i18n/routes';
+interface Props {locale: Locale}
+const {locale} = Astro.props;
+---
+<footer class="shell">
+  <span>© {new Date().getFullYear()} Albert</span>
+  <a href={localePath(locale,'/about/#contact')}>{locale==='en'?'Contact':'联系'}</a>
+  <a href="#top">{locale==='en'?'Back to top':'回到顶部'} ↑</a>
+</footer>

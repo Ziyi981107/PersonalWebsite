@@ -1,0 +1,208 @@
+---
+import type { Discipline } from '../../lib/works';
+
+interface Props {
+  discipline: Discipline;
+  label?: string;
+}
+
+const { discipline, label } = Astro.props;
+
+const nodes = Array.from({ length: 8 * 6 }, (_, i) => ({
+  x: 90 + (i % 8) * 60,
+  y: 84 + Math.floor(i / 8) * 52,
+}));
+
+const path = [0, 1, 9, 10, 18, 19, 27, 28, 36, 37, 45, 46, 47].map((i) => nodes[i]!);
+const pathD = path.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+
+const iso = (cx: number, cy: number, w: number, _d?: number) =>
+  `${cx - w},${cy} ${cx},${cy - w * 0.5} ${cx + w},${cy} ${cx},${cy + w * 0.5}`;
+
+const hex = (cx: number, cy: number, r: number) =>
+  Array.from({ length: 6 }, (_, i) => {
+    const a = (Math.PI / 3) * i + Math.PI / 6;
+    return `${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)}`;
+  }).join(' ');
+---
+
+<div class="pw-plate pw-plate--lineart">
+  {discipline === 'narrative' && (
+    <svg viewBox="0 0 600 400" role="img" aria-label={label ?? 'Architectural plan plate'}>
+      <g stroke="var(--pw-fig-guide)" stroke-width="0.5" fill="none">
+        {[100, 220, 340, 460, 520].map((x) => (
+          <line x1={x} y1="62" x2={x} y2="322" />
+        ))}
+        {[90, 200, 310].map((y) => (
+          <line x1="70" y1={y} x2="540" y2={y} />
+        ))}
+      </g>
+      <g stroke="var(--pw-fig-label)" stroke-width="0.75" fill="none">
+        {[100, 220, 340, 460, 520].map((x, i) => (
+          <g>
+            <circle cx={x} cy="52" r="9" />
+            <text x={x} y="55.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--pw-fig-label)" stroke="none">
+              {String.fromCharCode(65 + i)}
+            </text>
+          </g>
+        ))}
+        {[90, 200, 310].map((y, i) => (
+          <g>
+            <circle cx="58" cy={y} r="9" />
+            <text x="58" y={y + 3.5} text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--pw-fig-label)" stroke="none">
+              {i + 1}
+            </text>
+          </g>
+        ))}
+      </g>
+
+      {/* Poché walls */}
+      <g fill="var(--pw-line-ink)">
+        <rect x="100" y="90" width="420" height="10" />
+        <rect x="100" y="100" width="10" height="200" />
+        <rect x="510" y="100" width="10" height="200" />
+        <rect x="110" y="300" width="170" height="10" />
+        <rect x="340" y="300" width="170" height="10" />
+        <rect x="280" y="100" width="8" height="88" />
+        <rect x="280" y="212" width="8" height="88" />
+        {[140, 205, 270].map((y) => (
+          <>
+            <rect x="148" y={y} width="12" height="12" />
+            <rect x="228" y={y} width="12" height="12" />
+          </>
+        ))}
+      </g>
+
+      {/* Stair */}
+      <g stroke="var(--pw-fig-edge)" stroke-width="0.75" fill="none">
+        <rect x="420" y="110" width="80" height="70" />
+        {Array.from({ length: 9 }, (_, i) => (
+          <line x1={428 + i * 8} y1="110" x2={428 + i * 8} y2="180" />
+        ))}
+        <line x1="420" y1="145" x2="500" y2="145" />
+      </g>
+
+      {/* Door swing */}
+      <g stroke="var(--pw-fig-edge)" stroke-width="0.75" fill="none">
+        <path d="M 280 310 A 60 60 0 0 1 340 250" />
+        <line x1="280" y1="310" x2="340" y2="250" />
+      </g>
+
+      {/* Dimension chain */}
+      <g stroke="var(--pw-fig-label)" stroke-width="0.75" fill="none">
+        <line x1="100" y1="352" x2="300" y2="352" />
+        <line x1="360" y1="352" x2="520" y2="352" />
+        {[100, 280, 520].map((x) => (
+          <line x1={x - 3} y1="355" x2={x + 3} y2="349" />
+        ))}
+      </g>
+      <text x="330" y="355" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">
+        12 000
+      </text>
+      <text x="100" y="34" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">PLAN</text>
+    </svg>
+  )}
+
+  {discipline === 'computational' && (
+    <svg viewBox="0 0 600 400" role="img" aria-label={label ?? 'Algorithmic lattice plate'}>
+      <rect x="60" y="54" width="480" height="300" fill="none" stroke="var(--pw-fig-guide)" stroke-width="0.5" stroke-dasharray="4 3" />
+      <g stroke="var(--pw-fig-guide)" stroke-width="0.5">
+        {nodes.map((n, i) => (
+          <>
+            {i % 8 !== 7 && <line x1={n.x} y1={n.y} x2={n.x + 60} y2={n.y} />}
+            {i < 40 && <line x1={n.x} y1={n.y} x2={n.x} y2={n.y + 52} />}
+          </>
+        ))}
+      </g>
+      <path d={pathD} fill="none" stroke="var(--pw-d-computational)" stroke-width="1.25" />
+      <g fill="var(--pw-fig-edge)">
+        {nodes.map((n) => (
+          <circle cx={n.x} cy={n.y} r="2" />
+        ))}
+      </g>
+      <g fill="var(--pw-d-computational)">
+        {path.map((p) => (
+          <circle cx={p.x} cy={p.y} r="3.5" />
+        ))}
+      </g>
+      <g font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">
+        <text x="60" y="40">FIELD 8 × 6</text>
+        <text x="540" y="40" text-anchor="end">seed 0.42</text>
+        <text x="60" y="378">n = 48</text>
+        <text x="540" y="378" text-anchor="end">iter 120</text>
+      </g>
+    </svg>
+  )}
+
+  {discipline === 'hardware' && (
+    <svg viewBox="0 0 600 400" role="img" aria-label={label ?? 'Exploded hardware plate'}>
+      <g stroke="var(--pw-fig-guide)" stroke-width="0.5" stroke-dasharray="6 3 1 3" fill="none">
+        <line x1="300" y1="40" x2="300" y2="360" />
+        <line x1="130" y1="180" x2="130" y2="330" />
+        <line x1="470" y1="180" x2="470" y2="330" />
+      </g>
+      <polygon points={iso(300, 310, 170, 170)} fill="var(--pw-fig-face-l)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+      <polygon points={iso(300, 300, 170, 170)} fill="var(--pw-fig-face-top)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+      <polygon points={iso(300, 215, 150, 150)} fill="var(--pw-fig-face-l)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+      <polygon points={iso(300, 205, 150, 150)} fill="var(--pw-fig-face-top)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+      <ellipse cx="300" cy="205" rx="52" ry="26" fill="none" stroke="var(--pw-d-hardware)" stroke-width="1.25" />
+      <ellipse cx="300" cy="205" rx="18" ry="9" fill="none" stroke="var(--pw-d-hardware)" stroke-width="1" />
+      <polygon points={iso(300, 120, 130, 130)} fill="var(--pw-fig-face-l)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+      <polygon points={iso(300, 110, 130, 130)} fill="var(--pw-fig-face-top)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+      <g fill="none" stroke="var(--pw-fig-edge)" stroke-width="1">
+        <polygon points={hex(300, 110, 16)} />
+        <line x1="290" y1="110" x2="310" y2="110" />
+        <line x1="300" y1="100" x2="300" y2="120" />
+      </g>
+      <g fill="var(--pw-fig-face-top)" stroke="var(--pw-fig-edge)" stroke-width="1">
+        {[170, 430].map((x) => (
+          <>
+            <polygon points={hex(x, 300, 9)} />
+            <polygon points={hex(x, 205, 8)} />
+          </>
+        ))}
+      </g>
+      <g font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">
+        <text x="60" y="40">EXPLODED 1:5</text>
+        <text x="540" y="40" text-anchor="end">3 ASSEMBLIES</text>
+        <text x="540" y="378" text-anchor="end">TOL ±0.2</text>
+      </g>
+    </svg>
+  )}
+
+  {discipline === 'software' && (
+    <svg viewBox="0 0 600 400" role="img" aria-label={label ?? 'System blueprint plate'}>
+      <g stroke="var(--pw-fig-guide)" stroke-width="0.5">
+        {[70, 130, 190, 250, 310].map((y) => (
+          <line x1="40" y1={y} x2="560" y2={y} />
+        ))}
+      </g>
+      <g fill="var(--pw-fig-face-top)" stroke="var(--pw-fig-edge)" stroke-width="1">
+        <rect x="70" y="90" width="130" height="56" />
+        <rect x="235" y="90" width="130" height="56" />
+        <rect x="400" y="90" width="130" height="56" />
+        <rect x="150" y="200" width="130" height="56" />
+        <rect x="320" y="200" width="130" height="56" />
+        <rect x="235" y="300" width="130" height="56" />
+      </g>
+      <g stroke="var(--pw-d-software)" stroke-width="1" fill="none">
+        <path d="M 135 146 L 135 173 L 215 173 L 215 200" />
+        <path d="M 300 146 L 300 173 L 215 173" />
+        <path d="M 300 146 L 300 173 L 385 173 L 385 200" />
+        <path d="M 465 146 L 465 173 L 385 173" />
+        <path d="M 215 256 L 215 278 L 300 278 L 300 300" />
+        <path d="M 385 256 L 385 278 L 300 278" />
+      </g>
+      <g font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">
+        <text x="135" y="122" text-anchor="middle">INTERFACE</text>
+        <text x="300" y="122" text-anchor="middle">AGENT LOOP</text>
+        <text x="465" y="122" text-anchor="middle">TOOLS</text>
+        <text x="215" y="232" text-anchor="middle">RETRIEVAL</text>
+        <text x="385" y="232" text-anchor="middle">POLICY</text>
+        <text x="300" y="332" text-anchor="middle">STORE</text>
+        <text x="60" y="40">SYSTEM 1:1</text>
+        <text x="540" y="40" text-anchor="end">▸_</text>
+      </g>
+    </svg>
+  )}
+</div>

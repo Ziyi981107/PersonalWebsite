@@ -1,0 +1,23 @@
+---
+import { t, type Locale } from '../../i18n/ui';
+import { localePath } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale).notFound;
+---
+
+<section class="shell missing">
+  <div class="pw-col-full">
+    <p class="pw-label">ERROR {dict.code}</p>
+    <h1 class="pw-display pw-mt-4">{dict.title}</h1>
+    <p class="pw-lead pw-mt-5">{dict.body}</p>
+    <p class="pw-mt-6 pw-stack">
+      <a class="pw-link pw-label" href={localePath(locale, '/')}>← {dict.home}</a>
+      <a class="pw-link pw-label" href={localePath(locale, '/works/')}>{dict.works} →</a>
+    </p>
+  </div>
+</section>

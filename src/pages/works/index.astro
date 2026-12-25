@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import WorksIndexPage from '../../components/pages/WorksIndexPage.astro';
+import { t } from '../../i18n/ui';
+
+const dict = t('en');
+---
+
+<BaseLayout locale="en" title={dict.meta.worksTitle} description={dict.meta.worksDescription}>
+  <WorksIndexPage locale="en" />
+</BaseLayout>

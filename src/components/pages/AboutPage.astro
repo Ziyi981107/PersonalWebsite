@@ -1,0 +1,52 @@
+---
+import { t, type Locale } from '../../i18n/ui';
+import { localePath } from '../../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale).about;
+---
+
+<section class="shell about">
+  <p class="label">// {dict.eyebrow}</p>
+  <h1>{dict.title}</h1>
+  <p class="pw-lead">{dict.lead}</p>
+  <div class="chapters">
+    <div class="pw-prose-col pw-stack pw-stack--lg">
+      {dict.chapters.map((chapter) => (
+        <section>
+          <p class="pw-label"><span class="pw-num">{chapter.no}</span> — {chapter.title}</p>
+          <p class="pw-prose pw-mt-4">{chapter.body}</p>
+        </section>
+      ))}
+
+    </div>
+  </div>
+</section>
+
+<section class="shell contact" id="contact">
+  <div class="pw-col-full">
+    <hr class="pw-rule" />
+    <h2 class="pw-h2 pw-mt-6">{dict.contactTitle}</h2>
+    <p class="pw-lead pw-mt-4">{dict.contactBody}</p>
+    <div class="pw-tagrow pw-mt-5">
+      <span class="pw-tag pw-label">{dict.contactPlaceholder}</span>
+      <span class="pw-tag pw-label">{dict.cvPlaceholder}</span>
+    </div>
+  </div>
+
+  <div class="pw-col-full pw-mt-8">
+    <h2 class="pw-h3">{dict.privacyTitle}</h2>
+    <ul class="pw-prose pw-mt-4">
+      {dict.privacyItems.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
+    <p class="pw-mt-6">
+      <a class="pw-link pw-label" href={localePath(locale, '/works/')}>← {t(locale).nav.works}</a>
+    </p>
+  </div>
+</section>

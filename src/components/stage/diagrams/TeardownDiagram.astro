@@ -1,0 +1,92 @@
+---
+/**
+ * TeardownDiagram — 800×500 exploded hardware figure (stage: hardware-showcase).
+ * Hotspot coordinates in the work frontmatter are percentages of this box.
+ */
+const iso = (cx: number, cy: number, w: number) =>
+  `${cx - w},${cy} ${cx},${cy - w * 0.5} ${cx + w},${cy} ${cx},${cy + w * 0.5}`;
+
+const hex = (cx: number, cy: number, r: number) =>
+  Array.from({ length: 6 }, (_, i) => {
+    const a = (Math.PI / 3) * i + Math.PI / 6;
+    return `${(cx + Math.cos(a) * r).toFixed(1)},${(cy + Math.sin(a) * r).toFixed(1)}`;
+  }).join(' ');
+
+const bolts = [
+  [190, 400],
+  [610, 400],
+  [400, 470],
+  [400, 330],
+];
+---
+
+<svg viewBox="0 0 800 500" role="img" aria-label="Exploded hardware teardown: sensor head, actuator ring, controller board, chassis">
+  <g stroke="var(--pw-fig-guide)" stroke-width="0.5" stroke-dasharray="6 3 1 3" fill="none">
+    <line x1="400" y1="40" x2="400" y2="480" />
+    <line x1="190" y1="230" x2="190" y2="400" />
+    <line x1="610" y1="230" x2="610" y2="400" />
+  </g>
+
+  {/* 04 CHASSIS */}
+  <polygon points={iso(400, 420, 260)} fill="var(--pw-fig-face-l)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+  <polygon points={iso(400, 400, 260)} fill="var(--pw-fig-face-top)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+  <g fill="var(--pw-fig-face-top)" stroke="var(--pw-fig-edge)" stroke-width="1">
+    {bolts.map(([x, y]) => (
+      <polygon points={hex(x, y, 10)} />
+    ))}
+  </g>
+  <text x="676" y="404" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">04 CHASSIS</text>
+
+  {/* 03 CONTROLLER BOARD */}
+  <polygon points={iso(400, 320, 220)} fill="var(--pw-fig-face-l)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+  <polygon points={iso(400, 300, 220)} fill="var(--pw-fig-face-top)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+  <g stroke="var(--pw-d-hardware)" stroke-width="1" fill="none">
+    <polygon points={iso(340, 300, 44)} />
+    <polygon points={iso(450, 292, 30)} />
+    <path d="M 340 300 L 400 280 L 450 292" />
+  </g>
+  <g fill="var(--pw-fig-edge)">
+    <rect x="292" y="288" width="8" height="8" />
+    <rect x="300" y="308" width="8" height="8" />
+    <rect x="486" y="282" width="8" height="8" />
+  </g>
+  <text x="636" y="304" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">03 CONTROLLER</text>
+
+  {/* 02 ACTUATOR RING */}
+  <polygon points={iso(400, 220, 180)} fill="var(--pw-fig-face-l)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+  <polygon points={iso(400, 200, 180)} fill="var(--pw-fig-face-top)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+  <ellipse cx="400" cy="200" rx="92" ry="46" fill="none" stroke="var(--pw-d-hardware)" stroke-width="1.25" />
+  <ellipse cx="400" cy="200" rx="60" ry="30" fill="none" stroke="var(--pw-d-hardware)" stroke-width="1" />
+  <g stroke="var(--pw-d-hardware)" stroke-width="0.75">
+    {Array.from({ length: 12 }, (_, i) => {
+      const a = (i / 12) * Math.PI * 2;
+      const x1 = 400 + Math.cos(a) * 60;
+      const y1 = 200 + Math.sin(a) * 30;
+      const x2 = 400 + Math.cos(a) * 92;
+      const y2 = 200 + Math.sin(a) * 46;
+      return <line x1={x1} y1={y1} x2={x2} y2={y2} />;
+    })}
+  </g>
+  <text x="596" y="204" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">02 ACTUATOR</text>
+
+  {/* 01 SENSOR HEAD */}
+  <polygon points={iso(400, 130, 120)} fill="var(--pw-fig-face-l)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+  <polygon points={iso(400, 110, 120)} fill="var(--pw-fig-face-top)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+  <g stroke="var(--pw-fig-edge)" stroke-width="1" fill="none">
+    <polygon points={hex(400, 110, 26)} />
+    <line x1="384" y1="110" x2="416" y2="110" />
+    <line x1="400" y1="94" x2="400" y2="126" />
+  </g>
+  <text x="536" y="114" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">01 SENSOR HEAD</text>
+
+  {/* Leader lines to the label column */}
+  <g stroke="var(--pw-fig-label)" stroke-width="0.75" fill="none">
+    <line x1="526" y1="110" x2="532" y2="110" />
+    <line x1="586" y1="200" x2="592" y2="200" />
+    <line x1="626" y1="300" x2="632" y2="300" />
+    <line x1="666" y1="400" x2="672" y2="400" />
+  </g>
+
+  <text x="40" y="30" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">#03 — TEARDOWN</text>
+  <text x="40" y="480" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">TOL ±0.2 mm · 4 ASSEMBLIES</text>
+</svg>

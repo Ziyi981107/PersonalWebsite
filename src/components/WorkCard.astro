@@ -1,0 +1,19 @@
+---
+import { disciplineMeta, type WorkEntry } from '../lib/works';
+import type { Locale } from '../i18n/ui';
+import { workPath } from '../i18n/routes';
+import PlateCard from './plates/PlateCard.astro';
+interface Props { work: WorkEntry; locale: Locale }
+const {work, locale} = Astro.props;
+const data = work.data;
+const meta = disciplineMeta(locale, data.discipline);
+---
+<a class="card" href={workPath(locale,data.slug)}>
+  <div class="card-head"><strong>{data.number}</strong> {meta.name}<span>↗</span></div>
+  <div class="visual"><PlateCard discipline={data.discipline} label={data.title}/></div>
+  <div class="card-copy">
+    <h3>{data.title}</h3>
+    <p>{data.summary}</p>
+  </div>
+  <div class="card-end"><span>{data.stage.mode}</span><span>{data.year}</span></div>
+</a>

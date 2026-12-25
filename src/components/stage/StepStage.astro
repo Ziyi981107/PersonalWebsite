@@ -1,0 +1,56 @@
+---
+import type { WorkEntry } from '../../lib/works';
+import { t, type Locale } from '../../i18n/ui';
+import AlgorithmDiagram from './diagrams/AlgorithmDiagram.astro';
+import TeardownDiagram from './diagrams/TeardownDiagram.astro';
+import BlueprintDiagram from './diagrams/BlueprintDiagram.astro';
+
+interface Props {
+  work: WorkEntry;
+  locale: Locale;
+}
+
+const { work, locale } = Astro.props;
+const dict = t(locale).work;
+const mode = work.data.stage.mode;
+const steps = work.data.steps;
+const duration = steps.reduce((max, step) => Math.max(max, step.at ?? 0), 0) || 60;
+---
+
+<div class="pw-stage__body" data-stage-body>
+  {mode === 'algorithm-lab' && <AlgorithmDiagram />}
+  {mode === 'hardware-showcase' && <TeardownDiagram />}
+  {mode === 'system-blueprint' && <BlueprintDiagram />}
+
+  {steps.map((step, index) => (
+    <button
+      type="button"
+      class="pw-hotspot"
+      style={`left:${step.point[0]}%; top:${step.point[1]}%`}
+      data-hotspot={step.key}
+      aria-current={index === 0 ? 'true' : 'false'}
+      aria-label={`${index + 1} — ${step.label}`}
+    >
+      {index + 1}
+    </button>
+  ))}
+
+  {mode === 'hardware-showcase' && (
+    <div class="pw-timecode" data-timecode>
+      <span class="pw-coord" data-timecode-readout>T+00:00</span>
+      <div class="pw-timecode__track">
+        {steps.map((step, index) => (
+          <button
+            type="button"
+            class="pw-timecode__mark"
+            style={`left:${((step.at ?? 0) / duration) * 100}%`}
+            data-timecode-mark={step.key}
+            aria-current={index === 0 ? 'true' : 'false'}
+            aria-label={`${step.label} — T+${step.at ?? 0}s`}
+          ></button>
+        ))}
+      </div>
+      <span class="pw-coord">{dict.timecodeReserved}</span>
+    </div>
+  )}
+</div>

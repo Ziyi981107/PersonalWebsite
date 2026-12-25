@@ -1,0 +1,42 @@
+---
+import type { Locale } from '../i18n/ui';
+import type { WorkEntry } from '../lib/works';
+import { workPath } from '../i18n/routes';
+import ProjectStudy from './ProjectStudy.astro';
+
+interface Props { locale: Locale; works: WorkEntry[] }
+const {locale, works} = Astro.props;
+const en = locale === 'en';
+const chapters = {
+  narrative: en ? 'Architectural Narrative' : '建筑叙事',
+  computational: en ? 'Computational Architecture' : '计算建筑',
+  hardware: en ? 'Hardware & Robotics' : '硬件与机器人',
+  software: en ? 'Software & AI Systems' : '软件与 AI 系统'
+};
+---
+<div class="journey">
+  <svg class="thread" fill="none" aria-hidden="true">
+    <path class="guide-path"/>
+    <path class="progress-path"/>
+  </svg>
+  <ol>
+    {works.map(({data})=>(
+      <li class="chapter">
+        <span class="waypoint" aria-hidden="true"></span>
+        <a href={workPath(locale,data.slug)}>
+          <div class="study" aria-hidden="true"><ProjectStudy discipline={data.discipline} /></div>
+          <div class="story">
+            <p class="chapter-label"><b>{data.number}</b> {chapters[data.discipline]}</p>
+            <h3>{data.title}</h3>
+            <p class="synopsis">{data.summary}</p>
+            <p class="chapter-meta">{data.year} &nbsp;/&nbsp; {data.stage.mode}</p>
+            <span class="explore">{en?'Open project':'查看项目'} <span>↗</span></span>
+          </div>
+        </a>
+      </li>
+    ))}
+  </ol>
+</div>
+<script>
+  import '../scripts/journey';
+</script>

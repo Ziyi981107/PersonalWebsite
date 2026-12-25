@@ -1,0 +1,68 @@
+---
+import { getWorks, disciplineMeta } from '../lib/works';
+import { t, type Locale } from '../i18n/ui';
+import { localePath, switchLocalePath } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const dict = t(locale);
+const works = await getWorks(locale);
+
+type Item = {
+  id: string;
+  group: 'navigate' | 'works' | 'actions';
+  label: string;
+  hint: string;
+  href?: string;
+  keywords: string[];
+  disc?: string;
+  disabled?: boolean;
+};
+
+const items: Item[] = [
+  { id: 'nav-home', group: 'navigate', label: dict.palette.home, hint: '/', href: localePath(locale, '/'), keywords: ['home', 'index', 'cover', '首页', '封面'] },
+  { id: 'nav-works', group: 'navigate', label: dict.palette.worksIndex, hint: '/works/', href: localePath(locale, '/works/'), keywords: ['works', 'index', '作品', '索引'] },
+  { id: 'nav-about', group: 'navigate', label: dict.palette.about, hint: '/about/', href: localePath(locale, '/about/'), keywords: ['about', 'contact', '关于', '联系'] },
+  ...works.map((work) => {
+    const meta = disciplineMeta(locale, work.data.discipline);
+    return {
+      id: `work-${work.data.slug}`,
+      group: 'works' as const,
+      label: work.data.title,
+      hint: `#${work.data.number}`,
+      href: localePath(locale, `/works/${work.data.slug}/`),
+      keywords: [work.data.slug, meta.name, meta.short, meta.code, ...work.data.tags, work.data.title],
+      disc: work.data.discipline,
+    };
+  }),
+  { id: 'act-lang', group: 'actions', label: dict.palette.toggleLang, hint: locale === 'en' ? '/zh/' : '/', href: switchLocalePath(Astro.url.pathname, locale === 'en' ? 'zh' : 'en'), keywords: ['language', 'chinese', 'english', '中文', '语言', 'zh', 'en'] },
+];
+
+const payload = JSON.stringify({ items, groups: dict.palette.groups, empty: dict.palette.empty }).replace(/</g, '\\u003c');
+---
+
+<dialog class="pw-palette" data-pw-palette aria-label={dict.palette.open}>
+  <div class="pw-palette__input">
+    <span class="pw-palette__prompt" aria-hidden="true">&gt;</span>
+    <input
+      type="text"
+      role="combobox"
+      aria-expanded="true"
+      aria-controls="pw-palette-list"
+      aria-autocomplete="list"
+      autocomplete="off"
+      spellcheck="false"
+      placeholder={dict.palette.placeholder}
+      data-pw-palette-input
+    />
+    <span class="pw-keycap" aria-hidden="true">{dict.palette.esc}</span>
+  </div>
+  <ul class="pw-palette__list" id="pw-palette-list" role="listbox" data-pw-palette-list></ul>
+  <div class="pw-palette__foot">
+    <span class="pw-coord">{dict.palette.foot}</span>
+  </div>
+  <script type="application/json" data-pw-palette-data set:html={payload} />
+</dialog>

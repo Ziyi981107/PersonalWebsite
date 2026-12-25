@@ -1,0 +1,75 @@
+---
+/**
+ * BlueprintDiagram — 800×500 system architecture figure (stage: system-blueprint).
+ * Hotspot coordinates in the work frontmatter are percentages of this box.
+ */
+const boxes = [
+  { id: 'sources', x: 40, y: 70, w: 150, h: 110, label: 'SOURCES', sub: 'docs · figures · notes' },
+  { id: 'ingest', x: 40, y: 250, w: 150, h: 110, label: '01 INGEST', sub: 'chunk · embed · index' },
+  { id: 'retrieval', x: 270, y: 70, w: 200, h: 140, label: '02 RETRIEVAL', sub: 'hybrid search · citations' },
+  { id: 'agent', x: 270, y: 260, w: 200, h: 160, label: '03 AGENT LOOP', sub: 'plan · call · verify' },
+  { id: 'tools', x: 550, y: 70, w: 170, h: 110, label: 'TOOLS', sub: 'search · code · files' },
+  { id: 'interface', x: 550, y: 260, w: 170, h: 160, label: '04 INTERFACE', sub: 'answer · sources · undo' },
+];
+
+const store = { x: 270, y: 440, w: 200, h: 40 };
+---
+
+<svg viewBox="0 0 800 500" role="img" aria-label="System blueprint: sources, ingest, retrieval, agent loop, tools, interface, store">
+  <g stroke="var(--pw-fig-guide)" stroke-width="0.5">
+    {[50, 130, 210, 290, 370, 450].map((y) => (
+      <line x1="30" y1={y} x2="770" y2={y} />
+    ))}
+  </g>
+
+  {boxes.map((box) => (
+    <g>
+      <rect x={box.x} y={box.y} width={box.w} height={box.h} fill="var(--pw-fig-face-top)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+      <text x={box.x + 12} y={box.y + 22} font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-edge)">{box.label}</text>
+      <text x={box.x + 12} y={box.y + 38} font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">{box.sub}</text>
+    </g>
+  ))}
+
+  {/* Agent loop internals */}
+  <g stroke="var(--pw-d-software)" stroke-width="1" fill="none">
+    <circle cx="370" cy="365" r="34" stroke-dasharray="6 4" />
+    <path d="M 370 331 L 380 343 L 366 347 Z" fill="var(--pw-d-software)" />
+    <path d="M 370 399 L 360 387 L 374 383 Z" fill="var(--pw-d-software)" />
+  </g>
+  <text x="370" y="369" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-edge)">loop</text>
+
+  {/* Interface internals: answer lines */}
+  <g stroke="var(--pw-fig-edge)" stroke-width="0.75">
+    <line x1="562" y1="320" x2="700" y2="320" />
+    <line x1="562" y1="336" x2="680" y2="336" />
+    <line x1="562" y1="352" x2="660" y2="352" />
+    <line x1="562" y1="368" x2="690" y2="368" />
+  </g>
+  <rect x="562" y="384" width="8" height="12" fill="var(--pw-d-software)" />
+
+  {/* Store */}
+  <rect x={store.x} y={store.y} width={store.w} height={store.h} fill="var(--pw-fig-face-l)" stroke="var(--pw-fig-edge)" stroke-width="1" />
+  <text x={store.x + 12} y={store.y + 24} font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-edge)">STORE · vectors + audit log</text>
+
+  {/* Flow lines */}
+  <g stroke="var(--pw-d-software)" stroke-width="1" fill="none">
+    <path d="M 115 180 L 115 242" />
+    <path d="M 190 305 L 262 305" />
+    <path d="M 115 250 L 115 210 L 262 210" stroke-dasharray="4 3" />
+    <path d="M 470 140 L 542 140" />
+    <path d="M 370 210 L 370 252" />
+    <path d="M 470 340 L 542 340" />
+    <path d="M 370 420 L 370 432" />
+    <path d="M 550 400 L 500 400 L 500 460 L 470 460" stroke-dasharray="4 3" />
+  </g>
+  <g fill="var(--pw-d-software)">
+    <polygon points="115,250 111,240 119,240" />
+    <polygon points="270,305 260,301 260,309" />
+    <polygon points="550,140 540,136 540,144" />
+    <polygon points="370,260 366,250 374,250" />
+    <polygon points="550,340 540,336 540,344" />
+    <polygon points="370,440 366,430 374,430" />
+  </g>
+
+  <text x="40" y="30" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--pw-fig-label)">#04 — SYSTEM BLUEPRINT</text>
+</svg>

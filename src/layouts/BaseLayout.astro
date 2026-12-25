@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import mono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
+import { HTML_LANG, t, type Locale } from '../i18n/ui';
+import { assetPath, localePath, switchLocalePath } from '../i18n/routes';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+}
+
+const { locale, title, description } = Astro.props;
+const dict = t(locale);
+const pathname = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang={HTML_LANG[locale]} data-theme="dark">
+  <head>
+    <meta name="theme-color" content="#060809" />
+    <meta name="color-scheme" content="dark" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={assetPath('/favicon.svg')} />
+    <link rel="preload" as="font" type="font/woff2" href={mono} crossorigin />
+    <link rel="alternate" hreflang="en" href={localePath('en', pathname)} />
+    <link rel="alternate" hreflang="zh-CN" href={switchLocalePath(pathname, 'zh')} />
+    <link rel="alternate" hreflang="x-default" href={localePath('en', pathname)} />
+  </head>
+  <body id="top">
+    <a class="pw-skip" href="#pw-main">{dict.nav.skip}</a>
+    <Header locale={locale} pathname={pathname} />
+    <main id="pw-main">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <CommandPalette locale={locale} />
+
+    <script>
+      import '../scripts/palette';
+    </script>
+  </body>
+</html>

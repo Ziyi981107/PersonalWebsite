@@ -1,0 +1,11 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HomePage from '../components/pages/HomePage.astro';
+import { t } from '../i18n/ui';
+
+const dict = t('en');
+---
+
+<BaseLayout locale="en" title={dict.meta.homeTitle} description={dict.meta.homeDescription}>
+  <HomePage locale="en" />
+</BaseLayout>

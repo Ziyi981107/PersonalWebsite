@@ -1,0 +1,62 @@
+---
+import type { WorkEntry } from '../../lib/works';
+import { t, type Locale } from '../../i18n/ui';
+import { renderStaticAxon, renderStaticPlan } from '../../lib/figStatic';
+
+interface Props {
+  work: WorkEntry;
+  locale: Locale;
+}
+
+const { work, locale } = Astro.props;
+const dict = t(locale).work;
+const labels = work.data.stage.compareLabels ?? ['2D DRAFT', 'AI 3D RECONSTRUCTION'];
+const plan = renderStaticPlan(800, 500);
+const axon = renderStaticAxon(1, 800, 500, true);
+---
+
+<div class="pw-stage__body" data-stage-panes>
+  <div class="pw-stage__pane" data-pane="2d" data-active="false">
+    <svg viewBox="0 0 800 500" role="img" aria-label={labels[0]} set:html={plan} />
+    <span class="pw-compare__tag pw-compare__tag--left pw-label">{labels[0]}</span>
+  </div>
+
+  <div class="pw-stage__pane" data-pane="split" data-active="true">
+    <div class="pw-compare" data-compare style="--split: 50%">
+      <div class="pw-compare__layer">
+        <svg viewBox="0 0 800 500" role="img" aria-label={labels[0]} set:html={plan} />
+      </div>
+      <div class="pw-compare__layer pw-compare__layer--right">
+        <svg viewBox="0 0 800 500" role="img" aria-label={labels[1]} set:html={axon} />
+      </div>
+
+      <div class="pw-compare__line" aria-hidden="true"></div>
+      <span class="pw-compare__pct pw-compare__pct--top" data-compare-pct aria-hidden="true">50%</span>
+      <span class="pw-compare__pct pw-compare__pct--bottom" data-compare-pct aria-hidden="true">50%</span>
+      <div
+        class="pw-compare__handle"
+        role="slider"
+        tabindex="0"
+        aria-label={dict.segSplit}
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="50"
+        data-compare-handle
+      >
+        ◂ ▸
+      </div>
+
+      <span class="pw-compare__tag pw-compare__tag--left pw-label">{labels[0]}</span>
+      <span class="pw-compare__tag pw-compare__tag--right pw-label">{labels[1]}</span>
+    </div>
+  </div>
+
+  <div class="pw-stage__pane" data-pane="3d" data-active="false">
+    <div class="pw-slot">
+      <div class="pw-slot__box">
+        <p class="pw-label">{dict.slot3dTitle}</p>
+        <p class="pw-small pw-mt-4">{dict.slot3dBody}</p>
+      </div>
+    </div>
+  </div>
+</div>

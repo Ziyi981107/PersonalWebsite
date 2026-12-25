@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+.DS_Store
+
+# Internal studio workflow & private planning artifacts (local-only, never pushed publicly)
+AGENTS.md
+PROJECT_STATE.md
+docs/

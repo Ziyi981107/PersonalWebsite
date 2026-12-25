@@ -1,0 +1,11 @@
+---
+import type { WorkEntry } from '../lib/works';
+import { t, type Locale } from '../i18n/ui';
+interface Props { work: WorkEntry; locale: Locale }
+const {work,locale} = Astro.props;
+const dict=t(locale).work;
+---
+<section class="ai-slot" data-pw-aislot data-enabled={String(work.data.aiContext.enabled)}>
+  <h2 class="label">{dict.aiTitle} / {dict.aiBadge}</h2>
+  <p>{dict.aiBody}</p>
+</section>

@@ -1,0 +1,61 @@
+---
+import type { WorkEntry } from '../../lib/works';
+import { t, type Locale } from '../../i18n/ui';
+import CompareStage from './CompareStage.astro';
+import StepStage from './StepStage.astro';
+
+interface Props {
+  work: WorkEntry;
+  locale: Locale;
+}
+
+const { work, locale } = Astro.props;
+const dict = t(locale).work;
+const mode = work.data.stage.mode;
+const isCompare = mode === 'plate-compare' || mode === 'immersive-3d';
+---
+
+<section
+  class="pw-stage pw-grid"
+  data-pw-stage
+  data-mode={mode}
+>
+  <div class="pw-stage__main">
+    <div class="pw-stage__bar">
+      <span class="pw-label">#{work.data.number} — {work.data.stage.caption}</span>
+      {isCompare && (
+        <div class="pw-seg" role="radiogroup" aria-label={dict.stage} data-stage-seg>
+          <button type="button" role="radio" aria-checked="false" data-pane-target="2d">{dict.seg2d}</button>
+          <button type="button" role="radio" aria-checked="true" data-pane-target="split">{dict.segSplit}</button>
+          <button type="button" role="radio" aria-checked="false" data-pane-target="3d">{dict.seg3d}</button>
+        </div>
+      )}
+    </div>
+
+    <div class="pw-stage__frame pw-frame">
+      {isCompare ? <CompareStage work={work} locale={locale} /> : <StepStage work={work} locale={locale} />}
+    </div>
+  </div>
+
+  {work.data.steps.length > 0 && (
+    <aside class="pw-stage__side">
+      <span class="pw-label">{dict.stepsTitle}</span>
+      <span class="pw-coord pw-mt-4">{dict.stepHint}</span>
+      <div class="pw-steps pw-mt-5" data-steps>
+        {work.data.steps.map((step, index) => (
+          <button type="button" class="pw-step" id={`step-${step.key}`} data-step={step.key}>
+            <span class="pw-label pw-step__no">
+              <span class="pw-num">{String(index + 1).padStart(2, '0')}</span> · {step.label}
+            </span>
+            {step.note && <span class="pw-small pw-step__body">{step.note}</span>}
+            {step.at !== null && (
+              <span class="pw-coord pw-step__at">
+                T+{String(Math.floor(step.at / 60)).padStart(2, '0')}:{String(Math.floor(step.at % 60)).padStart(2, '0')}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+    </aside>
+  )}
+</section>

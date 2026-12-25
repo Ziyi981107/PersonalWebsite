@@ -1,0 +1,82 @@
+---
+import { render } from 'astro:content';
+import StageRouter from '../stage/StageRouter.astro';
+import ContextualAiSlot from '../ContextualAiSlot.astro';
+import { disciplineMeta, type WorkEntry } from '../../lib/works';
+import { t, type Locale } from '../../i18n/ui';
+import { localePath, workPath } from '../../i18n/routes';
+
+interface Props {
+  work: WorkEntry;
+  locale: Locale;
+  prev?: WorkEntry;
+  next?: WorkEntry;
+}
+
+const { work, locale, prev, next } = Astro.props;
+const dict = t(locale);
+const meta = disciplineMeta(locale, work.data.discipline);
+const { Content } = await render(work);
+---
+
+<article class="pw-work shell">
+  <div class="pw-grid pw-work__head">
+    <div class="pw-work__title">
+      <p class="pw-label">
+        <a class="pw-link" href={localePath(locale, '/works/')}>{dict.work.back}</a> / {work.data.number} · {meta.code} · {meta.name}
+      </p>
+      <h1 class="pw-display pw-mt-4">{work.data.title}</h1>
+      <p class="pw-lead pw-mt-5">{work.data.subtitle}</p>
+    </div>
+
+    <div class="pw-work__meta">
+      <dl class="pw-kv">
+        <dt>{dict.work.year}</dt>
+        <dd class="pw-num">{work.data.year}</dd>
+        <dt>{dict.work.role}</dt>
+        <dd>{work.data.role}</dd>
+        <dt>{dict.work.stage}</dt>
+        <dd class="pw-label">{work.data.stage.mode.toUpperCase()}</dd>
+      </dl>
+      <div class="pw-tagrow pw-mt-5">
+        {work.data.tags.map((tag) => (
+          <span class="pw-tag pw-label">{tag}</span>
+        ))}
+      </div>
+      <p class="pw-coord pw-mt-5">{dict.works.synthetic}</p>
+    </div>
+  </div>
+
+  <StageRouter work={work} locale={locale} />
+
+  <section>
+    <div class="pw-prose-col pw-prose">
+      <Content />
+    </div>
+  </section>
+
+  <div class="pw-grid">
+    <div class="pw-col-full">
+      <ContextualAiSlot work={work} locale={locale} />
+    </div>
+  </div>
+
+  <nav class="pw-grid pw-mt-8" aria-label={dict.nav.works}>
+    <div class="pw-col-full pw-work__nav">
+      {prev ? (
+        <a class="pw-link pw-label" href={workPath(locale, prev.data.slug)}>← {dict.work.prev} · {prev.data.title}</a>
+      ) : (
+        <span />
+      )}
+      {next ? (
+        <a class="pw-link pw-label" href={workPath(locale, next.data.slug)}>{dict.work.next} · {next.data.title} →</a>
+      ) : (
+        <span />
+      )}
+    </div>
+  </nav>
+</article>
+
+<script>
+  import '../../scripts/stage';
+</script>
