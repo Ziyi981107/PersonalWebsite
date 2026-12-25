@@ -31,8 +31,8 @@ const captions = {
           <path d="M114 279l163 51" opacity=".4"/>
         </g>
       ))}
-      <path d="M221 132l72 -36L198 311l-74 -24Z" fill="currentColor" opacity=".16" stroke="none"/>
-      <path d="M221 132L124 287L198 311M97 298L289 358M97 290v16m192 44v16" stroke-width="1.5"/>
+      <path d="M221 132l72 -36L198 311l-74 -24Z" fill="var(--accent-vivid, currentColor)" opacity=".16" stroke="none"/>
+      <path class="signal" d="M221 132L124 287L198 311M97 298L289 358M97 290v16m192 44v16" stroke-width="1.5"/>
       <path d="M97 289V55M289 346V97M79 176L345 45" stroke="var(--copy)" stroke-dasharray="3 6"/>
       <g transform="translate(217 292)" stroke="var(--ink)" stroke-width="3"><circle cy="-38" r="3"/><path d="M0 -32V-16L-4 0M0 -16L4 0M-6 -19L0 -32L6 -19"/></g>
     </g>
@@ -64,7 +64,7 @@ const captions = {
         </g>
       ))}
       {[311,245,172,95].map((y,i)=>(
-        <g transform={'translate(280 '+y+') scale('+(1-i*.18)+' '+(1-i*.13)+')'} stroke={i===2?'currentColor':'var(--ink)'}>
+        <g class:list={{signal:i===2}} transform={'translate(280 '+y+') scale('+(1-i*.18)+' '+(1-i*.13)+')'} stroke={i===2?'currentColor':'var(--ink)'}>
           <path d="M-139 0v16a139 37 0 0 0 278 0V0Z" fill="var(--study-base)"/>
           <ellipse rx="139" ry="37" fill="var(--surface)"/>
           <ellipse rx="96" ry="24" fill={i===2?'var(--study-inset)':'var(--study-base)'}/>
@@ -72,7 +72,7 @@ const captions = {
           {range(16).map(k=><circle cx={117*Math.cos(k*Math.PI/8)} cy={30*Math.sin(k*Math.PI/8)} r="3" />)}
         </g>
       ))}
-      <path d="M370 172h60l47 -45h48M146 308H79l-31 -31" />
+      <path class="signal" d="M370 172h60l47 -45h48M146 308H79l-31 -31" />
       <text x="474" y="116" fill="currentColor" stroke="none" font-size="14">4 mm</text>
     </g>
   )}
@@ -85,11 +85,11 @@ const captions = {
           <text text-anchor="middle" y="5" stroke="none" fill="var(--ink)" font-size="14">{n} / {label}</text>
         </g>
       ))}
-      <circle cx="278" cy="193" r="94" stroke-dasharray="3 9"/>
-      <circle cx="278" cy="193" r="79" fill="var(--surface)"/>
+      <circle class="signal" cx="278" cy="193" r="94" stroke-dasharray="3 9"/>
+      <circle class="signal" cx="278" cy="193" r="79" fill="var(--surface)"/>
       {range(20).map(i=><ellipse cx="278" cy="193" rx="60" ry="29" transform={'rotate('+i*9+' 278 193)'} opacity=".68"/>)}
       <path d="M100 78V307M441 78V307" stroke-dasharray="5 7"/>
-      <path d="M268 186l8 7 -8 7m11 0h12" stroke-width="3"/>
+      <path class="signal" d="M268 186l8 7 -8 7m11 0h12" stroke-width="3"/>
     </g>
   )}
 </svg>

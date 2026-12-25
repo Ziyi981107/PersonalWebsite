@@ -12,11 +12,11 @@ const all = await getWorks(locale);
 const works = preview ? DISCIPLINE_ORDER.flatMap(d => all.filter(w=>w.data.discipline===d).slice(0,1)) : all;
 // Keep the original keys so existing saved color choices survive the upgrade.
 const colors = [
-  ['#00FF41', '#0D704D', 'Green', '墨绿'],
-  ['#FFB000', '#8E510D', 'Amber', '琥珀'],
-  ['#00F0FF', '#006972', 'Teal', '深青'],
-  ['#E2F1FF', '#454E55', 'Ice / graphite', '冰白 / 石墨'],
-  ['#FF3366', '#A4382E', 'Crimson', '绯红'],
+  ['#00FF41', '#C63B19', 'Green', '墨绿', 'Ink & Vermilion', '浓墨与朱红'],
+  ['#FFB000', '#B86B1A', 'Amber', '琥珀', 'Umber & Ochre', '炭墨与赭石'],
+  ['#00F0FF', '#1D4ED8', 'Teal', '深青', 'Ink & Cobalt', '浓墨与钴蓝'],
+  ['#E2F1FF', '#111211', 'Ice / graphite', '冰白 / 石墨', 'Pure Etching', '黑白铜版画'],
+  ['#FF3366', '#145339', 'Crimson', '绯红', 'Ink & Forest', '浓墨与深森绿'],
 ];
 const Heading = preview?'h2':'h1';
 ---
@@ -37,8 +37,9 @@ const Heading = preview?'h2':'h1';
       <div class="rain-track">
         <canvas data-rain aria-hidden="true"></canvas>
         <div class="colors" role="group" aria-label={en?'Code rain':'代码雨'}>
-          {colors.map(([dark,light,name,zh],i)=>(
+          {colors.map(([dark,light,name,zh,day,dayZh],i)=>(
             <button data-color={dark} aria-label={en?name:zh} title={en?name:zh}
+              data-day-label={en?day:dayZh} data-night-label={en?name:zh}
               style={{'--night':dark,'--day':light}} aria-pressed={i===0}></button>
           ))}
           <button data-rain-toggle aria-pressed="true" aria-label={en?'Code rain':'代码雨'}

@@ -35,21 +35,22 @@
 }
 :root[data-theme=light] {
   color-scheme:light;
-  --bg:#F3F1EB;
+  --bg:#F3F1EC;
   --surface:#FAF9F5;
   --surface-2:#FFFFFF;
-  --sunken:#E8E5DC;
-  --text:#141715;
-  --text-2:#464D49;
-  --text-3:#626B66;
-  --line:rgba(20,23,21,.14);
-  --control-line:rgba(20,23,21,.34);
-  --accent:#0D7A52;
-  /* Paper needs slightly darker lettering than white to clear 5:1. */
-  --accent-ink:#0B744D;
-  --accent-hover:#095E3E;
-  --accent-soft:rgba(13,122,82,.10);
-  --on-accent:var(--surface-2);
+  --sunken:#E8E4DB;
+  --text:#111211;
+  --text-2:#3D3F3C;
+  --text-3:#5C5E59;
+  --line:rgba(17,18,17,.15);
+  --control-line:rgba(17,18,17,.36);
+  --accent:#C63B19;
+  --accent-vivid:#E6461A;
+  /* Darkened seal vermilion guarantees >= 5.5:1 text contrast on warm paper. */
+  --accent-ink:#B33112;
+  --accent-hover:#96260C;
+  --accent-soft:rgba(198,59,25,.10);
+  --on-accent:var(--surface);
 }
 body { background:var(--bg); min-height:100svh; display:flex; flex-direction:column; }
 main {flex:1}
@@ -88,6 +89,26 @@ footer>span {margin-right:auto}
 .actions {gap:clamp(16px,2.2vw,38px);margin-top:34px;font-size:14px}
 .primary {background:var(--accent);color:var(--on-accent);font-weight:600;padding:13px 20px;border-radius:4px}
 .primary:hover {background:var(--accent-hover);color:var(--on-accent)}
+[data-theme=light] .primary {
+  background:var(--ink);color:var(--surface);border:1px solid var(--ink);border-radius:0;
+  letter-spacing:.015em;transition:background .2s ease,border-color .2s ease
+}
+[data-theme=light] .primary:hover {background:var(--accent);border-color:var(--accent)}
+[data-theme=light] .actions button {
+  padding:12px 18px;border:1px solid var(--control-line);background:rgba(250,249,245,.62);
+  color:var(--ink);border-radius:0;transition:border-color .2s ease,background .2s ease,color .2s ease
+}
+[data-theme=light] .actions button:hover {border-color:var(--ink);background:var(--surface-2);color:var(--accent-ink)}
+[data-theme=light] .cursor {background:var(--accent-vivid)}
+[data-theme=light] :is(.top a,.pw-link,.index-link):hover {color:var(--accent-hover)}
+[data-theme=light] .top {border-bottom-color:rgba(17,18,17,.17)}
+[data-theme=light] kbd {background:var(--surface);border-color:rgba(17,18,17,.26);color:var(--ink);border-radius:2px;box-shadow:0 1px 0 rgba(17,18,17,.12)}
+[data-theme=light] .sculpture button {background:var(--surface);border-color:var(--control-line);color:var(--ink);transition:background .18s ease,border-color .18s ease,color .18s ease}
+[data-theme=light] .sculpture button:hover {background:var(--ink);border-color:var(--ink);color:var(--surface)}
+[data-theme=light] .strip {border-top-color:rgba(17,18,17,.17)}
+[data-theme=light] .strip dd {font-weight:500;color:var(--ink)}
+[data-theme=light]:lang(zh) :is(.identity h2,.archive-heading :is(h1,h2),.about h1,.pw-display,.card-copy h3,.pw-h2,.pw-h3) {letter-spacing:-.01em}
+[data-theme=light]:lang(zh) :is(.strip dt,.label,.pw-label) {letter-spacing:.04em}
 .primary span {margin-left:12px}
 .actions button {color:var(--copy);padding:12px 0}
 .actions button:hover {color:var(--accent-hover)}
@@ -109,6 +130,15 @@ footer>span {margin-right:auto}
 .cards {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:38px 0}
 .card {background:var(--panel);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .card:hover {border-color:var(--accent);background:var(--hover);color:var(--ink)}
+[data-theme=light] .card {
+  border-radius:0;border-color:rgba(17,18,17,.18);box-shadow:0 1px 2px rgba(17,18,17,.04);
+  transition:border-color .25s ease,background .25s ease,box-shadow .25s ease,transform .25s ease
+}
+[data-theme=light] .card:is(:hover,:focus-visible) {
+  border-color:var(--ink);background:var(--surface-2);
+  box-shadow:0 14px 32px -22px rgba(17,18,17,.24);transform:translateY(-2px)
+}
+[data-theme=light] .visual {background:radial-gradient(circle,rgba(17,18,17,.11) .75px,transparent 1px) 0 0 / 18px 18px,var(--bg)}
 .card-head,.card-end {padding:15px 22px;gap:14px;color:var(--copy);letter-spacing:.03em}
 .card-head strong,.card:hover h3,.index-link {color:var(--accent-ink)}
 .card-head span {margin-left:auto;font-size:20px}
@@ -184,6 +214,7 @@ html:has(#intro[open]) {overflow:hidden}
   .top nav {gap:12px}
   .actions {gap:12px;font-size:12px}
   .primary {padding:11px 10px}
+  [data-theme=light] .actions button {padding:10px 10px}
   .primary span {margin-left:5px}
   .hud {font-size:12px}
   .hud button {font-size:12px}

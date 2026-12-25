@@ -30,7 +30,7 @@ const pathname = Astro.url.pathname;
         const meta = document.querySelector('meta[name="theme-color"]');
         function apply(light) {
           root.dataset.theme = light ? 'light' : 'dark';
-          meta.content = light ? '#F3F1EB' : '#060809';
+          meta.content = light ? '#F3F1EC' : '#060809';
         }
         function restore() {
           try { apply(localStorage.getItem('pw-theme') === 'light'); } catch {}

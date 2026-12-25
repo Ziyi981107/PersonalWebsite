@@ -3,10 +3,14 @@ import { clamp, fit, onThemeChange, reduceMotion, scene } from './motion';
 const { sin, cos, hypot, floor } = Math;
 function palette() {
   return document.documentElement.dataset.theme === 'light' ? {
-    word: ['#141715','#1b2c26','#244337','#235743'],
-    knot: ['#52615c','#495953','#394941','#293b34','#1a3026','#141f1a','#141715','#113529','#104431','#0a533b','#096646','#0b744d'],
-    ridge: '#0b744d', spark: '#154735', trail: '#0d6948', dust: '#245944'
+    paper: true,
+    word: ['#0A0B0A','#141514','#222321','#323431'],
+    knot: ['#A6A39B','#8D8A82','#72706A','#595853','#42423E','#2E2F2C','#1E1F1D','#131413','#0B0C0B','#080908','#C63B19','#E6461A'],
+    glyphs: '.:;=+*ox%#8@',
+    ridge: '#C63B19', spark: '#E6461A', trail: '#141514', dust: '#E6461A'
   } : {
+    paper: false,
+    glyphs: '.:;=+*ox%#8@',
     word: ['#f6fffa','#d7eee6','#9ac8b8','#68998a'],
     knot: ['#205344','#296854','#2b8464','#2ca76c','#32bc74','#3bdc83','#50ee95','#64f5a7','#80ffbc','#a0ffcd','#c1ffe0','#e4fff3'],
     ridge: '#8dffbe', spark: '#ffd28b', trail: '#ffbd64', dust: '#69ffb2'
@@ -39,7 +43,7 @@ const flow = scene(trail,(dt,time)=>{
       brush.moveTo((a.x+p.x)/2-dy*drift,(a.y+p.y)/2+dx*drift);
       brush.quadraticCurveTo(p.x-dy*drift,p.y+dx*drift,(p.x+b.x)/2-dy*drift,(p.y+b.y)/2+dx*drift);
       brush.globalAlpha=life*(lane?.19:.53);
-      brush.lineWidth=lane?width*.32:width;
+      brush.lineWidth=lane ? width*.32 : width*(colors.paper ? .58 : 1);
       brush.strokeStyle=lane?colors.dust:colors.trail;
       brush.stroke();
     }
@@ -141,7 +145,7 @@ const drawTitle = scene(title,(_,time)=>{
   const {w,h} = fit(title,pen);
   const step = w/107, row = h/15;
   pen.clearRect(0,0,w,h);
-  pen.font = '600 '+step*1.68+'px "IBM Plex Mono",monospace';
+  pen.font = (colors.paper ? '700 ' : '600 ') + step*1.68+'px "IBM Plex Mono",monospace';
   pen.textBaseline='middle';
   pen.textAlign='center';
   const active = word.update(time);
@@ -200,7 +204,6 @@ button.addEventListener('click',()=>{
 });
 let rx=0, ry=0, angle=0;
 let depth = new Float32Array(), shade = new Float32Array();
-const glyphs = '.:;=+*ox%#8@';
 const render = scene(art,(dt,time)=>{
   const {w,h} = fit(art,ctx);
   if(!w || !h) return false;
@@ -234,10 +237,13 @@ const render = scene(art,(dt,time)=>{
     const nx=mesh[i+3]*cc+mesh[i+5]*sc, nz=-mesh[i+3]*sc+mesh[i+5]*cc;
     const ny=mesh[i+4]*cb-nz*sb;
     const lighting = -.35*(nx*ca-ny*sa)-.65*(nx*sa+ny*ca)+.55*(mesh[i+4]*sb+nz*cb);
-    shade[index]=clamp(floor(3.8+lighting*6+d*1.12+mesh[i+6]*1.2),0,11);
+    const raw = 3.8+lighting*6+d*1.12+mesh[i+6]*1.2;
+    shade[index]=colors.paper
+      ? (raw>11.35 ? 11 : raw>10.55 ? 10 : clamp(floor(raw*.84),0,9))
+      : clamp(floor(raw),0,11);
   }
   const ink = colors.knot;
-  ctx.font='500 '+dx*1.63+'px "IBM Plex Mono",monospace';
+  ctx.font=(colors.paper?'600 ':'500 ')+dx*1.63+'px "IBM Plex Mono",monospace';
   ctx.textAlign='center';
   ctx.textBaseline='middle';
   for(let i=0;i<depth.length;i++) {
@@ -246,8 +252,13 @@ const render = scene(art,(dt,time)=>{
     if(blank && !dust) continue;
     const x=(i%cols+.5)*dx, y=(floor(i/cols)+.5)*dy;
     if(!blank && active && pointer.paint(ctx,x,y,time,clamp(w*.04,16,25))) continue;
-    ctx.fillStyle=ink[blank?i%4:shade[i]];
-    ctx.fillText(blank?i%3===0?'+':'.':glyphs[shade[i]],x,y);
+    // On paper, sculpt 10 monotonic graphite-to-obsidian engraving tones and reserve
+    // surgical vermilion for peak helical crests and front occlusion silhouettes.
+    const edge = colors.paper && depth[i] > .75 &&
+      (depth[i]-depth[i-1] > 1.15 || depth[i]-depth[i-cols] > 1.15);
+    const tone = edge ? 11 : shade[i];
+    ctx.fillStyle=ink[blank ? (colors.paper ? i%2 : i%4) : tone];
+    ctx.fillText(blank?i%3===0?'+':'.':colors.glyphs[tone],x,y);
   }
   return moving && (spinning || active || Math.abs(pointer.target.x-rx)+Math.abs(pointer.target.y-ry)>.001);
 });

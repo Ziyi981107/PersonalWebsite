@@ -7,6 +7,7 @@ const key = 'pw-rain';
 const toggle = document.querySelector<HTMLButtonElement>('[data-rain-toggle]')!;
 let selected = presets[0];
 let color: string;
+let ink: string;
 let light: boolean;
 let position = scrollY;
 let elapsed = 0;
@@ -45,7 +46,7 @@ const wake = scene(canvas, (dt) => {
   for(let layer=0;layer<3;layer++) {
     const size = (w<68 ? 7 : 10) + layer*2;
     const line = size+3;
-    ctx.font = size+'px '+families;
+    ctx.font = (light ? '500 ' : '')+size+'px '+families;
     for(let i=layer;i<columns;i+=3) {
       const x = size/2 + (w-size)*i/(columns-1);
       const period = Math.max(13*line,h*(.47+.11*(i%4)));
@@ -57,8 +58,21 @@ const wake = scene(canvas, (dt) => {
           const y = head-j*line;
           if(y<0 || y>h+line) continue;
           const seed = i*113 + j*47 + Math.floor((head-travel)/period+1000)*17 + Math.floor(elapsed*(j? .65:9)+i*.33+j*.27);
-          ctx.globalAlpha = (1-j/length)**1.45 * [.22,.43,.68][layer] * (light ? .64 : 1);
-          ctx.fillStyle = color;
+          if (light) {
+            if (j === 0) {
+              ctx.globalAlpha = [.60,.82,.98][layer];
+              ctx.fillStyle = color;
+            } else if (j === 1) {
+              ctx.globalAlpha = [.32,.54,.76][layer];
+              ctx.fillStyle = ink;
+            } else {
+              ctx.globalAlpha = (1-j/length)**1.5 * [.20,.39,.62][layer];
+              ctx.fillStyle = ink;
+            }
+          } else {
+            ctx.globalAlpha = (1-j/length)**1.45 * [.22,.43,.68][layer];
+            ctx.fillStyle = color;
+          }
           ctx.fillText(alphabet[seed%alphabet.length],x,y);
         }
       }
@@ -70,7 +84,12 @@ const wake = scene(canvas, (dt) => {
 
 function recolor() {
   light = document.documentElement.dataset.theme === 'light';
-  color = getComputedStyle(selected).getPropertyValue('--swatch').trim();
+  const style = getComputedStyle(selected);
+  color = style.getPropertyValue('--swatch').trim();
+  ink = style.getPropertyValue('--rain-ink').trim();
+  for (const item of presets) {
+    item.title = item.ariaLabel = (light ? item.dataset.dayLabel : item.dataset.nightLabel)!;
+  }
   wake();
 }
 
