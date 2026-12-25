@@ -1,22 +1,6 @@
-import { clamp, fit, onThemeChange, reduceMotion, scene } from './motion';
+import { clamp, fit, reduceMotion, scene } from './motion';
 
 const { sin, cos, hypot, floor } = Math;
-function palette() {
-  return document.documentElement.dataset.theme === 'light' ? {
-    paper: true,
-    word: ['#0A0B0A','#141514','#222321','#323431'],
-    knot: ['#A6A39B','#8D8A82','#72706A','#595853','#42423E','#2E2F2C','#1E1F1D','#131413','#0B0C0B','#080908','#C63B19','#E6461A'],
-    glyphs: '.:;=+*ox%#8@',
-    ridge: '#C63B19', spark: '#E6461A', trail: '#141514', dust: '#E6461A'
-  } : {
-    paper: false,
-    glyphs: '.:;=+*ox%#8@',
-    word: ['#f6fffa','#d7eee6','#9ac8b8','#68998a'],
-    knot: ['#205344','#296854','#2b8464','#2ca76c','#32bc74','#3bdc83','#50ee95','#64f5a7','#80ffbc','#a0ffcd','#c1ffe0','#e4fff3'],
-    ridge: '#8dffbe', spark: '#ffd28b', trail: '#ffbd64', dust: '#69ffb2'
-  };
-}
-let colors = palette();
 const noise = '·+*:/@';
 const trail = document.querySelector<HTMLCanvasElement>('[data-trail]')!;
 const brush = trail.getContext('2d')!;
@@ -30,44 +14,50 @@ const flow = scene(trail,(dt,time)=>{
   const {w,h}=fit(trail,brush);
   brush.clearRect(0,0,w,h);
   if(reduceMotion()) trace.length=sparks.length=0;
-  while(trace.length && time-trace[0].time>235) trace.shift();
+  while(trace.length && time-trace[0].time>370) trace.shift();
   brush.lineCap='round';
+  brush.globalCompositeOperation='lighter';
   for(let lane=-1;lane<=1;lane++) {
     for(let i=1;i<trace.length-1;i++) {
       const p=trace[i], a=trace[i-1], b=trace[i+1];
-      const life=clamp(1-(time-p.time)/235,0,1);
+      const life=clamp(1-(time-p.time)/370,0,1);
       const dx=b.x-a.x, dy=b.y-a.y;
-      const width=life*(.65+p.speed*1.6);
+      const width=life*(1+p.speed*3.6);
       const drift=lane*width*(1.3+sin(i*.21+time*.006))/Math.max(1,hypot(dx,dy));
       brush.beginPath();
       brush.moveTo((a.x+p.x)/2-dy*drift,(a.y+p.y)/2+dx*drift);
       brush.quadraticCurveTo(p.x-dy*drift,p.y+dx*drift,(p.x+b.x)/2-dy*drift,(p.y+b.y)/2+dx*drift);
-      brush.globalAlpha=life*(lane?.19:.53);
-      brush.lineWidth=lane ? width*.32 : width*(colors.paper ? .58 : 1);
-      brush.strokeStyle=lane?colors.dust:colors.trail;
+      if(!lane) {
+        brush.globalAlpha=.14*life;
+        brush.lineWidth=width*3.4;
+        brush.strokeStyle='#ff6708';
+        brush.shadowColor='#ff6000';
+        brush.shadowBlur=10;
+        brush.stroke();
+        brush.shadowBlur=0;
+      }
+      brush.globalAlpha=life*(lane?.5:.9);
+      brush.lineWidth=lane?width*.38:width;
+      brush.strokeStyle=lane===1?'#41ffa9':lane?'#ff7c23':'#ffbd64';
       brush.stroke();
     }
   }
   brush.font='12px "IBM Plex Mono",monospace';
   for(let i=sparks.length-1;i>=0;i--) {
-    const p=sparks[i], age=(time-p.time)/340;
+    const p=sparks[i], age=(time-p.time)/580;
     if(age>=1) {sparks.splice(i,1);continue}
     p.x+=p.vx*dt;
     p.y+=p.vy*dt;
-    brush.fillStyle=i%3?colors.trail:colors.dust;
-    brush.globalAlpha=.6*(1-age)**2;
+    brush.fillStyle=i%3?'#ffb368':'#69ffb2';
+    brush.globalAlpha=(1-age)**2;
     brush.fillText(p.char,p.x,p.y);
   }
   brush.globalAlpha=1;
+  brush.globalCompositeOperation='source-over';
   return !!(trace.length || sparks.length);
 });
 trail.parentElement!.addEventListener('pointermove',event=>{
-  if(reduceMotion() || event.pointerType==='touch') return;
-  // Never draw a long connecting stroke across the biography or actions.
-  if(event.target instanceof Element && event.target.closest('.identity :is(h2,p,.prompt,.actions),.strip,figcaption')) {
-    trace.length=0;
-    return;
-  }
+  if(reduceMotion()) return;
   const box=trail.getBoundingClientRect(), time=performance.now();
   const x=event.clientX-box.left, y=event.clientY-box.top;
   const prev=trace.at(-1);
@@ -83,8 +73,8 @@ trail.parentElement!.addEventListener('pointermove',event=>{
       const k=i/steps;
       const sample={x:prev.x+dx*k,y:prev.y+dy*k,time:prev.time+(time-prev.time)*k,speed};
       trace.push(sample);
-      if(Math.random()<.12 && sparks.length<16) {
-        const v=(Math.random()-.5)*(50+speed*60)/dist;
+      if(Math.random()<.26 && sparks.length<48) {
+        const v=(Math.random()-.5)*(85+speed*100)/dist;
         sparks.push({...sample,vx:-dy*v,vy:dx*v-13,char:noise[floor(Math.random()*noise.length)]});
       }
     }
@@ -124,7 +114,7 @@ function field(canvas: HTMLCanvasElement, redraw: () => void) {
         const power=(1-d2/(radius*radius))*(1-age)**2;
         if(power<.06) continue;
         const spring=power*sin(13*age)*.42;
-        ctx.fillStyle=power>.55?colors.spark:colors.ridge;
+        ctx.fillStyle=power>.55?'#ffd28b':'#68ffac';
         ctx.fillText(noise[floor(x+y+time/58)%noise.length],x+dx*spring,y+dy*spring-2*power);
         return true;
       }
@@ -145,13 +135,13 @@ const drawTitle = scene(title,(_,time)=>{
   const {w,h} = fit(title,pen);
   const step = w/107, row = h/15;
   pen.clearRect(0,0,w,h);
-  pen.font = (colors.paper ? '700 ' : '600 ') + step*1.68+'px "IBM Plex Mono",monospace';
+  pen.font = '600 '+step*1.68+'px "IBM Plex Mono",monospace';
   pen.textBaseline='middle';
   pen.textAlign='center';
   const active = word.update(time);
   const moving=!reduceMotion();
   const scan=moving?(time*.016)%170-28:-50;
-  const ink=colors.word;
+  const ink=['#f6fffa','#d7eee6','#9ac8b8','#68998a'];
   for(let j=0;j<14;j++) for(let i=0;i<105;i++) {
     const bit = floor(i/3)%6;
     const on = bit<5 && letters[floor(i/18)][floor(j/2)] & (16>>bit);
@@ -162,7 +152,7 @@ const drawTitle = scene(title,(_,time)=>{
     const beam=Math.max(0,1-Math.abs(i+j*.48-scan)/10);
     const density=clamp(floor((j/14)*2.5+((i*7+j*5)%9)/10),0,3);
     pen.globalAlpha=moving?.93+.07*sin(i*.08-time*.002+j*.28):1;
-    pen.fillStyle=beam>.5?colors.ridge:ink[next?3:density];
+    pen.fillStyle=beam>.5?'#8dffbe':ink[next?3:density];
     pen.fillText(next?'=':['@#8%','%#8&','x*+=','+:=-'][density][(i+j*3)%4],x,y);
     pen.globalAlpha=1;
   }
@@ -204,6 +194,8 @@ button.addEventListener('click',()=>{
 });
 let rx=0, ry=0, angle=0;
 let depth = new Float32Array(), shade = new Float32Array();
+const glyphs = '.:;=+*ox%#8@';
+const darkInk = ['#205344','#296854','#2b8464','#2ca76c','#32bc74','#3bdc83','#50ee95','#64f5a7','#80ffbc','#a0ffcd','#c1ffe0','#e4fff3'];
 const render = scene(art,(dt,time)=>{
   const {w,h} = fit(art,ctx);
   if(!w || !h) return false;
@@ -237,13 +229,10 @@ const render = scene(art,(dt,time)=>{
     const nx=mesh[i+3]*cc+mesh[i+5]*sc, nz=-mesh[i+3]*sc+mesh[i+5]*cc;
     const ny=mesh[i+4]*cb-nz*sb;
     const lighting = -.35*(nx*ca-ny*sa)-.65*(nx*sa+ny*ca)+.55*(mesh[i+4]*sb+nz*cb);
-    const raw = 3.8+lighting*6+d*1.12+mesh[i+6]*1.2;
-    shade[index]=colors.paper
-      ? (raw>11.35 ? 11 : raw>10.55 ? 10 : clamp(floor(raw*.84),0,9))
-      : clamp(floor(raw),0,11);
+    shade[index]=clamp(floor(3.8+lighting*6+d*1.12+mesh[i+6]*1.2),0,11);
   }
-  const ink = colors.knot;
-  ctx.font=(colors.paper?'600 ':'500 ')+dx*1.63+'px "IBM Plex Mono",monospace';
+  const ink = darkInk;
+  ctx.font='500 '+dx*1.63+'px "IBM Plex Mono",monospace';
   ctx.textAlign='center';
   ctx.textBaseline='middle';
   for(let i=0;i<depth.length;i++) {
@@ -252,20 +241,8 @@ const render = scene(art,(dt,time)=>{
     if(blank && !dust) continue;
     const x=(i%cols+.5)*dx, y=(floor(i/cols)+.5)*dy;
     if(!blank && active && pointer.paint(ctx,x,y,time,clamp(w*.04,16,25))) continue;
-    // On paper, sculpt 10 monotonic graphite-to-obsidian engraving tones and reserve
-    // surgical vermilion for peak helical crests and front occlusion silhouettes.
-    const edge = colors.paper && depth[i] > .75 &&
-      (depth[i]-depth[i-1] > 1.15 || depth[i]-depth[i-cols] > 1.15);
-    const tone = edge ? 11 : shade[i];
-    ctx.fillStyle=ink[blank ? (colors.paper ? i%2 : i%4) : tone];
-    ctx.fillText(blank?i%3===0?'+':'.':colors.glyphs[tone],x,y);
+    ctx.fillStyle=ink[blank?i%4:shade[i]];
+    ctx.fillText(blank?i%3===0?'+':'.':glyphs[shade[i]],x,y);
   }
   return moving && (spinning || active || Math.abs(pointer.target.x-rx)+Math.abs(pointer.target.y-ry)>.001);
-});
-
-onThemeChange(() => {
-  colors = palette();
-  drawTitle();
-  render();
-  flow();
 });

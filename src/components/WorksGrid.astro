@@ -10,14 +10,7 @@ const en = locale==='en';
 const dict = t(locale).works;
 const all = await getWorks(locale);
 const works = preview ? DISCIPLINE_ORDER.flatMap(d => all.filter(w=>w.data.discipline===d).slice(0,1)) : all;
-// Keep the original keys so existing saved color choices survive the upgrade.
-const colors = [
-  ['#00FF41', '#C63B19', 'Green', '墨绿', 'Ink & Vermilion', '浓墨与朱红'],
-  ['#FFB000', '#B86B1A', 'Amber', '琥珀', 'Umber & Ochre', '炭墨与赭石'],
-  ['#00F0FF', '#1D4ED8', 'Teal', '深青', 'Ink & Cobalt', '浓墨与钴蓝'],
-  ['#E2F1FF', '#111211', 'Ice / graphite', '冰白 / 石墨', 'Pure Etching', '黑白铜版画'],
-  ['#FF3366', '#145339', 'Crimson', '绯红', 'Ink & Forest', '浓墨与深森绿'],
-];
+const colors = { GREEN:'#00FF41', AMBER:'#FFB000', CYAN:'#00F0FF', ICE:'#E2F1FF', CRIMSON:'#FF3366' };
 const Heading = preview?'h2':'h1';
 ---
 <section class="shell archive" id="works">
@@ -32,25 +25,18 @@ const Heading = preview?'h2':'h1';
     {preview ? <Journey works={works} locale={locale} /> : <div class="cards">{works.map(work=><WorkCard work={work} locale={locale}/>)}</div>}
     {preview && <a class="index-link" href={localePath(locale,'/works/')}>{en?'All works':'全部作品'} →</a>}
   </div>
-  {preview && (
-    <aside class="rail">
-      <div class="rain-track">
-        <canvas data-rain aria-hidden="true"></canvas>
-        <div class="colors" role="group" aria-label={en?'Code rain':'代码雨'}>
-          {colors.map(([dark,light,name,zh,day,dayZh],i)=>(
-            <button data-color={dark} aria-label={en?name:zh} title={en?name:zh}
-              data-day-label={en?day:dayZh} data-night-label={en?name:zh}
-              style={{'--night':dark,'--day':light}} aria-pressed={i===0}></button>
-          ))}
-          <button data-rain-toggle aria-pressed="true" aria-label={en?'Code rain':'代码雨'}
-            data-hide={en?'Hide code rain':'隐藏代码雨'} data-show={en?'Show code rain':'显示代码雨'}>
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path class="pause" d="M4 3h2.5v10H4zm5.5 0H12v10H9.5z"/>
-              <path class="resume" d="M4 2l9 6-9 6Z"/>
-            </svg>
-          </button>
-        </div>
+  <aside class="rail">
+    <div class="rain-track">
+      <canvas data-rain aria-hidden="true"></canvas>
+      <div class="colors" role="group" aria-label={en?'Code rain color':'代码雨配色'}>
+        {Object.entries(colors).map(([name,hex],i)=>{
+          const label = en ? name : ['矩阵绿','琥珀','青蓝','冰白','绯红'][i];
+          return <button data-color={hex} aria-label={label} title={label} style={'--swatch:'+hex} aria-pressed={i===0}></button>
+        })}
       </div>
-    </aside>
-  )}
+    </div>
+  </aside>
 </section>
+<script>
+  import '../scripts/rain';
+</script>

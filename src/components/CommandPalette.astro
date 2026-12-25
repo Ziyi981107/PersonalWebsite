@@ -38,7 +38,6 @@ const items: Item[] = [
       disc: work.data.discipline,
     };
   }),
-  { id: 'act-theme', group: 'actions', label: dict.palette.toggleTheme, hint: '◐', keywords: ['theme', 'light', 'dark', 'mode', '主题', '日间', '暗夜', '白天', '夜间'] },
   { id: 'act-lang', group: 'actions', label: dict.palette.toggleLang, hint: locale === 'en' ? '/zh/' : '/', href: switchLocalePath(Astro.url.pathname, locale === 'en' ? 'zh' : 'en'), keywords: ['language', 'chinese', 'english', '中文', '语言', 'zh', 'en'] },
 ];
 

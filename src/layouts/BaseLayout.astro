@@ -21,29 +21,9 @@ const pathname = Astro.url.pathname;
 <!doctype html>
 <html lang={HTML_LANG[locale]} data-theme="dark">
   <head>
-    <meta charset="utf-8" />
     <meta name="theme-color" content="#060809" />
-    <meta name="color-scheme" content="dark light" />
-    <script is:inline>
-      (() => {
-        const root = document.documentElement;
-        const meta = document.querySelector('meta[name="theme-color"]');
-        function apply(light) {
-          root.dataset.theme = light ? 'light' : 'dark';
-          meta.content = light ? '#F3F1EC' : '#060809';
-        }
-        function restore() {
-          try { apply(localStorage.getItem('pw-theme') === 'light'); } catch {}
-        }
-        restore();
-        window.addEventListener('pageshow', e => { if (e.persisted) restore(); });
-        window.addEventListener('storage', e => { if (!e.key || e.key === 'pw-theme') restore(); });
-        document.addEventListener('pw:toggle-theme', () => {
-          apply(root.dataset.theme !== 'light');
-          try { localStorage.setItem('pw-theme', root.dataset.theme); } catch {}
-        });
-      })();
-    </script>
+    <meta name="color-scheme" content="dark" />
+    <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />

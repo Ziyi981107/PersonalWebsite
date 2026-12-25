@@ -142,9 +142,8 @@ export function renderStaticAxon(t = 0.62, width = 800, height = 600, showHidden
 
 export function renderStaticPlan(width = 800, height = 500): string {
   const v: View = { phi: 90, theta: 0, zScale: 0 };
-  // Leave room beyond the structural grid for the axis bubbles and labels.
-  const scale = Math.min(width / 24000, height / 19000);
-  const P = makeProjector(v, scale, width / 2, height * 0.49);
+  const scale = Math.min(width / 24000, height / 16500);
+  const P = makeProjector(v, scale, width / 2, height * 0.52);
   const out: string[] = [];
 
   // Structural grid with axis bubbles.
