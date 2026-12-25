@@ -13,6 +13,13 @@ export function fit(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
   return { w, h };
 }
 
+// Repaint sleeping scenes too (paused knot or reduced motion).
+export function onThemeChange(update: () => void) {
+  const observer = new MutationObserver(update);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  window.addEventListener('pagehide', e => { if (!e.persisted) observer.disconnect(); });
+}
+
 // Rendering is demand driven. A scene can sleep until its next input or resize.
 export function scene(canvas: HTMLCanvasElement, draw: (dt:number, time:number) => boolean) {
   let id = 0, last = 0, visible = false;

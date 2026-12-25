@@ -95,7 +95,7 @@ export const ui = {
       privacyTitle: 'Notes on this prototype',
       privacyItems: [
         'All four works are synthetic samples written to exercise the system.',
-        'No analytics, cookies or third-party requests. Code rain color and intro progress stay on this device.',
+        'No analytics, cookies or third-party requests. Theme, code rain settings and intro progress stay on this device.',
         'The knowledge base behind this site stays private; only explicitly public material is ever published.',
       ],
     },
@@ -112,6 +112,7 @@ export const ui = {
       home: 'Home',
       worksIndex: 'Works index',
       about: 'About',
+      toggleTheme: 'Toggle light / dark mode',
       toggleLang: 'Switch to 中文',
       empty: 'No matching command.',
       foot: '↑↓ NAVIGATE · ↵ OPEN · ESC CLOSE',
@@ -208,7 +209,7 @@ export const ui = {
       privacyTitle: '关于本原型的说明',
       privacyItems: [
         '四件作品均为合成样板，用于验证系统能力。',
-        '无统计、无 Cookie、无第三方请求；代码雨颜色与序幕状态仅保存在本地。',
+        '无统计、无 Cookie、无第三方请求；主题、代码雨设置与序幕状态仅保存在本地。',
         '本站背后的知识库保持私有，只有显式标记为公开的内容才会进入发布产物。',
       ],
     },
@@ -225,6 +226,7 @@ export const ui = {
       home: '首页',
       worksIndex: '作品索引',
       about: '关于',
+      toggleTheme: '切换日间 / 暗夜模式',
       toggleLang: 'Switch to English',
       empty: '没有匹配的命令。',
       foot: '↑↓ 选择 · ↵ 打开 · ESC 关闭',

@@ -14,27 +14,27 @@ const captions = {
 <svg viewBox="0 0 560 390" fill="none" stroke="currentColor" aria-hidden="true">
   <defs>
     <pattern id={grid} width="16" height="16" patternUnits="userSpaceOnUse">
-      <circle cx="8" cy="8" r="1" fill="#49655d" stroke="none" />
+      <circle cx="8" cy="8" r="1" fill="var(--study-grid)" stroke="none" />
     </pattern>
   </defs>
   <rect width="560" height="390" fill={'url(#'+grid+')'} opacity=".64" stroke="none"/>
-  <path d="M0 8H16M8 0V16M544 8H560M552 0V16M0 376H16M8 368V384M544 376H560M552 368V384" stroke="#86ac9f"/>
-  <text x="31" y="13" fill="#98b4ac" stroke="none" font-size="12">{captions[discipline]}</text>
+  <path d="M0 8H16M8 0V16M544 8H560M552 0V16M0 376H16M8 368V384M544 376H560M552 368V384" stroke="var(--study-rule)"/>
+  <text x="31" y="13" fill="var(--copy)" stroke="none" font-size="12">{captions[discipline]}</text>
   {discipline==='narrative' && (
     <g stroke-linejoin="round">
-      <path d="M35 271L330 365L525 260L232 178Z" fill="#10251f" stroke="#74a092"/>
+      <path d="M35 271L330 365L525 260L232 178Z" fill="var(--study-base)" stroke="var(--study-rule)"/>
       {range(13).map(i=><path transform={'translate('+i*19+' '+i*6+')'} d="M68 281l193 -95" opacity=".4"/>)}
       {range(10).reverse().map(i=>(
         <g transform={'translate('+i*21+' '+(-i*10)+')'}>
-          <path d="M85 276V179C85 45 300 105 300 244V344L279 337V237C279 124 106 71 106 185V283Z" fill={i?'#0c201e':'#233d36'} stroke={i%3?'#70b899':'#ddfff2'} stroke-width="1.6"/>
-          <path d="M106 283l9 -5V181C115 78 279 128 279 237M300 344l9 -5V238Q309 179 263 137" stroke="#658d80"/>
+          <path d="M85 276V179C85 45 300 105 300 244V344L279 337V237C279 124 106 71 106 185V283Z" fill={i?'var(--study-face)':'var(--study-side)'} stroke={i%3?'var(--study-edge)':'var(--ink)'} stroke-width="1.6"/>
+          <path d="M106 283l9 -5V181C115 78 279 128 279 237M300 344l9 -5V238Q309 179 263 137" stroke="var(--study-rule)"/>
           <path d="M114 279l163 51" opacity=".4"/>
         </g>
       ))}
       <path d="M221 132l72 -36L198 311l-74 -24Z" fill="currentColor" opacity=".16" stroke="none"/>
       <path d="M221 132L124 287L198 311M97 298L289 358M97 290v16m192 44v16" stroke-width="1.5"/>
-      <path d="M97 289V55M289 346V97M79 176L345 45" stroke="#b6d8cc" stroke-dasharray="3 6"/>
-      <g transform="translate(217 292)" stroke="#eaffef" stroke-width="3"><circle cy="-38" r="3"/><path d="M0 -32V-16L-4 0M0 -16L4 0M-6 -19L0 -32L6 -19"/></g>
+      <path d="M97 289V55M289 346V97M79 176L345 45" stroke="var(--copy)" stroke-dasharray="3 6"/>
+      <g transform="translate(217 292)" stroke="var(--ink)" stroke-width="3"><circle cy="-38" r="3"/><path d="M0 -32V-16L-4 0M0 -16L4 0M-6 -19L0 -32L6 -19"/></g>
     </g>
   )}
   {discipline==='computational' && (
@@ -43,13 +43,13 @@ const captions = {
         const z = Math.exp(-((i-7)**2+(j-10)**2)/28)+.8*Math.exp(-((i-18)**2+(j-4)**2)/19);
         const height=8+z*143;
         return <g transform={'translate('+(231+i*13-j*14)+' '+(145+i*6+j*6)+')'}>
-          <path d={'M-12 0v-'+height+'l12 -5 12 5v'+height+'l-12 5Z'} fill="#0a1c19" stroke="#397965" stroke-width=".75"/>
-          <path transform={'translate(0 '+(-height)+')'} d="M-12 0L0 -5L12 0L0 5Z" fill={z>.7?'#ffcf79':'currentColor'} opacity={.25+z*.74}/>
+          <path d={'M-12 0v-'+height+'l12 -5 12 5v'+height+'l-12 5Z'} fill="var(--study-face)" stroke="var(--study-rule)" stroke-width=".75"/>
+          <path transform={'translate(0 '+(-height)+')'} d="M-12 0L0 -5L12 0L0 5Z" fill={z>.7?'var(--study-sun)':'currentColor'} opacity={.25+z*.74}/>
         </g>
       }))}
-      <path d="M73 176Q212 -52 479 116M431 90v113" stroke-dasharray="4 6" stroke="#ffcc81"/>
-      <circle cx="431" cy="89" r="7" fill="#ffcc81" stroke="none"/>
-      <circle cx="431" cy="89" r="14" stroke="#ffcc81"/>
+      <path d="M73 176Q212 -52 479 116M431 90v113" stroke-dasharray="4 6" stroke="var(--study-sun)"/>
+      <circle cx="431" cy="89" r="7" fill="var(--study-sun)" stroke="none"/>
+      <circle cx="431" cy="89" r="14" stroke="var(--study-sun)"/>
     </g>
   )}
   {discipline==='hardware' && (
@@ -57,18 +57,18 @@ const captions = {
       <path d="M280 27V370M155 126V320M405 126V320" stroke-dasharray="4 7" opacity=".55"/>
       {range(2).map(i=>(
         <g transform={i?'translate(560 0) scale(-1 1)':undefined}>
-          <path d="M245 135L156 85L170 31L144 37L113 95L199 173Z" fill="#10201f" stroke="#cce8df"/>
+          <path d="M245 135L156 85L170 31L144 37L113 95L199 173Z" fill="var(--study-base)" stroke="var(--ink)"/>
           <path d="M245 135L215 170L199 173L221 142L132 90L161 34M132 90L113 95M221 142L245 135"/>
-          <circle cx="154" cy="92" r="8" stroke="#e4fff4"/>
+          <circle cx="154" cy="92" r="8" stroke="var(--ink)"/>
           <path d="M162 64l-11 -4m14 -4l-10 -4m12 -5l-9 -3"/>
         </g>
       ))}
       {[311,245,172,95].map((y,i)=>(
-        <g transform={'translate(280 '+y+') scale('+(1-i*.18)+' '+(1-i*.13)+')'} stroke={i===2?'currentColor':'#c8e9df'}>
-          <path d="M-139 0v16a139 37 0 0 0 278 0V0Z" fill="#142925"/>
-          <ellipse rx="139" ry="37" fill="#0a1212"/>
-          <ellipse rx="96" ry="24" fill={i===2?'#164731':'#142925'}/>
-          <ellipse rx="73" ry="17" fill="#060809"/>
+        <g transform={'translate(280 '+y+') scale('+(1-i*.18)+' '+(1-i*.13)+')'} stroke={i===2?'currentColor':'var(--ink)'}>
+          <path d="M-139 0v16a139 37 0 0 0 278 0V0Z" fill="var(--study-base)"/>
+          <ellipse rx="139" ry="37" fill="var(--surface)"/>
+          <ellipse rx="96" ry="24" fill={i===2?'var(--study-inset)':'var(--study-base)'}/>
+          <ellipse rx="73" ry="17" fill="var(--bg)"/>
           {range(16).map(k=><circle cx={117*Math.cos(k*Math.PI/8)} cy={30*Math.sin(k*Math.PI/8)} r="3" />)}
         </g>
       ))}
@@ -81,12 +81,12 @@ const captions = {
       {range(12).map(i=><path d={'M45 '+(99+i*16)+' C156 '+(99+i*16)+' 150 193 238 193 S380 '+(93+i*17)+' 515 '+(93+i*17)} opacity={.22+i*.05}/>)}
       {[['01','INDEX',100,60],['02','RETRIEVE',99,325],['03','VERIFY',441,60],['04','ANSWER',441,325]].map(([n,label,x,y])=>(
         <g transform={'translate('+x+' '+y+')'}>
-          <rect x="-62" y="-18" width="124" height="36" rx="4" fill="#0d1919" stroke="#669d88"/>
-          <text text-anchor="middle" y="5" stroke="none" fill="#ceebde" font-size="14">{n} / {label}</text>
+          <rect x="-62" y="-18" width="124" height="36" rx="4" fill="var(--study-face)" stroke="var(--study-rule)"/>
+          <text text-anchor="middle" y="5" stroke="none" fill="var(--ink)" font-size="14">{n} / {label}</text>
         </g>
       ))}
       <circle cx="278" cy="193" r="94" stroke-dasharray="3 9"/>
-      <circle cx="278" cy="193" r="79" fill="#081511"/>
+      <circle cx="278" cy="193" r="79" fill="var(--surface)"/>
       {range(20).map(i=><ellipse cx="278" cy="193" rx="60" ry="29" transform={'rotate('+i*9+' 278 193)'} opacity=".68"/>)}
       <path d="M100 78V307M441 78V307" stroke-dasharray="5 7"/>
       <path d="M268 186l8 7 -8 7m11 0h12" stroke-width="3"/>

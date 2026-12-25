@@ -51,6 +51,12 @@ function highlight(label: string, query: string): string {
   );
 }
 
+function toggleTheme() {
+  document.dispatchEvent(new Event('pw:toggle-theme'));
+}
+
+document.querySelector('[data-theme-toggle]')?.addEventListener('click', toggleTheme);
+
 function init() {
   const dialog = document.querySelector<HTMLDialogElement>('[data-pw-palette]');
   const input = dialog?.querySelector<HTMLInputElement>('[data-pw-palette-input]');
@@ -113,6 +119,7 @@ function init() {
   const run = (item: Item) => {
     if (item.disabled) return;
     close();
+    if (item.id === 'act-theme') toggleTheme();
     if (item.href) window.location.assign(item.href);
   };
 
