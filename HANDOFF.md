@@ -9,7 +9,7 @@
 - **Git 分支 / 基准提交**：`main` / `e11c367`（含 V4.0 治理与换窗约定，PW-018 在本地工作区，未提交、未发布）
 - **公网预览地址**：GitHub Pages 免费 HTTPS（支持 `/PersonalWebsite` 子路径与根路径 `/` 双模式构建）
 - **技术栈事实**：Astro 5 SSG + Tailwind CSS v4 + TypeScript（严格模式）+ 零依赖原生 Canvas/TS 交互
-- **当前站点规模**：4 组 EN/ZH 对称作品（8 篇双语 Markdown），Venus 为首个真实作品，其余三组为样板，共 16 页，纯暗黑基线
+- **当前站点规模**：5 组 EN/ZH 对称作品（10 篇双语 Markdown），Venus 与 THE EMERGENCE 为真实作品，其余三组为样板，共 18 页，纯暗黑基线
 - **封版序幕模块**：`src/components/Intro.astro`、`src/scripts/lake.ts`、`src/scripts/intro.ts`（已获业主认可，保持不动）
 - **历史文档归档**：原 24 份旧非结构化 AI 文档与 10 张参考截图已 0 物理删除移入 `docs/archive/`（本地保留，已忽略不推公网）
 

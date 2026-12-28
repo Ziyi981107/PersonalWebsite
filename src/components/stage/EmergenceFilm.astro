@@ -24,7 +24,7 @@ const image = (key: string) => assetPath(`works/the-emergence/${key}.webp`);
     {routes.map(({ id, label }, i) => (
       <label>
         <input class="sr-only" type="radio" name="departure" value={id} checked={i === 0} />
-        <img src={image(id)} alt="" width="96" height="54" loading="lazy" />
+        <img src={image(id)} alt="" width="1920" height="1080" loading="lazy" />
         <span>{label}<small>{frames[id][0]}</small></span>
       </label>
     ))}
@@ -42,7 +42,7 @@ const image = (key: string) => assetPath(`works/the-emergence/${key}.webp`);
                 <span>{time}</span>{title}
               </label>
               <figure>
-                <img src={image(key)} alt="" width="960" height="540" loading="lazy" />
+                <img src={image(key)} alt="" width="1920" height="1080" loading="lazy" />
                 <figcaption id={`still-${id}-${key}`}><span>{time}</span>{caption}</figcaption>
               </figure>
             </div>
