@@ -1,0 +1,132 @@
+---
+import type { Locale } from '../../i18n/ui';
+import { assetPath } from '../../i18n/routes';
+
+interface Props { locale: Locale }
+const en = Astro.props.locale === 'en';
+const builds = [
+  {
+    id: 'IA',
+    title: en ? 'Impact' : '靠撞击',
+    text: en ? 'A rack pulls the wire tight. On release, the moving end hits the chassis.'
+      : '齿轮带着齿条收拢线框。钢丝一回弹，活动端就撞上机架。',
+    alt: en ? 'Long rack and pinion between two guide rails.' : '两根平行导轨中间的齿轮和长齿条。',
+  },
+  {
+    id: 'IB',
+    title: en ? 'Grip' : '靠抓地',
+    text: en ? 'In a parallel test, a crank swung bent wire legs against the floor.'
+      : '另一组实验同时进行。曲柄带着连杆摆动，让两侧弯丝像腿一样蹬地。',
+    alt: en ? 'Crank-driven linkage with arms on both sides.' : '中央曲柄通过连杆带动两边的支臂。',
+  },
+  {
+    id: 'II',
+    title: en ? 'Smaller drive' : '缩小传动',
+    text: en ? 'We turned the IA gear train to save space. The teeth still caught.'
+      : '沿用 IA，换个平面排齿轮和齿条，省出了空间，啮合时却还会卡顿。',
+    alt: en ? 'Compact gear assembly at one end of a slender frame.' : '细长机架的一端装着缩小的齿轮组。',
+  },
+  {
+    id: 'IIIA',
+    title: en ? 'Tilt' : '抬高一端',
+    text: en ? 'A rear prop tipped the frame. With the wire touching the floor, the machine travelled the other way.'
+      : '后支架把机身撑斜，钢丝直接触地。这一回，机器朝另一端走了。',
+    alt: en ? 'Inclined guide rails propped up at the back, wire loop underneath.' : '导轨后端架起，下方是触地的钢丝圈。',
+  },
+];
+---
+
+<section class="gallery" id="step-mechanisms" aria-labelledby="gallery-title">
+  <header>
+    <div>
+      <p class="pw-label">03 / {en ? 'Prototype gallery' : '演进画廊'}</p>
+      <h2 id="gallery-title">{en ? 'How the wire became a foot' : '一圈钢琴丝，怎么变成一只脚？'}</h2>
+    </div>
+    <fieldset>
+      <legend class="sr-only">{en ? 'Compare mechanisms' : '对照机构'}</legend>
+      <label><input type="radio" name="shot-view" value="physical" class="sr-only" checked />
+        {en ? 'Photos' : '实物'}</label>
+      <label><input type="radio" name="shot-view" value="drawing" class="sr-only" />
+        {en ? 'Drawings' : '机构图'}</label>
+    </fieldset>
+  </header>
+  <div class="builds">
+    {builds.map(({id, title, text, alt}) => (
+      <figure>
+        <div class="pair">
+          <img loading="lazy" decoding="async" width="608" height="928"
+            src={assetPath(`works/shot/prototype-${id.toLowerCase()}.webp`)} alt={alt} />
+        </div>
+        <figcaption>
+          <h3><b>{id}</b>{title}</h3>
+          <p>{text}</p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+  <div class="studies">
+    <figure>
+      <div class="plate">
+        <img src={assetPath('works/shot/wire.webp')} loading="lazy" decoding="async" width="865" height="450"
+          alt={en ? 'Sketches of open and closed piano wire shapes under load and on release, with arrows marking springback.'
+            : '手绘开放式与闭合式钢琴丝线框，逐一对照受压和释放的形状，箭头指向回弹方向。'} />
+      </div>
+      <figcaption>
+        <h3><b>P.05</b>{en ? 'Load and release' : '弯下去，弹回来'}</h3>
+        <p>{en ? 'Bending the wire stores elastic energy. Follow the arrows in each row to see which way the loop expands when the load comes off.'
+          : '把钢琴丝弯下去，手上做的功就存成了弹性势能。顺着每一行的箭头看，松手的瞬间，线圈会往哪边张开？'}</p>
+      </figcaption>
+    </figure>
+    <figure id="step-controller">
+      <div class="plate">
+        <img src={assetPath('works/shot/controller.webp')} loading="lazy" decoding="async" width="896" height="306"
+          alt={en ? 'The workshop diagram shows an Arduino UNO R3, breadboards, infrared receiver, stepper motor and remote.'
+            : '原册硬件示意图，左侧是 Arduino UNO R3，中间为面包板、红外接收器和步进电机，右侧是遥控器。'} />
+      </div>
+      <figcaption>
+        <h3><b>P.21</b>{en ? 'From a key to the motor' : '从按键到电机'}</h3>
+        <p>{en ? 'I connected the infrared receiver to D3 on the Arduino UNO R3. My code decodes the key and uses D8–D11 to signal the stepper driver. The sketch shows the parts, with some wiring omitted.'
+          : '我把红外接收器接到 Arduino UNO R3 的 D3 引脚。程序解出按键，再通过 D8–D11 把信号送给步进电机驱动器。图中只示意元件关系，省略了部分接线。'}</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .gallery { padding-block:clamp(48px,6vw,92px); scroll-margin-top:0 }
+  header { display:flex; flex-wrap:wrap; gap:20px; justify-content:space-between; align-items:end; margin-bottom:28px }
+  .pw-label,b { color:var(--accent); font-weight:500 }
+  h2 { font-weight:500; font-size:clamp(26px,3vw,46px); line-height:1.33; letter-spacing:-.05em; margin-top:8px }
+  fieldset { display:flex; gap:4px }
+  label { cursor:pointer; font-size:14px; border:1px solid #45484b; min-width:96px; min-height:44px;
+    display:grid; place-items:center; padding:0 14px; color:var(--copy) }
+  label:hover,label:has(:checked) { color:var(--ink); border-color:var(--accent) }
+  label:has(:checked) { background:#281719 }
+  label:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:3px }
+  .builds,.studies { display:grid; gap:clamp(16px,1.7vw,28px); grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .pair,.plate { background:#000; overflow:hidden; border:1px solid var(--line) }
+  .pair { aspect-ratio:608/464 }
+  img { width:100% }
+  .gallery:has(input[value="drawing"]:checked) .pair img { transform:translateY(-50%) }
+  h3 { display:flex; gap:14px; align-items:baseline; margin:16px 0 8px; line-height:1.35;
+    font-size:clamp(17px,1.4vw,22px); font-weight:500; letter-spacing:-.04em }
+  b { font-size:14px; letter-spacing:0 }
+  figcaption p { color:var(--copy); line-height:1.75; font-size:14px; text-wrap:pretty }
+  .studies { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:40px }
+  .plate { display:grid; place-items:center; aspect-ratio:2; padding:3% }
+  .plate img { height:100%; min-height:0; object-fit:contain }
+  #step-controller .plate { background:#090909 }
+  @media(max-width:940px) {
+    .builds { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:28px }
+    h3 { gap:8px }
+  }
+  @media(max-width:680px) {
+    header { margin-bottom:18px; gap:16px }
+    h2 { font-size:24px; text-wrap:balance }
+    .studies { grid-template-columns:minmax(0,1fr); gap:32px; margin-top:36px }
+    .builds { column-gap:12px }
+    .builds h3 { margin-top:10px; font-size:15px }
+    .builds figcaption p,b { font-size:13px }
+    label { min-width:86px }
+  }
+</style>
