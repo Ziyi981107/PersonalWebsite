@@ -11,7 +11,7 @@ const stage = work.data.stage;
 
 <section id="lab" class="lab" data-pw-stage data-mode={stage.mode} aria-label={en ? 'Contour lab' : '叠层实验室'}>
   <figure class="physical">
-    <img src={assetPath('works/venus/venus.webp')} width="924" height="1452" fetchpriority="high"
+    <img src={assetPath('works/venus/venus.webp')} width="2450" height="3850" fetchpriority="high"
       alt={en ? 'The full Venus sculpture, a slim white column assembled from four twisting sections.' : '完整的维纳斯，四段乳白色扭转构件拼成一根细长的雕塑。'} />
     <figcaption>
       <span class="pw-label">{en ? 'Physical prototype' : '打印成品'}</span>
@@ -29,7 +29,7 @@ const stage = work.data.stage;
       </div>
     </header>
     <div class="viewport">
-      <img class="fallback" src={assetPath('works/venus/stack.webp')} width="1000" height="1000"
+      <img class="fallback" src={assetPath('works/venus/stack.webp')} width="1080" height="1080"
         alt={en ? 'Workshop recording, oblique view of the stacked blue contours.' : '工作坊原始录屏，斜看立体叠起的蓝色等值线。'} />
       <canvas tabindex="0" role="img" data-controls aria-describedby="view-hint"
         aria-label={en ? 'Stacked contours. Use the arrow keys to rotate and + to add a layer.' : '等值线叠层。用方向键旋转，按 + 加一层。'}
@@ -69,7 +69,7 @@ const stage = work.data.stage;
         <button type="button" data-reset>{en ? 'Reset' : '重置'}</button>
       </div>
       <p class="instruction">
-        {en ? 'Marching Triangles · Press + to save a layer. Changing a parameter rebuilds the stack.' : 'Marching Triangles · 按 + 留住一层。改变参数会重算全部轮廓。'}
+        {en ? 'Browser principle reconstruction · Press + to save a layer. Original 2024 recording frames and photos are listed below.' : '浏览器原理重演 · 按 + 留住一层。2024 年原程序录屏帧与实拍另列于下方。'}
         <span class="reduced">{en ? 'Reduced motion · Manual steps only.' : '已减少动态，仅手动叠层。'}</span>
       </p>
     </div>

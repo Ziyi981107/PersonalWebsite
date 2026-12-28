@@ -11,7 +11,7 @@ const { qa } = work.data.aiContext;
     <div class="log">
       <header>
         <h2 class="label">BUILD &amp; CODE LOG</h2>
-        <span class="pw-coord">{locale === 'en' ? 'Project Q&A · Curated answers' : '作品问答 · 人工精选'}</span>
+        <span class="pw-coord">{locale === 'en' ? 'Static Q&A · Curated answers' : '静态问答 · 人工精编'}</span>
       </header>
       {qa.map(({ question, answer, step, link }, i) => (
         <details open={i === 0}>

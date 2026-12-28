@@ -9,7 +9,7 @@ subtitle: "I wrote a C++ tool that saves a contour every time I press +. Turn th
 summary: "One keypress, one contour. I stacked moving lines into a twisting column. Two test pieces came off the printer trailing threads."
 year: "2024"
 role: "Ziyi Jin (Albert) · Team Lead"
-tags: ["C++", "Grasshopper", "SDF", "G-code"]
+tags: ["C++", "OpenGL", "ZHA CODE Alice", "Grasshopper", "SDF", "G-code"]
 plateType: "photo"
 cover:
   src: "works/venus/studies.webp"
@@ -41,7 +41,9 @@ aiContext:
 
 **AA DRL Workshop II, 2024** · Architectural Association, London
 
-I led the team and wrote nearly all the C++ code for the moving points, distance field and contours. I also built the core SDF model in Grasshopper and handled slicing and G-code preparation.
+As Team Lead, I wrote nearly all the C++ algorithms in **ZHA CODE’s Alice** framework (C++ / OpenGL, run from Visual Studio Code): moving the control points, computing the distance field on a grid, extracting contours with Marching Triangles, and drawing them live through OpenGL.
+
+The contour coordinates I exported from C++ fed my Grasshopper model, where I built the core signed distance field (SDF) geometry. I then handled slicing and G-code preparation, checking the toolpaths in Cura before we printed.
 
 **Zhiyi Li** operated and monitored the 3D printers. **Vaibhavi Patil** explored non-planar printing with a KUKA arm. Our tutors were **Shajay Bhooshan** and **Henry Louth**.
 

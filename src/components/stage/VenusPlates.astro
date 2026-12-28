@@ -5,13 +5,13 @@ import type { Locale } from '../../i18n/ui';
 interface Props { locale: Locale }
 const en = Astro.props.locale === 'en';
 const plates = [
-  { n: 'I', prototype: [265,344], wire:[360,510], solid:[380,552],
+  { n: 'I', fieldSize:375, prototype: [265,344], wire:[360,510], solid:[380,552],
     field: en ? 'Three separate circles' : '三个彼此分开的圆', shape: en ? 'A short tower with a rounded base' : '底部圆鼓的矮塔' },
-  { n: 'II', prototype: [355,538], wire:[368,555], solid:[371,591],
+  { n: 'II', fieldSize:313, prototype: [355,538], wire:[368,555], solid:[371,591],
     field: en ? 'Six joined lobes' : '六瓣连成一圈', shape: en ? 'A flared base narrowing at the top' : '底部外扩，颈部收窄' },
-  { n: 'III', prototype: [294,844], wire:[305,533], solid:[356,581],
+  { n: 'III', fieldSize:396, prototype: [294,844], wire:[305,533], solid:[356,581],
     field: en ? 'A ring of six circles' : '六个圆围成一环', shape: en ? 'Tall, interwoven helices' : '多股螺旋交缠上升' },
-  { n: 'IV', prototype: [266,1183], wire:[329,561], solid:[337,577],
+  { n: 'IV', fieldSize:405, prototype: [266,1183], wire:[329,561], solid:[337,577],
     field: en ? 'Four lobes reach out from a central ring' : '中央圆环向外伸出四瓣', shape: en ? 'The tallest stack, with two narrow waists' : '最高的一组叠层，两处束腰' },
 ];
 ---
@@ -22,9 +22,9 @@ const plates = [
     <figure>
       <h3>{en ? 'Four prototypes' : '四版原型'} <span>2D → 3D</span></h3>
       <ol class="prototypes">
-        {plates.map(({n, field, prototype, shape}, i) => (
+        {plates.map(({n, field, fieldSize, prototype, shape}, i) => (
           <li>
-            <img src={assetPath(`works/venus/field-${i+1}.webp`)} width="240" height="240"
+            <img src={assetPath(`works/venus/field-${i+1}.webp`)} width={fieldSize} height={fieldSize}
               alt={field} loading="lazy" decoding="async" />
             <div class="tower">
               <img src={assetPath(`works/venus/prototype-${i+1}.webp`)} width={prototype[0]} height={prototype[1]}

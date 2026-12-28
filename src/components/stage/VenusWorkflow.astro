@@ -4,7 +4,7 @@ import type { Locale } from '../../i18n/ui';
 interface Props { locale: Locale }
 const en = Astro.props.locale === 'en';
 const steps = [
-  [en ? 'Design in C++' : 'C++ 生成轮廓', en ? 'Marching Triangles' : '三角形等值线法'],
+  [en ? 'Code in Alice (C++)' : 'Alice 框架写 C++', en ? 'OpenGL · Marching Triangles' : 'OpenGL · 三角形等值线法'],
   [en ? 'Modify in Grasshopper' : 'Grasshopper 建模', 'SDF & G-code'],
   [en ? 'Check in Cura' : 'Cura 打印预览', en ? 'Sliced toolpaths' : '核对分层走线'],
   [en ? 'Print on Ultimaker' : 'Ultimaker 逐层打印', en ? 'Milky white PLA' : '乳白色 PLA'],

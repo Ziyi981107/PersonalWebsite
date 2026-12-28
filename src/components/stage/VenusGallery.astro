@@ -9,12 +9,12 @@ interface Props { locale: Locale }
 const en = Astro.props.locale === 'en';
 const photos = {
   plan: [992, 992, en ? 'Loops overlapping like petals in plan.' : '俯视屏幕，蓝线层层重合，围出花瓣。'],
-  stack: [1000, 1000, en ? 'The same family of contours seen obliquely above the grid.' : '斜看同一组轮廓，蓝线从网格上方盘旋而起。'],
-  trial: [1440, 810, en ? 'Loose threads hanging off two failed cone prints.' : '两件失败的锥状试件，边缘缠满散丝。'],
-  studies: [1440, 960, en ? 'Five milky white PLA studies with open ends.' : '五件开口各异的乳白色 PLA 试模。'],
-  layers: [1120, 1260, en ? 'A seam crosses the twisting ribs of the printed sculpture.' : '乳白雕塑的扭转肋条和拼接缝。'],
-  aperture: [1200, 1021, en ? 'Warm light shows the ridges inside a hollow print.' : '从顶部开口看进试模，暖光照亮内壁层纹。'],
-  kuka: [1280, 922, en ? 'An orange KUKA print head tilts into a curved overhang.' : '橙色 KUKA 喷头倾斜着贴近弯曲悬挑的试件。'],
+  stack: [1080, 1080, en ? 'The same family of contours seen obliquely above the grid.' : '斜看同一组轮廓，蓝线从网格上方盘旋而起。'],
+  trial: [5376, 3024, en ? 'Loose threads hanging off two failed cone prints.' : '两件失败的锥状试件，边缘缠满散丝。'],
+  studies: [6000, 4000, en ? 'Five milky white PLA studies with open ends.' : '五件开口各异的乳白色 PLA 试模。'],
+  layers: [2920, 3285, en ? 'A seam crosses the twisting ribs of the printed sculpture.' : '乳白雕塑的扭转肋条和拼接缝。'],
+  aperture: [4700, 4000, en ? 'Warm light shows the ridges inside a hollow print.' : '从顶部开口看进试模，暖光照亮内壁层纹。'],
+  kuka: [1500, 1080, en ? 'An orange KUKA print head tilts into a curved overhang.' : '橙色 KUKA 喷头倾斜着贴近弯曲悬挑的试件。'],
 } as const;
 
 const steps = [
