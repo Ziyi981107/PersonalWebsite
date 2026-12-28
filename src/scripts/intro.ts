@@ -64,6 +64,7 @@ export function play() {
     const dt=Math.min(.05,(time-last)/1000);
     last=time;
     const reduced=reduceMotion();
+    if(reduced && destination && skipGateWalk(destination)) return;
     if(!reduced) elapsed+=dt;
     if(entering) {
       const entry=(time-entering)/1000;
@@ -158,8 +159,16 @@ export function play() {
       timeout=window.setTimeout(()=>disableTilt(true),2000);
     } catch { if(!signal.aborted) disableTilt(true) }
   },{signal});
+  // A gate can be selected before or during a change to reduced motion.
+  function skipGateWalk(point:Point) {
+    const index=world.gates.indexOf(point);
+    if(index<0) return false;
+    void finish(labels[index].dataset.href);
+    return true;
+  }
   function walkTo(point:Point) {
     if(entering) return;
+    if(reduceMotion() && skipGateWalk(point)) return;
     if(tilt.ariaPressed==='true') disableTilt();
     destination=point;
     wake();
