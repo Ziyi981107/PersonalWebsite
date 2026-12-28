@@ -4,6 +4,7 @@ import { t, type Locale } from '../../i18n/ui';
 import CompareStage from './CompareStage.astro';
 import StepStage from './StepStage.astro';
 import VenusLab from './VenusLab.astro';
+import HexTimberLab from './HexTimberLab.astro';
 
 interface Props {
   work: WorkEntry;
@@ -18,6 +19,8 @@ const isCompare = mode === 'plate-compare' || mode === 'immersive-3d';
 
 {mode === 'algorithm-lab' && work.data.slug === 'venus' ? (
   <VenusLab work={work} locale={locale} />
+) : mode === 'hardware-showcase' && work.data.slug === 'hex-i-lience' ? (
+  <HexTimberLab work={work} locale={locale} />
 ) : (
 <section
   class="pw-stage pw-grid"

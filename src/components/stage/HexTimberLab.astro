@@ -1,0 +1,158 @@
+---
+import type { Locale } from '../../i18n/ui';
+import type { WorkEntry } from '../../lib/works';
+import { assetPath } from '../../i18n/routes';
+import HexJoint from './HexJoint.astro';
+
+interface Props { locale: Locale; work: WorkEntry }
+const { locale, work: { data: { cover, stage } } } = Astro.props;
+const en = locale === 'en';
+const canopy = en ? 'Canopy' : '顶盖件';
+const base = en ? 'Base' : '底架件';
+const members = [
+  { code: '600', location: canopy, notch: 'H110' },
+  { code: '600A', location: base, notch: 'H152L155 14H145L148 22H110' },
+];
+---
+
+<section class="lab" data-pw-stage data-mode={stage.mode} aria-label={en ? 'Timber workshop' : '木构工坊'}>
+  <div class="bench">
+    <figure class="site">
+      {cover && <img src={assetPath(cover.src)} width="1536" height="960" alt={cover.alt} fetchpriority="high" />}
+      <figcaption>
+        <span><b>1:1</b> Bedford Square · {en ? 'London' : '伦敦'}</span>
+        <a href="#step-hand">{en ? 'Build photos' : '实搭过程'} ↓</a>
+      </figcaption>
+    </figure>
+
+    <section class="reader" id="step-cuts" aria-labelledby="cuts-heading">
+      <header>
+        <h2 id="cuts-heading" class="pw-label">01 / {stage.caption}</h2>
+        <span>{en ? 'Schematic' : '装配示意'} · 600 mm</span>
+      </header>
+      <svg class="frame" viewBox="0 0 500 265" role="img" aria-label={en
+        ? 'Assembly diagram. Member 600 spans the canopy. Member 600A appears in the bases at both ends.'
+        : '装配示意。600 分布在上方的顶盖，600A 分布在两侧的底架。'}>
+        <defs>
+          <!-- Reading redraw of the colour-coded assembly, workshop book pp. 36–41. -->
+          <path id="hex-braces" d="
+            M91 322L110 352V447M110 419L69 419M110 431L133 331M99 353L156 334L142 381V415
+            M126 458L155 428M172 464L203 433M153 520L200 466M162 470V504M201 304L185 352M196 345L216 291
+            M201 361L221 357M190 371L214 400V494M214 481L239 378M205 400L260 383L247 426V463
+            M229 505L258 475M277 512L306 480M257 567L304 515M266 515V549M305 351L289 397M302 392L321 339
+            M305 409L325 404M294 418L319 447V541M319 529L343 426M309 447L365 430L351 473V510M305 427L379 412
+            M209 212L242 255M211 309L261 218M313 356L364 266M395 265L423 303M307 248L359 164L336 133
+            M337 185L383 137M416 293L465 210M442 235L483 188M435 167L480 119M536 211L582 166L561 145
+            M479 134L504 120M541 132L561 147M566 92L605 121M579 102L610 56M604 69L604 142M603 153L619 126
+            M568 184L598 166M573 188L619 177V251M616 208L638 187M652 230L683 206M610 277L630 253
+            M672 147L715 103M710 116V189M705 201L724 171M671 206V249M666 227L702 185M718 255L745 229
+            M716 323L735 300M724 256V301M758 280L780 261M778 252V298M777 190L819 151M815 165V240
+            M811 229L849 268M786 248L817 261M752 239V273M742 216L772 190M811 234L811 263
+            M534 207L579 154M560 156L605 129M573 219L584 229M609 190L651 169M644 187L665 142" />
+          <path id="hex-roof" d="
+            M219 223L326 211M287 217L342 300M322 270L431 258
+            M342 137L454 142M414 139L467 212M453 142L506 214M466 212L577 218
+            M488 129L596 160M573 140L668 198M591 172L697 205" />
+          <path id="hex-bases" d="
+            M97 333L215 310M160 322L213 394M116 313L209 414M198 341L251 394
+            M201 380L320 356M263 369L317 440M221 360L314 461M76 419L162 503M128 392L217 479
+            M131 470L214 466M153 435L241 433M180 466L267 549M233 440L325 533M237 516L318 511M259 482L347 480
+            M598 143L690 112M618 107L718 164M558 143L647 206M572 174L661 254M621 254L706 247M658 223L743 164
+            M661 190L750 253M677 222L762 300M726 301L810 295M719 155L827 217M725 172L814 229
+            M686 193L778 262M756 268L838 264M703 196L800 276" />
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1">
+          <path d="M14 23V11H26M474 11H486V23M14 241V253H26M474 253H486V241" opacity=".6" />
+          <path d="M26 171L168 253L465 143L315 66ZM97 212L391 105M186 112L321 201" stroke-dasharray="2 5" opacity=".2" />
+          <g transform="matrix(.535 .039 0 .431 5 -8)" stroke-linecap="square" stroke-linejoin="round">
+            {['braces', 'bases', 'roof'].map(part => (
+              <g class={part}>
+                <use href={'#hex-'+part} stroke="#080a0b" stroke-width="12" />
+                <use href={'#hex-'+part} stroke-width="8" />
+                <use href={'#hex-'+part} stroke="#0b0d0e" stroke-width="3" transform="translate(0 2)" opacity=".55" />
+              </g>
+            ))}
+          </g>
+          <g class="roof tag">
+            <path d="M38 52H148L221 68" /><circle cx="221" cy="68" r="4" />
+            <text x="38" y="41">600 / {canopy}</text>
+          </g>
+          <g class="bases tag">
+            <path d="M461 215H370L351 126" /><circle cx="351" cy="126" r="4" />
+            <text x="461" y="238" text-anchor="end">600A / {base}</text>
+          </g>
+        </g>
+      </svg>
+
+      <fieldset>
+        <legend class="sr-only">{en ? 'Highlight a member type' : '选一个编号，点亮对应位置'}</legend>
+        {members.map(({ code, location, notch }, i) => (
+          <label>
+            <input type="radio" name="member" value={code} checked={i === 0} />
+            <b>{code}</b>
+            <svg viewBox="0 0 300 30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d={'M3 5H100V11H110V5H190V11H200V5H297V10L287 12V16L297 18V22H200V17H190V22'+notch+'V17H100V22H3V18L13 16V12L3 10Z'} fill="currentColor" fill-opacity=".07" />
+              <path d="M3 5L9 2H105L100 5M110 5L116 2H195L190 5M200 5L206 2H297M23 9H77M213 17H268M120 8H178" opacity=".5" />
+              <g class="cuts" stroke-width="2.6">
+                <path d="M3 10L13 12V16L3 18M297 10L287 12V16L297 18"/>
+                <path d={i ? 'M148 22L145 14H155L152 22' : 'M143 22H157'} />
+              </g>
+              <path d="M145 29L150 24L155 29" class="cuts" />
+            </svg>
+            <span>{location}</span>
+          </label>
+        ))}
+      </fieldset>
+      <p>{en
+        ? 'Switch codes. Check both ends, then the lower edge. Only 600A has the extra angled notch.'
+        : '切换编号，先看两头的叉口，再看下缘。只有 600A 在中间多开了一道斜边槽。'}</p>
+    </section>
+  </div>
+  <HexJoint locale={locale} />
+</section>
+
+<style>
+  .bench { display:grid; grid-template-columns:minmax(0,1.42fr) minmax(385px,1fr);
+    border:1px solid var(--line); border-radius:5px; overflow:hidden; background:var(--panel) }
+  .site { display:flex; flex-direction:column; justify-content:center; background:#080a0a; position:relative }
+  .site img { width:100%; aspect-ratio:8/5 }
+  figcaption,header { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:8px 18px;
+    font-size:12px; color:var(--copy) }
+  figcaption { padding:14px 20px; border-top:1px solid var(--line) }
+  figcaption b { font-weight:500; color:var(--paper); margin-right:10px }
+  a,h2 { color:var(--accent) }
+  a:hover { text-decoration:underline }
+  .reader { display:flex; flex-direction:column; justify-content:center; border-left:1px solid var(--line);
+    padding:clamp(16px,1.6vw,26px); scroll-margin:5vh; font-size:13px }
+  .frame { width:100%; margin:14px 0; flex:1; min-height:168px; color:var(--paper);
+    background:radial-gradient(circle,#3f4341 .7px,transparent 1px) center / 16px 16px,#090c0d }
+  .braces,.bases,.roof { opacity:.62 }
+  .tag { opacity:0 }
+  .tag text { fill:currentColor; stroke:none; font-size:16px; font-weight:500 }
+  .reader:has(input[value="600"]:checked) .roof,.reader:has(input[value="600A"]:checked) .bases {
+    opacity:1; color:var(--accent) }
+  fieldset { display:grid; gap:7px; min-width:0 }
+  label { cursor:pointer; display:grid; align-items:center; gap:10px;
+    grid-template-columns:14px 4ch minmax(0,1fr) 6.5ch; padding:10px; min-height:48px;
+    border:1px solid #363839; color:var(--copy); border-radius:3px }
+  input { width:14px; height:14px; accent-color:var(--accent); cursor:pointer }
+  label b { font-weight:500; font-size:15px }
+  label span { text-align:right }
+  label svg { width:100%; color:var(--paper) }
+  label:has(:checked),label:hover { color:var(--accent); border-color:#f4a261a0; background:#f4a26109 }
+  label:has(:checked) .cuts { color:var(--accent) }
+  p { margin-top:12px; line-height:1.65; color:var(--copy) }
+  @media(max-width:960px) {
+    .bench { grid-template-columns:minmax(0,1fr) }
+    .site img { max-height:58svh; object-fit:contain }
+    .frame { flex:none; max-height:270px }
+    .reader { border-left:0; border-top:1px solid var(--line) }
+  }
+  @media(max-width:550px) {
+    .site img { max-height:none }
+    .reader,figcaption { padding:13px }
+    figcaption,header { font-size:11px; column-gap:8px }
+    label { gap:8px; padding:8px; font-size:12px }
+    .tag text { font-size:19px }
+  }
+</style>

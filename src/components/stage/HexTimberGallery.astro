@@ -1,0 +1,153 @@
+---
+import { assetPath, workPath } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+import type { WorkEntry } from '../../lib/works';
+
+interface Props { locale: Locale; cover: NonNullable<WorkEntry['data']['cover']> }
+const { locale, cover } = Astro.props;
+const en = locale === 'en';
+const shots = [
+  {
+    id: 'hand', src: 'saw-chisel', width: 884, height: 350,
+    alt: en ? 'A hand saw follows pencil marks. A chisel clears a slot in a vice.' : '左侧沿铅笔线下手锯，右侧在台钳上用凿子清槽。',
+    title: en ? 'Start with hand tools' : '手锯开路，木凿清底',
+    note: en ? 'We sawed down to the line and chiselled out the waste between the cuts. The corners showed us where the saw couldn’t reach.'
+      : '先在台钳上夹紧试件，顺线下锯。锯片够不到的内角，换木凿一点点清出来。',
+  },
+  {
+    id: 'mark', src: 'marking', width: 448, height: 504,
+    alt: en ? 'A pencil traces a thin plywood template on the square timber.' : '一只手压住胶合板样板，另一只手沿边在方木上画线。',
+    title: en ? 'Trace the template' : '样板压稳，铅笔放样',
+    note: en ? 'We laser-cut the plywood templates. Once the stock was cut to length, we traced each profile onto the timber in pencil.'
+      : '激光切的是薄胶合板样板。方木定长截好，再把样板上的轮廓转画到木头上。',
+  },
+  {
+    id: 'saw', src: 'bandsaw', width: 448, height: 504,
+    alt: en ? 'The narrow band saw blade enters the end of a timber beside a row of offcuts.' : '带锯切进木料端头，台面一侧散落着小块余料。',
+    title: en ? 'Cut in batches' : '上带锯，成批开槽',
+    note: en ? 'At the band saw we could repeat the same cut across a batch. We still went back in with a chisel to clean the shoulders.'
+      : '同一类切口可以在带锯上连续做。锯完还要回到工作台，拿凿子清掉榫肩边的余料。',
+  },
+  {
+    id: 'refit', src: 'refit', width: 448, height: 504,
+    alt: en ? 'A team member kneels on the workshop floor and files the end of a timber.' : '组员跪在工坊地面，按住方木，重新锉修端头。',
+    title: en ? 'File it and try again' : '试拼卡住，原地返锉',
+    note: en ? 'One hand held the piece down while the other worked the file. We checked the fit against its neighbour, then tried the assembly again.'
+      : '一只手把木料按在地上，另一只手拿锉刀修端头。修一点，拿相邻的木件来对一次，再拼回去。',
+  },
+  {
+    id: 'lift', src: 'lift', width: 704, height: 440,
+    alt: en ? 'Several people lift a canopy section over the base during the studio assembly.' : '工作室内，几个人一起托起顶盖段，往底架上对位。',
+    title: en ? 'Many hands, one span' : '几双手一起托住顶盖',
+    note: en ? 'In the AA DRL studio we held a canopy section aloft while the team lined up the joints below. Each end had to meet its base at the same time.'
+      : '在 AA DRL 工作室合拢时，有人托住顶盖，有人从下面看榫口。两边都对上了，手里的重量才能交给底架。',
+  },
+  {
+    id: 'square', src: '', width: 1536, height: 960, alt: cover.alt,
+    title: en ? 'Bedford Square, London' : '伦敦 · 贝德福德广场',
+    note: en ? 'We assembled the full-scale prototype outdoors with Team 8. The drawing gives an overall height of 1,586 mm. The people passing behind the frame give a sense of its scale.'
+      : '我们和第 8 组在广场上搭起 1:1 原型。图纸标出的总高是 1,586 毫米。看一眼身后的行人，就知道它有多大了。',
+  },
+];
+---
+
+<section class="analysis" aria-labelledby="analysis-title">
+  <div>
+    <span class="pw-label">{en ? '03 / Design study' : '03 / 方案对读'}</span>
+    <h2 id="analysis-title">{en ? 'A lighter canopy' : '把重量从顶盖上减下来'}</h2>
+    <p>{en ? 'We kept two layers at the bases and used one in the canopy to save timber and weight. That was version IV, the one we built. In a later study, V, we tried a second layer near the bottom of the canopy.'
+      : '底架保留双层，顶盖只做单层，省下木料，也减轻了上部自重。我们搭的是方案 IV。后续的方案 V 试着在顶盖下部局部加回一层，停留在模拟阶段。'}</p>
+  </div>
+  <figure class="specimen">
+    <img src={assetPath('works/hex-i-lience/stress-studies.webp')} width="1576" height="468" loading="lazy"
+      alt={en ? 'Two colour stress plots and their legends, comparing canopy designs IV and V.' : '顶盖方案 IV 与 V 的彩色应力分析图，分别保留原图例。'} />
+    <figcaption>
+      <span><b>IV</b> {en ? 'Built design' : '实搭方案'}</span>
+      <span><b>V</b> {en ? 'Later study' : '后续推演'}</span>
+      <span>{en ? 'Stress simulations for comparison only. Load capacity was not tested here.' : '应力模拟仅供方案比较，不能据此判定实物承载力。'}</span>
+    </figcaption>
+  </figure>
+</section>
+
+<section class="record" aria-labelledby="record-title">
+  <header>
+    <div>
+      <span class="pw-label">{en ? '04 / Photographs · 01–06' : '04 / 实拍手记 · 01–06'}</span>
+      <h2 id="record-title">{en ? 'From the bench to the square' : '从工坊到伦敦广场'}</h2>
+    </div>
+    <a class="pw-label" href="#step-cuts">{en ? 'Back to the cuts' : '回看切口'} ↑</a>
+  </header>
+  <div class="photos">
+    {shots.map(({ id, src, width, height, alt, title, note }, i) => (
+      <figure id={'step-'+id} class={id}>
+        <img src={assetPath(src ? 'works/hex-i-lience/'+src+'.webp' : cover.src)}
+          width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+        <figcaption>
+          <h3><b>0{i + 1}</b>{title}</h3>
+          <p>{note}</p>
+          {id === 'square' && (
+            <a href={workPath(locale, 'venus')+'#step-trial'}>
+              {en ? 'What happens when a print comes loose? Revisit the Venus trials' : '换到打印台上，接不住下一层会怎样？回看《维纳斯》的试印'} ↗
+            </a>
+          )}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<section class="concept" id="step-concept" aria-labelledby="concept-title">
+  <div>
+    <span class="pw-label">{en ? 'Concept study / Unbuilt' : '概念延展 / 未建造'}</span>
+    <h2 id="concept-title">{en ? 'Across the rocks' : '如果木架沿着岩岸展开'}</h2>
+    <p>{en ? 'In this rendering we repeated the timber units along a rocky shore, letting the canopy rise over the gaps between outcrops. The coast and forest studies were both speculative.'
+      : '这张渲染图把木构单元沿岩岸接续起来，让顶盖跨过岩石之间的空隙。岩岸和林地两组设想都只做到了概念阶段。'}</p>
+  </div>
+  <figure>
+    <img src={assetPath('works/hex-i-lience/coast-study.webp')} width="1440" height="805" loading="lazy"
+      alt={en ? 'Concept rendering of a timber lattice bridging coastal rocks, viewed from behind a figure.' : '岩岸概念渲染。人物背后，成片的木构网格跨过海边岩石。'} />
+    <figcaption>{en ? 'Rendering · Coastal study' : '概念渲染 · 岩岸'}</figcaption>
+  </figure>
+</section>
+
+<style>
+  section { padding-block:clamp(38px,5vw,76px); border-top:1px solid var(--line) }
+  .analysis,.concept,.photos { display:grid; gap:4vw }
+  .analysis,.concept { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); align-items:center }
+  .analysis figcaption { display:grid; grid-template-columns:1fr 1fr; gap:6px }
+  .analysis figcaption span:last-child { grid-column:1/-1 }
+  .pw-label,b,a { color:var(--accent) }
+  h2 { font-size:clamp(24px,2.65vw,42px); margin:12px 0 0; line-height:1.25; letter-spacing:-.045em; text-wrap:balance }
+  header { display:flex; flex-wrap:wrap; gap:18px; align-items:end; justify-content:space-between; margin-bottom:28px }
+  .photos { grid-template-columns:repeat(6,minmax(0,1fr)); gap:clamp(32px,4vw,64px) 2.4vw }
+  figure { scroll-margin:5vh }
+  .photos figure { grid-column:span 2 }
+  .photos :is(.hand,.lift,.square) { grid-column:1/-1; display:grid;
+    grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); align-items:center; gap:4vw }
+  .photos .square { grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) }
+  .square img { grid-column:2; grid-row:1 }
+  img { width:100%; height:auto }
+  .photos img { border:1px solid var(--line) }
+  h3 { display:flex; align-items:baseline; gap:12px; font-size:clamp(18px,1.65vw,26px); line-height:1.35; letter-spacing:-.04em }
+  .photos :is(.mark,.saw,.refit) h3 { margin-top:20px }
+  h3 b { font-weight:500; font-size:13px; letter-spacing:.04em }
+  p { color:var(--copy); font-size:15px; line-height:1.85; margin-top:14px }
+  a:hover { text-decoration:underline }
+  .square a { display:inline-block; margin-top:20px; font-size:14px; line-height:1.75 }
+  .concept figure { position:relative }
+  .concept figcaption { position:absolute; left:12px; top:12px; background:#090c0de8;
+    font-size:12px; color:var(--paper); padding:6px 10px }
+  @media(max-width:900px) {
+    .analysis,.concept,.photos { grid-template-columns:minmax(0,1fr); gap:28px }
+    .photos figure,.photos :is(.hand,.lift,.square) { grid-column:1/-1; display:block }
+    .photos :is(.mark,.saw,.refit) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:24px }
+    .photos :is(.mark,.saw,.refit) h3 { margin:0 }
+    .photos h3 { margin-top:16px }
+    p { font-size:14px }
+  }
+  @media(max-width:540px) {
+    .photos :is(.mark,.saw,.refit) { display:block }
+    .photos :is(.mark,.saw,.refit) h3 { margin-top:16px }
+    .concept figcaption { top:6px; left:6px; font-size:11px }
+  }
+</style>

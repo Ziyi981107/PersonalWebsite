@@ -1,0 +1,215 @@
+---
+import type { Locale } from '../../i18n/ui';
+import { assetPath } from '../../i18n/routes';
+interface Props { locale: Locale }
+const en = Astro.props.locale === 'en';
+const steps = en ? [
+  ['Locked', 'The six faces of the key hold the two members at 120°.'],
+  ['Withdraw', 'Pull the key clear of both sockets. The members stay put.'],
+  ['Turn', 'With the key out, turn one member through 60° to the next face.'],
+  ['Relock', 'Align the sockets and seat the key. The joint now holds at 60°.'],
+] : [
+  ['锁定', '六角芯贴住榫孔的六个面，两根木料保持 120° 夹角。'],
+  ['退芯', '先把木芯从两道榫孔里完全拔出，木料暂时不动。'],
+  ['换向', '芯已退出。让一根木料转过 60°，对准下一个面。'],
+  ['复锁', '上下榫孔重新对齐，插回木芯，夹角锁在 60°。'],
+];
+---
+
+<section id="step-key" aria-labelledby="joint-title">
+  <header>
+    <span class="pw-label">02 / {en ? 'Team 7 · Test joints' : 'Team 7 · 研究试件'}</span>
+    <h2 id="joint-title">{en ? 'When do we commit to an angle?' : '这一锯下去，角度就定了吗？'}</h2>
+  </header>
+
+  <div class="study-grid">
+    <div class="tests">
+      <figure class="specimen">
+        <img src={assetPath('works/hex-i-lience/specimens.webp')} width="896" height="380" loading="lazy"
+          alt={en ? 'Five wooden test joints. Below, the removable hexagonal key beside the slotted body, together and in pieces.'
+            : '五种木榫试件并排放置。下排放大了母件的六角孔、取出的木芯和拆开的槽口。'} />
+        <figcaption>
+          <b>01–05</b> {en ? 'Diagonal T-bridle · Through tenon · Three-way cross lap · Angled joint · Adjustable hex joint'
+            : '斜切 T 形开口榫 · 穿榫交叉接头 · 三向交叉搭接 · 斜角榫 · 六角万向榫'}
+          <br/><b>05</b> {en ? 'Socket and key / Body split open' : '下排特写 · 拔出的六角芯与拆开的母件'}
+        </figcaption>
+      </figure>
+      <div class="times">
+        <div><span>04 / {en ? 'Angled' : '斜角初版'}</span><b>15 <small>min</small></b></div>
+        <div><span>05 / {en ? 'Adjustable' : '万向初版'}</span><b>60 <small>min</small></b></div>
+      </div>
+      <p>{en
+        ? 'Cutting time for one first attempt at each joint. The angled one felt loose. The hex joint took four times as long and fitted snugly. We could still change its angle by taking it apart.'
+        : '这是初版各做一件的切割时间。斜角榫上手快，试装时偏松。六角万向榫多花了 45 分钟，咬合得紧，拆开后还能换方向。'}</p>
+    </div>
+
+    <div class="demo" data-hex-joint data-pose="0">
+      <div class="caption pw-label">
+        <span>{en ? '05 / Removable key' : '05 / 可拆六角芯'}</span>
+        <span>{en ? 'Schematic' : '拆装示意'}</span>
+      </div>
+      <svg viewBox="0 0 520 322" role="img" aria-label={en
+        ? 'The amber key lifts out of the socket before the upper timber changes direction and the key is reinserted.'
+        : '琥珀色木芯先沿虚线退出榫孔，上层木料才可转向，最后插回木芯。'}>
+        <defs>
+          <pattern id="end-grain" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
+            <path d="M0 0V5" stroke="#cab999" stroke-width="1.4" opacity=".55"/>
+          </pattern>
+          <path id="socket" d="M-22 0L-11 -19H11L22 0L11 19H-11Z" />
+          <path id="moving-arm" d="M-31 -34H199L219 -14V34H-31L-42 17V-17Z" />
+        </defs>
+        <g fill="none" stroke="#797a72" stroke-width="1">
+          <path d="M22 38V24H36M484 24H498V38M22 281V295H36M484 295H498V281" />
+          <path d="M31 158H489M267 27V305" stroke-dasharray="4 6" opacity=".6" />
+          <ellipse cx="267" cy="158" rx="189" ry="126" stroke-dasharray="2 6" />
+        </g>
+        <g transform="translate(267 158)" fill="none" stroke-linejoin="round">
+          <!-- Axonometric schematic. The pivot is the common origin of both sockets. -->
+          <g transform="scale(1 .66)" stroke="var(--paper)" stroke-width="1.4">
+            <path d="M-205 -40H42V40H-205Z" fill="#2c2924" />
+            <path d="M-205 40V86H42V40Z" fill="#161716" />
+            <path d="M-205 40V86H-191V40Z" fill="url(#end-grain)" />
+            <path d="M-137 -40V40L-126 54L-137 66V86M-116 -40V40L-127 54L-116 66V86M-205 63H-137M-116 63H42" opacity=".7"/>
+            <path d="M-196 -21L-54 -25M-162 23L-81 18M-199 8L-161 10L-71 6M-178 49H-151M-104 73H-79" opacity=".35" />
+            <g class="arm">
+              <use href="#moving-arm" fill="#111619" transform="translate(0 14)" />
+              <use href="#moving-arm" fill="#493b2e" />
+              <path d="M199 -34L219 -14V34H199Z" fill="url(#end-grain)" />
+              <path d="M55 -34V34M78 -34V34M55 0H78M89 -27L189 -23M102 17L167 14L194 18M122 0L194 -4M-30 26H40" opacity=".6"/>
+              <path d="M153 -34H177L169 -11H161Z" fill="#0b0e0e" />
+            </g>
+            <use href="#socket" fill="#07090a" stroke="var(--accent)" stroke-width="2" />
+            <g stroke="var(--accent)" stroke-width="2">
+              <path class="wide" d="M-99 0A99 99 0 0 0 49.5 85.74" />
+              <path class="narrow" d="M-99 0A99 99 0 0 0 -49.5 85.74" />
+            </g>
+          </g>
+          <g class="axis" stroke="var(--accent)" stroke-dasharray="4 4">
+            <path d="M-22 0V-93M22 0V-93"/>
+          </g>
+          <clipPath id="key-slot">
+            <path d="M-25 -150H25V-4L11 12H-11L-25 -4Z"/>
+          </clipPath>
+          <g clip-path="url(#key-slot)">
+            <g class="key" stroke="var(--accent)" stroke-width="1.6">
+              <path d="M-22 -5V45L-11 58H11L22 45V-5Z" fill="#8d5426" />
+              <path d="M-11 8V58H11V8Z" fill="#c47e42"/>
+              <use href="#socket" transform="translate(0 -5) scale(1 .66)" fill="var(--accent)" />
+              <path d="M-12 -9L8 -11M-7 2L14 -2" stroke="#744b2d" opacity=".65" />
+            </g>
+          </g>
+          <g fill="var(--accent)" font-size="18">
+            <text class="wide" x="-86" y="90">120°</text>
+            <text class="narrow" x="-164" y="83">60°</text>
+          </g>
+        </g>
+      </svg>
+      <div class="controls">
+        <div class="steps" role="group" aria-label={en ? 'Assembly sequence' : '拆装顺序'}>
+          {steps.map(([label], i) => (
+            <button type="button" aria-pressed={i === 0}><span>0{i + 1}</span>{label}</button>
+          ))}
+        </div>
+        <input type="range" min="0" max="3" step="1" value="0"
+          aria-label={en ? 'Drag through the four steps' : '拖动查看四步拆装'} />
+      </div>
+      <ol aria-live="polite">
+        {steps.map(([label, text]) => <li><b>{label}</b> · {text}</li>)}
+      </ol>
+      <p class="footnote">{en
+        ? '60° and 120° illustrate the turn. Our first hex joint trial recorded 120°. This was a bench test, separate from the pavilion.'
+        : '60° 与 120° 用于演示换向。万向榫初测只记录了 120°。这里拆的是研究试件，实搭亭架另有接法。'}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initJoint(joint: HTMLElement) {
+    const range = joint.querySelector('input')!;
+    const buttons = [...joint.querySelectorAll('button')];
+    const notes = joint.querySelectorAll('li');
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let pose = 0;
+    let target = 0;
+    let moving = false;
+
+    function showPose() {
+      // Scrubbing straight to the last stop still clears the key before the turn.
+      const changed = pose !== target;
+      pose = reduced.matches ? target : pose + Math.sign(target - pose);
+      joint.dataset.pose = String(pose);
+      notes.forEach((note, i) => { note.hidden = i !== pose; });
+      // Finish the current movement even when a second input arrives mid-transition.
+      if (!changed || reduced.matches) return;
+      moving = true;
+      window.setTimeout(() => {
+        moving = false;
+        if (pose !== target) showPose();
+      }, 320);
+    }
+
+    function select(index: number) {
+      target = index;
+      range.value = String(index);
+      range.setAttribute('aria-valuetext', notes[index]!.querySelector('b')!.textContent!);
+      buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      if (!moving) showPose();
+    }
+
+    buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
+    range.addEventListener('input', () => select(range.valueAsNumber));
+    joint.dataset.ready = '';
+    select(0);
+  }
+  document.querySelectorAll<HTMLElement>('[data-hex-joint]').forEach(initJoint);
+</script>
+
+<style>
+  section { margin:clamp(50px,6vw,96px) 0; scroll-margin:4vh }
+  header { margin-bottom:26px }
+  header span,.caption span:first-child { color:var(--accent) }
+  h2 { margin-top:12px; font-size:clamp(25px,3vw,46px); letter-spacing:-.05em; line-height:1.25; text-wrap:balance }
+  .study-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:clamp(24px,4vw,60px) }
+  .times { display:flex; margin:24px 0 14px; color:var(--copy); font-size:13px }
+  .times div { flex:1; border-top:1px solid var(--line); padding-top:15px }
+  .times div+div { border-color:var(--accent) }
+  .times b { display:block; font-size:clamp(30px,3vw,48px); color:var(--paper); letter-spacing:-.05em; font-weight:500 }
+  .times div+div b { color:var(--accent) }
+  small { font-size:15px; letter-spacing:0 }
+  p,li { color:var(--copy); line-height:1.8; font-size:15px }
+  .demo { display:flex; flex-direction:column; justify-content:center; border:1px solid #393835; background:var(--panel);
+    padding:clamp(14px,1.65vw,24px); border-radius:4px }
+  .caption,.steps { display:flex; justify-content:space-between; gap:6px; color:var(--copy) }
+  svg { width:100%; margin:auto; background:radial-gradient(ellipse,#f4a26108,transparent 70%) }
+  .arm { transform:rotate(60deg) }
+  .axis,.narrow,.controls { display:none }
+  .demo:is([data-pose="1"],[data-pose="2"]) .key { transform:translateY(-108px) }
+  .demo:is([data-pose="1"],[data-pose="2"]) .axis { display:block }
+  .demo:is([data-pose="2"],[data-pose="3"]) .arm { transform:rotate(120deg) }
+  .demo:is([data-pose="2"],[data-pose="3"]) .wide { display:none }
+  .demo:is([data-pose="2"],[data-pose="3"]) .narrow { display:block }
+  [data-ready] .controls { display:block }
+  button { flex:1; text-align:left; border:1px solid #393a38; border-radius:3px; padding:8px 10px; font-size:13px }
+  button span { display:block; color:var(--muted); font-size:11px; margin-bottom:3px }
+  button:hover,button[aria-pressed=true] { background:#f4a2610c; border-color:var(--accent) }
+  button[aria-pressed=true],button[aria-pressed=true] span,li b { color:var(--accent); font-weight:500 }
+  input { display:block; width:100%; height:36px; cursor:ew-resize; accent-color:var(--accent) }
+  li { font-size:14px }
+  [data-ready] ol { min-height:3.6em; font-size:14px }
+  .footnote { font-size:12px; color:#a6abad; padding-top:12px; border-top:1px solid var(--line); margin-top:12px }
+  @media(prefers-reduced-motion:no-preference) {
+    .arm,.key { transition:transform .24s ease-in-out }
+  }
+  @media(max-width:960px) {
+    .study-grid { grid-template-columns:minmax(0,1fr) }
+    .tests,.demo { margin:auto; width:min(100%,680px) }
+    svg { max-height:330px }
+  }
+  @media(max-width:540px) {
+    .steps { gap:4px }
+    button { text-align:center; padding:7px 1px; font-size:clamp(10px,2.8vw,13px) }
+    .caption { font-size:11px }
+    [data-ready] ol { min-height:5.4em }
+    p { font-size:14px }
+  }
+</style>

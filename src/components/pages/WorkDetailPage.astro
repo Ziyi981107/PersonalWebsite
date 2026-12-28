@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import StageRouter from '../stage/StageRouter.astro';
 import VenusGallery from '../stage/VenusGallery.astro';
+import HexTimberGallery from '../stage/HexTimberGallery.astro';
 import ContextualAiSlot from '../ContextualAiSlot.astro';
 import { disciplineMeta, type WorkEntry } from '../../lib/works';
 import { t, type Locale } from '../../i18n/ui';
@@ -19,9 +20,10 @@ const dict = t(locale);
 const meta = disciplineMeta(locale, work.data.discipline);
 const { Content } = await render(work);
 const venus = work.data.slug === 'venus';
+const timber = work.data.slug === 'hex-i-lience';
 ---
 
-<article class:list={['pw-work shell', { venus }]}>
+<article class:list={['pw-work shell', { venus, timber, feature: venus || timber }]}>
   <div class="pw-grid pw-work__head">
     <div class="pw-work__title">
       <p class="pw-label">
@@ -58,6 +60,7 @@ const venus = work.data.slug === 'venus';
   </section>
 
   {venus && <VenusGallery locale={locale} />}
+  {timber && work.data.cover && <HexTimberGallery locale={locale} cover={work.data.cover} />}
 
   <div class="pw-grid">
     <div class="pw-col-full">
@@ -86,34 +89,41 @@ const venus = work.data.slug === 'venus';
 </script>
 
 <style>
-  .venus { padding-top:clamp(28px,3vw,52px) }
-  .venus .pw-work__head { margin-bottom:32px; align-items:center; grid-template-columns:minmax(0,2fr) minmax(350px,1fr) }
-  .venus .pw-display { margin:10px 0; font-size:clamp(42px,5vw,76px) }
-  .venus .pw-lead { margin-top:0; font-size:clamp(15px,1.2vw,19px); max-width:64ch; text-wrap:pretty }
-  .venus .pw-tagrow { gap:6px }
-  .venus .pw-tag { padding:4px 8px; letter-spacing:.02em }
-  .venus .pw-prose { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr);
+  .timber { --accent:#f4a261; --lab-accent:var(--accent); --paper:#e4dbcb }
+  .timber .pw-display { white-space:nowrap }
+  .timber :global(.specimen) { border:1px solid #414344; padding:10px; background:#161819 }
+  .timber :global(.specimen img) { width:100%; filter:brightness(.79) }
+  .timber :global(.specimen figcaption) { font-size:12px; color:var(--copy); padding:12px 4px 2px; line-height:1.65 }
+  .timber :global(.specimen b) { color:var(--accent); font-weight:500 }
+  .feature { padding-top:clamp(28px,3vw,52px) }
+  .feature .pw-work__head { margin-bottom:32px; align-items:center; grid-template-columns:minmax(0,2fr) minmax(350px,1fr) }
+  .feature .pw-display { margin:10px 0; font-size:clamp(42px,5vw,76px) }
+  .feature .pw-lead { margin-top:0; font-size:clamp(15px,1.2vw,19px); max-width:64ch; text-wrap:pretty }
+  .feature .pw-tagrow { gap:6px }
+  .feature .pw-tag { padding:4px 8px; letter-spacing:.02em }
+  .feature .pw-prose { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr);
     max-width:none; gap:6vw; margin:clamp(44px,6vw,88px) 0; font-size:15px }
-  .venus .pw-prose :global(h2) { margin:0 0 18px }
-  .venus .pw-prose :global(pre) { padding:16px; font-size:clamp(12px,.95vw,14px);
+  .feature .pw-prose :global(h2) { margin:0 0 18px }
+  .feature .pw-prose :global(pre) { padding:16px; font-size:clamp(12px,.95vw,14px);
     border-left:2px solid #4cc9f0; overflow:auto; margin:22px 0 }
-  .venus .pw-prose :global(p:last-child) { margin-bottom:0 }
-  .venus .pw-prose :global(strong) { font-weight:500 }
+  .feature .pw-prose :global(p:last-child) { margin-bottom:0 }
+  .feature .pw-prose :global(strong) { font-weight:500 }
   @media(min-width:961px) and (max-height:860px) {
-    .venus { padding-top:22px }
-    .venus .pw-work__head { margin-bottom:20px }
-    .venus .pw-display { margin:6px 0; font-size:48px }
-    .venus .pw-lead { font-size:15px }
+    .feature { padding-top:22px }
+    .feature .pw-work__head { margin-bottom:20px }
+    .feature .pw-display { margin:6px 0; font-size:48px }
+    .feature .pw-lead { font-size:15px }
   }
   @media(max-width:960px) {
-    .venus .pw-work__head,.venus .pw-prose { grid-template-columns:minmax(0,1fr); gap:24px }
-    .venus .pw-work__meta { padding:0; border:0 }
-    .venus .pw-kv { display:flex; flex-wrap:wrap; font-size:13px; gap:5px 14px }
-    .venus .pw-kv dt { position:absolute; clip-path:inset(50%) }
-    .venus .pw-kv dd:last-child { color:var(--muted) }
-    .venus .pw-tagrow { display:none }
-    .venus .pw-work__head { margin-bottom:22px; gap:14px }
-    .venus .pw-work__title>.pw-label { font-size:11px; letter-spacing:0 }
-    .venus .pw-work__nav { gap:18px }
+    .timber .pw-display { font-size:clamp(29px,11vw,50px) }
+    .feature .pw-work__head,.feature .pw-prose { grid-template-columns:minmax(0,1fr); gap:24px }
+    .feature .pw-work__meta { padding:0; border:0 }
+    .feature .pw-kv { display:flex; flex-wrap:wrap; font-size:13px; gap:5px 14px }
+    .feature .pw-kv dt { position:absolute; clip-path:inset(50%) }
+    .feature .pw-kv dd:last-child { color:var(--muted) }
+    .feature .pw-tagrow { display:none }
+    .feature .pw-work__head { margin-bottom:22px; gap:14px }
+    .feature .pw-work__title>.pw-label { font-size:11px; letter-spacing:0 }
+    .feature .pw-work__nav { gap:18px }
   }
 </style>
