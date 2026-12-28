@@ -1,0 +1,156 @@
+---
+import { assetPath } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+
+interface Props { locale: Locale }
+const en = Astro.props.locale === 'en';
+const photo = (name: string) => assetPath(`works/shot/${name}.webp`);
+const mounts = en
+  ? ['Wire anchors', 'Motor mounts', 'Gear braces', 'Rack', 'Rail brace', 'End plate', 'Guide rails', 'Controller mount', 'Bumper']
+  : ['钢丝固定点', '电机固定件', '齿轮加固件', '齿条', '导轨撑片', '端板', '导轨', '控制板托架', '缓冲端件'];
+const weights = en
+  ? ['Stepper motor', 'Pivoting weight', 'Fixed counterweight', 'Arduino UNO R3', 'Battery']
+  : ['步进电机', '可动摆锤', '固定配重', 'Arduino UNO R3', '电池'];
+const drawings = [
+  {
+    id: 'IIIC', name: 'iiic-exploded', parts: mounts, w: 898, h: 442,
+    pins: [[286,37],[361,75],[529,104],[703,153],[841,194],[16,219],[260,276],[491,366],[671,381]],
+    title: en ? 'Make room for the controller' : '给控制板腾个位置',
+    text: en ? 'We stiffened the motor and guide rails and added a cradle for the board. The extra hardware put more weight at one end. A fixed mass at the front helped balance it.'
+      : '电机和导轨都加了撑片，下方留出一副控制板托架。新零件压在机身一端，前端就补上一块固定配重，先把两头配平。',
+  },
+  {
+    id: 'IV', name: 'iv-assembly', parts: weights, w: 882, h: 496,
+    pins: [[550,70],[735,134],[866,260],[24,370],[141,412]],
+    title: en ? 'Give the second weight a pivot' : '给第二块重量装上转轴',
+    text: en ? 'The disc at the tip stayed fixed. The arm above the rack carried another mass. With the stepper at its pivot, we could change which side carried more weight by pressing a key.'
+      : '最前端的圆盘仍然固定。齿条上方又伸出一支摆臂，末端带着另一块重量。步进电机装在转轴处，按下遥控器就能让摆锤换位，试着改变两侧的分量。',
+  }
+];
+---
+
+<section class="chapter balance" id="step-balance" aria-labelledby="balance-heading">
+  <header class="heading">
+    <div>
+      <p class="pw-label">05 / IIIB → IIIC → IV</p>
+      <h2 id="balance-heading">{en ? 'When the spring became the chassis' : '当弹簧撑起了整台机器'}</h2>
+    </div>
+    <a class="pw-link" href="#step-drift">{en ? 'Revisit the ruler test' : '回看贴尺试跑'} ↑</a>
+  </header>
+
+  <div class="spread underside">
+    <a href={photo('iiib-shell')} class="full" aria-label={en ? 'Open full-resolution IIIB photograph' : '打开 IIIB 整机原尺寸照片'}>
+      <img src={photo('iiib-shell')} width="1300" height="1340" loading="lazy" decoding="async"
+        alt={en ? 'IIIB seen from underneath, with the long rack crossing an asymmetric wire frame.' : 'IIIB 斜下方实拍，齿条穿过不对称的钢丝线框。'} />
+      <span class="source">IIIB · P.15 ↗</span>
+    </a>
+    <div class="loops">
+      <h3>{en ? 'IIIB / Take the prop away' : 'IIIB / 撤掉后支架'}</h3>
+      <p>{en ? 'The twin loops beneath the frame were asymmetric along one axis. They held up the chassis at an angle and flexed against the ground with each stroke.'
+        : '机身底下这对双环，沿一个轴向并不对称。它们接替了后支架，撑住机身的倾角。每次收放，钢丝自己也在和地面打交道。'}</p>
+      <img src={photo('iiib-base')} width="480" height="246" loading="lazy" alt={en ? 'The flat double loops and their location under IIIB.' : '双环钢丝的平面形状和在机身下的安装位置。'} />
+      <div class="stroke">
+        <img src={photo('iiib-stroke')} width="480" height="356" loading="lazy" alt={en ? 'Four side views with arrows marking friction and rail extension.' : '四帧侧视试跑，箭头标出触地摩擦和导向件前伸。'} />
+        <p>{en ? 'In side view we could follow the guide sliding forward as the wire gripped. Only the overhead view showed how far off line we were going.'
+          : '侧面看，弯丝抓住地面，导向件向前探。换成俯拍，把尺子放进去，才发现它一路走偏。'}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="spread cage">
+    <figure>
+      <img src={photo('iiic-flat')} width="898" height="660" loading="lazy"
+        alt={en ? 'Loop pairs laid in a row and then opened into a fan.' : '从并排摆放的双环，到扇面一样铺开的多组钢丝。'} />
+      <figcaption>
+        <h3>{en ? 'IIIC / Spread the loops flat' : 'IIIC / 把线圈摊平'}</h3>
+        <p>{en ? 'Lay the wire out on a table and the pattern is easy to read. The same pinched loop repeats across a fan.'
+          : '一副双环、并排的线圈、扇面一样铺开的线框。看清这个重复单元，才容易读懂包住机身的那些细线。'}</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src={photo('iiic-cage')} width="904" height="637" loading="lazy"
+        alt={en ? 'Overhead view of the IIIC drive encircled by bowed wire ribs.' : 'IIIC 俯拍，拱起的钢丝从两侧包住驱动机构。'} />
+      <figcaption>
+        <h3>{en ? 'Wrap them around the drive' : '把平面弯成立体笼架'}</h3>
+        <p>{en ? 'Bow those loops around the drive and they form a near-spherical cage. We found the revised assembly compressed, released and travelled more smoothly.'
+          : '把这些线圈向外拱起来，再围着机芯收拢，就得到一个近球形的钢丝笼。原册记录了这一版的变化，线框收放更顺，前进也更平稳。'}</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  {drawings.map(({id, name, title, text, w, h, pins, parts}) => (
+    <section class="assembly">
+      <div class="drawing">
+        <img src={photo(name)} width={w} height={h} loading="lazy"
+          alt={en ? `${id} assembly with numbered component leaders.` : `${id} 总成，编号对应零件清单。`} />
+        <svg viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
+          {pins.map(([x,y],i) => (
+            <g>
+              <circle cx={x} cy={y} r="16" fill="#ff5a5f"/>
+              <text x={x} y={y} text-anchor="middle" dy=".34em" font-weight="600" font-size="24">{i+1}</text>
+            </g>
+          ))}
+        </svg>
+      </div>
+      <div class="legend">
+        <p class="pw-label">{id} / {id === 'IIIC' ? 'P.18' : 'P.20'}</p>
+        <h3>{title}</h3>
+        <p>{text}</p>
+        <ol>{parts.map((part, i) => <li><b>{i+1}</b>{part}</li>)}</ol>
+      </div>
+    </section>
+  ))}
+
+  <div class="weights">
+    <figure>
+      <img src={photo('iiic-weight')} width="899" height="370" loading="lazy"
+        alt={en ? 'The front of IIIC at right, counterweight mounted on the end of the rails.' : 'IIIC 机身右端的导轨上装着固定配重。'} />
+      <figcaption>{en ? 'IIIC / Fixed mass at the tip' : 'IIIC / 机头末端的固定配重'}</figcaption>
+    </figure>
+    <figure>
+      <img src={photo('iv-weights')} width="898" height="802" loading="lazy"
+        alt={en ? 'Oblique photograph of IV showing the two circular weights on separate arms.' : 'IV 实拍，沿摆臂能看到两块分开的圆形配重。'} />
+      <figcaption>{en ? 'IV / Both weights in view' : 'IV / 两块重量同框'}</figcaption>
+    </figure>
+    <figure>
+      <img src={photo('iv-motor')} width="548" height="686" loading="lazy"
+        alt={en ? 'Close view of the motor, clear frame and red and black leads in IV.' : 'IV 的电机、透明支架和红黑引线特写。'} />
+      <figcaption>{en ? 'IV / Inside the frame' : 'IV / 沿着飞线看机芯'}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .heading a,.weights figcaption { font-size:13px }
+  .underside { align-items:center }
+  .full { position:relative }
+  .full span { position:absolute; inset:14px auto auto 14px; color:var(--ink) }
+  .full:hover span { color:var(--accent) }
+  h3 { margin:8px 0 14px }
+  .loops > img { max-width:420px; margin:20px auto }
+  .stroke { display:grid; grid-template-columns:1.25fr 1fr; align-items:center; gap:18px }
+  .stroke p { font-size:14px }
+  .cage,.assembly,.weights { margin-top:var(--space) }
+  .cage img { aspect-ratio:1.4; object-fit:contain }
+  .assembly { display:grid; grid-template-columns:1.5fr 1fr; align-items:center; gap:var(--gutter) }
+  .drawing { position:relative }
+  svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+  ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 14px;
+    margin-top:18px; border-top:1px solid var(--line); padding-top:16px }
+  li { display:flex; gap:10px; align-items:baseline; font-size:14px }
+  b { color:var(--accent); font-weight:500 }
+  .weights { display:grid; grid-template-columns:1.55fr 1fr .75fr; gap:16px }
+  .weights figure { display:flex; flex-direction:column }
+  .weights img { flex:1; object-fit:contain; min-height:0 }
+  .weights figcaption { color:var(--copy) }
+  @media(max-width:970px) {
+    .stroke,.assembly { grid-template-columns:minmax(0,1fr) }
+    .stroke img { max-width:360px; margin:auto }
+  }
+  @media(max-width:760px) {
+    .weights { grid-template-columns:1fr 1fr }
+    .weights figure:first-child { grid-column:1/-1 }
+    .weights figcaption,li { font-size:12px }
+    .drawing { margin-inline:-2vw }
+  }
+</style>

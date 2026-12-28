@@ -3,6 +3,9 @@ import type { WorkEntry } from '../../lib/works';
 import { t, type Locale } from '../../i18n/ui';
 import { assetPath, localePath } from '../../i18n/routes';
 import ShotGallery from './ShotGallery.astro';
+import ShotTrials from './ShotTrials.astro';
+import ShotBalance from './ShotBalance.astro';
+import ShotController from './ShotController.astro';
 
 interface Props { locale: Locale; work: WorkEntry }
 const { locale, work: { data } } = Astro.props;
@@ -38,7 +41,10 @@ const poses = [
   <nav class="jump" aria-label={en ? 'On the bench' : '实验台索引'}>
     <a href="#step-drift"><b>01</b>{en ? 'Ruler test' : '对齐直尺'} ↓</a>
     <a href="#step-remote"><b>02</b>{en ? 'IR remote' : '两键遥控'} ↓</a>
-    <a href="#step-mechanisms"><b>03</b>{en ? 'Gallery' : '演进画廊'} ↓</a>
+    <a href="#step-trials"><b>03</b>{en ? 'Wire tests' : '弹射实测'} ↓</a>
+    <a href="#step-mechanisms"><b>04</b>{en ? 'Mechanisms' : '机构对读'} ↓</a>
+    <a href="#step-balance"><b>05</b>{en ? 'Balance' : '配重演化'} ↓</a>
+    <a href="#step-controller"><b>06</b>Arduino ↓</a>
   </nav>
 
   <div class="experiments" data-shot-lab>
@@ -140,7 +146,12 @@ const poses = [
   </aside>
 </section>
 
-<ShotGallery locale={locale} />
+<div class="shot-archive">
+  <ShotTrials locale={locale} />
+  <ShotGallery locale={locale} />
+  <ShotBalance locale={locale} />
+  <ShotController locale={locale} />
+</div>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-shot-lab]').forEach(lab => {
@@ -215,7 +226,7 @@ const poses = [
   .specimen::before { top:14px; left:14px; border-top:1px solid; border-left:1px solid }
   .specimen::after { bottom:14px; right:14px; border-bottom:1px solid; border-right:1px solid }
   .specimen figcaption { position:absolute; left:20px; bottom:16px; color:var(--secondary) }
-  .jump { display:flex; gap:clamp(28px,5vw,80px); border-block:1px solid var(--edge); align-items:center }
+  .jump { display:flex; gap:clamp(20px,2.8vw,48px); border-block:1px solid var(--edge); align-items:center }
   .jump::after { content:""; flex:1; height:10px; background:repeating-linear-gradient(90deg,var(--edge) 0 1px,transparent 1px 8px) }
   .jump a { display:flex; align-items:center; font-size:14px; gap:14px; padding:17px 0 }
   .jump b { font-size:12px }
@@ -263,13 +274,17 @@ const poses = [
   .result { display:flex; align-items:baseline; gap:3vw; border-left:2px solid var(--red);
     padding:20px 2vw; background:#151315 }
   .result .pw-label { flex:none }
+  @media (max-width:1120px) {
+    .jump { display:grid; grid-template-columns:repeat(3,1fr); gap:0 8px }
+    .jump a { padding-block:12px }
+    .jump::after { display:none }
+  }
   @media (max-width:960px) {
     .intake { grid-template-columns:46% 54% }
     h1 { font-size:64px; margin-top:14px }
     .opening { margin:14px 0; font-size:15px }
     .byline,.course,.breadcrumb { font-size:12px }
-    .jump { justify-content:space-between }
-    .jump::after,.timeline svg { display:none }
+    .timeline svg { display:none }
     .timeline button { font-size:13px }
     .controls { gap:4px }
     .note { font-size:14px }
@@ -284,7 +299,7 @@ const poses = [
     .specimen figcaption { font-size:10px; left:10px; bottom:8px }
     .specimen::before { inset:8px auto auto 8px }
     .specimen::after { inset:auto 8px 8px auto }
-    .jump { gap:8px; align-items:stretch }
+    .jump { align-items:stretch }
     .jump a { font-size:clamp(11px,3.1vw,13px); padding:12px 0; display:block }
     .jump b { display:block; margin-bottom:3px }
     .experiments { grid-template-columns:minmax(0,1fr); gap:40px; margin-top:32px }
@@ -301,5 +316,34 @@ const poses = [
   }
   @media(prefers-reduced-motion:reduce) {
     button,.jump a { transition:none }
+  }
+</style>
+
+<style is:global>
+  .shot-archive { --gutter:clamp(18px,2.5vw,42px); --space:clamp(40px,4.5vw,76px); color:var(--ink) }
+  .shot-archive .chapter { padding-block:var(--space) }
+  .shot-archive .chapter + .chapter { border-top:1px solid var(--line) }
+  .shot-archive .spread { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gutter) }
+  .shot-archive .heading { display:flex; flex-wrap:wrap; gap:16px 28px; align-items:end;
+    justify-content:space-between; margin-bottom:clamp(20px,2vw,32px) }
+  .shot-archive h2,.shot-archive h3 { font-weight:500; line-height:1.3; letter-spacing:-.045em; text-wrap:balance }
+  .shot-archive h2 { margin-top:9px; font-size:clamp(25px,3vw,45px) }
+  .shot-archive h3 { font-size:clamp(18px,1.65vw,25px) }
+  .shot-archive p { font-size:15px; line-height:1.78; color:var(--copy); text-wrap:pretty }
+  .shot-archive .pw-label,.shot-archive .source { font-size:12px; letter-spacing:.05em; color:var(--accent) }
+  .shot-archive .source { color:var(--muted) }
+  .shot-archive .bar { display:flex; gap:4px; min-width:0 }
+  .shot-archive .bar label { display:grid; place-items:center; cursor:pointer; color:var(--copy);
+    padding:0 clamp(12px,1.5vw,24px); font-size:14px; min-height:44px; border:1px solid #44494c }
+  .shot-archive .bar label:hover,.shot-archive .bar label:has(:checked) { color:var(--ink); border-color:var(--accent) }
+  .shot-archive .bar label:has(:checked) { background:#291819 }
+  .shot-archive .bar label:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:3px }
+  .shot-archive img { display:block; width:100%; height:auto; background:#000 }
+  .shot-archive figcaption { margin-top:14px }
+  .shot-archive figcaption p { margin-top:8px }
+  .shot-archive strong { font-weight:500; color:var(--ink) }
+  @media(max-width:760px) {
+    .shot-archive .spread { grid-template-columns:minmax(0,1fr); row-gap:30px }
+    .shot-archive p { font-size:14px }
   }
 </style>

@@ -1,0 +1,160 @@
+---
+import { Code } from 'astro:components';
+import type { Locale } from '../../i18n/ui';
+import { assetPath } from '../../i18n/routes';
+
+interface Props { locale: Locale }
+const en = Astro.props.locale === 'en';
+// P.21, selected lines in source order. Omit comments and normalise the typographic quotes.
+const pins = `#include <IRremote.h>
+#include <AccelStepper.h>
+#define IN1 8
+#define IN2 9
+#define IN3 10
+#define IN4 11
+const int receiverPin = 3;
+AccelStepper stepper(AccelStepper::HALF4WIRE, IN1, IN3, IN2, IN4);
+const unsigned long rotate10DegreeCode = 0xBA45FF00;
+const unsigned long changeDirectionCode = 0xBF40FF00;
+int direction = 1;`;
+const loop = `void loop() {
+  if (IrReceiver.decode()) {
+    unsigned long receivedCode = IrReceiver.decodedIRData.decodedRawData;
+    if (receivedCode == rotate10DegreeCode) {
+      rotateMotor(30);
+    } else if (receivedCode == changeDirectionCode) {
+      direction = -direction;
+      Serial.println("Direction changed!");
+    }
+    IrReceiver.resume();
+  }
+  stepper.run();
+}`;
+const move = `void rotateMotor(float degrees) {
+  int stepsPerRevolution = 2048;
+  float stepsToMove = (stepsPerRevolution / 360.0) * degrees;
+  stepper.move(stepsToMove * direction);
+}`;
+const hardware = [
+  ['01', en ? 'Infrared remote' : '红外遥控器', en
+    ? 'Two key codes. One changes the stored sign. The other requests a rotation.'
+    : '两颗按键发出不同的码。一颗改方向符号，另一颗请求转动。'],
+  ['02', en ? 'IR receiver · D3' : '红外接收器 · D3', en
+    ? 'The receiver passes the key signal to pin 3. IRremote decodes it. It has no view of the robot’s heading.'
+    : '接收模块把信号送入 3 号引脚，由 IRremote 解码。接收器看不到机身的朝向。'],
+  ['03', 'Arduino UNO R3', en
+    ? 'My sketch maps IN1–IN4 to D8–D11. I passed them to AccelStepper in the order 8, 10, 9, 11.'
+    : '我把 IN1 到 IN4 依次接到 D8 到 D11，创建 AccelStepper 对象时按 8、10、9、11 的顺序传入。'],
+  ['04', en ? 'Motor driver · U2' : '电机驱动级 · U2', en
+    ? 'Four control lines lead to the driver. The drawing identifies it as U2. The workshop record does not confirm a ULN2003 on the physical build.'
+    : '四路控制信号送进驱动级。原理图用 U2 标出它的位置，现有记录无法确认实机用的是 ULN2003。'],
+  ['05', en ? '28BYJ-48 stepper' : '28BYJ-48 步进电机', en
+    ? 'The motor turns the arm carrying the movable weight. The wire mechanism provides propulsion.'
+    : '电机带动上层摆臂，改变可动配重的位置。推进仍然靠钢丝机构。'],
+  ['06', en ? 'Breadboards & power' : '面包板与供电', en
+    ? 'I wired the components on breadboards. The schematic labels 5 V and ground. The assembly drawing locates the battery below the frame.'
+    : '我用面包板搭接元件。原理图标出了 5 V 和地线，装配图里能看到机架下方的电池。'],
+];
+---
+
+<section class="chapter controller" id="step-controller" aria-labelledby="control-heading">
+  <header class="heading">
+    <div>
+      <p class="pw-label">06 / {en ? 'Hardware & control code' : '硬件与控制代码'} · P.21</p>
+      <h2 id="control-heading">{en ? 'What one keypress sets in motion' : '按键之后，哪一行让摆锤动了？'}</h2>
+    </div>
+    <a class="pw-link" href="#step-remote">{en ? 'Try the two keys' : '回到两键遥控台'} ↑</a>
+  </header>
+  <p class="credit"><strong>Ziyi Jin (Albert)</strong>{en
+    ? ' / I built the electronics and wrote the Arduino code for the pendulum. Here is the path from a button press to the motor.'
+    : ' / 从面包板上的每根跳线，到指挥摆锤的 Arduino 程序，都是我负责的。沿着按键发出的信号，可以一路追到电机。'}</p>
+
+  <div class="spread console" id="step-code">
+    <div class="wiring">
+      <figure>
+        <a href={assetPath('works/shot/controller.webp')}>
+          <img src={assetPath('works/shot/controller.webp')} width="896" height="306" loading="lazy" decoding="async"
+            alt={en ? 'Original Arduino UNO R3, breadboards, receiver, motor and remote diagram.' : '原册面包板接线示意，Arduino UNO R3、红外接收器、电机与遥控器。'} />
+          <span>{en ? 'Breadboard layout' : '面包板接线示意'} ↗</span>
+        </a>
+      </figure>
+      <figure>
+        <a href={assetPath('works/shot/circuit.webp')}>
+          <img src={assetPath('works/shot/circuit.webp')} width="974" height="448" loading="lazy" decoding="async"
+            alt={en ? 'Workshop schematic with U1 infrared sensor, U4 Arduino, U2 motor driver and 28BYJ-48.' : '原册电路原理图，从右至左依次为 U1 接收器、U4 主控、U2 驱动级与 28BYJ-48。'} />
+          <span>{en ? 'Schematic' : '原册电路图'} ↗</span>
+        </a>
+      </figure>
+    </div>
+    <div class="logic">
+      <figure>
+        <figcaption><span>01</span>{en ? 'Decode the button' : '解出按键'}<small>Arduino / C++</small></figcaption>
+        <Code code={loop} lang="cpp" wrap />
+      </figure>
+      <p>{en
+        ? 'The name rotate10DegreeCode survived in the sketch. Look one line below the comparison. The call is '
+        : '原稿里的按键名还叫 rotate10DegreeCode。顺着判断往下看一行，实际调用的是 '}<code>rotateMotor(30)</code>{en
+        ? '. Reverse only flips the sign. No move is queued until Rotate is pressed.'
+        : '。按换向只改正负号，按旋转才会设定新的运动目标。'}</p>
+      <p class="fine">{en
+        ? 'The two drawings differ. The breadboard shows only two motor wires, and U2 supply connections are missing in the schematic. Use them to trace the signal, not as a wiring guide.'
+        : '两张图并不完全一致。面包板图只画了两根电机引线，原理图也省略了 U2 的供电连接。这里只用来追踪信号，不能按图照接。'}</p>
+    </div>
+  </div>
+
+  <ol>
+    {hardware.map(([index, label, text]) => (
+      <li><h3><span>{index}</span>{label}</h3><p>{text}</p></li>
+    ))}
+  </ol>
+  <div class="spread code-pair">
+    <figure>
+      <figcaption><span>02</span>{en ? 'Map the pins and keys' : '引脚与键码'}<small>HALF4WIRE</small></figcaption>
+      <Code code={pins} lang="cpp" wrap />
+    </figure>
+    <figure>
+      <figcaption><span>03</span>{en ? 'Set a relative target' : '设定相对目标'}<small>rotateMotor</small></figcaption>
+      <Code code={move} lang="cpp" wrap />
+      <p>{en
+        ? 'The code scales 30° by 2048 / 360 and applies the direction sign. The loop calls stepper.run() to advance the motor. Nothing here reads a measured angle back. The workshop reported only a slight effect on balance.'
+        : '程序把 30° 乘以 2048 / 360，再乘方向符号。主循环反复调用 stepper.run() 执行运动。程序没有读回实际摆角，原册只记录了摆锤对平衡的轻微影响。'}</p>
+    </figure>
+  </div>
+  <p class="fine">{en
+    ? 'C++ excerpts from the workshop booklet, p. 21. Comments and setup omitted. Quotation marks normalised for display.'
+    : 'C++ 代码节选自工作坊原册第 21 页。省略注释与 setup 段，将排版弯引号还原为代码直引号。'}</p>
+</section>
+
+<style>
+  .heading a,.fine,.wiring a { font-size:13px }
+  .credit { max-width:92ch; margin-bottom:28px }
+  .console,.code-pair { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) }
+  .console { align-items:start }
+  .wiring { display:grid; gap:16px }
+  .wiring a { display:block; background:#090909; border:1px solid var(--line) }
+  .wiring img { padding:12px; background:#090909 }
+  .wiring span { display:block; padding:8px 12px; border-top:1px solid var(--line) }
+  .controller figcaption { display:flex; align-items:center; gap:12px; margin:0; font-size:15px;
+    background:#131719; border-top:1px solid #373b3f; padding:12px 14px }
+  span,code { color:var(--accent) }
+  small { color:var(--muted); font-size:12px; margin-left:auto }
+  .controller :global(pre) { background:#0b0e11!important; font-size:clamp(12px,.96vw,15px);
+    line-height:1.65; padding:16px; border-left:2px solid var(--accent); overflow-wrap:anywhere }
+  .logic p,.code-pair p { margin-top:16px; overflow-wrap:anywhere }
+  .controller .fine { margin-top:16px; color:#a7afb3; font-size:13px }
+  ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:36px 0; gap:26px var(--gutter) }
+  li { border-top:1px solid var(--line); padding-top:14px }
+  li h3 { display:flex; align-items:baseline; gap:12px; margin-bottom:10px; font-size:18px }
+  li span { font-size:13px }
+  li p { font-size:14px }
+  @media(max-width:960px) {
+    .console,.code-pair { grid-template-columns:minmax(0,1fr) }
+    ol { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  }
+  @media(max-width:600px) {
+    ol { grid-template-columns:minmax(0,1fr); gap:16px }
+    .controller :global(pre) { font-size:clamp(11px,2.9vw,13px); padding:12px 9px; letter-spacing:-.025em }
+    .controller figcaption { font-size:14px; padding:10px; gap:8px }
+    small { font-size:11px }
+  }
+</style>

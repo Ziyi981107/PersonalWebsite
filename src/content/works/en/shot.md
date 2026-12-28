@@ -37,11 +37,11 @@ aiContext:
 
 <section>
 
-## From a wire loop to a cage
+## What did the ruler settle?
 
-In IIIB the wire itself held up one end of the chassis. The view from above gave away a sideways bias. We suspected the uneven weight distribution.
+We could see IIIB veer off line. With IV we could move a weight on command. Could a person at the controls consistently bring the machine back alongside the ruler?
 
-For IIIC we bent the wire into a three-dimensional cage. A fixed counterweight at the front helped balance the extra parts. On IV we kept it and added a second weight on a pivot. Now we could move that weight while the machine sat on the bench.
+That question is still open. The photograph I’d want next would keep the ruler, the moving arm and the robot in one overhead view, with a record of each button press.
 
 </section>
 
