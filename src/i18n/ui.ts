@@ -32,7 +32,7 @@ export const ui = {
     works: {
       eyebrow: 'INDEX',
       title: 'Works',
-      lead: 'Four sample works, one per discipline. All content on this prototype is synthetic and written to demonstrate the system.',
+      lead: 'Four disciplines, from architectural drawings to AI systems.',
       synthetic: 'SYNTHETIC SAMPLE',
       open: 'Open project',
     },
@@ -94,7 +94,7 @@ export const ui = {
       cvPlaceholder: 'CV — OPTIONAL, RESERVED',
       privacyTitle: 'Notes on this prototype',
       privacyItems: [
-        'All four works are synthetic samples written to exercise the system.',
+        'Venus documents our 2024 AA DRL workshop. The other three entries are marked as samples.',
         'No analytics, cookies or third-party requests. Code rain color and intro progress stay on this device.',
         'The knowledge base behind this site stays private; only explicitly public material is ever published.',
       ],
@@ -145,7 +145,7 @@ export const ui = {
     works: {
       eyebrow: 'INDEX',
       title: '作品',
-      lead: '四件样板作品，每个谱系一件。本原型上的全部内容均为合成样本，用于验证这套系统。',
+      lead: '从建筑图纸到 AI 系统，沿着四个方向看我的设计实践。',
       synthetic: '合成样板',
       open: '查看作品',
     },
@@ -207,7 +207,7 @@ export const ui = {
       cvPlaceholder: 'CV — OPTIONAL, RESERVED',
       privacyTitle: '关于本原型的说明',
       privacyItems: [
-        '四件作品均为合成样板，用于验证系统能力。',
+        '《维纳斯》记录了我们在 2024 年 AA DRL 工作坊的实践，另外三件已标注为样板。',
         '无统计、无 Cookie、无第三方请求；代码雨颜色与序幕状态仅保存在本地。',
         '本站背后的知识库保持私有，只有显式标记为公开的内容才会进入发布产物。',
       ],

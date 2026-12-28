@@ -24,12 +24,12 @@ const chapters = {
       <li class="chapter">
         <span class="waypoint" aria-hidden="true"></span>
         <a href={workPath(locale,data.slug)}>
-          <div class="study" aria-hidden="true"><ProjectStudy discipline={data.discipline} /></div>
+          <div class="study" aria-hidden="true"><ProjectStudy data={data} /></div>
           <div class="story">
             <p class="chapter-label"><b>{data.number}</b> {chapters[data.discipline]}</p>
             <h3>{data.title}</h3>
             <p class="synopsis">{data.summary}</p>
-            <p class="chapter-meta">{data.year} &nbsp;/&nbsp; {data.stage.mode}</p>
+            <p class="chapter-meta">{data.year} &nbsp;/&nbsp; {data.synthetic ? (en ? 'Sample' : '样板') : data.stage.mode}</p>
             <span class="explore">{en?'Open project':'查看项目'} <span>↗</span></span>
           </div>
         </a>

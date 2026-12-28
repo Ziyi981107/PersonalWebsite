@@ -21,7 +21,7 @@ const Heading = preview?'h2':'h1';
         <Heading>{preview?(en?'Selected work':'精选作品'):dict.title}</Heading>
       </div>
     </div>
-    <p class="note">{preview?(en?'Four tracks · Synthetic samples':'四个方向 · 合成样板'):dict.lead}</p>
+    <p class="note">{dict.lead}</p>
     {preview ? <Journey works={works} locale={locale} /> : <div class="cards">{works.map(work=><WorkCard work={work} locale={locale}/>)}</div>}
     {preview && <a class="index-link" href={localePath(locale,'/works/')}>{en?'All works':'全部作品'} →</a>}
   </div>

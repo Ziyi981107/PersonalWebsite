@@ -1,0 +1,109 @@
+---
+import { assetPath } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+
+interface Props { locale: Locale }
+const en = Astro.props.locale === 'en';
+const photos = {
+  plan: [992, 992, en ? 'Loops overlapping like petals in plan.' : '俯视屏幕，蓝线层层重合，围出花瓣。'],
+  stack: [1000, 1000, en ? 'The same family of contours seen obliquely above the grid.' : '斜看同一组轮廓，蓝线从网格上方盘旋而起。'],
+  trial: [1440, 810, en ? 'Loose threads hanging off two failed cone prints.' : '两件失败的锥状试件，边缘缠满散丝。'],
+  studies: [1440, 960, en ? 'Five milky white PLA studies with open ends.' : '五件开口各异的乳白色 PLA 试模。'],
+  layers: [1120, 1260, en ? 'A seam crosses the twisting ribs of the printed sculpture.' : '乳白雕塑的扭转肋条和拼接缝。'],
+  aperture: [1200, 1021, en ? 'Warm light shows the ridges inside a hollow print.' : '从顶部开口看进试模，暖光照亮内壁层纹。'],
+  kuka: [1280, 922, en ? 'An orange KUKA print head tilts into a curved overhang.' : '橙色 KUKA 喷头倾斜着贴近弯曲悬挑的试件。'],
+} as const;
+
+const steps = [
+  {
+    key: 'stack', images: ['plan', 'stack'],
+    title: en ? 'Turn the drawing' : '把屏幕转过来',
+    text: en
+      ? 'Two frames from my C++ recording, less than two seconds apart. From above, the loops cross. Tilt the view and you can follow each one up the column.'
+      : '这是我当时录下的程序画面。两帧只隔了一秒多，视角一斜，原本挤在一起的花瓣就沿着高度一圈圈分开了。',
+  },
+  {
+    key: 'trial', images: ['trial'],
+    title: en ? 'The print came loose' : '打印台上，线散了',
+    text: en
+      ? 'We tried different speeds and supports on the Ultimaker. On these two tests, strands that should have followed a continuous wall ended up hanging in the air.'
+      : '我们在 Ultimaker 上换速度、调支撑。这两个试件本该沿着外壁一圈圈往上走，拆下来时，边上却挂满了乱丝。',
+  },
+  {
+    key: 'material', images: ['studies'],
+    title: en ? 'Which layer comes next?' : '下一层还能接上吗？',
+    text: en
+      ? 'We chose milky white PLA. Its adhesion was weaker in our trials, but after a local failure the next few layers could sometimes carry the form past the gap.'
+      : '我们最后选了乳白色 PLA。这批试印里，它的黏附力偏弱，可即使局部断掉一小截，后面几层有时还能接上，把整个形体撑起来。',
+  },
+  {
+    key: 'print', images: ['layers', 'aperture'],
+    title: en ? 'Four sections, one column' : '四段合起来，再往里看',
+    text: en
+      ? 'We chose the fourth digital prototype and printed the sculpture in four sections. Look for the horizontal seam across the ribs. In the light study, the same ridges become visible inside the opening.'
+      : '我们选中第四个数字原型，把雕塑拆成四段打印。留意腰间那道横缝。再从透光试模的顶部往下看，暖光把内壁的层纹也勾了出来。',
+  },
+  {
+    key: 'kuka', images: ['kuka'],
+    title: en ? 'A parallel test with KUKA' : '另一条试验线，KUKA',
+    text: en
+      ? 'Could the nozzle follow an overhang by tilting with it? Vaibhavi Patil explored non-planar deposition on this curved test piece. We printed the full Venus on the Ultimaker.'
+      : '如果喷头跟着悬挑一起倾斜，材料会怎样落下？Vaibhavi Patil 用 KUKA 机械臂在这件弯曲试样上探索非平面打印。完整的维纳斯由我们在 Ultimaker 上分段印成。',
+  },
+] as const;
+---
+
+<section class="gallery" aria-labelledby="gallery-title">
+  <header>
+    <div>
+      <p class="label">// AA DRL &nbsp; / &nbsp; 2024</p>
+      <h2 id="gallery-title">{en ? 'From contours to a print' : '从屏幕蓝线到实体打印'}</h2>
+    </div>
+    <a class="pw-link pw-label" href="#lab">{en ? 'Back to the lab' : '回到叠层实验室'} ↑</a>
+  </header>
+  {steps.map(({key, images, title, text}, index) => (
+    <figure id={`step-${key}`} class:list={[key, {pair:images.length === 2}]}>
+      <div class="photos">
+        {images.map(name => {
+          const [width, height, alt] = photos[name];
+          return <img src={assetPath(`works/venus/${name}.webp`)} width={width} height={height}
+            loading="lazy" decoding="async" alt={alt} />;
+        })}
+      </div>
+      <figcaption>
+        <h3><span>0{index + 1}</span>{title}</h3>
+        <p>{text}</p>
+      </figcaption>
+    </figure>
+  ))}
+</section>
+
+<style>
+  .gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,4vw,64px) 2vw;
+    padding-block:clamp(36px,5vw,68px); border-top:1px solid var(--line) }
+  header,.pair,.kuka { grid-column:1/-1 }
+  header { display:flex; flex-wrap:wrap; gap:20px; align-items:end; justify-content:space-between }
+  h2 { font-size:clamp(26px,3.2vw,48px); line-height:1.2; margin-top:12px; letter-spacing:-.05em }
+  figure { scroll-margin:5vh }
+  .photos { display:flex; background:#000; overflow:hidden; border:1px solid var(--line) }
+  img { width:100%; aspect-ratio:16/9; object-fit:cover }
+  .pair img { width:50%; aspect-ratio:5/4; object-fit:contain }
+  .pair img + img { border-left:1px solid var(--line) }
+  .print img { aspect-ratio:1.1; object-fit:cover }
+  .kuka { display:grid; grid-template-columns:1.3fr 1fr; gap:4vw; align-items:center }
+  .kuka img { aspect-ratio:auto }
+  figcaption { padding:18px 0 0; max-width:86ch }
+  h3 { display:flex; align-items:baseline; gap:14px; font-size:clamp(18px,1.55vw,24px); letter-spacing:-.04em }
+  h3 span { color:#4cc9f0; font-size:13px; letter-spacing:.06em }
+  figure:target h3 { color:#4cc9f0 }
+  figcaption p { margin-top:10px; font-size:15px; line-height:1.85; color:var(--copy) }
+  @media(max-width:760px) {
+    .gallery { grid-template-columns:minmax(0,1fr) }
+    .kuka { display:block }
+    .pair img { aspect-ratio:1 }
+    .print .photos { flex-direction:column }
+    .print img { width:100%; aspect-ratio:1.25 }
+    .print img+img { border:0 }
+    figcaption p { font-size:14px }
+  }
+</style>

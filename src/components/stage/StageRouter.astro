@@ -3,6 +3,7 @@ import type { WorkEntry } from '../../lib/works';
 import { t, type Locale } from '../../i18n/ui';
 import CompareStage from './CompareStage.astro';
 import StepStage from './StepStage.astro';
+import VenusLab from './VenusLab.astro';
 
 interface Props {
   work: WorkEntry;
@@ -15,6 +16,9 @@ const mode = work.data.stage.mode;
 const isCompare = mode === 'plate-compare' || mode === 'immersive-3d';
 ---
 
+{mode === 'algorithm-lab' && work.data.slug === 'venus' ? (
+  <VenusLab work={work} locale={locale} />
+) : (
 <section
   class="pw-stage pw-grid"
   data-pw-stage
@@ -59,3 +63,4 @@ const isCompare = mode === 'plate-compare' || mode === 'immersive-3d';
     </aside>
   )}
 </section>
+)}

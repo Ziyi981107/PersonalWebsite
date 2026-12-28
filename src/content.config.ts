@@ -51,6 +51,7 @@ const works = defineCollection({
     tags: z.array(z.string()).min(1),
     /** Designer §7.2 — how the plate image is composited in each theme. */
     plateType: z.enum(['lineart', 'photo']).default('photo'),
+    cover: z.object({ src: z.string(), alt: z.string() }).optional(),
     /** Marks the entry as a synthetic sample written for the prototype. */
     synthetic: z.boolean().default(true),
     stage: z.object({
@@ -66,6 +67,12 @@ const works = defineCollection({
       .object({
         enabled: z.boolean().default(false),
         promptHints: z.array(z.string()).default([]),
+        qa: z.array(z.object({
+          question: z.string(),
+          answer: z.string(),
+          step: z.string().regex(/^[a-z0-9-]+$/),
+          link: z.string(),
+        })).optional(),
       })
       .default({ enabled: false, promptHints: [] }),
   }),
