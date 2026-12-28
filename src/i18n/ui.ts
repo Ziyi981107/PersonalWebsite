@@ -95,7 +95,7 @@ export const ui = {
       privacyTitle: 'Notes on this prototype',
       privacyItems: [
         'Venus documents our 2024 AA DRL workshop. The other three entries are marked as samples.',
-        'No analytics, cookies or third-party requests. Code rain color and intro progress stay on this device.',
+        'No analytics, cookies or third-party requests.',
         'The knowledge base behind this site stays private; only explicitly public material is ever published.',
       ],
     },
@@ -110,6 +110,7 @@ export const ui = {
       placeholder: 'Type a command or search…',
       groups: { navigate: 'NAVIGATE', works: 'WORKS', actions: 'ACTIONS' },
       home: 'Home',
+      portal: 'Portal Room',
       worksIndex: 'Works index',
       about: 'About',
       toggleLang: 'Switch to 中文',
@@ -208,7 +209,7 @@ export const ui = {
       privacyTitle: '关于本原型的说明',
       privacyItems: [
         '《维纳斯》记录了我们在 2024 年 AA DRL 工作坊的实践，另外三件已标注为样板。',
-        '无统计、无 Cookie、无第三方请求；代码雨颜色与序幕状态仅保存在本地。',
+        '无统计、无 Cookie、无第三方请求。',
         '本站背后的知识库保持私有，只有显式标记为公开的内容才会进入发布产物。',
       ],
     },
@@ -223,6 +224,7 @@ export const ui = {
       placeholder: '输入命令或搜索…',
       groups: { navigate: '导航', works: '作品', actions: '操作' },
       home: '首页',
+      portal: '彩蛋展厅',
       worksIndex: '作品索引',
       about: '关于',
       toggleLang: 'Switch to English',

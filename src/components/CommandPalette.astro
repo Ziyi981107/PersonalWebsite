@@ -26,6 +26,7 @@ const items: Item[] = [
   { id: 'nav-home', group: 'navigate', label: dict.palette.home, hint: '/', href: localePath(locale, '/'), keywords: ['home', 'index', 'cover', '首页', '封面'] },
   { id: 'nav-works', group: 'navigate', label: dict.palette.worksIndex, hint: '/works/', href: localePath(locale, '/works/'), keywords: ['works', 'index', '作品', '索引'] },
   { id: 'nav-about', group: 'navigate', label: dict.palette.about, hint: '/about/', href: localePath(locale, '/about/'), keywords: ['about', 'contact', '关于', '联系'] },
+  { id: 'nav-portal', group: 'navigate', label: dict.palette.portal, hint: '[ 01–04 ]', keywords: ['portal room', 'intro', 'matrix', '彩蛋展厅', '序幕', '传送门'] },
   ...works.map((work) => {
     const meta = disciplineMeta(locale, work.data.discipline);
     return {

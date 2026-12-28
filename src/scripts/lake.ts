@@ -15,7 +15,8 @@ export function lake(w:number,h:number,dpr:number,guideTop:number) {
   const unit = clamp(Math.min(w/125,h/94),4.1,9);
   const line = unit*1.45;
   const horizon = h*.405;
-  const gate = { x:w*.62, y:h*.515 };
+  const sill = h*.515;
+  const gates = [.155, .385, .615, .845].map(u => ({x:w*u, y:sill}));
   let seed=781;
   const rand=()=> (seed=seed*16807%2147483647)/2147483647;
   const glyph=(set:string)=>set[floor(rand()*set.length)];
@@ -30,15 +31,17 @@ export function lake(w:number,h:number,dpr:number,guideTop:number) {
     ctx.fillStyle=fade;
     ctx.fillRect(x-r,y-r,2*r,2*r);
   }
-  const vanishing=w*.54;
-  const step = clamp(Math.min(w/60,h/96),4.1,9);
+  const vanishing=w*.5;
+  const step = Math.min(w/82,h/96,10);
   const radius = step*6.4;
-  const columnDepth=h*.22, columnWidth=.14, footWidth=.62;
+  // At the sill the perspective corridor must fit the two outer gates
+  // plus the traveller's coat. Keep the drawn feet and walking limits in sync.
+  const columnDepth=h*.125, columnWidth=.14, footWidth=.62;
   const innerSlope=(1-columnWidth*footWidth)/columnDepth;
   const clearance=step*5.5/((w-vanishing)*innerSlope);
-  const yMin=horizon+Math.max(clamp(clearance,h*.022,h*.08),.60*(gate.y-horizon));
-  const yMax=Math.max(gate.y,guideTop-step*1.5);
-  const K=.59*(2*radius-1.4*step)/(gate.y-horizon);
+  const yMin=horizon+Math.max(clamp(clearance,h*.022,h*.08),.60*(sill-horizon));
+  const yMax=Math.max(sill,guideTop-step*1.5);
+  const K=.59*(2*radius-1.4*step)/(sill-horizon);
   const characterHeightAt=(y:number)=>K*Math.max(0,y-horizon);
   function constrain(x:number,y:number) {
     y=clamp(y,yMin,yMax);
@@ -94,7 +97,7 @@ export function lake(w:number,h:number,dpr:number,guideTop:number) {
     for(let i=0;i<8;i++) {
       const u=.27+.73*(i/7)**1.75;
       const cx=vanishing+side*reach*u;
-      if(abs(cx-gate.x)<radius*1.5) continue;
+      if(gates.some(gate=>abs(cx-gate.x)<radius*1.15)) continue;
       const width=reach*u*columnWidth;
       const top=horizon-u*h*.49, base=horizon+u*columnDepth;
       bg.fillStyle='#010807';
@@ -127,14 +130,6 @@ export function lake(w:number,h:number,dpr:number,guideTop:number) {
   for(let i=1;i<16;i++) {
     const y=horizon+(h-horizon)*(i/15)**2;
     lineTo(0,y,w,y,'#275c4e66');
-  }
-  // Receding chevrons point from the spawn towards the gate.
-  for(let i=1;i<=7;i++) {
-    const u=i/8;
-    const x=w*.36+(gate.x-w*.36)*u, y=h*.68+(gate.y-h*.68)*u;
-    const scale=unit*(1.65-.72*u);
-    lineTo(x-scale,y,x+scale*.5,y-scale*.46,'#79ebae99');
-    lineTo(x+scale*.5,y-scale*.46,x+scale,y+scale*.23,'#79ebae99');
   }
   const streams=Array.from({length:floor(w/unit*.36)},()=>({
     x:rand()*w,y:rand()*horizon,speed:14+rand()*52,length:4+floor(rand()*13)
@@ -170,12 +165,12 @@ export function lake(w:number,h:number,dpr:number,guideTop:number) {
       const phase=wave.p+t*1.45;
       const x=wave.x+sin(phase)*unit*.8;
       ctx.globalAlpha=(.42+sin(phase)*.28)*Math.min(1,(h-wave.y)/(.24*h));
-      ctx.fillStyle=abs(x-gate.x)<radius*1.1?'#52be93':'#327060';
+      ctx.fillStyle=gates.some(gate=>abs(x-gate.x)<radius*1.1)?'#52be93':'#327060';
       ctx.fillText(wave.s,x,wave.y);
     }
     for(const stream of streams) {
       const head=(stream.y+t*stream.speed)%(horizon+line*stream.length);
-      if(abs(stream.x-gate.x)<radius*1.45 && head>horizon*.63) continue;
+      if(head>horizon*.63 && gates.some(gate=>abs(stream.x-gate.x)<radius*1.45)) continue;
       for(let j=0;j<stream.length;j++) {
         const y=head-j*line;
         if(y<0 || y>horizon) continue;
@@ -211,44 +206,43 @@ export function lake(w:number,h:number,dpr:number,guideTop:number) {
       ctx.fillRect(m.x+unit*2*sin(t*.4+m.p),m.y+unit*cos(t+m.p),1.6,1.6);
     }
   }
-  let drawTraveller=traveller(gate,radius,h,guideTop),animated=false;
+  let drawTraveller=traveller(gates,radius,h,guideTop),animated=false;
   let shatter:ReturnType<typeof glyphShatter> | undefined;
-  return {gate, radius, unit, constrain, heightAt:characterHeightAt, paint(ctx:CanvasRenderingContext2D,t:number,px:number,py:number,_stride:number,pace:number,facing:number,entry=0) {
-    const pulse=sin(t*2);
-    const r=radius*(1+.025*pulse);
-    const cx=gate.x, cy=gate.y-r*1.17;
+  return {gates, radius, constrain, heightAt:characterHeightAt, paint(ctx:CanvasRenderingContext2D,t:number,px:number,py:number,pace:number,facing:number,entry=0) {
     if(!shatter) {
       paintStreet(ctx,t);
-      ctx.globalAlpha=1;
-      glow(ctx,cx,cy,r*2.35,'#00ff8038');
       ctx.font='600 '+step*1.75+'px "IBM Plex Mono",monospace';
-      for(let ring=0;ring<3;ring++) for(let i=0;i<52;i++) {
-        if(ring===2 && i%4===0) continue;
-        const a=tau*i/52 + (ring===2?-.48:.28)*t;
-        const x=cx+cos(a)*r*(.76+.19*ring);
-        const y=cy+sin(a)*r*(1+.19*ring);
-        ctx.fillStyle=['#38b686','#aaffcc','#30fa88'][ring];
-        ctx.globalAlpha=.77+sin(a*4+t*2)*.23;
-        ctx.fillText('01@/\\*+:'[i%8],x,y);
-        ctx.globalAlpha*=.34;
-        ctx.fillText('~',x+sin(t*3+y*.35)*step*1.6,gate.y+(gate.y-y)*.63);
+      for(const gate of gates) {
+        const pulse=sin(t*2+gate.x/w*tau);
+        const r=radius*(1+.025*pulse);
+        const cx=gate.x, cy=sill-r*1.17;
+        ctx.globalAlpha=1;
+        glow(ctx,cx,cy,r*2.35,'#00ff8038');
+        for(let ring=0;ring<3;ring++) for(let i=0;i<52;i++) {
+          if(ring===2 && i%4===0) continue;
+          const a=tau*i/52 + (ring===2?-.48:.28)*t;
+          const x=cx+cos(a)*r*(.76+.19*ring);
+          const y=cy+sin(a)*r*(1+.19*ring);
+          ctx.fillStyle=['#38b686','#aaffcc','#30fa88'][ring];
+          ctx.globalAlpha=.77+sin(a*4+t*2)*.23;
+          ctx.fillText('01@/\\*+:'[i%8],x,y);
+          ctx.globalAlpha*=.34;
+          ctx.fillText('~',x+sin(t*3+y*.35)*step*1.6,sill+(sill-y)*.63);
+        }
+        // Let the visor and head read against the opening on the last step.
+        ctx.save();
+        ctx.fillStyle='#aaffc9';
+        ctx.shadowColor='#00ff63';
+        ctx.shadowBlur=9;
+        ctx.globalAlpha=entry?0:clamp((Math.hypot(px-cx,py-sill)/radius-.45)/.8,0,1);
+        ctx.font='600 '+step*2.5+'px monospace';
+        ctx.fillText('↑',cx,cy+step*pulse);
+        ctx.restore();
       }
-      ctx.globalAlpha=1;
-      ctx.fillStyle='#aaffc9';
-      ctx.shadowColor='#00ff63';
-      ctx.shadowBlur=9;
-      ctx.font='600 12px "IBM Plex Mono",monospace';
-      ctx.globalAlpha=entry?0:1;
-      ctx.fillText('[ PORTAL ]',cx,cy-r*1.48-12);
-      // Let the visor and head read against the opening on the last step.
-      ctx.globalAlpha*=clamp((Math.hypot(px-cx,py-gate.y)/radius-.45)/.8,0,1);
-      ctx.font='600 '+step*2.5+'px monospace';
-      ctx.fillText('↑',cx,cy+step*pulse);
-      ctx.shadowBlur=0;
       if(entry) shatter=glyphShatter(ctx,w,h,px,py,characterHeightAt(py));
     }
     shatter?.(entry);
-    if(!t && animated) drawTraveller=traveller(gate,radius,h,guideTop);
+    if(!t && animated) drawTraveller=traveller(gates,radius,h,guideTop);
     animated=!!t;
     drawTraveller(ctx,t,px,py,characterHeightAt(py),pace,facing,entry);
   }};
@@ -297,7 +291,8 @@ const mono=(size:number)=>'600 '+size+'px "IBM Plex Mono",monospace';
 type Joint={f:number;l:number;u:number;x:number;y:number;z:number};
 const joint=():Joint=>({f:0,l:0,u:0,x:0,y:0,z:0});
 
-function traveller(gate:{x:number;y:number},radius:number,h:number,guideTop:number) {
+function traveller(gates:{x:number;y:number}[],radius:number,h:number,guideTop:number) {
+  let gate=gates[0];
   const yaw=spring(118*D), coatYaw=spring(yaw.x), lean=spring(1);
   const cloth=panels.map(panel=>{
     let angle=0;
@@ -634,6 +629,7 @@ function traveller(gate:{x:number;y:number},radius:number,h:number,guideTop:numb
 
   return (ctx:CanvasRenderingContext2D,t:number,px:number,py:number,H:number,pace:number,facing:number,entry:number)=>{
     if(entry>=.24) return;
+    gate=gates.reduce((a,b)=>abs(a.x-px)<abs(b.x-px)?a:b);
     const F=Math.round(4*clamp(H/21.5,5,9))/4;
     sample(H,F,t,px,py,pose(t,px,py,H,pace,facing));
     ctx.save();

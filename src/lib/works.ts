@@ -17,6 +17,16 @@ export async function getWorks(locale: Locale): Promise<WorkEntry[]> {
   return entries.sort((a, b) => a.data.number.localeCompare(b.data.number));
 }
 
+/** The home sequence and the four portals share the same representatives. */
+export async function getFeaturedWorks(locale: Locale): Promise<WorkEntry[]> {
+  const works = await getWorks(locale);
+  return DISCIPLINE_ORDER.map(discipline => {
+    const work = works.find(entry => entry.data.discipline === discipline);
+    if (!work) throw new Error(`Missing ${locale} work for ${discipline}`);
+    return work;
+  });
+}
+
 export async function getWork(locale: Locale, slug: string): Promise<WorkEntry | undefined> {
   const entries = await getCollection('works', (entry) => entry.data.locale === locale && entry.data.slug === slug);
   return entries[0];

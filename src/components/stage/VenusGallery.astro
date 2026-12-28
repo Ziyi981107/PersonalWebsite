@@ -94,8 +94,8 @@ const steps = [
   .kuka img { aspect-ratio:auto }
   figcaption { padding:18px 0 0; max-width:86ch }
   h3 { display:flex; align-items:baseline; gap:14px; font-size:clamp(18px,1.55vw,24px); letter-spacing:-.04em }
-  h3 span { color:#4cc9f0; font-size:13px; letter-spacing:.06em }
-  figure:target h3 { color:#4cc9f0 }
+  h3 span { color:var(--muted); font-size:13px; letter-spacing:.06em }
+  figure:target h3 { color:var(--ink); text-decoration:underline; text-underline-offset:5px }
   figcaption p { margin-top:10px; font-size:15px; line-height:1.85; color:var(--copy) }
   @media(max-width:760px) {
     .gallery { grid-template-columns:minmax(0,1fr) }
