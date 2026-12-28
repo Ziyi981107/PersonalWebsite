@@ -9,7 +9,7 @@ subtitle: "I wrote a C++ tool that saves a contour every time I press +. Turn th
 summary: "One keypress, one contour. I stacked moving lines into a twisting column. Two test pieces came off the printer trailing threads."
 year: "2024"
 role: "Ziyi Jin (Albert) · Team Lead"
-tags: ["C++", "Grasshopper", "SDF", "G-code"]
+tags: ["C++", "OpenGL", "ZHA CODE Alice", "Grasshopper", "SDF", "G-code"]
 plateType: "photo"
 cover:
   src: "works/venus/studies.webp"
@@ -41,7 +41,9 @@ aiContext:
 
 **AA DRL Workshop II, 2024** · Architectural Association, London
 
-I led the team and wrote nearly all the C++ code for the moving points, distance field and contours. I also built the core SDF model in Grasshopper and handled slicing and G-code preparation.
+As Team Lead, I wrote nearly all the C++ algorithms in **ZHA CODE’s Alice** framework (C++ / OpenGL, run from Visual Studio Code): moving the control points, computing the distance field on a grid, extracting contours with Marching Triangles, and drawing them live through OpenGL.
+
+The contour coordinates I exported from C++ fed my Grasshopper model, where I built the core signed distance field (SDF) geometry. I then handled slicing and G-code preparation, checking the toolpaths in Cura before we printed.
 
 **Zhiyi Li** operated and monitored the 3D printers. **Vaibhavi Patil** explored non-planar printing with a KUKA arm. Our tutors were **Shajay Bhooshan** and **Henry Louth**.
 
@@ -51,16 +53,9 @@ I led the team and wrote nearly all the C++ code for the moving points, distance
 
 ## What the + key kept
 
-In the workshop demo, a sine wave changed the threshold. I sampled the distance to the nearest centre and interpolated along grid edges to find the contour. This is a condensed excerpt from the C++ logic.
+I set the points turning and let a sine wave change the threshold. At each grid vertex I measured the distance to the nearest point. Where two vertices fell on opposite sides of the threshold, I interpolated along the edge to find the contour.
 
-```cpp
-ZiyiPt1[j].x = 50 + radial * direction[j].x;
-ZiyiPt1[j].y = 50 + radial * direction[j].y;
-AngleChange += 0.1f;
-const double threshold = 8 + 4 * sin(AngleChange);
-```
-
-Each press raised both ends of every new segment by `3 × zmove` in model coordinates. Pressing `w` exported one CSV row per segment, with six numbers for its two endpoints. I called this step `exportPointsToCSV` in the presentation.
+Each press of `+` raised both ends of every new segment by `3 × zmove` in model coordinates. Pressing `w` exported one CSV row per segment, with six numbers for its two endpoints.
 
 In Grasshopper I gave each point a spherical signed distance field (SDF), blended the fields and extracted a surface. At last the lines had thickness. I checked the sliced paths in Cura before we printed.
 

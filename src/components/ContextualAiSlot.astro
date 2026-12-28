@@ -6,13 +6,16 @@ const {work,locale} = Astro.props;
 const dict=t(locale).work;
 const { qa } = work.data.aiContext;
 const timber = work.data.slug === 'hex-i-lience';
+const qaLabel = work.data.slug === 'venus'
+  ? (locale === 'en' ? 'Static Q&A · Curated answers' : '静态问答 · 人工精编')
+  : (locale === 'en' ? 'Project Q&A · Curated answers' : '作品问答 · 人工精选');
 ---
 <section class="ai-slot" data-pw-aislot data-enabled={String(work.data.aiContext.enabled)}>
   {qa?.length ? (
     <div class="log">
       <header>
         <h2 class="label">{timber ? (locale === 'en' ? 'WORKSHOP SPEC' : '工坊接口字典 / WORKSHOP SPEC') : 'BUILD & CODE LOG'}</h2>
-        <span class="pw-coord">{locale === 'en' ? 'Project Q&A · Curated answers' : '作品问答 · 人工精选'}</span>
+        <span class="pw-coord">{qaLabel}</span>
       </header>
       {qa.map(({ question, answer, step, link }, i) => (
         <details open={i === 0}>

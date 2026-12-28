@@ -9,7 +9,7 @@ subtitle: "我给程序加了一个按键。每按一次 +，就把眼前这圈�
 summary: "我用 C++ 把会动的等值线一层层叠成雕塑。送上打印台，我们却先收获了两团散开的细丝。"
 year: "2024"
 role: "Ziyi Jin (Albert) · 组长"
-tags: ["C++", "Grasshopper", "SDF", "G-code"]
+tags: ["C++", "OpenGL", "ZHA CODE Alice", "Grasshopper", "SDF", "G-code"]
 plateType: "photo"
 cover:
   src: "works/venus/studies.webp"
@@ -41,7 +41,9 @@ aiContext:
 
 **AA DRL Workshop II，2024** · 英国建筑联盟学院 · 200 Lines of Code
 
-我担任组长，写了几乎全部的 C++ 算法代码，从控制点运动、距离场计算到等值线提取。我还在 Grasshopper 里完成了 SDF 核心建模、切片和 G-code 准备。
+我担任组长（Team Lead），在 ZHA CODE 的 **Alice** 框架（C++ / OpenGL，运行于 Visual Studio Code）里写了几乎全部的 C++ 算法：驱动控制点运动、计算网格距离场、用 Marching Triangles 提取等高线，再通过 OpenGL 实时画出来。
+
+我从 C++ 程序导出的轮廓坐标接着进入 Grasshopper，由我在其中完成 SDF（有符号距离场）核心建模；随后我负责切片与 G-code 准备，并在 Cura 里核对走线后，我们才一起上机试印。
 
 **Zhiyi Li** 负责 3D 打印操作与现场监看，**Vaibhavi Patil** 负责用 KUKA 机械臂探索非平面打印。导师为 **Shajay Bhooshan** 和 **Henry Louth**。
 
@@ -51,16 +53,9 @@ aiContext:
 
 ## 按下 + 时，程序留下了什么？
 
-我让控制点绕着中心走，用正弦波调节阈值。每个网格点都去找离自己最近的控制点，再沿网格边插值，连出距离相等的一圈线。下面节选了当时的 C++ 逻辑，变量名略有整理。
+我让控制点绕着中心走，用正弦波调节阈值。每个网格点都去找离自己最近的控制点。一条边的两端，一头比阈值近，一头比阈值远，我就在中间插值，找到等值线经过的位置。
 
-```cpp
-ZiyiPt1[j].x = 50 + radial * direction[j].x;
-ZiyiPt1[j].y = 50 + radial * direction[j].y;
-AngleChange += 0.1f;
-const double threshold = 8 + 4 * sin(AngleChange);
-```
-
-每按一次，程序就把本轮线段的两个端点抬高 `3 × zmove` 个模型坐标单位。按下 `w`，每条线段导出为一行 CSV，六个数正好记下起点和终点的三维坐标。汇报里我把这一步写成了 `exportPointsToCSV`。
+每按一次 `+`，程序就把本轮线段的两个端点抬高 `3 × zmove` 个模型坐标单位。按下 `w`，每条线段导出为一行 CSV，六个数正好记下起点和终点的三维坐标。
 
 有了坐标，我给每个点套上球形有符号距离场（SDF），让相邻的场平滑融合，再提取等值面。线条有了厚度，我才开始切片，在 Cura 里检查走线，和队友一起试印。
 
