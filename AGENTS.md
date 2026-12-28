@@ -55,4 +55,4 @@
 - `npm run check:invariants`（仓库不变量/文档体量/防毒化/防断链与0幽灵SHA严格门禁）
 - `npm run test:invariants`（隔离临时仓库变异测试套件）
 - `npx astro check`（TypeScript/Astro模板0错误0警告）
-- `npm run build`（16个静态页面零错误构建）
+- `npm run build`（18个静态页面零错误构建）

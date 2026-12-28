@@ -1,0 +1,139 @@
+---
+import type { Locale } from '../../i18n/ui';
+import { assetPath } from '../../i18n/routes';
+
+interface Props { locale: Locale }
+const en = Astro.props.locale === 'en';
+const photo = (name: string) => assetPath(`works/shot/${name}.webp`);
+const builds = [
+  {
+    id: 'IA', page: '08', height: 464,
+    title: en ? 'A short, sharp impact' : '借惯性，撞一下机架',
+    text: en
+      ? 'The pinion draws the rack along two rails. One wire anchor rides with it. The other stays on the frame. When the wire springs back, the moving part strikes a stop and jolts the body forward.'
+      : '齿轮咬着齿条沿两根导轨走。钢丝一端跟着齿条移动，另一端固定在机架上。松开后，钢丝带着活动件回弹，撞上机架伸出的挡头，机身就往前窜一下。',
+    parts: en ? ['Rack and pinion', 'Moving anchor', 'Fixed anchor', 'Guide rail']
+      : ['齿轮与齿条', '随齿条移动的固定点', '机架固定点', '导轨'],
+    // Point on the drawing, then end of the leader, in source pixels.
+    marks: [[300,246,218,99],[135,281,58,190],[467,228,550,200],[165,362,321,400]],
+    strip: en ? 'Hand test in three frames. Follow the two wire anchors as their spacing changes.'
+      : '三帧手动测试。盯着两端的固定点，看线框怎样收拢。',
+  },
+  {
+    id: 'IB', page: '10', height: 518,
+    title: en ? 'A pair of feet on the floor' : '借摩擦，让两侧的脚蹬地',
+    text: en
+      ? 'Could the wire push directly against the floor? A crank pin and connecting rod drive a guided slider. The side arms swing the bent wire feet back and forth. Their contact depends on how accurately the linkage fits.'
+      : '换个问法，能让钢丝直接蹬地吗？曲柄上的偏心销带着连杆，让滑块往复运动。两侧支臂由此摆动，弯丝脚靠触地时的摩擦带动机身。连杆和导向件的装配松紧，得来回调试。',
+    parts: en ? ['Crank pin', 'Connecting rod', 'Slider guide', 'Leg arm']
+      : ['曲柄偏心销', '连杆', '滑动导向件', '腿部支臂'],
+    marks: [[171,319,56,212],[263,251,150,112],[428,171,542,97],[389,307,502,392]],
+    strip: en ? 'Whole assembly above, hand-driven legs below. The side arms carry the contact points.'
+      : '上排是整机，下排用手带动腿部，顺着横伸的支臂能找到触地点。',
+  },
+];
+---
+
+<section class="chapter gallery" id="step-mechanisms" aria-labelledby="gallery-title">
+  <header class="heading">
+    <div>
+      <p class="pw-label">04 / {en ? 'Parallel builds' : '两条机械路线'} · IA + IB</p>
+      <h2 id="gallery-title">{en ? 'Hit the frame or push the floor?' : '撞机架，还是蹬地面？'}</h2>
+    </div>
+    <fieldset class="bar">
+      <legend class="sr-only">{en ? 'Compare mechanisms' : '对照机构'}</legend>
+      <label><input type="radio" name="shot-view" value="drawing" class="sr-only" checked />
+        {en ? 'Drawings' : '机构图'}</label>
+      <label><input type="radio" name="shot-view" value="physical" class="sr-only" />
+        {en ? 'Photos' : '实物'}</label>
+    </fieldset>
+  </header>
+  <div class="spread routes">
+    {builds.map(({id, page, title, text, parts, marks, height, strip}) => (
+      <section>
+        <h3><b>{id}</b>{title}</h3>
+        <div class="diagram">
+          <div class="pair" style={`aspect-ratio:608/${height}`}>
+            <img loading="lazy" decoding="async" width="608" height={height * 2}
+              src={photo('prototype-' + id.toLowerCase())} alt={parts.join(en ? ', ' : '、')} />
+            <svg viewBox={`0 0 608 ${height}`} aria-hidden="true">
+              {marks.map(([x,y,u,v], i) => (
+                <g>
+                  <path d={`M${x} ${y}V${v}H${u}`} fill="none" stroke="currentColor" stroke-dasharray="4 3" stroke-width="1.5"/>
+                  <circle cx={x} cy={y} r="5" fill="currentColor" stroke="#000"/>
+                  <circle cx={u} cy={v} r="19" fill="#101113" stroke="currentColor" stroke-width="2"/>
+                  <text x={u} y={v} dy="0.34em" text-anchor="middle" font-size="23" fill="white">{i + 1}</text>
+                </g>
+              ))}
+            </svg>
+          </div>
+          <span class="source">P.{page}</span>
+        </div>
+        <ol>
+          {parts.map((name,i) => <li><b>{i+1}</b> {name}</li>)}
+        </ol>
+        <p>{text}</p>
+        <figure>
+          <img loading="lazy" decoding="async" src={photo(id.toLowerCase() + '-stroke')} alt=""
+            width={id === 'IA' ? 2160 : 888} height={id === 'IA' ? 413 : 448} />
+          <figcaption>{strip}</figcaption>
+        </figure>
+      </section>
+    ))}
+  </div>
+
+  <div class="spread tilt">
+    <figure>
+      <div class="duo">
+        <div class="slice"><img src={photo('prototype-ii')} loading="lazy" width="912" height="1392"
+          alt={en ? 'Prototype II, compact drive and a long sliding rail.' : 'II 的实物，缩小的传动集中在长导轨一端。'} /></div>
+        <div class="slice"><img src={photo('prototype-iiia')} loading="lazy" width="608" height="928"
+          alt={en ? 'IIIA, inclined rack and wire frame above the floor.' : 'IIIA 实物，钢丝撑住倾斜的机架。'} /></div>
+      </div>
+      <figcaption>
+        <h3><b>II</b>{en ? 'The teeth still caught' : '缩小了，齿却还会卡'}</h3>
+        <p>{en ? 'Left to right, II and IIIA. We took the rack from IA into II, shrinking the drive and turning the gear train into a different plane. II went straight in the workshop test, though the teeth still snagged.'
+          : '左图是 II，右图是 IIIA。II 沿用 IA 的齿轮齿条，缩小传动，再换个平面安装，才塞进更紧凑的机身。实测能走直线，但啮合时还会卡顿。'}</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <div class="lean">
+        <img src={photo('iiia-tilt')} loading="lazy" width="900" height="412"
+          alt={en ? 'Side view of the rear support at left, the rack tilted towards the low end at right.' : 'IIIA 侧视，左边的后支架把机身抬起，齿条朝右侧低端倾斜。'} />
+      </div>
+      <figcaption>
+        <h3><b>IIIA</b>{en ? 'Lift one end' : '抬高一端，倒过来走'}</h3>
+        <p>{en ? 'The rear prop tipped the chassis. It moved towards the other end and travelled farther than II in our trials. We traced that change to wire friction and the guide sliding forward. Steering was still an open question.'
+          : '后端垫起支架，让钢丝先着地。机器朝另一端走了，试跑距离也比 II 远。我们把变化归因于钢丝触地的摩擦和导向件前伸。至于能不能让它拐弯，当时还没答案。'}</p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  h3 { display:flex; gap:14px; align-items:baseline; margin-bottom:16px }
+  b { color:var(--accent); font-size:15px; font-weight:500; letter-spacing:0 }
+  .diagram { position:relative; aspect-ratio:1.35; background:black; display:grid; place-items:center; border:1px solid var(--line) }
+  .diagram .source { position:absolute; right:12px; bottom:8px }
+  .pair { position:absolute; width:86%; overflow:hidden }
+  .pair svg { position:absolute; inset:0; width:100%; height:100%; color:var(--accent) }
+  .gallery:has(input[value="drawing"]:checked) .pair img { transform:translateY(-50%) }
+  .gallery:not(:has(input[value="drawing"]:checked)) svg { display:none }
+  ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:16px 0; margin-bottom:14px;
+    border-bottom:1px solid var(--line); font-size:clamp(13px,1vw,15px) }
+  li { display:flex; gap:8px; align-items:baseline }
+  .routes section { display:flex; flex-direction:column }
+  .routes figure { margin-top:auto; padding-top:20px }
+  .routes figure img { aspect-ratio:2.9; object-fit:contain }
+  .routes figcaption { font-size:13px; color:var(--copy); line-height:1.6 }
+  .tilt { margin-top:var(--space) }
+  .duo,.lean { display:flex; align-items:center; aspect-ratio:2; background:black }
+  .slice { width:50%; aspect-ratio:608/464; overflow:hidden }
+  .tilt h3 { margin-bottom:8px }
+  @media(max-width:760px) {
+    .routes figure img { aspect-ratio:auto }
+    .pair { width:87% }
+    .diagram .source { font-size:10px }
+    ol { font-size:12px }
+  }
+</style>

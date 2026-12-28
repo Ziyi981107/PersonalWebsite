@@ -9,12 +9,16 @@ const timber = work.data.slug === 'hex-i-lience';
 const qaLabel = work.data.slug === 'venus'
   ? (locale === 'en' ? 'Static Q&A · Curated answers' : '静态问答 · 人工精编')
   : (locale === 'en' ? 'Project Q&A · Curated answers' : '作品问答 · 人工精选');
+const shot = work.data.slug === 'shot';
+const heading = timber
+  ? (locale === 'en' ? 'WORKSHOP SPEC' : '工坊接口字典 / WORKSHOP SPEC')
+  : shot ? (locale === 'en' ? 'BENCH NOTEBOOK' : '实验台纪要') : 'BUILD & CODE LOG';
 ---
 <section class="ai-slot" data-pw-aislot data-enabled={String(work.data.aiContext.enabled)}>
   {qa?.length ? (
-    <div class="log">
+    <div class:list={['log', { shot }]}>
       <header>
-        <h2 class="label">{timber ? (locale === 'en' ? 'WORKSHOP SPEC' : '工坊接口字典 / WORKSHOP SPEC') : 'BUILD & CODE LOG'}</h2>
+        <h2 class="label">{heading}</h2>
         <span class="pw-coord">{qaLabel}</span>
       </header>
       {qa.map(({ question, answer, step, link }, i) => (
@@ -39,6 +43,7 @@ const qaLabel = work.data.slug === 'venus'
   .log details { border-top:1px solid var(--line) }
   .log summary { cursor:pointer; padding:18px 0; list-style:none; line-height:1.6 }
   .log summary::-webkit-details-marker { display:none }
+  .log.shot { --lab-accent:var(--accent) }
   .log summary span,.log a,.log summary::after { font-size:13px; color:var(--lab-accent,var(--ink)) }
   .log summary::after { content:'+'; margin-left:auto }
   .log [open] summary::after { content:'−' }

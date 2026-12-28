@@ -94,7 +94,7 @@ export const ui = {
       cvPlaceholder: 'CV — OPTIONAL, RESERVED',
       privacyTitle: 'Notes on this prototype',
       privacyItems: [
-        'Venus and HEX-I-LIENCE document our AA DRL workshops in 2024 and 2025. The other two entries are marked as samples.',
+        'Venus and Shot document our 2024 AA DRL workshops, and HEX-I-LIENCE our 2025 workshop. The other two entries are marked as samples.',
         'No analytics, cookies or third-party requests.',
         'The knowledge base behind this site stays private; only explicitly public material is ever published.',
       ],
@@ -208,7 +208,7 @@ export const ui = {
       cvPlaceholder: 'CV — OPTIONAL, RESERVED',
       privacyTitle: '关于本原型的说明',
       privacyItems: [
-        '《维纳斯》和 HEX-I-LIENCE 记录了我们在 2024、2025 年 AA DRL 工作坊的实践，另外两件已标注为样板。',
+        '《维纳斯》和《Shot》记录了我们在 2024 年 AA DRL 工作坊的实践，HEX-I-LIENCE 来自 2025 年的工作坊。另外两件已标注为样板。',
         '无统计、无 Cookie、无第三方请求。',
         '本站背后的知识库保持私有，只有显式标记为公开的内容才会进入发布产物。',
       ],

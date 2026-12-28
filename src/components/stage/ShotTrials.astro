@@ -1,0 +1,174 @@
+---
+import type { Locale } from '../../i18n/ui';
+import { assetPath } from '../../i18n/routes';
+
+interface Props { locale: Locale }
+const en = Astro.props.locale === 'en';
+const photo = (name: string) => assetPath(`works/shot/${name}.webp`);
+const concepts = en ? [
+  'Link pairs of geared units along a shaft.',
+  'Give each gear a bent wire foot.',
+  'Bend one continuous frame around the drive.',
+  'Keep one rack to pull a single end.',
+] : [
+  '先把成对的齿轮单元串上同一根轴。',
+  '每个齿轮各带一只弯丝脚。',
+  '把散开的脚连成一副包住传动的线框。',
+  '再减到一根齿条，只拉动一端。',
+];
+// PDF p. 9 captions. A dash means the distance was not supplied.
+const gaps = [16, 20, 24];
+const trials = [
+  { id: 1, readings: [['0.11', 1.7], ['0.15', 1.5], ['0.21', 1.3]] },
+  { id: 2, readings: [['0.20', 0.2], ['0.22', null], ['0.26', null]] },
+] as const;
+---
+
+<section class="chapter" id="step-trials" aria-labelledby="trial-heading">
+  <header class="heading">
+    <div>
+      <p class="pw-label">03 / {en ? 'Early prototypes' : '早期构想与弹射实测'}</p>
+      <h2 id="trial-heading">{en ? 'How much machine could we take away?' : '只为弹一下，能省掉多少零件？'}</h2>
+    </div>
+    <span class="source">{en ? 'PLATE 01' : '图版 01'} · P.05–09</span>
+  </header>
+
+  <div class="iterations">
+    {concepts.map((caption, i) => (
+      <figure>
+        <img src={photo(`iteration-${i + 1}`)} loading="lazy" decoding="async" alt="" />
+        <figcaption>
+          <span class="pw-label">{en ? 'Iteration' : '构想'} 0{i + 1}</span>
+          <p>{caption}</p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <div class="spread bends">
+    <figure>
+      <img src={photo('wire')} width="865" height="450" loading="lazy" decoding="async"
+        alt={en ? 'Four closed loops at left and four open forms at right. Arrows indicate how each springs back.' : '手绘形变谱，左边四种闭合环，右边四种开放线形。箭头标出松手后的回弹方向。'} />
+      <figcaption>
+        <h3>{en ? 'Closed loops and open bends' : '一头连起来，一头敞着'}</h3>
+        <p>{en ? 'A slingshot gave us the starting gesture. Bend the wire slowly to store elastic energy, then let it spring back. In each row we drew the loaded shape first, then the released one.'
+          : '灵感来自拉弹弓。慢慢弯下钢琴丝，把手上做的功存成弹性势能，再一下松开。手稿每一行都画了收拢和释放两种状态。'}</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <img src={photo('hand-bends')} width="888" height="450" loading="lazy" decoding="async"
+        alt={en ? 'A hand flattens a wire cage in the upper row. Two hands bend a chain of crossed loops below.' : '上排单手压扁立体线环，下排双手收拢交叉的弯丝。'} />
+      <figcaption>
+        <h3>{en ? 'Two fingers are enough to test a fold' : '两根手指，先试出弯折点'}</h3>
+        <p>{en ? 'The red marks make it easier to follow each bend. At the same length and bend position, thicker wire took more effort to bend and sprang back harder. Would a harder snap carry the frame farther?'
+          : '盯着红色接点看，手指一捏，原先摊开的线圈就拱了起来。同样长的钢丝弯到同一位置，粗丝更费劲，回弹也更有力。弹得猛，就一定走得远吗？'}</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <section class="matrix" id="step-matrix" aria-labelledby="matrix-heading">
+    <header class="heading">
+      <div>
+        <p class="pw-label">IA / {en ? 'Single-unit test' : '单元概念模型'} · P.09</p>
+        <h2 id="matrix-heading">{en ? 'Two wire shapes, six releases' : '两种线形，六次弹射'}</h2>
+      </div>
+      <fieldset class="bar">
+        <legend>{en ? 'A–B spacing' : '切换 A–B 间距'}</legend>
+        {gaps.map((gap, i) => (
+          <label>
+            <input class="sr-only" type="radio" name="shot-gap" value={gap} checked={i === 0} />
+            {gap} cm
+          </label>
+        ))}
+      </fieldset>
+    </header>
+    <div class="spread">
+      {trials.map(({ id, readings }) => (
+        <figure class="trial">
+          <div class="shape">
+            <img src={photo(`shape-${id}`)} width="883" height="588" loading="lazy" decoding="async"
+              alt={en ? `Wire shape ${id} laid flat.` : `第 ${id} 种钢丝摊开后的形状。`} />
+            <h3>{en ? 'Shape' : '线形'} 0{id}</h3>
+            <span>{en ? 'Loaded' : '收拢'} → {en ? 'Released' : '释放'}</span>
+          </div>
+          {gaps.map(gap => (
+            <img class="record" data-gap={gap} src={photo(`trial-${id}-${gap}`)}
+              width="590" height="314" loading="lazy" decoding="async"
+              alt={en ? `Shape ${id}, A–B ${gap} cm. Side and overhead photographs before and after release.`
+                : `线形 ${id}，A–B 间距 ${gap} 厘米。上方侧拍、下方俯拍，左为收拢，右为释放。`} />
+          ))}
+          <table>
+            <caption class="sr-only">{en ? 'Release records for shape' : '弹射记录，线形'} {id}</caption>
+            <thead>
+              <tr><th scope="col">A–B</th><th scope="col">{en ? 'Time' : '耗时'}</th><th scope="col">{en ? 'Travel' : '位移'}</th></tr>
+            </thead>
+            <tbody>
+              {readings.map(([time, travel], i) => (
+                <tr data-gap={gaps[i]}>
+                  <th scope="row">{gaps[i]} cm</th>
+                  <td>{time} s</td>
+                  <td><div class="distance">
+                    {travel !== null ? <>{travel} cm<i style={`--travel:${travel / 1.7 * 100}%`} aria-hidden="true"></i></>
+                      : <span class="missing">— {en ? 'Unreported' : '未给数值'}</span>}
+                  </div></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </figure>
+      ))}
+    </div>
+    <div class="spread findings">
+      <p><strong>{en ? 'A 1.5 cm difference.' : '同样是 16 cm，差了 1.5 cm。'}</strong>
+        {en ? ' At a spacing of 16 cm the first shape travelled 1.7 cm and the second only 0.2 cm. Changing the floor showed that even a sharp impact needed some grip at the base to leave a net displacement.'
+          : ' 第一种走了 1.7 cm，第二种只走了 0.2 cm。换过地面再试，我们才发现，就算机身被猛地撞了一下，底座也得有一点抓地力，才能把这一步留下来。'}</p>
+      <p>{en ? 'A–B is the distance between two marks on the test rig. Times follow the printed captions. The timer visible in the first photo pair spans a different interval. The dashes are missing values. These trials give no speed rating for IV.'
+        : 'A–B 指试验架上两处标记的间距。耗时沿用原册图注，第一组照片里秒表的读数差与图注不同。横线处没有位移数值，不能填零。这组记录也不能换算成 IV 的速度。'}</p>
+    </div>
+  </section>
+</section>
+
+<style>
+  .iterations { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px }
+  .iterations img { aspect-ratio:1.55; height:auto; object-fit:contain; background:#000 }
+  .iterations p { font-size:14px; margin:5px 0 0 }
+  .bends { margin-block:var(--space) }
+  .bends img { aspect-ratio:1.95; object-fit:contain }
+  .matrix { border-top:1px solid var(--line); padding-top:var(--space) }
+  legend { color:var(--copy); margin-bottom:7px; font-size:13px }
+  .trial { min-width:0 }
+  .shape { display:flex; align-items:center; gap:16px; padding:8px 14px; background:#101315; border-bottom:1px solid var(--line) }
+  .shape img { width:80px; mix-blend-mode:lighten }
+  .shape span { color:var(--copy); font-size:13px; margin-left:auto }
+  .matrix:not(:has(:checked)) img.record:not([data-gap="16"]),
+  .matrix:has(input[value="16"]:checked) img.record:not([data-gap="16"]),
+  .matrix:has(input[value="20"]:checked) img.record:not([data-gap="20"]),
+  .matrix:has(input[value="24"]:checked) img.record:not([data-gap="24"]) { display:none }
+  .matrix:has(input[value="16"]:checked) tr[data-gap="16"],
+  .matrix:has(input[value="20"]:checked) tr[data-gap="20"],
+  .matrix:has(input[value="24"]:checked) tr[data-gap="24"] { background:#241719; box-shadow:inset 2px 0 var(--accent); color:white }
+  table { width:100%; font-size:14px; table-layout:fixed; line-height:1.5; text-align:left; color:var(--copy); font-variant-numeric:tabular-nums }
+  th { font-weight:500 }
+  th,td { padding:10px 14px; border-bottom:1px solid var(--line) }
+  thead th { color:var(--muted); font-size:13px }
+  tr > :last-child { width:50% }
+  .distance { display:flex; align-items:center; gap:14px }
+  .distance i { height:4px; flex:1; background:linear-gradient(to right,var(--accent) var(--travel),#393638 var(--travel)) }
+  .missing { color:var(--muted); font-size:13px }
+  .findings { margin-top:22px }
+  .findings p:last-child { font-size:13px; color:#a2adb4 }
+  @media(max-width:920px) {
+    .iterations { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 12px }
+    .iterations p { font-size:13px }
+    .shape { gap:10px; padding:8px }
+    .shape span { font-size:11px }
+    .shape img { width:17% }
+    th,td { padding:9px 7px }
+    table,.missing { font-size:12px }
+    .distance { gap:8px }
+  }
+  @media(max-width:760px) {
+    .findings { row-gap:14px }
+    .matrix { scroll-margin-top:0 }
+  }
+</style>

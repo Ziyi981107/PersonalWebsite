@@ -1,0 +1,349 @@
+---
+import type { WorkEntry } from '../../lib/works';
+import { t, type Locale } from '../../i18n/ui';
+import { assetPath, localePath } from '../../i18n/routes';
+import ShotGallery from './ShotGallery.astro';
+import ShotTrials from './ShotTrials.astro';
+import ShotBalance from './ShotBalance.astro';
+import ShotController from './ShotController.astro';
+
+interface Props { locale: Locale; work: WorkEntry }
+const { locale, work: { data } } = Astro.props;
+const en = locale === 'en';
+const dict = t(locale);
+const times = [0, 10, 20, 30];
+const poses = [
+  { key: 'A', x: 170, y: 239, alt: en ? 'Pendulum below the centre rail.' : '摆锤在画面中轴下方。' },
+  { key: 'B', x: 193, y: 86, alt: en ? 'Pendulum above the centre rail.' : '摆锤在画面中轴上方。' },
+];
+---
+
+<section class="shot-bench" data-pw-stage data-mode={data.stage.mode} aria-label={data.title}>
+  <header class="intake">
+    <div class="intro">
+      <p class="pw-label breadcrumb">
+        <a href={localePath(locale, '/works/')}>{dict.work.back}</a>
+        <span>/</span> {data.number} · {dict.disciplines.hardware.name}
+      </p>
+      <h1>{data.title}</h1>
+      <p class="subtitle">{data.subtitle}</p>
+      <p class="opening">{data.summary}</p>
+      <p class="byline">{data.role}</p>
+      <p class="course">{data.stage.caption} &nbsp;/&nbsp; {data.year}</p>
+    </div>
+    <figure class="specimen">
+      {data.cover && <img src={assetPath(data.cover.src)} width="1106" height="783"
+        alt={data.cover.alt} fetchpriority="high" />}
+      <figcaption class="pw-label">{en ? 'Prototype IV' : '原型 IV'}</figcaption>
+    </figure>
+  </header>
+
+  <nav class="jump" aria-label={en ? 'On the bench' : '实验台索引'}>
+    <a href="#step-drift"><b>01</b>{en ? 'Ruler test' : '对齐直尺'} ↓</a>
+    <a href="#step-remote"><b>02</b>{en ? 'IR remote' : '两键遥控'} ↓</a>
+    <a href="#step-trials"><b>03</b>{en ? 'Wire tests' : '弹射实测'} ↓</a>
+    <a href="#step-mechanisms"><b>04</b>{en ? 'Mechanisms' : '机构对读'} ↓</a>
+    <a href="#step-balance"><b>05</b>{en ? 'Balance' : '配重演化'} ↓</a>
+    <a href="#step-controller"><b>06</b>Arduino ↓</a>
+  </nav>
+
+  <div class="experiments" data-shot-lab>
+    <section id="step-drift" class="station" aria-labelledby="drift-title">
+      <header>
+        <p class="pw-label"><b>01</b> / {en ? 'Prototype IIIB' : '原型 IIIB'}</p>
+        <span>P.16</span>
+        <h2 id="drift-title">{en ? 'Track the drift' : '盯住直尺，看机头往哪偏'}</h2>
+      </header>
+      <div class="monitor">
+        <div class="film" data-film>
+          {/* P16, row-major 416 × 304 crops. The ruler starts at (250, 191) in every frame. */}
+          {times.map((time, index) => (
+            <figure data-frame={time}>
+              <img src={assetPath('works/shot/iiib-ruler.webp')} width="832" height="608"
+                class:list={{ right: index % 2, bottom: index >= 2 }}
+                alt={en ? `IIIB at ${time} s, viewed from above against the same ruler.` : `第 ${time} 秒俯拍，IIIB 与固定直尺的相对位置。`} />
+              <figcaption>{time} s</figcaption>
+            </figure>
+          ))}
+          <svg class="overlay instrument" viewBox="0 0 416 304" fill="none" aria-hidden="true">
+            <path d="M250 0V188M250 205V304M0 203L249 190M390 184L416 183" stroke="#eeeeee" stroke-opacity=".56" stroke-dasharray="2 4"/>
+            <path d="M243 191H250V184M391 177V184H398M251 210L391 203" stroke="currentColor"/>
+            <g class="endpoints">
+              <path d="M278 117V52H301M387 138V95H369" stroke="currentColor" />
+              <circle cx="278" cy="117" r="2.5" fill="currentColor"/>
+              <circle cx="387" cy="138" r="2.5" fill="currentColor"/>
+              <text x="306" y="56" fill="white">0 s</text>
+              <text x="363" y="99" text-anchor="end" fill="white">30 s</text>
+            </g>
+          </svg>
+        </div>
+        <span class="screen-label instrument" aria-live="polite" data-time>0 s</span>
+      </div>
+      <div class="instrument controls timeline" role="group" aria-label={en ? 'Trial frames' : '选择试跑帧'}>
+        {times.map(time => <button type="button" data-time-key={time} aria-pressed={time === 0}>{time} s</button>)}
+        <button type="button" data-time-key="overlay" aria-pressed="false">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true">
+            <rect x="2" y="2" width="10" height="10"/><rect x="6" y="6" width="10" height="10"/>
+          </svg>
+          {en ? 'Overlay' : '起终叠影'}
+        </button>
+      </div>
+      <p class="readout"><b>{en ? 'Fixed ruler' : '定尺俯拍'}</b><span>{en ? '4 stills / 30 s' : '30 秒 / 4 帧'}</span></p>
+      <p class="note">{en
+        ? 'Watch the gap between the nose and the ruler close over 30 seconds. The ruler stays put in every frame. What if we could shift the weight on purpose?'
+        : '从第 0 秒看到第 30 秒，机头和直尺之间的缝越来越窄。四帧都按尺子对齐。既然偏重可能让机器走歪，能不能主动把重量挪到一边？'}</p>
+    </section>
+
+    <section id="step-remote" class="station" aria-labelledby="remote-title">
+      <header>
+        <p class="pw-label"><b>02</b> / {en ? 'Prototype IV' : '原型 IV'}</p>
+        <span>P.21</span>
+        <h2 id="remote-title">{en ? 'Shift the pendulum' : '用两颗按键挪动摆锤'}</h2>
+      </header>
+      <div class="monitor">
+        <div class="poses" data-poses>
+          {poses.map(({key, x, y, alt}) => (
+            <figure data-pose={key}>
+              <img class:list={{ right:key === 'B' }} src={assetPath('works/shot/iv-pendulum.webp')}
+                width="896" height="332" alt={alt} />
+              <svg class="overlay" viewBox="0 0 448 332" fill="none" stroke="currentColor" aria-hidden="true">
+                <circle cx={x} cy={y} r="36" stroke-dasharray="3 3" stroke-width="1.5"/>
+                <path d={`M${x - 44} ${y}h14M${x + 30} ${y}h14M${x} ${y - 44}v14M${x} ${y + 30}v14`}/>
+              </svg>
+              <figcaption>{en ? 'Photo' : '实拍'} {key}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+      <div class="instrument controls remote" role="group" aria-label={en ? 'Simulated infrared remote' : '模拟红外遥控器'}>
+        <button type="button" data-reverse>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M2 6H16L12 2M16 12H2L6 16"/>
+          </svg>{en ? 'Reverse' : '换向'}
+        </button>
+        <button type="button" data-rotate>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <path d="M14.8 6a6.5 6.5 0 1 0 .1 6M15 1V6H10"/>
+          </svg>{en ? 'Rotate' : '旋转'}
+        </button>
+      </div>
+      <div class="instrument readout" role="status" aria-atomic="true">
+        <span>{en ? 'Next' : '下一次'} <b data-direction data-cw={en ? '↻ CW' : '↻ 顺时针'} data-ccw={en ? '↺ CCW' : '↺ 逆时针'}></b></span>
+        <span>{en ? 'Last command' : '上次旋转指令'} <b data-command>—</b></span>
+        <span class="sr-only" data-photo></span>
+      </div>
+      <p class="note">{en
+        ? 'Reverse sets the next direction. Rotate sends a nominal 30° stepper command. The photos alternate for comparison. They give no measured angle for the pendulum or the robot.'
+        : '换向只改变下一次的方向，按旋转才发出名义 30° 步进电机指令。两张实拍轮换供对照，不能据此读出摆锤实转角或机身转角。'}</p>
+    </section>
+  </div>
+
+  <aside class="result">
+    <p class="pw-label">{en ? 'Bench result' : '试验结果'}</p>
+    <p>{en
+      ? 'The workshop log records a slight change in balance. A person watched and pressed the infrared remote. This open-loop system had no automatic course correction or autonomous navigation.'
+      : '原册只记下了摆锤对平衡的轻微影响。人看着机器，手按红外遥控器。这套开环控制没有自动纠偏，也不能自主导航。'}</p>
+  </aside>
+</section>
+
+<div class="shot-archive">
+  <ShotTrials locale={locale} />
+  <ShotGallery locale={locale} />
+  <ShotBalance locale={locale} />
+  <ShotController locale={locale} />
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-shot-lab]').forEach(lab => {
+    const film = lab.querySelector<HTMLElement>('[data-film]')!;
+    const time = lab.querySelector<HTMLElement>('[data-time]')!;
+    const keys = lab.querySelectorAll<HTMLButtonElement>('[data-time-key]');
+    const frames = film.querySelectorAll<HTMLElement>('[data-frame]');
+
+    function showTime(key: HTMLButtonElement) {
+      const selected = key.dataset.timeKey;
+      const overlay = selected === 'overlay';
+      keys.forEach(button => button.setAttribute('aria-pressed', String(button === key)));
+      film.classList.toggle('compare', overlay);
+      frames.forEach(frame => {
+        const t = frame.dataset.frame;
+        frame.hidden = overlay ? t !== '0' && t !== '30' : t !== selected;
+      });
+      time.textContent = overlay ? '0 + 30 s' : `${selected} s`;
+    }
+    keys.forEach(key => key.addEventListener('click', () => showTime(key)));
+    showTime(keys[0]!);
+
+    const next = lab.querySelector<HTMLElement>('[data-direction]')!;
+    const last = lab.querySelector<HTMLElement>('[data-command]')!;
+    const photo = lab.querySelector<HTMLElement>('[data-photo]')!;
+    const poses = lab.querySelectorAll<HTMLElement>('[data-pose]');
+    let clockwise = true;
+    let index = 0;
+
+    function showDirection() {
+      next.textContent = clockwise ? next.dataset.cw! : next.dataset.ccw!;
+    }
+    function showPhoto() {
+      poses.forEach((pose, i) => { pose.hidden = i !== index; });
+      photo.textContent = poses[index]!.querySelector('figcaption')!.textContent;
+    }
+
+    lab.querySelector('[data-reverse]')!.addEventListener('click', () => {
+      clockwise = !clockwise;
+      showDirection();
+    });
+    lab.querySelector('[data-rotate]')!.addEventListener('click', () => {
+      last.textContent = clockwise ? '+30°' : '−30°';
+      // The two archive views are a comparison, never an angle lookup.
+      index = 1 - index;
+      showPhoto();
+    });
+    showDirection();
+    showPhoto();
+    lab.dataset.ready = '';
+  });
+</script>
+
+<style>
+  .shot-bench { --edge:#34373a; --secondary:#adb1b4; --red:var(--accent) }
+  .intake { display:grid; grid-template-columns:42% 58%; align-items:center; gap:0; padding-block:28px }
+  .intro { padding-right:3vw }
+  .breadcrumb,.course,.byline { font-size:13px; line-height:1.65 }
+  .breadcrumb { color:var(--secondary); display:flex; gap:14px; font-size:12px }
+  .breadcrumb a,b,.result .pw-label { color:var(--red); font-weight:500 }
+  .breadcrumb a:hover { text-decoration:underline }
+  h1 { font-size:clamp(72px,7.4vw,114px); font-weight:500; line-height:1.12;
+    margin:24px 0 6px -.055em; letter-spacing:-.08em }
+  h1::after { content:""; display:inline-block; width:.13em; height:.13em; background:var(--red); margin-left:.12em }
+  .subtitle { font-size:clamp(20px,1.9vw,30px); letter-spacing:-.05em; text-wrap:balance }
+  .opening { margin:20px 0 28px; font-size:clamp(16px,1.25vw,20px); line-height:1.7; max-width:44ch;
+    text-wrap:pretty; color:var(--copy) }
+  .course { color:var(--secondary) }
+  .specimen { position:relative; background:#090909 }
+  .specimen img { width:100%; object-fit:contain; height:auto; max-height:550px }
+  .specimen::before,.specimen::after { content:""; position:absolute; width:14px; height:14px; opacity:.8 }
+  .specimen::before { top:14px; left:14px; border-top:1px solid; border-left:1px solid }
+  .specimen::after { bottom:14px; right:14px; border-bottom:1px solid; border-right:1px solid }
+  .specimen figcaption { position:absolute; left:20px; bottom:16px; color:var(--secondary) }
+  .jump { display:flex; gap:clamp(20px,2.8vw,48px); border-block:1px solid var(--edge); align-items:center }
+  .jump::after { content:""; flex:1; height:10px; background:repeating-linear-gradient(90deg,var(--edge) 0 1px,transparent 1px 8px) }
+  .jump a { display:flex; align-items:center; font-size:14px; gap:14px; padding:17px 0 }
+  .jump b { font-size:12px }
+  .experiments { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,3vw,48px);
+    margin:clamp(38px,4vw,62px) 0 30px }
+  .station { scroll-margin-top:5vh }
+  .station header { display:grid; grid-template-columns:1fr auto; align-items:baseline; color:var(--secondary); font-size:12px }
+  h2 { grid-column:1/-1; color:var(--ink); font-size:clamp(23px,2.1vw,34px); font-weight:500;
+    letter-spacing:-.045em; margin:8px 0 20px; line-height:1.32 }
+  .monitor { display:grid; position:relative; border:1px solid var(--edge); background:black; overflow:hidden }
+  .film,.poses { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); position:relative }
+  .monitor figure { position:relative; overflow:hidden; aspect-ratio:416/304; margin:auto; width:100% }
+  .poses figure { aspect-ratio:448/332 }
+  .monitor img { width:200%; max-width:none; position:absolute; inset:0 auto auto 0 }
+  .monitor img.right { left:-100% }
+  .monitor img.bottom { top:-100% }
+  .monitor figcaption,.screen-label { position:absolute; top:10px; left:10px; font-size:13px;
+    color:var(--ink); padding:2px 6px; background:#000c }
+  .monitor .overlay { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; color:var(--red) }
+  .experiments:not([data-ready]) .instrument { display:none }
+  [data-ready] .monitor { aspect-ratio:1.62; place-items:center }
+  [data-ready] :is(.film,.poses) { display:block; width:82%; aspect-ratio:416/304 }
+  [data-ready] .poses { aspect-ratio:448/332 }
+  [data-ready] .poses figure { overflow:visible }
+  [data-ready] .poses img { clip-path:inset(0 50% 0 0) }
+  [data-ready] .poses img.right { clip-path:inset(0 0 0 50%) }
+  [data-ready] .poses figcaption { left:calc(-11% + 10px); top:6px }
+  [data-ready] .film figcaption,.film:not(.compare) .endpoints { display:none }
+  .endpoints { font-size:13px; paint-order:stroke; stroke:#000; stroke-width:3px }
+  .endpoints path { stroke-width:1px }
+  .film.compare figure:first-child { position:absolute; inset:0; z-index:1; opacity:.58; mix-blend-mode:lighten }
+  .controls { display:flex; gap:6px; margin:16px 0 }
+  button { display:flex; align-items:center; justify-content:center; gap:10px; flex:1; min-height:48px;
+    font-size:14px; font-weight:500; border:1px solid #46494d; background:#111416 }
+  .remote button,.timeline button:last-child { text-transform:uppercase }
+  .timeline button:last-child { flex:1.6 }
+  button:hover { color:var(--red); border-color:var(--red) }
+  button[aria-pressed=true],[data-rotate] { background:var(--red); border-color:var(--red); color:#100708 }
+  [data-rotate]:hover,button[aria-pressed=true]:hover { background:#ff8588; color:#100708 }
+  .readout { display:flex; justify-content:space-between; gap:4px; color:var(--secondary);
+    font-size:13px; line-height:1.6 }
+  .readout b { font-weight:500 }
+  .note,.result p:last-child { font-size:15px; line-height:1.75; color:var(--copy); text-wrap:pretty }
+  .note { margin-top:12px }
+  .result { display:flex; align-items:baseline; gap:3vw; border-left:2px solid var(--red);
+    padding:20px 2vw; background:#151315 }
+  .result .pw-label { flex:none }
+  @media (max-width:1120px) {
+    .jump { display:grid; grid-template-columns:repeat(3,1fr); gap:0 8px }
+    .jump a { padding-block:12px }
+    .jump::after { display:none }
+  }
+  @media (max-width:960px) {
+    .intake { grid-template-columns:46% 54% }
+    h1 { font-size:64px; margin-top:14px }
+    .opening { margin:14px 0; font-size:15px }
+    .byline,.course,.breadcrumb { font-size:12px }
+    .timeline svg { display:none }
+    .timeline button { font-size:13px }
+    .controls { gap:4px }
+    .note { font-size:14px }
+    .readout { font-size:12px }
+  }
+  @media (max-width:760px) {
+    .intake { grid-template-columns:1fr; gap:18px; padding:24px 0 12px }
+    .intro { padding:0 }
+    h1 { font-size:clamp(58px,13vw,82px); margin:14px 0 2px }
+    .subtitle { font-size:20px }
+    .opening { max-width:none; margin:12px 0 16px }
+    .specimen figcaption { font-size:10px; left:10px; bottom:8px }
+    .specimen::before { inset:8px auto auto 8px }
+    .specimen::after { inset:auto 8px 8px auto }
+    .jump { align-items:stretch }
+    .jump a { font-size:clamp(11px,3.1vw,13px); padding:12px 0; display:block }
+    .jump b { display:block; margin-bottom:3px }
+    .experiments { grid-template-columns:minmax(0,1fr); gap:40px; margin-top:32px }
+    .station header { font-size:11px }
+    h2 { margin:6px 0 14px }
+    [data-ready] .monitor { aspect-ratio:1.4 }
+    [data-ready] :is(.film,.poses) { width:94% }
+    .monitor figcaption,.screen-label,[data-ready] .poses figcaption { font-size:11px; top:3px; left:3px }
+    .controls { margin:12px 0 }
+    .readout { font-size:clamp(11px,3vw,13px) }
+    .timeline button:last-child { flex:1.5 }
+    .result { display:block; padding:16px }
+    .result p:last-child { margin-top:8px; font-size:14px }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    button,.jump a { transition:none }
+  }
+</style>
+
+<style is:global>
+  .shot-archive { --gutter:clamp(18px,2.5vw,42px); --space:clamp(40px,4.5vw,76px); color:var(--ink) }
+  .shot-archive .chapter { padding-block:var(--space) }
+  .shot-archive .chapter + .chapter { border-top:1px solid var(--line) }
+  .shot-archive .spread { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gutter) }
+  .shot-archive .heading { display:flex; flex-wrap:wrap; gap:16px 28px; align-items:end;
+    justify-content:space-between; margin-bottom:clamp(20px,2vw,32px) }
+  .shot-archive h2,.shot-archive h3 { font-weight:500; line-height:1.3; letter-spacing:-.045em; text-wrap:balance }
+  .shot-archive h2 { margin-top:9px; font-size:clamp(25px,3vw,45px) }
+  .shot-archive h3 { font-size:clamp(18px,1.65vw,25px) }
+  .shot-archive p { font-size:15px; line-height:1.78; color:var(--copy); text-wrap:pretty }
+  .shot-archive .pw-label,.shot-archive .source { font-size:12px; letter-spacing:.05em; color:var(--accent) }
+  .shot-archive .source { color:var(--muted) }
+  .shot-archive .bar { display:flex; gap:4px; min-width:0 }
+  .shot-archive .bar label { display:grid; place-items:center; cursor:pointer; color:var(--copy);
+    padding:0 clamp(12px,1.5vw,24px); font-size:14px; min-height:44px; border:1px solid #44494c }
+  .shot-archive .bar label:hover,.shot-archive .bar label:has(:checked) { color:var(--ink); border-color:var(--accent) }
+  .shot-archive .bar label:has(:checked) { background:#291819 }
+  .shot-archive .bar label:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:3px }
+  .shot-archive img { display:block; width:100%; height:auto; background:#000 }
+  .shot-archive figcaption { margin-top:14px }
+  .shot-archive figcaption p { margin-top:8px }
+  .shot-archive strong { font-weight:500; color:var(--ink) }
+  @media(max-width:760px) {
+    .shot-archive .spread { grid-template-columns:minmax(0,1fr); row-gap:30px }
+    .shot-archive p { font-size:14px }
+  }
+</style>
