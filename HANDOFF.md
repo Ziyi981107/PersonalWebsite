@@ -53,7 +53,7 @@ npx astro preview --host 127.0.0.1 --port 4321
 - **呈现边界**：叠层实验室为原理重演，另列 2024 年录屏和实拍，KUKA 为并行试验。作品问答为静态精编。DigitalFuture 后续资料未找到，暂不展示。
 - **HEX-I-LIENCE（木构）分工**：AA DRL Workshop III，2025。Ziyi Jin (Albert) 担任实体组负责人（Fabrication Lead），统筹方木切割、组装和现场调配，参与部分节点设计。Team 7 研究，与 Team 8 在 Bedford Square 联建。
 - **实搭与研究分开**：实搭 IV 为 15 种构件、两组底架和三段顶盖，图示总高 1,586 毫米。六角榫为研究试件，退芯才可换向。V 为后续模拟，岩岸和林地仅为概念延展。
-- **木构已交付入主干**：双语 `hex-i-lience` 的 `hardware-showcase` 已接入切口对读、退芯拆装、六步实拍和静态工坊问答（9 张 WebP 共 777,686 B），已过审并随 `e62eabe` 提交，未推送。加工表中 600A 下缘有额外斜边槽，示意图不作加工依据。
+- **木构已交付入主干**：双语 `hex-i-lience` 的 `hardware-showcase` 已接入切口对读、退芯拆装、六步实拍和静态工坊问答（9 张 WebP 共 1,086,524 B；其中 3 张已换原生高清、其余 6 张守原生像素不放大），已过审并本地提交，未推送。加工表中 600A 下缘有额外斜边槽，示意图不作加工依据。
 - **Shot（仿生机器人）分工**：队友设计机械主体。Ziyi Jin (Albert) 负责全部硬件与编程工作，涵盖 Arduino、硬件元器件、面包板电路和控制代码。
 - **THE EMERGENCE（毕设巨构）分工**：四人分管体块主设计、流通系统、立面系统和结构系统。Ziyi Jin (Albert) 负责流通系统和项目整体编程，是 3D 打印的主要负责人，并参与部分建模。
 
@@ -61,7 +61,7 @@ npx astro preview --host 127.0.0.1 --port 4321
 
 > 位置只用分支名与 worktree 目录 basename 指代，严禁写入本机绝对路径；各未提交断点严禁丢弃、清理或越权代交。
 
-1. **主干**：分支 `main`（目录 basename：`PersonalWebsite`），提交 `e62eabe`，状态 CLEAN。已含 Venus 头版与过审木构；木构高清换图已停损，待错峰重跑。
+1. **主干**：分支 `main`（目录 basename：`PersonalWebsite`），提交 `e62eabe`，状态 CLEAN。已含 Venus 头版与过审木构；木构已完成原生高清换图并本地提交。
 2. **极简门户外壳**：分支 `Ziyi981107/minimal-portal-shell`（worktree basename：`minimal-portal-shell`），提交 `0b81b8d`，状态 CLEAN，已完工待合入：
    首页 0 秒直入极简黑白灰、撤下莫比乌斯环/鼠标拖尾/右侧代码雨但保留 `rain.ts` 源码、角落四门矩阵彩蛋与 AGENTS 序幕新拍板。
 3. **Venus 豪华加厚**：分支 `Ziyi981107/venus-rich-edition`（worktree basename：`venus-rich-edition`），基线 `c2ba1a3`（含 4 块豪华加厚，已提交）；
@@ -76,7 +76,7 @@ npx astro preview --host 127.0.0.1 --port 4321
 1. **错峰并发 <= 2、用脚本核图收尾 4 分支**：
    全队看图限 1 人轮流，先脚本核对分辨率/体积/EXIF（禁批传 MB 级原图，审美抽看至多 2 张长边 <= 1024px 缩略图）。复核已完工的 `minimal-portal-shell`；
    校验 `venus-rich-edition` 断点并补 ZHA CODE Alice C++/OpenGL 说明后提交；核图验证 `shot-bionic-robot` 断点后提交；
-   用脚本从毕设 PPTX 原包抽原图给 `emergence-megabuilding` 换高清后提交；`main` 木构高清换图错峰重跑。
+   用脚本从毕设 PPTX 原包抽原图给 `emergence-megabuilding` 换高清后提交；`main` 木构原生高清换图已完成。
 2. **合龙进 main**：合入上述分支，首页切为极简黑白灰（保留 `rain.ts` 源码、角落四门矩阵彩蛋与新拍板序幕），一期展序切为 4 作巨构压轴（Venus → HEX-I-LIENCE → Shot → THE EMERGENCE），完整 6 作展序留作后续补全目标。
 3. **独立跨端总审 GO**：另开独立审方对照桌面 + 手机实图/录帧、帧率与 `prefers-reduced-motion` 做跨端总审，拿到明确 GO 才进入下一步。
 4. **业主验收后再议 push**：先交业主验收；未经业主明确指令，严禁 `git push` 或公网发布，且全程不删任何 worktree。
