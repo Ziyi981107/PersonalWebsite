@@ -6,6 +6,7 @@ import StepStage from './StepStage.astro';
 import VenusLab from './VenusLab.astro';
 import HexTimberLab from './HexTimberLab.astro';
 import ShotBenchLab from './ShotBenchLab.astro';
+import EmergenceStage from './EmergenceStage.astro';
 
 interface Props {
   work: WorkEntry;
@@ -24,6 +25,8 @@ const isCompare = mode === 'plate-compare' || mode === 'immersive-3d';
   <HexTimberLab work={work} locale={locale} />
 ) : mode === 'hardware-showcase' && work.data.slug === 'shot' ? (
   <ShotBenchLab work={work} locale={locale} />
+) : mode === 'plate-compare' && work.data.slug === 'the-emergence' ? (
+  <EmergenceStage work={work} locale={locale} />
 ) : (
 <section
   class="pw-stage pw-grid"

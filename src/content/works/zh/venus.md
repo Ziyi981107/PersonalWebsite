@@ -2,7 +2,7 @@
 id: "w-computational-02"
 slug: "venus"
 locale: "zh"
-number: "02"
+number: "01"
 discipline: "computational"
 title: "维纳斯 Venus"
 subtitle: "我给程序加了一个按键。每按一次 +，就把眼前这圈线留在更高的地方。转到侧面，花纹长出了腰身。"

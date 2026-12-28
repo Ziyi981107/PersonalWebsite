@@ -2,7 +2,7 @@
 id: "w-computational-02"
 slug: "venus"
 locale: "en"
-number: "02"
+number: "01"
 discipline: "computational"
 title: "Venus"
 subtitle: "I wrote a C++ tool that saves a contour every time I press +. Turn the stack on its side and a waist appears."

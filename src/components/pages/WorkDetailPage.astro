@@ -20,11 +20,12 @@ const dict = t(locale);
 const meta = disciplineMeta(locale, work.data.discipline);
 const { Content } = await render(work);
 const venus = work.data.slug === 'venus';
+const emergence = work.data.slug === 'the-emergence';
 const timber = work.data.slug === 'hex-i-lience';
 const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-showcase';
 ---
 
-<article class:list={['pw-work shell', { venus, timber, shot, feature: venus || timber }]}>
+<article class:list={['pw-work shell', { venus, timber, shot, emergence, feature: venus || timber }]}>
   {!shot && <div class="pw-grid pw-work__head">
     <div class="pw-work__title">
       <p class="pw-label">
@@ -36,12 +37,12 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
 
     <div class="pw-work__meta">
       <dl class="pw-kv">
-        <dt>{dict.work.year}</dt>
-        <dd class="pw-num">{work.data.year}</dd>
+        <dt>{emergence ? (locale === 'en' ? 'Studio' : '工作室') : dict.work.year}</dt>
+        <dd class="pw-num">{work.data.year}{emergence && ' · ' + work.data.stage.caption}</dd>
         <dt>{dict.work.role}</dt>
         <dd>{work.data.role}</dd>
-        <dt>{dict.work.stage}</dt>
-        <dd class="pw-label">{work.data.stage.mode.toUpperCase()}</dd>
+        <dt>{emergence ? (locale === 'en' ? 'Project' : '项目') : dict.work.stage}</dt>
+        <dd class="pw-label">{emergence ? (locale === 'en' ? 'Four-person concept study' : '四人概念研究') : work.data.stage.mode.toUpperCase()}</dd>
       </dl>
       <div class="pw-tagrow pw-mt-5">
         {work.data.tags.map((tag) => (
@@ -90,6 +91,30 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
 </script>
 
 <style>
+  .emergence { --amber:#ffc28b; padding-top:clamp(22px,2vw,36px) }
+  .emergence .pw-work__head { grid-template-columns:minmax(0,1fr) minmax(398px,34%); align-items:center; margin-bottom:24px }
+  .emergence .pw-display { font-size:clamp(44px,5.4vw,82px); margin:7px 0; color:#f6f2eb }
+  .emergence .pw-lead { margin:0; font-size:clamp(16px,1.28vw,20px); text-wrap:pretty }
+  .emergence .pw-kv { font-size:13px; gap:9px 14px }
+  .emergence .pw-kv dd { color:#e1ddd6; text-transform:none; letter-spacing:0; font-size:inherit }
+  .emergence .pw-kv dd:first-of-type { color:var(--amber) }
+  .emergence .pw-tagrow { display:none }
+  .emergence .pw-prose { display:grid; grid-template-columns:1fr 1fr; max-width:none; gap:7vw;
+    font-size:15px; margin:clamp(40px,5vw,80px) 0 }
+  .emergence .pw-prose :global(h2) { margin-top:0 }
+  .emergence .pw-prose :global(strong) { font-weight:500 }
+  @media(max-width:960px) {
+    .emergence .pw-work__head,.emergence .pw-prose { grid-template-columns:1fr; gap:22px }
+    .emergence { padding-top:18px }
+    .emergence .pw-work__head { margin-bottom:16px; gap:10px }
+    .emergence .pw-work__title>.pw-label { font-size:11px; letter-spacing:0 }
+    .emergence .pw-display { font-size:clamp(32px,10.8vw,64px) }
+    .emergence .pw-lead { text-wrap:balance; line-height:1.55 }
+    .emergence .pw-work__meta { border:none; padding:0 }
+    .emergence .pw-kv { display:flex; flex-wrap:wrap; gap:5px 20px; font-size:12px }
+    .emergence .pw-kv dt { position:absolute; clip-path:inset(50%) }
+    .emergence .pw-kv dd { text-align:left }
+  }
   .shot { --accent:#ff5a5f; padding-top:0 }
   .shot .pw-prose { display:grid; grid-template-columns:1fr 1fr; gap:4vw; max-width:none;
     border-top:1px solid var(--line); padding-top:clamp(28px,3.2vw,48px); margin:0 0 36px; font-size:15px }

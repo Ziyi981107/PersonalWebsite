@@ -11,7 +11,7 @@ export const ui = {
       homeDescription:
         'Albert’s portfolio of architecture, computational design, hardware and AI software.',
       worksTitle: 'Works — Albert',
-      worksDescription: 'Four disciplines, one continuous line of work.',
+      worksDescription: 'Four AA DRL projects, from a 3D print to a megastructure.',
       aboutTitle: 'About — Albert',
       aboutDescription: 'From drawing board to running system.',
       notFoundTitle: '404 — Page not found',
@@ -32,7 +32,7 @@ export const ui = {
     works: {
       eyebrow: 'INDEX',
       title: 'Works',
-      lead: 'Four disciplines, from architectural drawings to AI systems.',
+      lead: 'A 3D print, a timber structure, a walking robot and a city by the Thames.',
       synthetic: 'SYNTHETIC SAMPLE',
       open: 'Open project',
     },
@@ -94,7 +94,7 @@ export const ui = {
       cvPlaceholder: 'CV — OPTIONAL, RESERVED',
       privacyTitle: 'Notes on this prototype',
       privacyItems: [
-        'Venus and Shot document our 2024 AA DRL workshops, and HEX-I-LIENCE our 2025 workshop. The other two entries are marked as samples.',
+        'Venus, HEX-I-LIENCE and Shot grew out of AA DRL workshops. THE EMERGENCE was our four-person graduation project.',
         'No analytics, cookies or third-party requests.',
         'The knowledge base behind this site stays private; only explicitly public material is ever published.',
       ],
@@ -125,7 +125,7 @@ export const ui = {
       homeTitle: 'Albert — 建筑、计算、硬件与软件',
       homeDescription: 'Albert 的个人作品集，涵盖建筑叙事、计算建筑、硬件与 AI 软件。',
       worksTitle: '作品 — Albert',
-      worksDescription: '四个谱系，一条连续的线索。',
+      worksDescription: '从一件 3D 打印作品到一座巨构，四个 AA DRL 项目。',
       aboutTitle: '关于 — Albert',
       aboutDescription: '从绘图桌到可运行的系统。',
       notFoundTitle: '404 — 找不到页面',
@@ -146,7 +146,7 @@ export const ui = {
     works: {
       eyebrow: 'INDEX',
       title: '作品',
-      lead: '从建筑图纸到 AI 系统，沿着四个方向看我的设计实践。',
+      lead: '一件 3D 打印雕塑、一座木构、一个行走机器人，最后是泰晤士河畔的空中城市。',
       synthetic: '合成样板',
       open: '查看作品',
     },
@@ -208,7 +208,7 @@ export const ui = {
       cvPlaceholder: 'CV — OPTIONAL, RESERVED',
       privacyTitle: '关于本原型的说明',
       privacyItems: [
-        '《维纳斯》和《Shot》记录了我们在 2024 年 AA DRL 工作坊的实践，HEX-I-LIENCE 来自 2025 年的工作坊。另外两件已标注为样板。',
+        '《维纳斯》、HEX-I-LIENCE 和 Shot 来自 AA DRL 工作坊。THE EMERGENCE 是我们四人合作的毕设概念研究。',
         '无统计、无 Cookie、无第三方请求。',
         '本站背后的知识库保持私有，只有显式标记为公开的内容才会进入发布产物。',
       ],

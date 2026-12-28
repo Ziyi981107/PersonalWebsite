@@ -5,18 +5,21 @@ interface Props { work: WorkEntry; locale: Locale }
 const {work,locale} = Astro.props;
 const dict=t(locale).work;
 const { qa } = work.data.aiContext;
-const timber = work.data.slug === 'hex-i-lience';
+const verifier = work.data.slug === 'the-emergence';
 const qaLabel = work.data.slug === 'venus'
   ? (locale === 'en' ? 'Static Q&A · Curated answers' : '静态问答 · 人工精编')
   : (locale === 'en' ? 'Project Q&A · Curated answers' : '作品问答 · 人工精选');
 const shot = work.data.slug === 'shot';
-const heading = timber
-  ? (locale === 'en' ? 'WORKSHOP SPEC' : '工坊接口字典 / WORKSHOP SPEC')
-  : shot ? (locale === 'en' ? 'BENCH NOTEBOOK' : '实验台纪要') : 'BUILD & CODE LOG';
+const headings: Record<string, string> = {
+  'the-emergence': locale === 'en' ? 'SYSTEM VERIFIER' : '城市校验官',
+  'hex-i-lience': locale === 'en' ? 'WORKSHOP SPEC' : '工坊接口字典 / WORKSHOP SPEC',
+  shot: locale === 'en' ? 'BENCH NOTEBOOK' : '实验台纪要',
+};
+const heading = headings[work.data.slug] ?? 'BUILD & CODE LOG';
 ---
 <section class="ai-slot" data-pw-aislot data-enabled={String(work.data.aiContext.enabled)}>
   {qa?.length ? (
-    <div class:list={['log', { shot }]}>
+    <div class:list={['log', { shot, verifier }]}>
       <header>
         <h2 class="label">{heading}</h2>
         <span class="pw-coord">{qaLabel}</span>
@@ -46,6 +49,7 @@ const heading = timber
   .log.shot { --lab-accent:var(--accent) }
   .log summary span,.log a,.log summary::after { font-size:13px; color:var(--lab-accent,var(--ink)) }
   .log summary::after { content:'+'; margin-left:auto }
+  .verifier :is(h2,summary span,a),.verifier summary::after { color:var(--amber) }
   .log [open] summary::after { content:'−' }
   .log p,.log a { margin:0 0 16px 32px; display:block; max-width:78ch; overflow-wrap:anywhere }
   .log a:hover { text-decoration:underline }

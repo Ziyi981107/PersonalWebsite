@@ -3,7 +3,7 @@ import type { WorkEntry } from '../../lib/works';
 import { t, type Locale } from '../../i18n/ui';
 import AlgorithmDiagram from './diagrams/AlgorithmDiagram.astro';
 import TeardownDiagram from './diagrams/TeardownDiagram.astro';
-import BlueprintDiagram from './diagrams/BlueprintDiagram.astro';
+import { assetPath } from '../../i18n/routes';
 
 interface Props {
   work: WorkEntry;
@@ -20,7 +20,9 @@ const duration = steps.reduce((max, step) => Math.max(max, step.at ?? 0), 0) || 
 <div class="pw-stage__body" data-stage-body>
   {mode === 'algorithm-lab' && <AlgorithmDiagram />}
   {mode === 'hardware-showcase' && <TeardownDiagram />}
-  {mode === 'system-blueprint' && <BlueprintDiagram />}
+  {mode === 'system-blueprint' && work.data.cover && (
+    <img src={assetPath(work.data.cover.src)} alt={work.data.cover.alt} width="800" height="500" />
+  )}
 
   {steps.map((step, index) => (
     <button

@@ -15,7 +15,7 @@ const en = locale === 'en';
   </svg>
   <ol>
     {works.map(({data})=>(
-      <li class="chapter" id={data.discipline}>
+      <li class="chapter" id={data.slug}>
         <span class="waypoint" aria-hidden="true"></span>
         <a href={workPath(locale,data.slug)}>
           <div class="study" aria-hidden="true"><ProjectStudy data={data} /></div>

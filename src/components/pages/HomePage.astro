@@ -1,11 +1,12 @@
 ---
 import WorksGrid from '../WorksGrid.astro';
 import type { Locale } from '../../i18n/ui';
-import { DISCIPLINE_ORDER, disciplineMeta } from '../../lib/works';
+import { getFeaturedWorks } from '../../lib/works';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const en = locale === 'en';
+const works = await getFeaturedWorks(locale);
 ---
 <section class="hero shell">
   <div class="identity">
@@ -23,11 +24,11 @@ const en = locale === 'en';
       </svg>
     </a>
   </div>
-  <nav class="discipline-index" aria-label={en ? 'Disciplines' : '作品谱系'}>
-    {DISCIPLINE_ORDER.map((discipline,index) => (
-      <a href={'#'+discipline}>
-        <span>0{index+1}</span>
-        {disciplineMeta(locale,discipline).name}
+  <nav class="discipline-index" aria-label={en ? 'Selected work' : '精选作品'}>
+    {works.map(({data}) => (
+      <a href={'#'+data.slug}>
+        <span>{data.number}</span>
+        {data.title}
       </a>
     ))}
   </nav>

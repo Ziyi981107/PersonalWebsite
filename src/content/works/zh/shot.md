@@ -2,7 +2,7 @@
 id: "w-hardware-05"
 slug: "shot"
 locale: "zh"
-number: "05"
+number: "03"
 discipline: "hardware"
 title: "Shot"
 subtitle: "钢琴丝仿生移动机器人"

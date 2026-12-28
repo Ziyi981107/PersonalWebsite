@@ -1,0 +1,81 @@
+---
+import { assetPath } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  plate: 'section' | 'bridges';
+  labels: [string, string];
+  alt: string;
+}
+
+const { locale, plate, labels, alt } = Astro.props;
+const src = assetPath(`works/the-emergence/${plate}.webp`);
+const en = locale === 'en';
+const split = en ? 'Split' : '对读';
+const action = en ? 'Drag to compare' : '拖动对读';
+---
+
+<div class:list={['comparison', plate]} data-emergence-compare>
+  <!-- Each file holds both original views side by side, in a single request. -->
+  <div class="glass">
+    <img src={src} alt={alt} loading={plate === 'section' ? 'eager' : 'lazy'} />
+    <img class="second" src={src} alt="" loading={plate === 'section' ? 'eager' : 'lazy'} />
+    <span class="seam" aria-hidden="true"><b>‹ ›</b></span>
+    <input type="range" min="0" max="100" value="50" aria-label={`${action} · ${labels[0]} / ${labels[1]}`} />
+  </div>
+  <div class="presets" role="group" aria-label={action}>
+    {[labels[0], split, labels[1]].map((label,i) => (
+      <button type="button" value={100 - i * 50} aria-pressed={i === 1}>{label}</button>
+    ))}
+  </div>
+  <div class="key"><span>{labels[0]}</span><span>{labels[1]}</span></div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-emergence-compare]').forEach((root) => {
+    const range = root.querySelector<HTMLInputElement>('input')!;
+    const buttons = root.querySelectorAll('button');
+    const paint = () => {
+      root.style.setProperty('--cut', range.value + '%');
+      buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.value === range.value)));
+      range.setAttribute('aria-valuetext',
+        `${buttons[0].textContent} ${range.value}% · ${buttons[2].textContent} ${100 - range.valueAsNumber}%`);
+    };
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      range.value = button.value;
+      paint();
+    }));
+    range.addEventListener('input', paint);
+    paint();
+    root.dataset.ready = '';
+  });
+</script>
+
+<style>
+  .comparison { --cut:50%; --ratio:489/391; width:100% }
+  .bridges { --ratio:3/2 }
+  .glass { position:relative; background:#060606; border:1px solid #41413f; overflow:hidden;
+    aspect-ratio:var(--ratio); display:flex; align-items:center }
+  img { width:50%; aspect-ratio:var(--ratio); object-fit:cover; object-position:left }
+  .second { object-position:right }
+  .section img { filter:brightness(.83) }
+  .bridges img:first-child { opacity:.78 }
+  .key { display:flex; justify-content:space-around; font-size:13px; margin-top:8px }
+  .presets,input,.seam,[data-ready] .key { display:none }
+  [data-ready] img { position:absolute; inset:0; width:100%; height:100% }
+  [data-ready] .second { clip-path:inset(0 0 0 var(--cut)) }
+  [data-ready] .seam { display:grid; position:absolute; inset-block:0; left:var(--cut); width:2px;
+    transform:translateX(-50%); place-content:center; background:var(--amber); box-shadow:0 0 4px #000 }
+  b { width:36px; line-height:36px; background:var(--amber); color:#15100c; text-align:center; border-radius:50%;
+    box-shadow:0 1px 14px #0008; font-size:17px }
+  [data-ready] input { position:absolute; display:block; inset:0; width:100%; height:100%; opacity:0;
+    cursor:ew-resize; touch-action:pan-y }
+  .glass:has(:focus-visible) { outline:2px solid var(--amber); outline-offset:4px }
+  [data-ready] .presets { display:flex; margin-top:12px }
+  button { flex:1; min-height:42px; font-size:13px; color:var(--copy); border:1px solid #36383a }
+  button+button { margin-left:-1px }
+  button:hover { color:var(--amber) }
+  button[aria-pressed=true] { color:var(--amber); border-color:#b48862; background:#ffc28b0d; position:relative }
+  .comparison:has(button:is(:first-child,:last-child)[aria-pressed=true]) .seam { visibility:hidden }
+</style>
