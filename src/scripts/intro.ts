@@ -7,8 +7,8 @@ const guide = intro.querySelector<HTMLElement>('.guide')!;
 const ctx = canvas.getContext('2d')!;
 const tilt = intro.querySelector<HTMLButtonElement>('[data-tilt]')!;
 const original = tilt.textContent;
-const skip = intro.querySelector<HTMLButtonElement>('[data-skip]')!;
-skip.onclick = null;
+const close = intro.querySelector<HTMLButtonElement>('[data-close]')!;
+const labels = Array.from(intro.querySelectorAll<HTMLButtonElement>('.gate'));
 type Point = { x:number; y:number };
 type Sensor = typeof DeviceOrientationEvent & { requestPermission?:()=> Promise<string> };
 const directions: Record<string,Point> = {
@@ -16,33 +16,39 @@ const directions: Record<string,Point> = {
 };
 const arrows: Record<string,string> = {arrowup:'w',arrowleft:'a',arrowdown:'s',arrowright:'d'};
 
-function play() {
-  if (!intro.open) intro.showModal();
+export function play() {
+  if (intro.open) return;
+  intro.showModal();
   document.dispatchEvent(new Event('introchange'));
   const abort = new AbortController();
   const {signal} = abort;
   const keys = new Set<string>();
   let frame = 0, last = 0, elapsed = 0;
   let world:ReturnType<typeof lake>;
-  let w = 0, h = 0;
+  let w = 0, h = 0, guideTop = 0;
   let px=0, py=0, facing=1, heading=1, pace=0;
   let destination: Point | undefined;
   let baseline: Point | undefined;
   let steer: Point | undefined;
-  let timeout = 0, entering = 0;
+  let timeout = 0, entering = 0, chosen = -1;
   function size() {
-    const x = w?px/w:.36, y = h?py/h:.68;
-    const goingToGate = world && destination===world.gate;
+    const x = w?px/w:.5, y = h?py/h:.72;
+    const goingToGate = destination ? world.gates.indexOf(destination) : -1;
     const target = destination && w && h ? {x:destination.x/w,y:destination.y/h} : undefined;
     ({w,h}=fit(canvas,ctx));
     if(!w || !h) return;
-    world=lake(w,h,canvas.width/w,guide.offsetTop);
+    guideTop=guide.offsetTop;
+    world=lake(w,h,canvas.width/w,guideTop);
     ({x:px,y:py}=world.constrain(w*x,h*y));
-    destination=goingToGate ? world.gate : target && world.constrain(target.x*w,target.y*h);
+    destination=goingToGate>=0 ? world.gates[goingToGate] : target && world.constrain(target.x*w,target.y*h);
+    world.gates.forEach((gate,i)=>{
+      labels[i].style.left=gate.x+'px';
+      labels[i].style.top=(gate.y-world.radius*2.85)+'px';
+    });
     wake();
   }
-  const observer = new ResizeObserver(entries=>{
-    if (w!==canvas.clientWidth || h!==canvas.clientHeight || entries.some(e=>e.target===guide)) size();
+  const observer = new ResizeObserver(()=>{
+    if (w!==canvas.clientWidth || h!==canvas.clientHeight || guideTop!==guide.offsetTop) size();
   });
   observer.observe(canvas);
   observer.observe(guide);
@@ -61,14 +67,13 @@ function play() {
     if(!reduced) elapsed+=dt;
     if(entering) {
       const entry=(time-entering)/1000;
-      if(reduced) return void finish();
+      const gate=world.gates[chosen];
+      if(reduced) return void finish(labels[chosen].dataset.href);
       const step=clamp(entry/.22,0,1);
       const approach=1-(1-step)**2;
-      world.paint(ctx,elapsed,px+(world.gate.x-px)*approach,py+(world.gate.y-.17*world.radius-py)*approach,
-        0,pace*(1-step),facing,entry);
-      const reveal=clamp((entry-1.5)/.25,0,1);
-      intro.style.opacity=String(1-reveal*reveal*(3-2*reveal));
-      if(entry>=1.75) finish(true);
+      world.paint(ctx,elapsed,px+(gate.x-px)*approach,py+(gate.y-.17*world.radius-py)*approach,
+        pace*(1-step),facing,entry);
+      if(entry>=1.75) finish(labels[chosen].dataset.href);
       else wake();
       return;
     }
@@ -92,7 +97,7 @@ function play() {
     const slide=Math.min(1,speed*dt/(groundDistance(next.x-px,next.y-py)||1));
     px+=(next.x-px)*slide;
     py+=(next.y-py)*slide;
-    const {gate,radius}=world;
+    const {gates,radius}=world;
     const travel=groundDistance(px-prevX,py-prevY);
     const walking=travel>.05 && !reduced;
     const ease=1-Math.exp(-dt*14);
@@ -100,12 +105,12 @@ function play() {
     // Keep the last horizontal heading through vertical steps and stops.
     if(Math.abs(px-prevX)>.05) heading=Math.sign(px-prevX);
     facing=reduced?heading:facing+clamp(heading-facing,-dt*12,dt*12);
-    world.paint(ctx,reduced?0:elapsed,px,py,0,pace,facing);
+    world.paint(ctx,reduced?0:elapsed,px,py,pace,facing);
     // Click-to-walk reaches the actual sill depth. Keep a forgiving opening for manual steering.
-    const atGate=destination!==gate &&
-      Math.abs(px-gate.x)<radius*.68 && Math.abs(py-gate.y+radius*.17)<radius*.31;
-    if(atGate) {
-      if(reduced) finish();
+    chosen=destination && gates.includes(destination) ? -1 : gates.findIndex(gate=>
+      Math.abs(px-gate.x)<radius*.68 && Math.abs(py-gate.y+radius*.17)<radius*.31);
+    if(chosen>=0) {
+      if(reduced) finish(labels[chosen].dataset.href);
       else {
         entering=time;
         intro.classList.add('entering');
@@ -136,6 +141,7 @@ function play() {
   }
   disableTilt();
   tilt.addEventListener('click',async()=>{
+    if(entering) return;
     if(tilt.ariaPressed==='true') return disableTilt();
     const sensor=window.DeviceOrientationEvent as Sensor | undefined;
     if(!sensor) return disableTilt(true);
@@ -152,16 +158,21 @@ function play() {
       timeout=window.setTimeout(()=>disableTilt(true),2000);
     } catch { if(!signal.aborted) disableTilt(true) }
   },{signal});
-  canvas.addEventListener('pointerdown',e=>{
+  function walkTo(point:Point) {
+    if(entering) return;
     if(tilt.ariaPressed==='true') disableTilt();
-    if(!world || entering) return;
-    const {gate,radius}=world;
-    destination=Math.hypot(e.offsetX-gate.x,(e.offsetY-gate.y+radius)*.55)<radius*1.4
-      ? gate : world.constrain(e.offsetX,e.offsetY);
+    destination=point;
     wake();
+  }
+  labels.forEach((label,i)=>label.addEventListener('click',()=>walkTo(world.gates[i]),{signal}));
+  canvas.addEventListener('pointerdown',e=>{
+    if(!world || entering) return;
+    const {gates,radius}=world;
+    const gate=gates.find(g=>Math.hypot(e.offsetX-g.x,(e.offsetY-g.y+radius)*.55)<radius*1.4);
+    walkTo(gate ?? world.constrain(e.offsetX,e.offsetY));
   },{signal});
   function keyboard(e:KeyboardEvent) {
-    if(e.key==='Escape' || (e.key==='Enter' && e.target!==tilt)) {
+    if(e.key==='Escape') {
       e.preventDefault();
       if(e.type==='keydown') finish();
       return;
@@ -171,8 +182,10 @@ function play() {
     if(!Object.hasOwn(directions,key)) return;
     if(e.type==='keydown' && (e.ctrlKey || e.metaKey || e.altKey)) return;
     e.preventDefault();
-    destination=undefined;
-    if(e.type==='keydown') keys.add(key);
+    if(e.type==='keydown') {
+      destination=undefined;
+      keys.add(key);
+    }
     else keys.delete(key);
     wake();
   }
@@ -182,7 +195,7 @@ function play() {
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',wake,{signal});
   window.addEventListener('keydown',keyboard,{signal});
   window.addEventListener('keyup',keyboard,{signal});
-  skip.addEventListener('click',()=>finish(),{signal});
+  close.addEventListener('click',()=>finish(),{signal});
   intro.addEventListener('cancel',e=>{e.preventDefault();finish()},{signal});
   function stop() {
     abort.abort();
@@ -190,24 +203,20 @@ function play() {
     clearTimeout(timeout);
     cancelAnimationFrame(frame);
   }
-  async function finish(revealed=false) {
+  async function finish(href?:string) {
     if(signal.aborted) return;
     stop();
-    try {sessionStorage.setItem('pw-intro','1')} catch {}
-    if(!revealed) {
+    if(!href && !reduceMotion()) {
       intro.classList.add('entering');
-      const fade=intro.animate([{opacity:getComputedStyle(intro).opacity},{opacity:0}],
-        {duration:reduceMotion()?120:200,easing:'ease-out'});
+      const fade=intro.animate([{opacity:1},{opacity:0}],
+        {duration:200,easing:'ease-out'});
       await fade.finished.catch(()=>{});
     }
     intro.close();
-    intro.style.removeProperty('opacity');
     intro.classList.remove('entering');
     document.dispatchEvent(new Event('introchange'));
+    if(href) window.location.assign(href);
   }
   window.addEventListener('pagehide',e=>{if(!e.persisted) stop()},{signal});
   size();
 }
-
-document.querySelector('[data-replay]')?.addEventListener('click',play);
-if(intro.open) play();

@@ -113,6 +113,7 @@ function init() {
   const run = (item: Item) => {
     if (item.disabled) return;
     close();
+    if (item.id === 'nav-portal') document.querySelector<HTMLButtonElement>('[data-portal]')?.click();
     if (item.href) window.location.assign(item.href);
   };
 

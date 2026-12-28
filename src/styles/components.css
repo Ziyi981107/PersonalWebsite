@@ -1,5 +1,3 @@
-#intro.entering::backdrop {background:transparent}
-
 /* Project diagrams use the same drawing primitives in the card and stage. */
 :root {
   --pw-fig-edge:var(--ink);
@@ -20,6 +18,7 @@
 .pw-palette__input,.pw-palette__item {display:flex;gap:14px;padding:12px 20px;align-items:center}
 .pw-palette__input {padding:19px;border-bottom:1px solid var(--line)}
 .pw-palette__input input {flex:1;min-width:0;outline:none}
+.pw-palette__input input::placeholder {color:var(--muted)}
 .pw-palette__list {max-height:56svh;overflow:auto}
 .pw-palette__group,.pw-palette__empty,.pw-palette__foot {padding:12px 20px;color:var(--muted)}
 .pw-palette__foot {border-top:1px solid var(--line)}
@@ -108,32 +107,26 @@ mark {background:var(--accent);color:var(--bg)}
 }
 
 /* Home — the line lives in the negative space between the text and studies. */
-[data-trail] {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.identity h2 em,.strip dt span {color:var(--accent);font-style:normal}
-.strip dt span {opacity:.75}
 .journey {position:relative;padding:clamp(72px,8vw,125px) 0 clamp(60px,6vw,100px);margin-top:30px}
 .thread {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;stroke-width:1.4}
-.guide-path {stroke:#233b34}
-.progress-path {stroke:var(--accent);filter:drop-shadow(0 0 4px #40ff9d66)}
+.guide-path {stroke:var(--line)}
+.progress-path {stroke:var(--muted)}
 .journey ol {display:flex;flex-direction:column;gap:clamp(118px,13vw,208px)}
-.chapter {--axis:39%;position:relative}
+.chapter {--axis:39%;position:relative;scroll-margin-top:12svh}
 .chapter:nth-child(2) {--axis:62%}
 .chapter:nth-child(3) {--axis:36%}
 .chapter:nth-child(4) {--axis:59%}
 .chapter a {display:grid;grid-template-columns:minmax(0, var(--axis)) minmax(0, 1fr);align-items:center;position:relative}
 .chapter a:hover {color:var(--ink)}
-.waypoint {position:absolute;left:var(--axis);top:50%;width:20px;height:20px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid #5e9680;background:var(--bg);display:grid;place-items:center}
-.waypoint::before,.waypoint::after {content:"";border-radius:inherit}
-.waypoint::before {width:10px;height:10px;transition:background .45s}
-.lit .waypoint {border-color:var(--accent);box-shadow:0 0 18px #48ff9a40}
-.lit .waypoint::before {background:var(--accent);box-shadow:0 0 10px #48ff9a}
-.lit .waypoint::after {position:absolute;inset:-1px;border:1px solid var(--accent);animation:ping-node 2.8s ease-out infinite}
-@keyframes ping-node {from {opacity:.55} 70%,to {transform:scale(1.95);opacity:0}}
+.waypoint {position:absolute;left:var(--axis);top:50%;width:20px;height:20px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--muted);background:var(--bg);display:grid;place-items:center}
+.waypoint::before {content:"";border-radius:inherit;width:10px;height:10px;transition:background .45s}
+.lit .waypoint {border-color:var(--accent)}
+.lit .waypoint::before {background:var(--accent)}
 .chapter:nth-child(odd) .study {grid-column:2;grid-row:1;margin-left:12%}
 .chapter:nth-child(odd) .story {grid-column:1;grid-row:1;margin-right:14%}
 .chapter:nth-child(even) .study {margin-right:12%}
 .chapter:nth-child(even) .story {margin-left:14%}
-.study {background:radial-gradient(ellipse,#0e32289c,transparent 69%);color:var(--accent)}
+.study {color:var(--accent)}
 .study svg {display:block;width:100%;overflow:visible;transition:transform .65s ease}
 .chapter-label,.chapter-meta {font-size:clamp(11px,1vw,14px);line-height:1.6;letter-spacing:.035em}
 .chapter-label {display:flex;align-items:baseline;gap:12px;color:var(--accent)}
@@ -141,7 +134,7 @@ mark {background:var(--accent);color:var(--bg)}
 .story h3 {margin:16px 0;font-size:clamp(25px,2.9vw,46px);letter-spacing:-.06em;font-weight:500;line-height:1.12;text-wrap:balance}
 .synopsis {color:var(--copy);font-size:clamp(14px,1.12vw,17px);line-height:1.78;max-width:39ch}
 .chapter-meta {margin:18px 0 26px;text-transform:uppercase;color:var(--muted)}
-.explore {font-size:14px;padding-bottom:5px;border-bottom:1px solid #446151}
+.explore {font-size:14px;padding-bottom:5px;border-bottom:1px solid var(--muted)}
 .explore span {display:inline-block;color:var(--accent);margin-left:5px;transition:transform .3s}
 .chapter a:is(:hover,:focus-visible) .explore {color:var(--accent);border-color:currentColor}
 @media(prefers-reduced-motion:no-preference) {
@@ -162,21 +155,4 @@ mark {background:var(--accent);color:var(--bg)}
   .chapter-label {font-size:12px;gap:8px}
   .story h3 {margin:12px 0;font-size:clamp(24px,6vw,32px)}
   .chapter-meta {margin:14px 0 18px}
-}
-
-.rail {min-width:0}
-.rain-track {position:sticky;top:4svh;height:92svh;display:flex;flex-direction:column;align-items:end}
-[data-rain] {width:100%;min-height:0;flex:1;mask-image:linear-gradient(transparent,#000 5%,#000 93%,transparent)}
-.rain-track .colors {flex-direction:column;opacity:.46;transition:opacity .24s}
-.rain-track .colors:is(:hover,:focus-within) {opacity:1}
-.colors button {display:grid;place-items:center;width:26px;height:26px;border-radius:50%}
-.colors button::before {content:"";width:7px;height:7px;border-radius:50%;background:var(--swatch);pointer-events:none}
-.colors button[aria-pressed=true]::before,.colors button:hover::before {outline:1px solid var(--swatch);outline-offset:3px;box-shadow:0 0 11px var(--swatch)}
-@media(min-width:1120px) {
-  .rain-track .colors {flex-direction:row}
-  .colors button {width:24px}
-}
-@media(pointer:coarse) {
-  .rain-track .colors {opacity:.74}
-  .colors button {height:32px;width:32px}
 }

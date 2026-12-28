@@ -4,6 +4,7 @@ import mono from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import CommandPalette from '../components/CommandPalette.astro';
+import Intro from '../components/Intro.astro';
 import { HTML_LANG, t, type Locale } from '../i18n/ui';
 import { assetPath, localePath, switchLocalePath } from '../i18n/routes';
 
@@ -41,6 +42,7 @@ const pathname = Astro.url.pathname;
     </main>
     <Footer locale={locale} />
     <CommandPalette locale={locale} />
+    <Intro locale={locale} />
 
     <script>
       import '../scripts/palette';

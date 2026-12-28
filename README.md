@@ -3,8 +3,8 @@
 Albert's personal website — built with **Astro 5**, **Tailwind CSS v4**, and **TypeScript**.
 
 ## Highlights
-- **Interactive Matrix ASCII Intro**: Pure-glyph volumetric traveler with 12-phase gait, spring-damper coat dynamics, perspective walkable bounds, WASD / touch / mobile gyroscope support, and multi-point digital shatter particle transition.
-- **Coding-First Dark UI**: Monospace typography, bilingual support (EN default + ZH mirror), fluid glyph cursor field, 3D ASCII trefoil hero, multi-script scroll-linked Matrix rain with 5-color switcher, and SVG linear-narrative portfolio showcase.
+- **Monochrome portfolio** opens directly on Albert’s work. English and Chinese layouts share a continuous SVG path through architecture, computation, hardware and software.
+- **Portal Room** opens from the header or Cmd/Ctrl+K. Guide the ASCII traveler with WASD, arrow keys, touch or tilt. Each of four gates leads to a project through a 1,714-glyph shatter transition.
 - **Modular Project Stages**: Supports 2D/3D comparison plates, step-linked architecture & teardown diagrams, and reserved slots for future `.glb` 3D models and contextual project AI.
 
 ## Development
