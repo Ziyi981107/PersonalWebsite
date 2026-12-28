@@ -1,0 +1,108 @@
+---
+import { assetPath } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+
+interface Props { locale: Locale }
+const en = Astro.props.locale === 'en';
+const frames = {
+  street: ['00:09', en ? 'Street' : '街头', en ? 'A rider in a black helmet checks a phone beside a scooter. Two red buses go by.' : '两辆红巴士开过。戴黑头盔的人站在滑板车旁，看了一眼手机。'],
+  platform: ['01:10', en ? 'Platform' : '平台', en ? 'Above the office platforms you can see the next turn, and the people one level down.' : '从办公平台望下去，能看见下一处转弯，也能看见下一层的人。'],
+  home: ['01:23', en ? 'Home' : '住宅', en ? 'Across the building, the man in the white shirt is still in his living room.' : '另一边，穿白衬衫的人还在客厅。窗帘透进一层柔光。'],
+  crossing: ['02:50.4', en ? 'Cross' : '擦肩', en ? 'The black helmet and the white shirt come face to face in an office corridor.' : '黑头盔和白衬衫，终于出现在同一条办公走廊里。'],
+  apart: ['02:51.3', en ? 'Part' : '分开', en ? 'Less than a second later, each is on the other side of the frame.' : '不到一秒钟，两个人已经换了位置，各自往前走。'],
+};
+const routes = [
+  { id: 'street', label: en ? 'From the street' : '从街上来', stops: ['street','platform','crossing','apart'] },
+  { id: 'home', label: en ? 'From home' : '从家里出发', stops: ['home','crossing','apart'] },
+] as const;
+const image = (key: string) => assetPath(`works/the-emergence/${key}.webp`);
+---
+
+<div class="film" data-emergence-film>
+  <fieldset class="origins">
+    <legend class="sr-only">{en ? 'Choose a starting point' : '选择出发点'}</legend>
+    {routes.map(({ id, label }, i) => (
+      <label>
+        <input class="sr-only" type="radio" name="departure" value={id} checked={i === 0} />
+        <img src={image(id)} alt="" width="96" height="54" loading="lazy" />
+        <span>{label}<small>{frames[id][0]}</small></span>
+      </label>
+    ))}
+  </fieldset>
+  {routes.map(({ id, stops, label }) => (
+    <fieldset class={id}>
+      <legend class="sr-only">{label}</legend>
+      <div class="sequence">
+        {stops.map((key, i) => {
+          const [time, title, caption] = frames[key];
+          return (
+            <div class="stop">
+              <label>
+                <input class="sr-only" type="radio" name={id} value={key} checked={i === 0} aria-describedby={`still-${id}-${key}`} />
+                <span>{time}</span>{title}
+              </label>
+              <figure>
+                <img src={image(key)} alt="" width="960" height="540" loading="lazy" />
+                <figcaption id={`still-${id}-${key}`}><span>{time}</span>{caption}</figcaption>
+              </figure>
+            </div>
+          );
+        })}
+      </div>
+    </fieldset>
+  ))}
+</div>
+
+<script>
+  // Native radios also work without scripting. Rewind a route when its origin is reselected.
+  document.querySelectorAll('[data-emergence-film]').forEach((film) => {
+    film.querySelectorAll<HTMLInputElement>('[name="departure"]').forEach((origin) => {
+      origin.addEventListener('change', () => {
+        const first = film.querySelector<HTMLInputElement>(`input[name="${origin.value}"]`);
+        if (first) first.checked = true;
+      });
+    });
+  });
+</script>
+
+<style>
+  .film { background:#08090a; border:1px solid var(--line); min-width:0; align-self:start }
+  fieldset { min-width:0 }
+  .origins { display:grid; grid-template-columns:1fr 1fr }
+  label { display:flex; cursor:pointer; position:relative; color:var(--copy); align-items:center }
+  .origins label { gap:16px; padding:12px 18px; font-size:15px; background:var(--panel); border-bottom:2px solid transparent }
+  .origins img { width:23%; opacity:.65 }
+  .origins label:has(:checked) { background:#1d1916; border-color:currentColor }
+  .origins label:has(:checked) img { opacity:1 }
+  small { display:block; font-size:12px; margin-top:3px }
+  .film:has(.origins [value="street"]:checked) .home,
+  .film:has(.origins [value="home"]:checked) .street { display:none }
+  .sequence { display:grid; grid-auto-columns:1fr; padding-bottom:12px }
+  .stop { display:contents }
+  .stop label { grid-row:2; flex-direction:column; gap:4px; font-size:13px; padding:20px 0 6px }
+  .stop label::before,.stop label::after { content:''; position:absolute; top:6px }
+  .stop label::before { height:1px; inset-inline:0; background:#434448 }
+  .stop:first-child label::before { left:50% }
+  .stop:last-child label::before { right:50% }
+  .stop label::after { width:9px; height:9px; border:1px solid currentColor; background:var(--bg); transform:translateY(-50%) }
+  .stop label:has(:checked)::after { background:currentColor; box-shadow:0 0 0 4px #ffc28b1f }
+  label:has(:checked),label:hover,figcaption span { color:var(--amber) }
+  label:has(:focus-visible) { outline:2px solid var(--amber); outline-offset:-3px }
+  figure { display:none; grid-area:1 / 1 / 2 / -1 }
+  .street .sequence { grid-template-columns:repeat(4,minmax(0,1fr)) }
+  .home .sequence { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  label:has(:checked)+figure { display:block }
+  figure img { width:100%; aspect-ratio:16/9 }
+  figcaption { display:flex; gap:16px; padding:17px 20px; font-size:13px; color:var(--copy); min-height:6.2em; line-height:1.7 }
+  figcaption span { min-width:7ch }
+  @media(prefers-reduced-motion:no-preference) {
+    label:has(:checked)+figure img { animation:develop .32s ease-out }
+    @keyframes develop { from { opacity:.55 } }
+  }
+  @media(max-width:600px) {
+    .origins label { font-size:12px; gap:8px; padding:10px 8px }
+    .origins img { width:22%; height:36px; object-fit:cover }
+    .stop label,small,figcaption { font-size:12px }
+    figcaption { padding:12px; gap:10px; min-height:7.5em }
+  }
+</style>

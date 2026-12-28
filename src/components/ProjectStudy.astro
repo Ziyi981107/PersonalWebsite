@@ -3,7 +3,7 @@ import type { WorkEntry } from '../lib/works';
 import { assetPath } from '../i18n/routes';
 import PlateCard from './plates/PlateCard.astro';
 interface Props { data: WorkEntry['data']; compact?: boolean }
-const { data: { discipline, cover, title }, compact } = Astro.props;
+const { data: { discipline, cover, title, slug }, compact } = Astro.props;
 const range = (n:number) => Array.from({length:n}, (_,i)=>i);
 const grid = 'dots-' + discipline;
 const captions = {
@@ -14,7 +14,7 @@ const captions = {
 };
 ---
 {cover ? (
-  <img class:list={['cover', {compact}]} src={assetPath(cover.src)} alt={cover.alt}
+  <img class:list={['cover', {compact, thames:slug === 'the-emergence'}]} src={assetPath(cover.src)} alt={cover.alt}
     loading="lazy" decoding="async" />
 ) : compact ? <PlateCard discipline={discipline} label={title} /> : (
 <svg viewBox="0 0 560 390" fill="none" stroke="currentColor" aria-hidden="true">
@@ -105,5 +105,6 @@ const captions = {
   .cover { width:100%; aspect-ratio:3/2; object-fit:cover; background:#000 }
   .cover:not(.compact) { border-radius:5px; border:1px solid var(--line) }
   .compact { height:clamp(185px,18vw,270px); object-position:50% 40% }
+  .compact.thames { object-position:75% 8% }
   @media(max-width:767px) { .compact { height:210px } }
 </style>
