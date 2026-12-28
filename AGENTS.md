@@ -32,14 +32,14 @@
 
 - **常驻总控**：固定antigravity/gemini-4-neon/medium（红线难分才临时high，分清即回），仅沟通/分级派单/收证；严禁代写代测代审、亲写临时脚本（含scratch）或亲跑CLI/构建/测试/门禁/抓图体检；执行全派Worker（自做仅限极轻量只读git状态查看/收发编排消息）；每批收1行短回报（`结论｜版本｜通过数｜证据位置｜需拍板`），截图/构建日志留原地供审方直取。
 - **角色代号**：V=独立Neon High；H/X=codex/gpt-6.3-astra/high/xhigh；F=Flash降级链。
-- **Astra 7档与高阶3档边界**：常规4档low/medium/high/xhigh；max稀缺升级档仅限无Opus 5.5时前端/3D顶层架构定调、复杂3D/WebGL渲染性能疑难及顶危S主写/一审（日常high/xhigh）；persistent仅限模板冻结后批量作品页/资源迁移与全自动astro check+双构建门禁修复（须设停止条件，严禁擅自发布或改视觉基调）；
-  ultra严禁派给受控编码Worker（防破坏Scope Fence/同文件串行写/写审隔离），仅限只读探索。
-- **高定前端与3D/WebGL**：顶层架构与高定概念定调（极罕见）可选稀缺Opus 5.5，无额度/未配置直上Astra max/xhigh（绝不建`CLAUDE.md`）；主美/设计系统/布局与3D/WebGL核心渲染由Astra High/XHigh主写；粒子/光影/月夜湖面倒影/微交互点睛层由Neon High (V)仅做1个可独立撤掉效果层，不重画整页；
-  独立实图/性能验收另开Astra XHigh（3D/渲染性能疑难可max），对照桌面+手机实图/录帧、`prefers-reduced-motion`/帧率。
+- **强度边界**：max/ultra默认关闭（仅业主主动批准，ultra禁受控编码限只读）；persistent限模板冻结后批量作品页/资源迁移与全自动astro check+双构建门禁修复（须设停手条件，禁擅自发布或改视觉基调）。
+- **封死同窗续派**：xhigh/max一窗一派禁send续派（解完单点必切新H窗最小交接附版本/反例/证据），同因跨窗累计修≥2轮未解停拆禁升档，禁借ultra/persistent绕行；medium/high可同窗续派吃缓存；纯格式/合规审用medium；xhigh限高危高难、S级冻结独立终审及业主明派。
+- **高定前端与3D/WebGL**：顶层架构极罕用Opus 5.5（缺额默认H，X按高危高难或业主明派，禁自动升max，不建CLAUDE.md）；常规布局/样式与一般实图核对默认H，高难3D/WebGL核心渲染、复杂设计系统与疑难实图/性能复核用X；V仅做1个可独立撤掉的光影/粒子/微交互点睛层，不重画整页；
+  保留另窗独立实图/性能验收（对照桌面+手机实图/录帧、prefers-reduced-motion/帧率）。
 - **精简路由与S级两段式终审**：构建清单/资源索引/断链扫描（C）直跑自动门禁（0窗），异常开窗；非首屏扩页、建筑/代码文案、Markdown迁移（B/C）同标准合批1名F写、门禁/构建全绿后1名H合审（核原文事实/贡献/署名/裁切）；Astro共享布局/路由/渲染性能（A）契约冻结走F→H/X（契约审X），缺覆盖加独立F盲测，设计型A走H→F→X；
-  终审：H（极难X）写→F独立盲测→另开独立X一审闭环（H/X在顶危均可max）；门禁绿且X签过，常规S直接放行（零Gemini）；密钥/发布权限/私材外泄/破坏性发布顶危S新开独立V仅跑1轮终版净diff+假密钥泄露反例兜底，不跟修、拒签停发。
+  终审：H（极难X）写→F独立盲测→另开独立X一审闭环；门禁绿且X签过，常规S直接放行（零Gemini）；密钥/发布权限/私材外泄/破坏性发布顶危S新开独立V仅跑1轮终版净diff+假密钥泄露反例兜底，不跟修、拒签停发。
 - **独审纪律**：独审新窗禁自签；盲测先定反例；缺证停。
-- **三级Flash降级链**：先查MiniMax周余量用pi/minimax-cn/DeepSeek-Flash/high；不足切codebuddy（需≥2.192.0，旧版先`codebuddy update`核回执），峰时kimi-k3.2-flash，仅账户面板明确夜间半价时切deepseek-v4.1-flash，均--effort high；应急API未接入前禁用：
+- **三级Flash降级链**：先查MiniMax周余量用pi/minimax-cn/DeepSeek-Flash/high；不足切codebuddy（需≥2.192.0，旧版先`codebuddy update`核回执），峰时kimi-k3.2-flash，仅账户面板明确夜间半价时切deepseek-v4.1-flash，均--effort high；已配获批按量API：
   - `orca orchestration worker-start --environment 'local' --worktree 'current' --agent 'pi' --model 'minimax-cn/DeepSeek-Flash' --effort 'high' --task '<ID>'`
   - `orca orchestration worker-start --environment 'local' --worktree 'current' --agent 'codebuddy' --model 'kimi-k3.2-flash' --effort 'high' --task '<ID>'`
   - `orca orchestration worker-start --environment 'local' --worktree 'current' --agent 'codebuddy' --model 'deepseek-v4.1-flash' --effort 'high' --task '<ID>'`
