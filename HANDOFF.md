@@ -5,7 +5,8 @@
 
 ## 1. 当前基线快照
 
-- **Git 分支 / 基准提交**：`main` / `51dca5a`（已回退 Light 模式，恢复纯暗黑 V2.1 封版序幕基线）
+- **窗口压缩计数**：0/3
+- **Git 分支 / 基准提交**：`main` / `036da07`（基于 `51dca5a` 纯暗黑基线新增文档治理、门禁、17 项测试与消融报告，尚未推送远端）
 - **公网预览地址**：GitHub Pages 免费 HTTPS（支持 `/PersonalWebsite` 子路径与根路径 `/` 双模式构建）
 - **技术栈事实**：Astro 5 SSG + Tailwind CSS v4 + TypeScript（严格模式）+ 零依赖原生 Canvas/TS 交互
 - **当前站点规模**：4 组 EN/ZH 对称作品（8 篇合成样板 Markdown），静态构建产物 16 页，纯暗黑基线
@@ -39,17 +40,15 @@ npx astro preview --host 127.0.0.1 --port 4321
 - AI 文档盘点、可执行门禁转化与消融实证报告：[docs/reports/AI_DOCS_AUDIT_AND_ABLATION.md](docs/reports/AI_DOCS_AUDIT_AND_ABLATION.md)
 - 可执行门禁脚本与变异测试：`tools/check_repo_invariants.mjs`、`tools/check_repo_invariants.test.mjs`
 
-## 4. 未决事项与下一步（恢复即续接）
+## 4. 本轮 6 项未决快照（压缩前同步，恢复即续接）
 
-1. **真实作品内容注入（等待业主回家提供素材）**：
-   - 当前 `src/content/works/en/` 与 `src/content/works/zh/` 下的 4 组作品均为合成样板；
-   - 待业主回家提供真实个人简介、四大跨界真实项目素材及授权从 Obsidian 提炼的文案后，逐篇替换为真实作品。
-2. **2D 建筑图纸 → 网页 3D 重生实验**：
-   - 选定 1 件建筑叙事代表作，结合 Blender AI 建模产出轻量化 `.glb` 模型，接入已预留的作品 3D 主舞台槽位。
-3. **手机真机体验复核**：
-   - 在 HTTPS 预览链接下由业主真机实测移动端虚拟陀螺仪（`DeviceOrientationEvent.requestPermission`）与触控手感。
-4. **正式发布前域名与托管升级（待业主拍板）**：
-   - 待真实作品齐备准备放进简历对外公开前，选购独立域名并按需切换 Cloudflare Pages + R2 托管。
+1. **本地治理提交待拍板是否推送**：`036da07`（双入口瘦身 + 门禁 + CI 接入 + 消融报告，已过独立只读终审 `GO`）
+   仅留本地未 `git push`，待业主确认是现在推送让线上自动检查生效，还是等装入真实作品一并推送。
+2. **真实个人简介与四大作品内容替换**：当前 4 组双语作品均为合成样板，待业主回家提供真实项目图版/文字及授权从 Obsidian 提炼的素材后替换。
+3. **2D 建筑图纸 → 网页 3D 重生（`.glb` 接入）**：选定建筑叙事代表作，结合 Blender AI 建模产出轻量化 `.glb` 模型，接入作品页预留的 3D 交互舞台槽位。
+4. **纯暗黑下的内容区轻度降噪与护眼精修**：在锁定纯暗黑基线（不重引 Light 模式）前提下，待真实作品上墙后微调阅读区护眼层次与代码雨存在感，防视效喧宾夺主。
+5. **手机真机 HTTPS 陀螺仪手感复测**：待业主在手机端打开 GitHub Pages 公网 HTTPS 预览，实测开局序幕虚拟陀螺仪授权（`DeviceOrientationEvent.requestPermission`）与触控手感。
+6. **正式对外亮相前域名与托管演进**：待真实作品齐备准备随简历对外展示前，选购独立域名并按需切换 Cloudflare Pages + R2（承接 `.glb` 大文件、演示视频与未来作品内嵌情境 AI）。
 
 ## 5. 已知边界与注意事项
 
