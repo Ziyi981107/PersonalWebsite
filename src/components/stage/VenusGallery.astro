@@ -1,6 +1,9 @@
 ---
 import { assetPath } from '../../i18n/routes';
 import type { Locale } from '../../i18n/ui';
+import VenusProcess from './VenusProcess.astro';
+import VenusPlates from './VenusPlates.astro';
+import VenusFinale from './VenusFinale.astro';
 
 interface Props { locale: Locale }
 const en = Astro.props.locale === 'en';
@@ -53,6 +56,8 @@ const steps = [
 ] as const;
 ---
 
+<VenusProcess locale={Astro.props.locale} />
+<VenusPlates locale={Astro.props.locale} />
 <section class="gallery" aria-labelledby="gallery-title">
   <header>
     <div>
@@ -77,6 +82,7 @@ const steps = [
     </figure>
   ))}
 </section>
+<VenusFinale locale={Astro.props.locale} />
 
 <style>
   .gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(28px,4vw,64px) 2vw;

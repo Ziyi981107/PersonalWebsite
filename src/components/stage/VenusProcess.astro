@@ -1,0 +1,85 @@
+---
+import type { Locale } from '../../i18n/ui';
+import VenusWorkflow from './VenusWorkflow.astro';
+import VenusCode from './VenusCode.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const en = locale === 'en';
+const rows = en ? ['RGB field', 'Marching Triangles', 'Draw contour'] : ['RGB 距离场', '三角形等值线法', '绘制轮廓'];
+const iterations = [
+  ['Num = 3', en ? 'Three points start together.' : '三个控制点从中心出发。'],
+  [en ? 'Radius' : '改变半径', en ? 'The radius separates the circles.' : '拉大旋转半径，三个圆逐渐分开。'],
+  ['Num = 6', en ? 'Six circles rotate around a common centre.' : '六个圆绕同一中心旋转。'],
+  [en ? 'Sine wave' : 'sin 波动', en ? 'A changing threshold joins and separates the loops.' : '阈值随正弦波起伏，圆环时分时合。'],
+  ['Num = 10', en ? 'Four extra points pull new lobes out of the ring.' : '再加四个点，外圈长出四瓣。'],
+];
+---
+<VenusWorkflow locale={locale} />
+<section id="venus-matrix" aria-labelledby="matrix-title">
+  <header>
+    <div>
+      <h2 id="matrix-title">{en ? 'A field in five steps' : '一组控制点，五次演化'}</h2>
+      <p>{en ? 'In the fourth iteration, watch six loops join as the threshold rises.' : '看第四组。阈值一升高，六个圆就连成了一朵花。'}</p>
+    </div>
+    <div class="transport" hidden>
+      <span class="pw-label">{en ? 'Reconstruction' : '原理重演'}</span>
+      <button type="button" data-play={en ? 'Play' : '继续'} data-pause={en ? 'Pause' : '暂停'}></button>
+      <button type="button" data-next>{en ? 'Step' : '下一帧'} <span aria-hidden="true">›</span></button>
+    </div>
+  </header>
+  <div class="matrix">
+    <div class="rows" aria-hidden="true">
+      {rows.map(row => <span>{row}</span>)}
+    </div>
+    {iterations.map(([variable, description], i) => (
+      <figure>
+        <figcaption>
+          <span>{en ? 'Iteration' : '迭代'} {i+1}</span>
+          <strong>{variable}</strong>
+        </figcaption>
+        <canvas role="img" aria-label={`${rows.join(' → ')}. ${description}`}>{description}</canvas>
+      </figure>
+    ))}
+  </div>
+  <noscript><p>{iterations.map(([, text]) => text).join(' ')}</p></noscript>
+</section>
+<VenusCode locale={locale} />
+
+<script>
+  import { mountMatrix } from './VenusMatrix';
+  const matrix = document.querySelector<HTMLElement>('#venus-matrix');
+  if (matrix) mountMatrix(matrix);
+</script>
+
+<style>
+  section { --cell:clamp(116px,10.2vw,154px); padding-block:30px }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:18px }
+  h2 { font-size:clamp(23px,2.2vw,34px); line-height:1.25; letter-spacing:-.045em }
+  p { font-size:14px; color:var(--copy); margin-top:8px; line-height:1.7 }
+  .transport:not([hidden]) { display:flex; align-items:center; gap:8px }
+  .pw-label { color:var(--muted); margin-right:6px; font-size:11px }
+  button { font-size:13px; padding:9px 13px; border:1px solid var(--line); color:var(--copy); border-radius:3px }
+  button:hover { color:#4cc9f0; border-color:currentColor }
+  .matrix { display:grid; grid-template-columns:clamp(154px,13vw,190px) repeat(5,minmax(0,1fr));
+    background:#020507; border:1px solid var(--line); padding-block:16px 10px }
+  figure { border-left:1px solid #1a252b; display:grid; justify-items:center }
+  figcaption { display:grid; text-align:center; gap:2px; padding-bottom:9px; font-size:12px; color:var(--muted) }
+  strong { color:#76d6f4; font-weight:500; font-size:14px }
+  .rows { display:grid; grid-template-rows:repeat(3,var(--cell)); align-self:end; align-items:center;
+    padding-left:clamp(10px,1.35vw,22px); font-size:clamp(12px,.94vw,14px); color:var(--copy) }
+  canvas { width:min(var(--cell),100%); height:calc(var(--cell) * 3) }
+  @media(max-width:800px) {
+    .matrix { grid-template-columns:minmax(0,1fr); padding:12px 6px 4px }
+    figure { border:0; border-top:1px solid var(--line); padding:8px 0 4px }
+    .rows,figure { width:100%; max-width:490px; margin:0 auto }
+    .rows { grid-template:1fr / repeat(3,minmax(0,1fr)); text-align:center; padding:0 0 10px; font-size:11px }
+    figcaption { display:flex; align-items:center; gap:12px; padding:0 0 3px; font-size:11px }
+    strong { font-size:12px }
+    canvas { width:100%; height:auto; aspect-ratio:3 }
+    p { font-size:13px }
+  }
+  @media(prefers-reduced-motion:reduce) {
+    [data-play] { display:none }
+  }
+</style>

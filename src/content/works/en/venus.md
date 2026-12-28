@@ -51,16 +51,9 @@ I led the team and wrote nearly all the C++ code for the moving points, distance
 
 ## What the + key kept
 
-In the workshop demo, a sine wave changed the threshold. I sampled the distance to the nearest centre and interpolated along grid edges to find the contour. This is a condensed excerpt from the C++ logic.
+I set the points turning and let a sine wave change the threshold. At each grid vertex I measured the distance to the nearest point. Where two vertices fell on opposite sides of the threshold, I interpolated along the edge to find the contour.
 
-```cpp
-ZiyiPt1[j].x = 50 + radial * direction[j].x;
-ZiyiPt1[j].y = 50 + radial * direction[j].y;
-AngleChange += 0.1f;
-const double threshold = 8 + 4 * sin(AngleChange);
-```
-
-Each press raised both ends of every new segment by `3 × zmove` in model coordinates. Pressing `w` exported one CSV row per segment, with six numbers for its two endpoints. I called this step `exportPointsToCSV` in the presentation.
+Each press of `+` raised both ends of every new segment by `3 × zmove` in model coordinates. Pressing `w` exported one CSV row per segment, with six numbers for its two endpoints.
 
 In Grasshopper I gave each point a spherical signed distance field (SDF), blended the fields and extracted a surface. At last the lines had thickness. I checked the sliced paths in Cura before we printed.
 

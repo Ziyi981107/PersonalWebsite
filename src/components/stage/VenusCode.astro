@@ -1,0 +1,67 @@
+---
+import { Code } from 'astro:components';
+import type { Locale } from '../../i18n/ui';
+
+interface Props { locale: Locale }
+const en = Astro.props.locale === 'en';
+
+// Workshop slides 5–6. Normalize the capitalization of ZiyiValue and the missing loop parenthesis.
+const points = [
+  ['01 – 03', en ? 'Move points along a radius' : '用半径和方向确定控制点', `ZiyiPt1[j].x = 50 + radial * direction[j].x;
+ZiyiPt1[j].y = 50 + radial * direction[j].y;
+ZiyiPt1[j].z = 0;`],
+  ['04', en ? 'Vary the threshold' : '让阈值在 4 到 12 之间起伏', `AngleChange += 0.1f;
+Grid.ZiyiValue = 8 + 4 * sin(AngleChange);`],
+  ['05', en ? 'Add a second set of points' : '加入第二组控制点', `void set_ZiyiPt2() { /* … */ }
+void draw_ZiyiPt2() { /* … */ }`],
+];
+const layers = [
+  ['+', en ? 'Keep both ends of every segment' : '留下每条线段的两个端点', `for (int i = 0; i < Grid1.line_num; i += 1) {
+  all_Contours[all_line_num] = Grid1.contourline[i];
+  all_Contours[all_line_num].start.z += 3 * zmove;
+  all_Contours[all_line_num].end.z += 3 * zmove;
+  all_line_num += 1;
+}
+zmove += 1;`],
+  ['w', en ? 'Export the stack' : '导出叠层坐标', `void exportPointsToCSV(const std::string& filename)
+{
+  std::ofstream file(filename);
+  // …
+}`],
+];
+---
+<section aria-labelledby="source-title">
+  <header>
+    <h2 class="pw-label" id="source-title">// {en ? 'C++ excerpts' : 'C++ 代码节选'}</h2>
+    <p>{en ? 'From my 2024 slides, with typos corrected. The ellipses mark omitted code.' : '摘自 2024 年汇报，已校正笔误。省略号标出节选处。'}</p>
+  </header>
+  <div class="excerpts">
+    {[points, layers].map(group => (
+      <div>
+        {group.map(([step, title, code]) => (
+          <figure>
+            <figcaption><span>{step}</span>{title}</figcaption>
+            <Code lang="cpp" code={code} wrap />
+          </figure>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  section { padding-bottom:clamp(44px,5vw,78px) }
+  header { display:flex; gap:8px 22px; flex-wrap:wrap; align-items:baseline; margin-bottom:22px }
+  h2 { color:#4cc9f0 }
+  p { color:var(--muted); font-size:13px; line-height:1.65 }
+  .excerpts { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:3vw }
+  figure+figure { margin-top:22px }
+  figcaption { font-size:14px; margin-bottom:9px }
+  span { color:#4cc9f0; margin-right:14px }
+  figure :global(pre) { font-size:clamp(12px,1vw,15px); padding:14px 18px; line-height:1.65;
+    border-left:2px solid #326579; background:#0a1014!important; overflow-wrap:anywhere }
+  @media(max-width:960px) {
+    .excerpts { grid-template-columns:minmax(0,1fr); gap:22px }
+    figure :global(pre) { font-size:clamp(10px,2.85vw,14px); padding:12px 9px; letter-spacing:-.025em }
+  }
+</style>
