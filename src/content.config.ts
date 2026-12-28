@@ -2,7 +2,7 @@ import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
 /**
- * Content contract — docs/architecture/V1_ARCHITECTURE_SPEC.md §3.2
+ * Content contract — see AGENTS.md & src/content.config.ts schema below.
  * plus the Designer's optional `plateType` (DESIGN_SYSTEM_V1 §7.2).
  */
 

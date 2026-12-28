@@ -5,7 +5,5 @@ dist/
 .env.*
 .DS_Store
 
-# Internal studio workflow & private planning artifacts (local-only, never pushed publicly)
-AGENTS.md
-PROJECT_STATE.md
-docs/
+# Archived legacy planning docs & reference screenshots (local-only, 0 deletion, never pushed publicly)
+docs/archive/

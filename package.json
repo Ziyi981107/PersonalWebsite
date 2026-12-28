@@ -9,7 +9,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "astro": "astro"
+    "astro": "astro",
+    "check:invariants": "node tools/check_repo_invariants.mjs --strict",
+    "test:invariants": "node --test tools/check_repo_invariants.test.mjs",
+    "verify": "npm run check:invariants && npm run test:invariants && npx astro check && npm run build"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.2.7",
