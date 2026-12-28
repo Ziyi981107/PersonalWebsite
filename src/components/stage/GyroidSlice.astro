@@ -1,0 +1,52 @@
+---
+import type { Locale } from '../../i18n/ui';
+import { sectionPath } from '../../lib/gyroid';
+interface Props { locale: Locale }
+const en = Astro.props.locale === 'en';
+---
+<figure data-gyroid>
+  <svg viewBox="0 0 96 96" role="img" aria-label={en ? 'Zero contour in one periodic cell' : '一个周期内的零等值线'}>
+    <defs>
+      <pattern id="cell-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+        <path d="M0 12V0H12" fill="none" stroke="currentColor" stroke-width=".22" opacity=".25" />
+      </pattern>
+    </defs>
+    <rect width="96" height="96" fill="url(#cell-grid)" />
+    <path data-cut d={sectionPath(15)} fill="none" stroke="currentColor" stroke-linecap="round" stroke-width=".55" />
+  </svg>
+  <div class="controls" hidden>
+    <label for="slice">{en ? 'Slice height' : '切片高度'}</label>
+    <output for="slice">z = 0.25π · 15/120</output>
+    <input type="range" id="slice" min="0" max="120" step="1" value="15" />
+  </div>
+  <figcaption>{en ? 'A reconstruction from the formula. Height is in radians, independent of the building model.' : '依据图上公式重演。高度用弧度表示，与建筑模型的实际标高无关。'}</figcaption>
+</figure>
+<script>
+  import { sectionPath } from '../../lib/gyroid';
+  const figure = document.querySelector('[data-gyroid]');
+  if (figure) {
+    const input = figure.querySelector('input')!;
+    const value = figure.querySelector('output')!;
+    const path = figure.querySelector('[data-cut]')!;
+    let frame = 0;
+    function paint() {
+      frame = 0;
+      const step = input.valueAsNumber;
+      path.setAttribute('d', sectionPath(step));
+      value.value = `z = ${(step/60).toFixed(3).replace(/0$/, '')}π · ${step}/120`;
+      input.setAttribute('aria-valuetext', value.value);
+    }
+    input.addEventListener('input', () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    });
+    paint();
+    figure.querySelector<HTMLElement>('.controls')!.hidden = false;
+  }
+</script>
+<style>
+  figure { width:min(100%,460px); margin:auto }
+  svg { width:100%; background:#000; border:1px solid var(--line) }
+  .controls { font-size:13px; margin-top:20px }
+  output { float:right; color:var(--copy) }
+  input { display:block; width:100%; height:44px; accent-color:var(--ink); cursor:ew-resize }
+</style>

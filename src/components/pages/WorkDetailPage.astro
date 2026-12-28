@@ -4,7 +4,7 @@ import StageRouter from '../stage/StageRouter.astro';
 import VenusGallery from '../stage/VenusGallery.astro';
 import HexTimberGallery from '../stage/HexTimberGallery.astro';
 import ContextualAiSlot from '../ContextualAiSlot.astro';
-import { disciplineMeta, type WorkEntry } from '../../lib/works';
+import { disciplineMeta, workDate, type WorkEntry } from '../../lib/works';
 import { t, type Locale } from '../../i18n/ui';
 import { localePath, workPath } from '../../i18n/routes';
 
@@ -19,13 +19,14 @@ const { work, locale, prev, next } = Astro.props;
 const dict = t(locale);
 const meta = disciplineMeta(locale, work.data.discipline);
 const { Content } = await render(work);
+const narrative = work.data.slug === 'parasitism' || work.data.slug === 'dark-journey';
 const venus = work.data.slug === 'venus';
 const emergence = work.data.slug === 'the-emergence';
 const timber = work.data.slug === 'hex-i-lience';
 const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-showcase';
 ---
 
-<article class:list={['pw-work shell', { venus, timber, shot, emergence, feature: venus || timber }]}>
+<article class:list={['pw-work shell', { venus, timber, shot, emergence, narrative, feature: venus || timber || narrative }]}>
   {!shot && <div class="pw-grid pw-work__head">
     <div class="pw-work__title">
       <p class="pw-label">
@@ -37,12 +38,12 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
 
     <div class="pw-work__meta">
       <dl class="pw-kv">
-        <dt>{emergence ? (locale === 'en' ? 'Studio' : '工作室') : dict.work.year}</dt>
-        <dd class="pw-num">{work.data.year}{emergence && ' · ' + work.data.stage.caption}</dd>
-        <dt>{dict.work.role}</dt>
+        <dt>{narrative && work.data.year === 'Archive' ? (locale === 'en' ? 'Collection' : '收录') : emergence ? (locale === 'en' ? 'Studio' : '工作室') : dict.work.year}</dt>
+        <dd class="pw-num">{workDate(work.data)}{emergence && ' · ' + work.data.stage.caption}</dd>
+        <dt>{narrative ? (locale === 'en' ? 'Credit' : '署名') : dict.work.role}</dt>
         <dd>{work.data.role}</dd>
         <dt>{emergence ? (locale === 'en' ? 'Project' : '项目') : dict.work.stage}</dt>
-        <dd class="pw-label">{emergence ? (locale === 'en' ? 'Four-person concept study' : '四人概念研究') : work.data.stage.mode.toUpperCase()}</dd>
+        <dd class="pw-label">{emergence ? (locale === 'en' ? 'Four-person concept study' : '四人概念研究') : narrative ? work.data.stage.caption : work.data.stage.mode.toUpperCase()}</dd>
       </dl>
       <div class="pw-tagrow pw-mt-5">
         {work.data.tags.map((tag) => (
@@ -53,13 +54,15 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
     </div>
   </div>}
 
-  <StageRouter work={work} locale={locale} />
+  <StageRouter work={work} locale={locale}>
+    {narrative && <div class="pw-prose-col pw-prose"><Content /></div>}
+  </StageRouter>
 
-  <section>
+  {!narrative && <section>
     <div class="pw-prose-col pw-prose">
       <Content />
     </div>
-  </section>
+  </section>}
 
   {venus && <VenusGallery locale={locale} />}
   {timber && work.data.cover && <HexTimberGallery locale={locale} cover={work.data.cover} />}
@@ -160,4 +163,6 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
     .feature .pw-work__title>.pw-label { font-size:11px; letter-spacing:0 }
     .feature .pw-work__nav { gap:18px }
   }
+  .narrative .pw-display { font-size:clamp(30px,5vw,76px); text-wrap:balance }
+  .narrative .pw-kv dd { text-transform:none; letter-spacing:0; font-size:inherit }
 </style>

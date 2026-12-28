@@ -2,7 +2,7 @@
 id: "w-hardware-03"
 slug: "hex-i-lience"
 locale: "en"
-number: "02"
+number: "04"
 discipline: "hardware"
 title: "HEX-I-LIENCE"
 subtitle: "Two timbers, both 600 mm long. Which one goes overhead? We had to answer that before two teams lifted the canopy in London."

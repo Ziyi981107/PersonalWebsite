@@ -11,7 +11,7 @@ export const ui = {
       homeDescription:
         'Albert’s portfolio of architecture, computational design, hardware and AI software.',
       worksTitle: 'Works — Albert',
-      worksDescription: 'Four AA DRL projects, from a 3D print to a megastructure.',
+      worksDescription: 'Six works, from two architectural allegories to a megastructure on the Thames.',
       aboutTitle: 'About — Albert',
       aboutDescription: 'From drawing board to running system.',
       notFoundTitle: '404 — Page not found',
@@ -32,7 +32,7 @@ export const ui = {
     works: {
       eyebrow: 'INDEX',
       title: 'Works',
-      lead: 'A 3D print, a timber structure, a walking robot and a city by the Thames.',
+      lead: 'Two architectural fables, a 3D print, a timber structure, a walking robot and a city by the Thames.',
       synthetic: 'SYNTHETIC SAMPLE',
       open: 'Open project',
     },
@@ -125,7 +125,7 @@ export const ui = {
       homeTitle: 'Albert — 建筑、计算、硬件与软件',
       homeDescription: 'Albert 的个人作品集，涵盖建筑叙事、计算建筑、硬件与 AI 软件。',
       worksTitle: '作品 — Albert',
-      worksDescription: '从一件 3D 打印作品到一座巨构，四个 AA DRL 项目。',
+      worksDescription: '从两则建筑寓言到泰晤士河畔的巨构，沿四个谱系读六件作品。',
       aboutTitle: '关于 — Albert',
       aboutDescription: '从绘图桌到可运行的系统。',
       notFoundTitle: '404 — 找不到页面',
@@ -146,7 +146,7 @@ export const ui = {
     works: {
       eyebrow: 'INDEX',
       title: '作品',
-      lead: '一件 3D 打印雕塑、一座木构、一个行走机器人，最后是泰晤士河畔的空中城市。',
+      lead: '两则建筑寓言、一件 3D 打印雕塑、一座木构、一个行走机器人，最后是泰晤士河畔的空中城市。',
       synthetic: '合成样板',
       open: '查看作品',
     },

@@ -1,12 +1,12 @@
 ---
 import WorksGrid from '../WorksGrid.astro';
 import type { Locale } from '../../i18n/ui';
-import { getFeaturedWorks } from '../../lib/works';
+import { getWorks } from '../../lib/works';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const en = locale === 'en';
-const works = await getFeaturedWorks(locale);
+const works = await getWorks(locale);
 ---
 <section class="hero shell">
   <div class="identity">

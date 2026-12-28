@@ -7,17 +7,25 @@ export type StageMode = WorkEntry['data']['stage']['mode'];
 
 export async function getWorks(locale: Locale): Promise<WorkEntry[]> {
   const entries = await getCollection('works', (entry) => entry.data.locale === locale);
-  return entries.sort((a, b) => a.data.number.localeCompare(b.data.number));
+  entries.sort((a, b) => a.data.number.localeCompare(b.data.number));
+  if (entries.length !== 6 || entries.some(({ data }, i) => data.number !== String(i + 1).padStart(2, '0'))) {
+    throw new Error('Expected six ' + locale + ' works numbered 01–06');
+  }
+  return entries;
 }
 
-/** The home sequence and the four portals share the same representatives. */
+/** The frozen Portal Room has one gate per discipline, in exhibition order. */
 export async function getFeaturedWorks(locale: Locale): Promise<WorkEntry[]> {
-  // Two works can share a discipline. The four gates follow exhibition numbers.
-  const works = (await getWorks(locale)).filter(({ data }) => data.featured);
-  if (works.length !== 4 || works.some(({ data }, i) => data.number !== String(i + 1).padStart(2, '0'))) {
-    throw new Error('Expected four featured ' + locale + ' works numbered 01–04');
-  }
-  return works;
+  const works = await getWorks(locale);
+  return Object.keys(ui[locale].disciplines).map(discipline => {
+    const first = works.find(({ data }) => data.featured && data.discipline === discipline);
+    if (!first) throw new Error('Missing portal for ' + locale + '/' + discipline);
+    return first;
+  });
+}
+
+export function workDate({ year, locale }: WorkEntry['data']) {
+  return year === 'Archive' && locale === 'zh' ? '作品档案' : year;
 }
 
 export async function getWork(locale: Locale, slug: string): Promise<WorkEntry | undefined> {

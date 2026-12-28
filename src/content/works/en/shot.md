@@ -2,7 +2,7 @@
 id: "w-hardware-05"
 slug: "shot"
 locale: "en"
-number: "03"
+number: "05"
 discipline: "hardware"
 title: "Shot"
 subtitle: "A piano-wire robot"

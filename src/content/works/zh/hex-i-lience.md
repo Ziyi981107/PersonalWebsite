@@ -2,7 +2,7 @@
 id: "w-hardware-03"
 slug: "hex-i-lience"
 locale: "zh"
-number: "02"
+number: "04"
 discipline: "hardware"
 title: "HEX-I-LIENCE"
 subtitle: "两根方木，都长 600 毫米。哪根该抬上去？等两组人一起托起顶盖，料单上多写的那个 A 就派上了用场。"

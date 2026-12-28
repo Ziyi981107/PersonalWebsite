@@ -1,0 +1,92 @@
+---
+import type { Locale } from '../../i18n/ui';
+import { assetPath } from '../../i18n/routes';
+import GyroidSlice from './GyroidSlice.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const en = locale === 'en';
+const photo = (name: string) => assetPath(`works/parasitism/${name}.webp`);
+const acts = en ? [
+  ['Detention', 'Arrest → Transfer → Investigation → Imprisonment'],
+  ['Residential', 'Transition → Security → Monitoring → Supervision → “Freedom”'],
+  ['Re-education', 'Denial → Violence → Humiliation → Betrayal → Acceptance'],
+  ['Reproduction', 'Preparation → Ritual → Intercourse → Birth → Child-rearing'],
+  ['Men’s area', 'Comfort → Openness → Exploitation → Deterrence → Rule'],
+] : [
+  ['拘押区', '逮捕 → 转移 → 审查 → 囚禁'],
+  ['居住区', '过渡 → 设防 → 监测 → 监管 → “自由”'],
+  ['思想改造区', '否认 → 暴力 → 羞辱 → 背叛 → 接受'],
+  ['生育区', '准备 → 仪式 → 性交 → 分娩 → 抚育'],
+  ['男性区', '舒适 → 开放 → 剥削 → 威慑 → 统治'],
+];
+---
+<section class="plate pair">
+  <div>
+    <span class="pw-label">ACT I–V</span>
+    <h2>{en ? 'Two endings under one roof' : '同一屋檐下的两种结局'}</h2>
+    <p>{en
+      ? 'Read across the drawing as five acts. Compare the last words in the second and fifth columns. One group lives under constant supervision. The other can decide when supervision ends.'
+      : '把五幕并排看，先读第二幕和第五幕的最后一个词。一边的人走到哪儿都有人盯着，另一边的人有权决定监视何时结束。'}</p>
+    <ol>
+      {acts.map(([name, cues], i) => <li>
+        <b>0{i + 1} / {name}</b><span>{cues}</span>
+      </li>)}
+    </ol>
+    <figure>
+      <a href={photo('matrix')}><img src={photo('matrix')} width="1300" height="320" loading="lazy"
+        alt={en ? 'Five beats in each act pair actions with spatial symbols.' : '原图每幕分五拍，将动作与空间符号并置。'} /></a>
+      <figcaption>{en ? 'Selected cues in dramatic order. Open the original matrix for all five beats.' : '按戏剧顺序摘录动作，展开原图可对照每幕的五个节拍。'}</figcaption>
+    </figure>
+  </div>
+  <figure>
+    <a href={photo('axon')}><img class="axon" src={photo('axon')} width="800" height="1342" loading="lazy"
+      alt={en ? 'Paired side blocks separate from the shaft along red projection lines.' : '成对的侧块沿红色对位线从中轴分离。'} /></a>
+    <figcaption>{en ? 'Lift the shell and the shared core comes into view.' : '抬起外壳，贯穿各层的交通核露了出来。'}</figcaption>
+  </figure>
+</section>
+
+<section class="plate pair" id="step-skin">
+  <div>
+    <span class="pw-label">01 / Kangaroo</span>
+    <h2>{en ? 'How a line takes hold' : '线怎样缠住外壳？'}</h2>
+    <p>{en
+      ? 'A fungus clings, a worm winds around an obstacle, slime mould branches and reconnects. The drawings borrow these gestures to give dependence a shape.'
+      : '真菌贴附，蠕虫绕行，黏菌分岔又重联。表皮借来这三种姿态，把制度对劳动的依赖画成一张网。'}</p>
+    <a href={photo('theory')}><img src={photo('theory')} width="1440" height="380" loading="lazy"
+      alt={en ? 'Research diagram linking patriarchy, capital, family and labour.' : '研究图把父权、资本、家庭与劳动市场连在一起。'} /></a>
+  </div>
+  <figure>
+    <a href={photo('epidermal')}><img src={photo('epidermal')} width="900" height="350" loading="lazy"
+      alt={en ? 'Four references surround the tangled envelope.' : '四组形态参照围绕缠绕表皮。'} /></a>
+    <a href={photo('gh-wrap')}><img src={photo('gh-wrap')} width="900" height="426" loading="lazy"
+      alt={en ? 'Grasshopper graph with OnMesh, SphereCollide and Pipe Variable.' : 'Grasshopper 图解贴附、避让、求解和变径管。'} /></a>
+    <figcaption>{en
+      ? 'Kangaroo keeps samples near the host mesh and pushes neighbours apart. A changing pipe radius then controls how much of the host you can see.'
+      : 'Kangaroo 让采样点贴住网格、彼此避让。沿着求出的路径做变径管，局部的粗细决定里面还能看见多少。'}</figcaption>
+  </figure>
+</section>
+
+<section class="plate pair" id="step-pore">
+  <div>
+    <span class="pw-label">02 / Gyroid</span>
+    <h2>{en ? 'Where does the pore open?' : '孔从哪儿打开？'}</h2>
+    <p>{en
+      ? 'A second study samples a field inside a box. Move the cut up one period. The white line follows the places where the field is zero. Watch it leave one edge and return on the opposite side.'
+      : '另一张图在盒子里采样。把切面往上推一个周期，白线始终沿着场值为零的地方走。留意它从哪条边离开，又从哪里回来。'}</p>
+    <code>F = cos(x)sin(y) + cos(y)sin(z) + cos(z)sin(x)</code>
+    <a href={photo('gyroid')}><img src={photo('gyroid')} width="900" height="420" loading="lazy"
+      alt={en ? 'Periodic cell and graph for extracting, repeating and thickening a surface.' : '周期单元及提取等值面、阵列和加厚的电池图。'} /></a>
+  </div>
+  <GyroidSlice locale={locale} />
+</section>
+
+<style>
+  .axon { width:min(100%,430px) }
+  ol { margin:24px 0 }
+  li { display:grid; grid-template-columns:34% 1fr; gap:14px; border-top:1px solid var(--line); padding:14px 0; font-size:13px; line-height:1.7 }
+  li span { color:var(--copy) }
+  li b { font-weight:500 }
+  code { display:block; font-size:14px; margin:0 0 24px }
+  @media(max-width:540px) { li { grid-template-columns:1fr; gap:4px } }
+</style>

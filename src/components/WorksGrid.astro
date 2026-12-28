@@ -1,14 +1,14 @@
 ---
 import Journey from './Journey.astro';
 import WorkCard from './WorkCard.astro';
-import { getWorks, getFeaturedWorks } from '../lib/works';
+import { getWorks } from '../lib/works';
 import { t, type Locale } from '../i18n/ui';
 import { localePath } from '../i18n/routes';
 interface Props {locale: Locale; preview?: boolean}
 const {locale,preview} = Astro.props;
 const en = locale==='en';
 const dict = t(locale).works;
-const works = preview ? await getFeaturedWorks(locale) : await getWorks(locale);
+const works = await getWorks(locale);
 const Heading = preview?'h2':'h1';
 ---
 <section class="shell archive" id="works">

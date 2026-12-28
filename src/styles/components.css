@@ -113,9 +113,9 @@ mark {background:var(--accent);color:var(--bg)}
 .progress-path {stroke:var(--muted)}
 .journey ol {display:flex;flex-direction:column;gap:clamp(118px,13vw,208px)}
 .chapter {--axis:39%;position:relative;scroll-margin-top:12svh}
-.chapter:nth-child(2) {--axis:62%}
-.chapter:nth-child(3) {--axis:36%}
-.chapter:nth-child(4) {--axis:59%}
+.chapter:nth-child(even) {--axis:62%}
+.chapter:nth-child(4n+3) {--axis:36%}
+.chapter:nth-child(4n) {--axis:59%}
 .chapter a {display:grid;grid-template-columns:minmax(0, var(--axis)) minmax(0, 1fr);align-items:center;position:relative}
 .chapter a:hover {color:var(--ink)}
 .waypoint {position:absolute;left:var(--axis);top:50%;width:20px;height:20px;transform:translate(-50%,-50%);border-radius:50%;border:1px solid var(--muted);background:var(--bg);display:grid;place-items:center}

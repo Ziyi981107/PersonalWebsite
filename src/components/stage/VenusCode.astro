@@ -5,63 +5,115 @@ import type { Locale } from '../../i18n/ui';
 interface Props { locale: Locale }
 const en = Astro.props.locale === 'en';
 
-// Workshop slides 5–6. Normalize the capitalization of ZiyiValue and the missing loop parenthesis.
-const points = [
-  ['01 – 03', en ? 'Move points along a radius' : '用半径和方向确定控制点', `ZiyiPt1[j].x = 50 + radial * direction[j].x;
-ZiyiPt1[j].y = 50 + radial * direction[j].y;
-ZiyiPt1[j].z = 0;`],
-  ['04', en ? 'Vary the threshold' : '让阈值在 4 到 12 之间起伏', `AngleChange += 0.1f;
-Grid.ZiyiValue = 8 + 4 * sin(AngleChange);`],
-  ['05', en ? 'Add a second set of points' : '加入第二组控制点', `void set_ZiyiPt2() { /* … */ }
-void draw_ZiyiPt2() { /* … */ }`],
-];
 const layers = [
-  ['+', en ? 'Keep both ends of every segment' : '留下每条线段的两个端点', `for (int i = 0; i < Grid1.line_num; i += 1) {
+  ['final 2.cpp · L371–378', en ? '+ / Keep this layer' : '+ / 留下这一层',
+    en ? 'Both ends rise together. The first three layers sit at 0, 3 and 6 model units. Earlier lines stay put.'
+      : '每条线的两端一起抬高，头三层依次落在 0、3、6 个模型单位。下面的线留在原处。',
+    `for (int i = 0; i < Grid1.line_num; i += 1) {
   all_Contours[all_line_num] = Grid1.contourline[i];
   all_Contours[all_line_num].start.z += 3 * zmove;
   all_Contours[all_line_num].end.z += 3 * zmove;
   all_line_num += 1;
 }
 zmove += 1;`],
-  ['w', en ? 'Export the stack' : '导出叠层坐标', `void exportPointsToCSV(const std::string& filename)
-{
-  std::ofstream file(filename);
-  // …
+  ['final 2.cpp · L394–399', en ? 'w / Six numbers per segment' : 'w / 一条线变成六个数',
+    en ? 'Each row of contours.txt holds two XYZ triples to four decimal places. I gave these lines thickness in Grasshopper.'
+      : 'contours.txt 每行先写起点再写终点，各有三个坐标，保留四位小数。到了 Grasshopper，我才给线条加上厚度。',
+    `char s[200];
+for (int i = 0; i < all_line_num; i++) {
+  sprintf(s, "%1.4f,%1.4f,%1.4f, %1.4f, %1.4f, %1.4f",
+    all_Contours[i].start.x, all_Contours[i].start.y,
+    all_Contours[i].start.z, all_Contours[i].end.x,
+    all_Contours[i].end.y, all_Contours[i].end.z);
+  myfile << s << endl;
+}`],
+];
+const studies = [
+  ['Alice to CSV.cpp · L37–39', en ? 'Place three centres' : '排开三个圆心',
+    en ? 'Two rotations space the centres evenly around the axis. This sketch draws points and has no file output.'
+      : '绕原点转两次，三个圆心就均匀地排开了。这份练习只画点，没有写文件。',
+    `zPoint c1_center(0, 10, 0);
+zPoint c2_center = rotateZ(c1_center, zPoint(0, 0, 0), 120);
+zPoint c3_center = rotateZ(c1_center, zPoint(0, 0, 0), 240);`],
+  ['method.cpp · L98–102', en ? 'Remove inner samples' : '剔除重叠部分',
+    en ? 'Each circle has ten samples. A point inside another circle gets a sentinel value so it can be skipped.'
+      : '每个圆取十个点。落在别的圆里面的点标成无效，画的时候就能跳过。',
+    `double distance = sqrt(pow(pt.x - otherCenter.x, 2)
+                     + pow(pt.y - otherCenter.y, 2));
+if (distance < radius) {
+  my_grid[i][circleIndex][layer] = zPoint(-999, -999, -999);
+  break;
+}`],
+  ['11111.cpp · L121–135', en ? 'Isolate a layer' : '单看一层',
+    en ? 'A variant of the same three-circle study. Select one of sixteen layers or set −1 to see the whole stack.'
+      : '同一组三圆练习的另一份手稿。可以从十六层中单选一层，也可以用 −1 查看全部。',
+    `for (int layer = 0; layer < 16; layer++) {
+  if (selectedLayer != -1 && layer != selectedLayer) continue;
+  for (int circleIndex = 0; circleIndex < 3; circleIndex++) {
+    for (int i = 0; i < numPoints; i++) {
+      zPoint Drawnpt = my_grid[i][circleIndex][layer];
+      if (Drawnpt.x == -999) continue;
+      glColor3f(0, 1, 1);
+      drawPt(Drawnpt);
+    }
+  }
+}`],
+  ['MAD.cpp · L60–67', en ? 'Why the twist disappears' : '为什么看不出扭转？',
+    en ? 'Across a 50³ grid the radius drops from 10 to 5. Rotation preserves the distance to the axis, so a circular section still looks round.'
+      : '在 50³ 点阵里，半径从 10 收到 5。绕轴转动不会改变点到轴的距离，圆截面转完还是圆。',
+    `float current_radius = radius_base
+  - (radius_base - radius_top) * (z / 49.0);
+float angle = twist_angle * (z / 49.0) * M_PI / 180.0;
+float x_rot = x * cos(angle) - y * sin(angle);
+float y_rot = x * sin(angle) + y * cos(angle);
+float distance = sqrt(x_rot * x_rot + y_rot * y_rot);`],
+  ['game.cpp · L117–125', en ? 'Switch to pursuit' : '切换到追逐',
+    en ? 'At 30 points the sketch clears the food, places a pursuer and starts a twelve-second survival challenge.'
+      : '分数达到 30 时，程序清空食物，随机放入追逐者并开始计时。练习设定的目标是坚持十二秒。',
+    `if (!bossActive && score >= 30) {
+  foodPoints.clear();
+  bossActive = true;
+  bossPt = zPoint(rand() % 51 - 40, rand() % 51 - 40, 0);
+  bossStartTime = time(0);
+  cout << " BOSS Appears!" << endl;
 }`],
 ];
 ---
 <section aria-labelledby="source-title">
-  <header>
-    <h2 class="pw-label" id="source-title">// {en ? 'C++ excerpts' : 'C++ 代码节选'}</h2>
-    <p>{en ? 'From my 2024 slides for the ZHA CODE Alice (C++ / OpenGL) program, with typos corrected. Ellipses mark omitted code.' : '摘自我为 ZHA CODE Alice（C++ / OpenGL）程序做的 2024 年汇报，已校正笔误。省略号标出节选处。'}</p>
-  </header>
-  <div class="excerpts">
-    {[points, layers].map(group => (
-      <div>
-        {group.map(([step, title, code]) => (
+  <h2 class="pw-label" id="source-title">// ZHA CODE Alice · C++ / OpenGL</h2>
+  <p>{en
+    ? 'Workshop source excerpts. This double-ring study checks eight plus four moving centres on a 100 × 100 grid. The browser reconstruction above simplifies the parameters. The archive does not identify the file used for the final print.'
+    : '工作坊 C++ 源码节选。双环实验用 100 × 100 个采样点追踪两组反向旋转的中心，分别为 8 个和 4 个。上方的浏览器重演简化了参数。档案没有指明最终打印采用哪份源码。'}</p>
+  {[layers, studies].map((group, i) => {
+    const Wrapper = i === 0 ? 'div' : 'details';
+    return <Wrapper>
+      {i === 1 && <>
+        <summary>200linescode / {en ? 'Five sketches beyond Venus' : '五份独立实验手稿'}</summary>
+        <p>{en ? 'Three related circle studies, a volume sampler and a chase prototype. These are fragments from separate files, outside the print workflow.'
+          : '三份关联的圆形研究、一份体采样和一个追逐原型。这里按文件摘录，单独读这些练习，与打印流程分开。'}</p>
+      </>}
+      <div class="excerpts">
+        {group.map(([source, title, note, code]) => (
           <figure>
-            <figcaption><span>{step}</span>{title}</figcaption>
+            <figcaption>{title}<small>{source}</small></figcaption>
             <Code lang="cpp" code={code} wrap />
+            <p>{note}</p>
           </figure>
         ))}
       </div>
-    ))}
-  </div>
+    </Wrapper>;
+  })}
 </section>
 
 <style>
   section { padding-bottom:clamp(44px,5vw,78px) }
-  header { display:flex; gap:8px 22px; flex-wrap:wrap; align-items:baseline; margin-bottom:22px }
-  h2 { color:#4cc9f0 }
-  p { color:var(--muted); font-size:13px; line-height:1.65 }
-  .excerpts { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:3vw }
-  figure+figure { margin-top:22px }
-  figcaption { font-size:14px; margin-bottom:9px }
-  span { color:#4cc9f0; margin-right:14px }
-  figure :global(pre) { font-size:clamp(12px,1vw,15px); padding:14px 18px; line-height:1.65;
-    border-left:2px solid #326579; background:#0a1014!important; overflow-wrap:anywhere }
-  @media(max-width:960px) {
-    .excerpts { grid-template-columns:minmax(0,1fr); gap:22px }
-    figure :global(pre) { font-size:clamp(10px,2.85vw,14px); padding:12px 9px; letter-spacing:-.025em }
-  }
+  p { color:var(--copy); font-size:14px; line-height:1.75; margin:14px 0 20px; max-width:90ch }
+  details { border-block:1px solid var(--line) }
+  summary { padding:16px 0; cursor:pointer; font-size:15px }
+  .excerpts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 3vw }
+  figcaption { font-size:15px; margin-bottom:10px }
+  small { display:block; margin-top:6px; color:var(--muted); font-size:12px }
+  figure :global(pre) { font-size:clamp(12px,.94vw,14px); padding:14px; line-height:1.65;
+    border-left:2px solid var(--muted); background:#090909!important; overflow-wrap:anywhere; filter:grayscale(1) }
+  @media(max-width:960px) { .excerpts { grid-template-columns:minmax(0,1fr) } }
 </style>

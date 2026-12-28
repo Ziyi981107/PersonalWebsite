@@ -1,0 +1,149 @@
+---
+import type { Locale } from '../../i18n/ui';
+import { assetPath } from '../../i18n/routes';
+
+interface Props { locale: Locale }
+const en = Astro.props.locale === 'en';
+const photo = (name: string) => assetPath(`works/dark-journey/${name}.webp`);
+const cast = [
+  ['tang', 440, 512, en ? 'Tang Priest' : '唐僧', en ? 'He needs protection, yet his voice carries an order.' : '自己需要人护送，开口却能管束别人。'],
+  ['wukong', 576, 368, en ? 'Sun Wukong' : '孙悟空', en ? 'The rebel reaches out in both directions. He disciplines two companions.' : '机体向两边铺开。反叛师父的人，也在规训两个师弟。'],
+  ['zhu', 464, 348, en ? 'Zhu Bajie' : '猪八戒', en ? 'The more he wants, the tighter the ring around him looks.' : '想要的越多，身上的环看起来就越紧。'],
+  ['sha', 432, 364, en ? 'Sha Wujing' : '沙悟净', en ? 'Punishment reaches him. Care passes from him to the horse.' : '惩罚在这里落下，照料从这里出发。'],
+  ['horse', 544, 360, en ? 'White Dragon Horse' : '白龙马', en ? 'The one who carries the party also pushes back.' : '驮着队伍前进的那一个，也有一条向回的反抗线。'],
+] as const;
+const names = [...cast.map(row => row[3]), en ? 'Buddhism' : '佛教', en ? 'Taoism' : '道教'];
+const links = [
+  [0, 5, en ? 'seeks' : '求取'], [5, 1, en ? 'suppresses' : '压制'],
+  [1, 0, en ? 'rebels against' : '反叛'], [0, 1, en ? 'disciplines' : '规训'],
+  [1, 2, en ? 'disciplines' : '规训'], [1, 3, en ? 'disciplines' : '规训'],
+  [3, 4, en ? 'cares for' : '照料'], [4, 1, en ? 'resists' : '抵抗'],
+  [6, 3, en ? 'punishes' : '惩罚'], [6, 2, en ? 'banishes' : '放逐'],
+  [6, 4, en ? 'tames' : '驯服'],
+] as const;
+// The atlas numbers follow the original sheet. Only twelve silhouettes have a written key.
+const atlas = en ? [
+  ['Horn tower', 'Relay'], ['Machine housing'], ['Multi-rod assembly'], ['Asymmetric shell'],
+  ['Hose', 'Weakness'], ['Oval loop'], ['Necklace', 'Tie'], ['Sphere on a plinth'], ['Slab'],
+  ['Short cylinder'], ['Scaffold', 'Laziness'], ['Long shaft'], ['Polyhedral frame'],
+  ['Curved blade'], ['Buddhist image', 'Belief'], ['Future machine', 'Madness'], ['Double-ended link'],
+  ['Six cartridge forms'], ['Radar', 'Power'], ['Outer skin', 'Desire'], ['Skull'], ['Supported barrel'],
+  ['Space station', 'Greed'], ['Platform', 'Foundation'], ['Repair rack', 'Control'], ['Signal station', 'Command'],
+] : [
+  ['喇叭塔', '传递'], ['机械舱块'], ['多杆组件'], ['不规则圆壳'], ['软管', '软弱'], ['椭圆闭环'],
+  ['项链', '牵系'], ['方座圆体'], ['板状件'], ['短圆柱'], ['脚手架', '懒惰'], ['长杆'], ['多面体线架'],
+  ['弯刃状件'], ['佛像', '信仰'], ['未来机器', '疯狂'], ['双端连接件'], ['六枚弹形件'], ['雷达', '权力'],
+  ['表皮结构', '欲望'], ['颅骨'], ['带撑脚的长管'], ['空间站', '贪婪'], ['支承平台', '根基'], ['维修架', '控制'], ['信号站', '命令'],
+];
+// Character, object, callout centre on the 2000 × 1414 translation plate, reading.
+const parts = [
+  [0, 1, 417, 869, en ? 'The horn tower on machine 16 carries the monk’s voice across the city.' : '16 号机器托起喇叭塔，唐僧的声音传遍城市。'],
+  [0, 26, 869, 722, en ? 'Orders originate at the signal station and travel out through 01.' : '命令从信号站发出，交给 01 号喇叭塔传递。'],
+  [0, 24, 814, 1243, en ? 'The square base gives the two powers behind the journey a physical footing.' : '方整的基座把佛道两方的支持化作脚下的根基。'],
+  [0, 16, 607, 1053, en ? 'One machine supports both the voice and the order. The key calls it madness.' : '发令与传声共用一个机体。图例给它配的词是“疯狂”。'],
+  [0, 15, 785, 782, en ? 'An image at the heart of the machine gives faith a body.' : '佛像置于机体中央，信仰有了形体。'],
+  [0, 19, 615, 1179, en ? 'The radar dish turns power outwards.' : '顺着雷达盘面看，权力也有了朝向。'],
+  [2, 7, 1591, 1095, en ? 'A necklace at the scale of a building binds the parts and confines the body.' : '项链放大到建筑尺度，既能连接部件，也能箍住身体。'],
+  [2, 20, 1541, 912, en ? 'Desire spreads across the curved outer skin.' : '欲望摊开在弯曲的表皮上。'],
+  [2, 23, 1285, 1006, en ? 'The station gives greed a volume that can always hold more.' : '空间站给贪婪一个可以不断填充的容器。'],
+] as const;
+const number = (n: number) => String(n).padStart(2, '0');
+---
+<section class="plate" id="step-power">
+  <span class="pw-label">I / III</span>
+  <h2>{en ? 'Trace a command' : '追一道命令'}</h2>
+  <div class="pair">
+    <a href={photo('power')}><img src={photo('power')} width="1020" height="468" loading="lazy"
+      alt={en ? 'The original power map. Buddhism and Taoism hold each other in check.' : '原图中佛道互相牵制，命令和反抗沿师徒之间的箭头传递。'} /></a>
+    <div>
+      <p>{en ? 'Choose a pilgrim. Follow an order in, then see where it goes next.' : '选一个人物。先看命令从哪里来，再看他把它传给了谁。'}</p>
+      <div data-cast hidden role="group" aria-label={en ? 'Focus on a pilgrim' : '选择人物'}>
+        {[...cast.map(row => row[3]), en ? 'All links' : '全部关系'].map((name, i) =>
+          <button type="button" aria-pressed={i === 0}>{name}</button>)}
+      </div>
+    </div>
+  </div>
+  <div class="pair focus" aria-live="polite">
+    <div>
+      {cast.map(([file,w,h,name,caption]) => <figure data-pilgrim>
+        <img src={photo(file)} width={w} height={h} loading="lazy" alt={name} />
+        <figcaption><strong>{name}</strong> / {caption}</figcaption>
+      </figure>)}
+    </div>
+    <ul>
+      <li data-edge="all">{names[5]} ↔ {names[6]} · {en ? 'Balance' : '制衡'}</li>
+      {links.map(([from,to,verb]) => <li data-edge={`${from} ${to}`}>
+        {names[from]} → {names[to]} <span> / {verb}</span>
+      </li>)}
+    </ul>
+  </div>
+</section>
+
+<section class="plate" id="step-atlas">
+  <span class="pw-label">II / III</span>
+  <h2>{en ? 'The machinery behind a voice' : '一张嘴背后的机器'}</h2>
+  <p>{en ? 'Start with the silhouette, read its meaning, then find the part on the drawing. The sheet gives two assemblies a detailed key.' : '先认器物，再读含义，最后找它装在了哪里。原图给唐僧和八戒两台机器标出了部件。'}</p>
+  <div class="pair">
+    <a class="key" href={photo('translation')}>
+      <img src={photo('translation')} width="2000" height="1414" loading="lazy"
+        alt={en ? 'Numbered components of the monk’s tower and Bajie’s ring.' : '转译原图中，唐僧的高塔和八戒的环形机体各有编号。'} />
+      <i hidden aria-hidden="true"></i>
+    </a>
+    <div>
+      <div data-machines hidden role="group" aria-label={en ? 'Assembly' : '机体'}>
+        {[0, 2].map(i => <button type="button" data-machine={i} aria-pressed={i === 0}>{names[i]}</button>)}
+      </div>
+      <div data-parts hidden role="group" aria-label={en ? 'Locate a part' : '定位部件'}>
+        {parts.map(([actor,id,x,y]) => <button type="button" data-actor={actor}
+          data-x={x/20} data-y={y/1414*100} aria-pressed={id===1}>{number(id)} {atlas[id-1][0]}</button>)}
+      </div>
+      <div aria-live="polite">
+        {parts.map(([actor,id,,,reading]) => <div data-reading>
+          <b>{names[actor]} / {number(id)} {atlas[id-1].join(' → ')}</b>
+          <p>{reading}</p>
+        </div>)}
+        <p data-no-key hidden>{en ? 'This character has a drawing and directed links. The sheet gives no individual part numbers.' : '这位角色有单体图和关系箭头，原板未逐件标号。'}</p>
+      </div>
+    </div>
+  </div>
+  <a href={photo('atlas')}><img src={photo('atlas')} width="1860" height="512" loading="lazy"
+    alt={en ? 'Twenty-six silhouettes from horn tower to signal station.' : '从喇叭塔到信号站，二十六件器物剪影。'} /></a>
+  <details>
+    <summary>{en ? '01–26 / Object atlas · 12 recorded meanings' : '01–26 / 器物图鉴 · 十二组能指与所指'}</summary>
+    <ol>{atlas.map(row => <li>{row[0]}{row[1] && <span> → {row[1]}</span>}</li>)}</ol>
+  </details>
+</section>
+
+<section class="plate">
+  <span class="pw-label">III / III</span>
+  <h2>{en ? 'Can you find the bars again?' : '还能找到那道铁栅吗？'}</h2>
+  <div class="pair ordeal">
+    <img src={photo('ordeals')} width="368" height="332" loading="lazy" alt={en ? 'Iron bars meet at a corner.' : '铁栅在转角相接。'} />
+    <p>{en ? 'The sixth figure is a cage. Its bars stand for the Eighty-One Ordeals. What takes time to endure on the road becomes an enclosure in the city. Look along the diagonal and the same test appears again.' : '第六幅单体画的是牢笼。铁条指代八十一难，路上一次次要熬过去的考验，在城里有了厚度和边界。沿着对角线看，同一道难关又出现了。'}</p>
+  </div>
+  <a href={photo('city')}><img src={photo('city')} width="2400" height="1697" loading="lazy"
+    alt={en ? 'Domes, cages and machines repeat diagonally with tiny figures in between.' : '穹顶、铁栅和发光机械沿对角线重复，白色小人散在构件之间。'} /></a>
+</section>
+
+<script>
+  import '../../scripts/darkJourney';
+</script>
+
+<style>
+  button { font-size:14px; color:var(--muted); min-height:44px; padding:8px 10px; border-bottom:1px solid var(--line) }
+  button[aria-pressed=true] { color:var(--ink); border-color:currentColor }
+  .focus, .ordeal { margin:32px 0 }
+  .focus:has(>div[hidden]) { grid-template-columns:1fr }
+  [data-machines] { margin-bottom:12px }
+  .focus img, .ordeal img { width:min(100%,340px); height:236px; object-fit:contain; background:white }
+  figure { text-align:center; margin:14px 0 }
+  li { font-size:14px; line-height:1.7; padding:8px 0; border-bottom:1px solid var(--line); break-inside:avoid }
+  li span { color:var(--muted) }
+  ol { columns:2; column-gap:5vw; list-style:decimal-leading-zero inside }
+  .key { position:relative }
+  i { position:absolute; width:6%; aspect-ratio:1; border:2px solid white; border-radius:50%; box-shadow:0 0 0 1px black; transform:translate(-50%,-50%) }
+  [data-reading], [data-no-key] { margin-top:24px }
+  [data-reading] b { display:block; margin-bottom:8px; font-weight:500 }
+  #step-atlas>.pair { margin:30px 0 }
+  @media(max-width:680px) { ol { columns:1 } }
+</style>

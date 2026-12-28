@@ -1,5 +1,5 @@
 ---
-import { disciplineMeta, type WorkEntry } from '../lib/works';
+import { disciplineMeta, workDate, type WorkEntry } from '../lib/works';
 import type { Locale } from '../i18n/ui';
 import { workPath } from '../i18n/routes';
 import ProjectStudy from './ProjectStudy.astro';
@@ -16,5 +16,5 @@ const meta = disciplineMeta(locale, data.discipline);
     <h3>{data.title}</h3>
     <p>{data.summary}</p>
   </div>
-  <div class="card-end"><span>{data.synthetic ? t(locale).works.synthetic : data.stage.mode}</span><span>{data.year}</span></div>
+  <div class="card-end"><span>{data.synthetic ? t(locale).works.synthetic : data.stage.mode}</span><span>{workDate(data)}</span></div>
 </a>

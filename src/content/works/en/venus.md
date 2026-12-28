@@ -2,7 +2,7 @@
 id: "w-computational-02"
 slug: "venus"
 locale: "en"
-number: "01"
+number: "03"
 discipline: "computational"
 title: "Venus"
 subtitle: "I wrote a C++ tool that saves a contour every time I press +. Turn the stack on its side and a waist appears."
@@ -41,7 +41,7 @@ aiContext:
 
 **AA DRL Workshop II, 2024** · Architectural Association, London
 
-As Team Lead, I wrote nearly all the C++ algorithms in **ZHA CODE’s Alice** framework (C++ / OpenGL, run from Visual Studio Code): moving the control points, computing the distance field on a grid, extracting contours with Marching Triangles, and drawing them live through OpenGL.
+As Team Lead, I wrote nearly all the C++ algorithms in **ZHA CODE’s Alice** framework (C++ / OpenGL, run from Visual Studio Code): moving the control points, computing the distance field on a grid, extracting contours on square and triangulated grids, and drawing them live through OpenGL.
 
 The contour coordinates I exported from C++ fed my Grasshopper model, where I built the core signed distance field (SDF) geometry. I then handled slicing and G-code preparation, checking the toolpaths in Cura before we printed.
 
@@ -55,7 +55,7 @@ The contour coordinates I exported from C++ fed my Grasshopper model, where I bu
 
 I set the points turning and let a sine wave change the threshold. At each grid vertex I measured the distance to the nearest point. Where two vertices fell on opposite sides of the threshold, I interpolated along the edge to find the contour.
 
-Each press of `+` raised both ends of every new segment by `3 × zmove` in model coordinates. Pressing `w` exported one CSV row per segment, with six numbers for its two endpoints.
+Each press of `+` raised both ends of every new segment by `3 × zmove` in model coordinates. Pressing `w` exported one comma-separated row per segment, with six numbers for its two endpoints.
 
 In Grasshopper I gave each point a spherical signed distance field (SDF), blended the fields and extracted a surface. At last the lines had thickness. I checked the sliced paths in Cura before we printed.
 

@@ -26,7 +26,7 @@ const items: Item[] = [
   { id: 'nav-home', group: 'navigate', label: dict.palette.home, hint: '/', href: localePath(locale, '/'), keywords: ['home', 'index', 'cover', '首页', '封面'] },
   { id: 'nav-works', group: 'navigate', label: dict.palette.worksIndex, hint: '/works/', href: localePath(locale, '/works/'), keywords: ['works', 'index', '作品', '索引'] },
   { id: 'nav-about', group: 'navigate', label: dict.palette.about, hint: '/about/', href: localePath(locale, '/about/'), keywords: ['about', 'contact', '关于', '联系'] },
-  { id: 'nav-portal', group: 'navigate', label: dict.palette.portal, hint: '[ 01–04 ]', keywords: ['portal room', 'intro', 'matrix', '彩蛋展厅', '序幕', '传送门'] },
+  { id: 'nav-portal', group: 'navigate', label: dict.palette.portal, hint: locale === 'en' ? '4 gates' : '四扇门', keywords: ['portal room', 'intro', 'matrix', '彩蛋展厅', '序幕', '传送门'] },
   ...works.map((work) => {
     const meta = disciplineMeta(locale, work.data.discipline);
     return {
@@ -35,7 +35,8 @@ const items: Item[] = [
       label: work.data.title,
       hint: `#${work.data.number}`,
       href: localePath(locale, `/works/${work.data.slug}/`),
-      keywords: [work.data.slug, meta.name, meta.short, meta.code, ...work.data.tags, work.data.title],
+      keywords: [work.data.slug, meta.name, meta.short, meta.code, ...work.data.tags, work.data.title,
+        ...(work.data.slug === 'venus' ? ['200linescode', '200 Lines of Code', '200 行代码'] : [])],
       disc: work.data.discipline,
     };
   }),

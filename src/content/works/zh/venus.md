@@ -2,7 +2,7 @@
 id: "w-computational-02"
 slug: "venus"
 locale: "zh"
-number: "01"
+number: "03"
 discipline: "computational"
 title: "维纳斯 Venus"
 subtitle: "我给程序加了一个按键。每按一次 +，就把眼前这圈线留在更高的地方。转到侧面，花纹长出了腰身。"
@@ -41,7 +41,7 @@ aiContext:
 
 **AA DRL Workshop II，2024** · 英国建筑联盟学院 · 200 Lines of Code
 
-我担任组长（Team Lead），在 ZHA CODE 的 **Alice** 框架（C++ / OpenGL，运行于 Visual Studio Code）里写了几乎全部的 C++ 算法：驱动控制点运动、计算网格距离场、用 Marching Triangles 提取等高线，再通过 OpenGL 实时画出来。
+我担任组长（Team Lead），在 ZHA CODE 的 **Alice** 框架（C++ / OpenGL，运行于 Visual Studio Code）里写了几乎全部的 C++ 算法：驱动控制点运动、计算网格距离场、在方格和三角网格上提取等值线，再通过 OpenGL 实时画出来。
 
 我从 C++ 程序导出的轮廓坐标接着进入 Grasshopper，由我在其中完成 SDF（有符号距离场）核心建模；随后我负责切片与 G-code 准备，并在 Cura 里核对走线后，我们才一起上机试印。
 
@@ -55,7 +55,7 @@ aiContext:
 
 我让控制点绕着中心走，用正弦波调节阈值。每个网格点都去找离自己最近的控制点。一条边的两端，一头比阈值近，一头比阈值远，我就在中间插值，找到等值线经过的位置。
 
-每按一次 `+`，程序就把本轮线段的两个端点抬高 `3 × zmove` 个模型坐标单位。按下 `w`，每条线段导出为一行 CSV，六个数正好记下起点和终点的三维坐标。
+每按一次 `+`，程序就把本轮线段的两个端点抬高 `3 × zmove` 个模型坐标单位。按下 `w`，每条线段写成一行逗号分隔的坐标，六个数正好记下起点和终点的三维坐标。
 
 有了坐标，我给每个点套上球形有符号距离场（SDF），让相邻的场平滑融合，再提取等值面。线条有了厚度，我才开始切片，在 Cura 里检查走线，和队友一起试印。
 

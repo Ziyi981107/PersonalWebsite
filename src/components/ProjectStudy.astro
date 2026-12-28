@@ -6,7 +6,7 @@ interface Props { data: WorkEntry['data']; compact?: boolean }
 const { data: { discipline, cover, title, slug }, compact } = Astro.props;
 ---
 {cover ? (
-  <img class:list={['cover', {compact, timber: slug === 'hex-i-lience', shot: slug === 'shot', thames: slug === 'the-emergence'}]} src={assetPath(cover.src)} alt={cover.alt}
+  <img class:list={['cover', {compact, timber: slug === 'hex-i-lience', shot: slug === 'shot', thames: slug === 'the-emergence'}]} src={assetPath(cover.src)} alt={cover.alt} width={cover.width} height={cover.height}
     loading="lazy" decoding="async" />
 ) : <PlateCard discipline={discipline} label={title} />}
 

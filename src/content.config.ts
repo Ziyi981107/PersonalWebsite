@@ -45,13 +45,18 @@ const works = defineCollection({
     title: z.string(),
     subtitle: z.string(),
     summary: z.string(),
-    year: z.string().regex(/^\d{4}$/),
+    year: z.union([z.string().regex(/^\d{4}$/), z.literal('Archive')]),
     role: z.string(),
     featured: z.boolean().default(true),
     tags: z.array(z.string()).min(1),
     /** Designer §7.2 — how the plate image is composited in each theme. */
     plateType: z.enum(['lineart', 'photo']).default('photo'),
-    cover: z.object({ src: z.string(), alt: z.string() }).optional(),
+    cover: z.object({
+      src: z.string(),
+      alt: z.string(),
+      width: z.number().int().positive().optional(),
+      height: z.number().int().positive().optional(),
+    }).optional(),
     /** Marks the entry as a synthetic sample written for the prototype. */
     synthetic: z.boolean().default(true),
     stage: z.object({

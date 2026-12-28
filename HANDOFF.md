@@ -6,10 +6,10 @@
 ## 1. 当前基线快照
 
 - **窗口压缩计数**：0/3（供新主控窗接手归零）
-- **Git 分支 / 合龙基线**：`main` 第一段 `b5757eb`（含木构高清版 `2cd9fa5`、极简门户、Venus 和 Shot）合入巨构 `f27a094`，一期四作已于 `2b1eb62` 本地收口，未推送。
+- **Git 分支 / 合龙基线**：`main` 从 `d1d9525` 整合六作，含一期四作 `2b1eb62` 与减少动效修复 `05cca18`，仅本地提交。
 - **公网预览地址**：GitHub Pages 免费 HTTPS（公网当前在 `f6fcb9d`；支持 `/PersonalWebsite` 子路径与根路径 `/` 双模式构建）
 - **技术栈事实**：Astro 5 SSG + Tailwind CSS v4 + TypeScript（严格模式）+ 零依赖原生 Canvas/TS 交互
-- **当前站点规模**：4 组 EN/ZH 真实作品（8 篇 Markdown），共 16 页。首页、四门彩蛋、作品索引、命令面板和详情前后导航按同一展序，旧样板已移除。
+- **当前站点规模**：6 组 EN/ZH 真实作品（12 篇 Markdown），共 20 页。首页、作品索引、命令面板和详情前后导航共用六作展序。四门按谱系各取首作，直达 01、03、04、06。
 - **封版序幕模块**：`src/components/Intro.astro`、`src/scripts/lake.ts`、`src/scripts/intro.ts`。首页直接显示，矩阵四门从顶栏右角或 Cmd/Ctrl+K 开启。
 - **历史文档归档**：原 24 份旧非结构化 AI 文档与 10 张参考截图已 0 物理删除移入 `docs/archive/`（本地保留，已忽略不推公网；默认禁读）
 
@@ -46,7 +46,9 @@ npx astro preview --host 127.0.0.1 --port 4321
 ## 4. 业主拍板：巨构压轴展序、署名与真实个人分工
 
 - **完整六作（6 作展序）**：《寄生》→《黑暗西游记》→ Venus → HEX-I-LIENCE → Shot → THE EMERGENCE（巨构压轴）。
-- **一期四作**：01 Venus → 02 HEX-I-LIENCE → 03 Shot → 04 THE EMERGENCE。按作品的 `number` 排列，非时间线。作品 ID 与谱系保持不变，硬件设计包含木构与机器人两件。
+- **按展号排列**：01《寄生》、02《黑暗西游记》属建筑叙事，03 Venus 属计算建筑，04 HEX-I-LIENCE、05 Shot 属硬件设计，06 THE EMERGENCE 属软件设计。原四作 ID 不变。
+- **两件叙事作品**：展板切片 9 + 13 张 WebP，共 5,132,144 B。首作保留原题 PATRIASITISM，切片按图上公式重演。第二作仅对原图有据的两台机器做部件定位。两作年份与个人分工未核，暂标档案与公开署名。
+- **Venus 源码**：页内 `#source-title` 展示双环源码的加层与六列导出，`200linescode` 折叠收录五份独立练习。浏览器演示、源码变体与最终打印选型分开。
 - **公开署名**：Ziyi Jin (Albert)。
 - **Venus 个人分工（4 项）**：① Team Lead ② 几乎全部 C++ 算法 ③ Grasshopper / SDF 核心建模 ④ 切片与 G-code 准备（AA DRL Workshop II，2024）。
 - **Venus 团队分工**：Zhiyi Li 负责 3D 打印操作与监看，Vaibhavi Patil 负责 KUKA 非平面打印探索。导师 Shajay Bhooshan、Henry Louth。代码建模用「我」，试印选材用「我们」。
@@ -61,7 +63,7 @@ npx astro preview --host 127.0.0.1 --port 4321
 
 > 位置只用分支名与 worktree 目录 basename 指代，严禁写入本机绝对路径；各未提交断点严禁丢弃、清理或越权代交。
 
-1. **主干**：`main`（PersonalWebsite）已完成一期四作本地合并。木构 9 张 WebP 与过审组件、文案保留；多图并发与主控减负规则继续有效。
+1. **主干**：`main`（PersonalWebsite）已从一期四作扩展到六作。木构 9 张 WebP 与过审组件、文案保留；多图并发与主控减负规则继续有效。
 2. **极简门户**：`Ziyi981107/minimal-portal-shell`（`0b81b8d`）已合入。黑白灰首页 0 秒直入，移除莫比乌斯环、拖尾与右侧代码雨，保留 `rain.ts` 源码且不加载。
 3. **Venus**：`Ziyi981107/venus-rich-edition`（`05acf27`）已合入。含 28 张 WebP、完整过程与 ZHA CODE Alice（C++ / OpenGL）双语说明。
 4. **Shot**：`Ziyi981107/shot-bionic-robot`（`52fc9a4`）已合入。含 36 张 WebP、完整设计过程和三段 Arduino 代码，独立展示机器人实验台。
@@ -69,8 +71,9 @@ npx astro preview --host 127.0.0.1 --port 4321
 
 ## 6. 新窗接手后的下一步执行清单
 
-1. **待独立总审复测 BLOCK-01**：业主授权仅修 `intro.ts` 减少动效选门直达。复核英中四门、桌面点击、手机触控、途中切换偏好及正常入门动效，待独立 GO 后再交业主验收。
-2. **业主验收后再议 push**：先交业主验收；未经业主明确指令，严禁 `git push` 或公网发布，且全程不删任何 worktree。
+1. **六作待独立复核**：桌面和手机对照两种语言的六个节点、四门去向、曲面切片与角色切换，复核 C++ 摘录边界。
+2. **待独立总审复测 BLOCK-01**：业主授权仅修 `intro.ts` 减少动效选门直达。复核英中四门、桌面点击、手机触控、途中切换偏好及正常入门动效，待独立 GO 后再交业主验收。
+3. **业主验收后再议 push**：先交业主验收；未经业主明确指令，严禁 `git push` 或公网发布，且全程不删任何 worktree。
 
 ## 7. 其他未决事项与已知边界
 

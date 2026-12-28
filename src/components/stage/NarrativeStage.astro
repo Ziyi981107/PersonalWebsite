@@ -1,0 +1,39 @@
+---
+import type { WorkEntry } from '../../lib/works';
+import type { Locale } from '../../i18n/ui';
+import { assetPath } from '../../i18n/routes';
+import Parasitism from './Parasitism.astro';
+import DarkJourney from './DarkJourney.astro';
+
+interface Props { work: WorkEntry; locale: Locale }
+const { work: { data }, locale } = Astro.props;
+const prison = data.slug === 'parasitism';
+const photo = (name: string) => assetPath(`works/${data.slug}/${name}.webp`);
+---
+<div class="drawings">
+  <picture>
+    <source media="(max-width: 600px)" srcset={photo('mobile')}
+      width={prison ? 880 : 960} height={prison ? 1100 : 1200} />
+    <img src={photo('hero')} width={prison ? 1760 : 1920} height={prison ? 990 : 1080}
+      alt={data.cover?.alt ?? ''} fetchpriority="high" />
+  </picture>
+  <slot />
+  {prison ? <Parasitism locale={locale} /> : <DarkJourney locale={locale} />}
+</div>
+
+<style>
+  .drawings { padding-bottom:clamp(44px,6vw,86px); --space:clamp(36px,5vw,74px) }
+  picture img { width:100% }
+  .drawings :global(.plate) { padding-top:var(--space); border-top:1px solid var(--line); margin-top:var(--space) }
+  .drawings :global(.pair) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 6vw; align-items:center }
+  .drawings :global(.plate h2) { font-size:clamp(23px,2.65vw,40px); line-height:1.22; letter-spacing:-.045em; margin:10px 0 20px; text-wrap:balance }
+  .drawings :global(.plate p) { color:var(--copy); font-size:15px; line-height:1.85; max-width:69ch; text-wrap:pretty; margin-bottom:20px }
+  .drawings :global(.plate figcaption) { color:var(--muted); font-size:13px; margin-top:12px; line-height:1.7 }
+  .drawings :global(.plate img) { margin-inline:auto }
+  .drawings :global(.plate summary) { cursor:pointer; min-height:48px; padding:14px 0; border-block:1px solid var(--line); font-size:14px }
+  .drawings :global(.plate a) { display:block; cursor:zoom-in }
+  @media(max-width:820px) {
+    .drawings :global(.pair) { grid-template-columns:minmax(0,1fr) }
+    .drawings :global(.plate p) { font-size:14px }
+  }
+</style>
