@@ -2,6 +2,7 @@
 import type { Locale } from '../../i18n/ui';
 import type { WorkEntry } from '../../lib/works';
 import { assetPath } from '../../i18n/routes';
+import VenusControls from './VenusControls.astro';
 
 interface Props { locale: Locale; work: WorkEntry }
 const { locale, work } = Astro.props;
@@ -12,68 +13,64 @@ const stage = work.data.stage;
 <section id="lab" class="lab" data-pw-stage data-mode={stage.mode} aria-label={en ? 'Contour lab' : '叠层实验室'}>
   <figure class="physical">
     <img src={assetPath('works/venus/venus.webp')} width="2450" height="3850" fetchpriority="high"
-      alt={en ? 'The full Venus sculpture, a slim white column assembled from four twisting sections.' : '完整的维纳斯，四段乳白色扭转构件拼成一根细长的雕塑。'} />
+      alt={en ? 'Venus, a slender white column assembled from four twisting sections.' : '《维纳斯》实物，四段乳白色构件拼成一根细长的螺旋柱。'} />
     <figcaption>
-      <span class="pw-label">{en ? 'Physical prototype' : '打印成品'}</span>
+      <span class="pw-label">{en ? 'Physical prototype IV' : '原型 IV · 实拍'}</span>
       <span>{en ? '4 sections' : '四段拼合'} / PLA</span>
-      <a class="mobile-field" href="#step-field">{en ? 'Try the 2D field' : '试玩俯视图'} ↓</a>
-      <a href="#step-trial">{en ? 'See the trials' : '看试印记录'} ↓</a>
+      <a href="#source-title">{en ? 'Trace a segment' : '拆解一条线段'} ↓</a>
+      <a href="#step-trial">{en ? 'Print trials' : '看试印记录'} ↓</a>
     </figcaption>
   </figure>
+
   <div class="instrument" data-venus data-view="3d" id="step-field">
-    <header>
-      <h2 class="pw-label">{stage.caption}</h2>
-      <div class="segment" data-controls role="group" aria-label={en ? 'View' : '视角'}>
-        <button type="button" data-view="2d" aria-pressed="false">{en ? '2D Field' : '2D 俯视'}</button>
-        <button type="button" data-view="3d" aria-pressed="true">{en ? '3D Stack' : '3D 侧视'}</button>
+    <div class="toolbar">
+      <h2 class="pw-label">{en ? stage.caption : '叠层实验室 · 网页演示'}</h2>
+      <div class="study-select" data-controls><VenusControls locale={locale} control="study" /></div>
+      <div class="views" data-controls role="group" aria-label={en ? 'View' : '视角'}>
+        <button type="button" data-view="3d" aria-pressed="true">3D<span>{en ? ' Stack' : ' 叠层'}</span></button>
+        <button type="button" data-view="2d" aria-pressed="false">2D<span>{en ? ' Field' : ' 俯视'}</span></button>
       </div>
-    </header>
+    </div>
     <div class="viewport">
       <img class="fallback" src={assetPath('works/venus/stack.webp')} width="1080" height="1080"
-        alt={en ? 'Workshop recording, oblique view of the stacked blue contours.' : '工作坊原始录屏，斜看立体叠起的蓝色等值线。'} />
+        alt={en ? 'Workshop recording, oblique view of stacked contours.' : '工作坊录屏截图，从斜上方看逐层叠起的等值线。'} />
       <canvas tabindex="0" role="img" data-controls aria-describedby="view-hint"
-        aria-label={en ? 'Stacked contours. Use the arrow keys to rotate and + to add a layer.' : '等值线叠层。用方向键旋转，按 + 加一层。'}
-        data-plan-label={en ? 'Top view of the distance field. Press + to advance.' : '距离场俯视图。按 + 前进一层。'}></canvas>
+        aria-label={en ? 'Stacked contours. Use the arrow keys to rotate and + to add a layer.' : '等值线叠层。用方向键旋转视角，按 + 加一层。'}
+        data-plan-label={en ? 'Distance field. Pick a line or use the arrow keys to change the selected segment.' : '俯视距离场。点选轮廓，或用左右方向键切换线段。'}></canvas>
       <div class="meter" data-controls>
-        <span>{en ? 'Layer' : '层数'}</span>
-        <span><b data-count></b> / 80</span>
+        <span>{en ? 'Layer' : '当前层'}</span>
+        <b data-count>37</b>
+        <span>Z <span data-z></span></span>
       </div>
-      <div class="legend" data-controls>
-        <span>{en ? 'Current' : '当前层'}</span>
-        <span class="history">{en ? 'Saved' : '历史层'}</span>
+      <div class="metric" data-controls>
+        <span>{en ? 'Segments' : '线段数'}</span>
+        <b data-segments></b>
+        <span class="field">#<span data-index></span></span>
       </div>
       <span class="hint" id="view-hint" data-controls>
-        <span class="orbit">{en ? 'Drag or use arrow keys to rotate' : '拖动或用方向键旋转'}</span>
-        <span class="field">{en ? 'Dots mark centres · Blue traces equal distance' : '白点是中心 · 蓝线连接等距点'}</span>
+        <span class="orbit">{en ? 'Drag or use arrow keys to rotate' : '拖动画面或用方向键旋转'}</span>
+        <span class="field">{en ? 'Pick a line · Use W to see its coordinates' : '点选线段，再点「坐标」或按 w'}</span>
       </span>
     </div>
+
     <div class="console" data-controls>
-      <div class="parameters">
-        <div class="centres">
-          <span id="centre-label">{en ? 'Centres' : '中心点'}</span>
-          <div class="segment" role="group" aria-labelledby="centre-label">
-            {[3,6,10].map(n => (
-              <button type="button" data-centres={n} aria-pressed={n === 10}>{n}</button>
-            ))}
-          </div>
-        </div>
-        <label>
-          <span>{en ? 'Threshold' : '阈值'}</span>
-          <input type="range" min="4" max="12" step="0.5" value="9" />
-          <span data-threshold></span>
-        </label>
-      </div>
       <div class="controls">
         <button type="button" data-add aria-keyshortcuts="+"><strong>+</strong> {en ? 'Add layer' : '加一层'}</button>
-        <button type="button" data-grow data-pause={en ? 'Pause' : '暂停'}>{en ? 'Auto grow' : '自动生长'}</button>
-        <button type="button" data-reset>{en ? 'Reset' : '重置'}</button>
+        <button type="button" data-grow data-pause={en ? 'Pause' : '暂停'}>{en ? 'Auto grow' : '自动叠层'}</button>
+        <button type="button" data-reset title={en ? 'Clear edits for this study and return to layer 1' : '清除当前版本的所有调整，回到第 1 层'}>{en ? 'Reset' : '重置'}</button>
+        <a href="#step-row" aria-keyshortcuts="W"
+          aria-label={en ? 'XYZ · Preview and download segment coordinates' : '坐标 · 查看线段端点，下载各层坐标'}><kbd>w</kbd> {en ? 'XYZ' : '坐标'}</a>
+      </div>
+      <div class="parameters">
+        <VenusControls locale={locale} control="layer" />
+        <VenusControls locale={locale} control="threshold" />
       </div>
       <p class="instruction">
-        {en ? 'Browser principle reconstruction · Press + to save a layer. Original 2024 recording frames and photos are listed below.' : '浏览器原理重演 · 按 + 留住一层。2024 年原程序录屏帧与实拍另列于下方。'}
-        <span class="reduced">{en ? 'Reduced motion · Manual steps only.' : '已减少动态，仅手动叠层。'}</span>
+        {en ? 'Adjust one layer at a time. Earlier contours stay put.' : '调阈值只改当前层。按 + 叠上新的一层。'}
+        <span class="reduced">{en ? 'Manual steps only.' : '已关闭自动叠层。'}</span>
       </p>
     </div>
-    <p class="fallback">{en ? 'Still from the original C++ demo · 2024' : '原始 C++ 程序录屏静帧 · 2024'}</p>
+    <p class="fallback">{en ? 'Still from the original C++ demo · 2024' : 'C++ 原程序录屏截图 · 2024'}</p>
   </div>
 </section>
 
@@ -82,102 +79,107 @@ const stage = work.data.stage;
 </script>
 
 <style>
-  .lab { --cyan:#4cc9f0; --warm:#f6ead6; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.84fr);
-    border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#000; scroll-margin:4vh }
-  .physical { position:relative; display:flex; align-items:end; justify-content:center; min-width:0 }
-  .physical img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain }
-  figcaption { width:100%; position:relative; padding:24px; display:grid; gap:5px;
-    background:linear-gradient(transparent,#000b 65%); color:var(--muted); font-size:12px }
-  figcaption .pw-label { color:var(--warm) }
-  figcaption a { margin-top:8px; width:fit-content; color:var(--accent) }
-  figcaption a:hover { text-decoration:underline }
-  .mobile-field { display:none }
-  .lab:has([data-ready]) .mobile-field { color:var(--cyan) }
-  .instrument { font-size:13px; border-left:1px solid var(--line); background:var(--panel); scroll-margin:4vh }
+  .lab { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.12fr); background:#000;
+    border:1px solid var(--line); scroll-margin:4vh }
+  .physical { position:relative; display:flex; align-items:end; min-width:0 }
+  .physical img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:12px 6px 100px; filter:grayscale(1) }
+  figcaption { width:100%; position:relative; padding:16px 18px; display:flex; flex-wrap:wrap; gap:4px 20px; color:var(--muted); font-size:12px }
+  figcaption span { width:100% }
+  figcaption .pw-label { color:var(--ink) }
+  figcaption a { color:var(--copy); width:fit-content; text-underline-offset:4px; padding-block:4px }
+  figcaption a:hover { text-decoration:underline; color:white }
+  .instrument { font-size:13px; border-left:1px solid var(--line); background:#0c0c0c; scroll-margin:3vh }
   .instrument:not([data-ready]) [data-controls],.instrument[data-ready] .fallback,
-  [data-view="2d"] :is(.history,.orbit),[data-view="3d"] .field,.reduced { display:none }
-  header,.parameters,.centres,.controls,label,.legend,.segment { display:flex; align-items:center }
-  header,.parameters { justify-content:space-between; gap:12px; flex-wrap:wrap }
-  header,.console { padding:16px clamp(14px,1.5vw,24px) }
-  header h2 { color:var(--cyan); display:flex; gap:9px; align-items:center }
-  h2::before { content:''; width:7px; height:7px; background:currentColor; box-shadow:0 0 12px #4cc9f080 }
-  button { padding:9px 14px; color:var(--copy); border:1px solid var(--line); line-height:1.4; border-radius:3px }
-  button[aria-pressed=true] { color:var(--cyan); background:#4cc9f012; border-color:#4cc9f075; position:relative }
-  button:enabled:hover { color:var(--cyan); border-color:var(--cyan) }
-  button:disabled { opacity:.45 }
-  .segment button { border-radius:0; min-width:44px; min-height:38px }
-  .segment button+button { margin-left:-1px }
-  .viewport { position:relative; height:clamp(328px,42svh,540px); background:radial-gradient(ellipse,#10222966,transparent 68%),#06090b;
+  [data-view="2d"] .orbit,[data-view="3d"] .field,.reduced { display:none }
+  .toolbar,.views,.controls,.controls a { display:flex; align-items:center }
+  .toolbar { justify-content:space-between; gap:12px; flex-wrap:wrap }
+  .toolbar,.console { padding-inline:clamp(14px,1.5vw,24px) }
+  h2 { display:flex; gap:9px; align-items:center; font-size:11px }
+  h2::before { content:''; width:6px; height:6px; background:currentColor }
+  .study-select { min-width:0 }
+  .study-select :global(.study span) { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  .toolbar { padding-block:11px }
+  button,.controls a { padding:8px 12px; color:var(--copy); border:1px solid #434343; line-height:1.4; min-height:40px }
+  .views button[aria-pressed=true] { color:white; background:#272727; border-color:#868686; position:relative }
+  button:enabled:hover,.controls a:hover { color:white; border-color:#ccc }
+  button:disabled { opacity:.42 }
+  .views button { min-width:44px }
+  .views button+button { margin-left:-1px }
+  .viewport { position:relative; height:clamp(320px,100svh - 538px,540px); background:radial-gradient(ellipse,#171717,transparent 70%),#050505;
     border-block:1px solid var(--line); overflow:hidden }
   .viewport>*:not(canvas) { pointer-events:none; user-select:none }
   .viewport img,canvas { width:100%; height:100%; object-fit:contain }
-  canvas:focus-visible { outline-offset:-3px; outline-color:var(--cyan) }
+  canvas:focus-visible { outline-offset:-3px }
   [data-view="3d"] canvas { cursor:grab; touch-action:none }
   [data-view="3d"] canvas:active { cursor:grabbing }
-  .meter,.hint,.legend,p.fallback { font-size:11px; color:var(--muted) }
-  .meter,.hint,.legend { position:absolute; letter-spacing:.04em }
-  .meter,.legend { top:16px; text-transform:uppercase }
-  .meter { left:18px; display:grid; gap:3px }
-  .meter b { color:var(--cyan); font-size:17px; font-weight:500 }
-  .legend { right:18px; flex-direction:column; align-items:start; gap:5px }
-  .legend span::before { content:''; display:inline-block; height:2px; width:15px; margin:0 7px 3px 0; background:var(--cyan) }
-  .legend .history::before { background:var(--warm) }
+  [data-view="2d"] canvas { cursor:crosshair; touch-action:pan-y }
+  .meter,.hint,.metric,p.fallback { font-size:11px; color:var(--muted) }
+  .meter,.hint,.metric { position:absolute; letter-spacing:.04em }
+  .meter,.metric { top:16px; text-transform:uppercase; display:grid; gap:2px }
+  .meter { left:18px }
+  .metric { right:18px; text-align:right }
+  .meter b,.metric b { color:white; font-size:19px; font-weight:500; line-height:1.25 }
   .hint,p.fallback { text-align:center }
   .hint { bottom:11px; inset-inline:8px }
   p.fallback { padding:16px }
-  .parameters { color:var(--copy) }
-  .centres,label { gap:12px }
-  label { flex:1; max-width:50% }
-  input { flex:1; width:0; min-width:66px; height:36px; cursor:pointer; accent-color:var(--cyan) }
-  [data-threshold] { width:4ch; color:var(--cyan); text-align:right }
-  .controls { gap:10px; margin-top:14px }
-  .controls button { flex:1; height:44px; font-size:14px }
-  .controls button[data-add] { flex:1.35; background:var(--cyan); color:#031419; border-color:transparent; font-weight:600 }
-  [data-add]:enabled:hover { background:#9ce6fc }
+  .console { padding-block:14px }
+  .parameters { display:grid; grid-template-columns:1fr 1.25fr; gap:clamp(18px,2.8vw,50px); margin-top:8px }
+  .controls { gap:9px }
+  .controls>* { flex:1; height:44px; font-size:14px; white-space:nowrap; justify-content:center; gap:8px }
+  .controls button[data-add] { flex:1.25; background:#eee; color:#080808; border-color:transparent; font-weight:600 }
+  [data-add]:enabled:hover { background:#fff }
   strong { font-size:20px; line-height:1; vertical-align:-1px }
-  .instruction { color:var(--muted); font-size:12px; line-height:1.6; margin-top:12px }
+  .instruction { color:var(--muted); font-size:12px; line-height:1.6; margin-top:4px }
   @media(min-width:961px) and (max-height:860px) {
-    header,.console { padding-block:10px }
-    .viewport { height:clamp(274px,38svh,328px) }
-    .controls,.instruction { margin-top:8px }
+    .toolbar { padding-block:8px }
+    .viewport { height:clamp(270px,38svh,326px) }
+    .parameters { margin-top:6px }
   }
   @media(prefers-reduced-motion:reduce) {
     [data-grow] { display:none }
     .reduced { display:inline }
   }
-  @media(max-width:1060px) {
-    .parameters { column-gap:20px }
-    .centres,label { gap:8px }
-    .segment button { min-width:38px; padding:9px 10px }
-    .physical img { padding-bottom:84px }
-    .controls button { padding-inline:6px }
+  @media(max-width:1140px) {
+    .controls>* { padding-inline:6px; font-size:13px }
+    .parameters { grid-template-columns:minmax(0,1fr); gap:0 }
+    h2 { font-size:10px; gap:6px; max-width:19ch }
+    .views button { padding-inline:8px }
+    .physical img { padding-bottom:124px }
   }
-  @media(max-width:880px) {
+  @media(max-width:940px) {
+    .views span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+    .viewport { height:clamp(290px,39svh,390px) }
+  }
+  @media(max-width:765px) {
     .lab { grid-template-columns:minmax(0,1fr) }
-    .physical { height:clamp(170px,29svh,265px); justify-content:start; align-items:center }
-    .physical img { padding:0; width:48% }
-    figcaption { width:52%; margin-left:auto; padding:12px; background:none }
-    .lab:has([data-ready]) .mobile-field { display:block }
+    .physical { height:clamp(142px,19svh,192px); align-items:center }
+    .physical img { padding:4px; width:48% }
+    figcaption { width:52%; margin-left:auto; padding:12px }
     .instrument { border-left:0; border-top:1px solid var(--line) }
-    .viewport { height:clamp(320px,48svh,440px) }
+    .viewport { height:clamp(290px,39svh,400px) }
   }
-  @media(max-width:600px) {
-    .instrument { font-size:12px }
-    .segment button { min-height:40px; min-width:40px; padding:7px }
-    header { gap:8px; padding:10px }
-    header h2 { max-width:14ch; font-size:10px; letter-spacing:.02em; gap:6px }
-    h2::before { flex-shrink:0 }
+  @media(max-width:640px) {
+    .toolbar,.console { padding:10px 12px }
+    h2 { font-size:10px; max-width:none; letter-spacing:.03em }
+    .toolbar { gap:6px }
+    .views button { padding:7px; font-size:12px }
     .meter { left:10px; top:10px }
-    .meter b { font-size:14px }
-    .legend { right:10px; top:10px }
-    .meter,.legend { font-size:10px }
-    .console { padding:12px }
-    .parameters { gap:6px }
-    .centres,label { width:100%; max-width:none; gap:12px; justify-content:space-between }
-    .centres button { width:15vw }
-    .controls { gap:6px; margin-top:6px }
-    .controls button { font-size:12px; padding:4px }
+    .meter b,.metric b { font-size:15px }
+    .metric { right:10px; top:10px }
+    .meter,.metric { font-size:10px }
+    .controls { gap:5px }
+    .controls>* { font-size:12px; padding:4px; gap:4px }
     .instruction { font-size:11px }
     .hint { letter-spacing:0; font-size:10px }
+  }
+  @media(max-width:545px) {
+    h2 { width:100% }
+    .controls kbd { display:none }
+    .controls a { flex:.6 }
+  }
+  @media(max-width:380px) {
+    figcaption { font-size:11px; padding:8px; gap:2px }
+    figcaption .pw-label { font-size:11px }
+    .controls>* { font-size:11px }
   }
 </style>

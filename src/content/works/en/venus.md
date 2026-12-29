@@ -5,7 +5,7 @@ locale: "en"
 number: "03"
 discipline: "computational"
 title: "Venus"
-subtitle: "I wrote a C++ tool that saves a contour every time I press +. Turn the stack on its side and a waist appears."
+subtitle: "In my C++ tool, + saves one contour at a time. Turn the stack sideways and a waist appears."
 summary: "One keypress, one contour. I stacked moving lines into a twisting column. Two test pieces came off the printer trailing threads."
 year: "2024"
 role: "Ziyi Jin (Albert) · Team Lead"
@@ -17,14 +17,18 @@ cover:
 synthetic: false
 stage:
   mode: "algorithm-lab"
-  caption: "Interactive reconstruction"
+  caption: "Browser reconstruction"
 aiContext:
   enabled: false
   qa:
     - question: "Why does the hole in the middle disappear?"
-      answer: "The blue line traces a fixed distance from the nearest centre. As the centres move inwards or the threshold rises, the loops overlap. Once they cover the middle, the inner boundary vanishes."
+      answer: "Look straight down at the twin rings on layer 37. Raise the threshold from about 6 to 12. At the origin, the nearest centre is just over 10 units away. Once the threshold passes that distance, the central opening closes."
       step: "field"
-      link: "Try the 2D field"
+      link: "Try the threshold in plan"
+    - question: "Could I send contours.txt to a printer?"
+      answer: "The six numbers are the XYZ coordinates of two endpoints. The file has no nozzle moves or extrusion settings. I took the coordinates into Grasshopper, built the surface, then prepared the slices and G-code."
+      step: "row"
+      link: "Inspect one row"
     - question: "Where does the twist come from?"
       answer: "I rotated the centres a little between keypresses and kept the old contours at their original heights. A lobe that moves around the plan leaves a spiral when you read the layers from the side."
       step: "stack"
@@ -41,9 +45,9 @@ aiContext:
 
 **AA DRL Workshop II, 2024** · Architectural Association, London
 
-As Team Lead, I wrote nearly all the C++ algorithms in **ZHA CODE’s Alice** framework (C++ / OpenGL, run from Visual Studio Code): moving the control points, computing the distance field on a grid, extracting contours on square and triangulated grids, and drawing them live through OpenGL.
+As **Team Lead**, I wrote nearly all the C++ algorithms in **ZHA CODE’s Alice** framework. I moved the control points, sampled a distance field and drew the contours live in OpenGL. I tested both square and triangulated grids.
 
-The contour coordinates I exported from C++ fed my Grasshopper model, where I built the core signed distance field (SDF) geometry. I then handled slicing and G-code preparation, checking the toolpaths in Cura before we printed.
+I built the core signed distance field (SDF) model in Grasshopper, prepared the slices and G-code, and checked the toolpaths in Cura.
 
 **Zhiyi Li** operated and monitored the 3D printers. **Vaibhavi Patil** explored non-planar printing with a KUKA arm. Our tutors were **Shajay Bhooshan** and **Henry Louth**.
 
@@ -51,12 +55,12 @@ The contour coordinates I exported from C++ fed my Grasshopper model, where I bu
 
 <section>
 
-## What the + key kept
+## Where the waist comes from
 
-I set the points turning and let a sine wave change the threshold. At each grid vertex I measured the distance to the nearest point. Where two vertices fell on opposite sides of the threshold, I interpolated along the edge to find the contour.
+In one sketch I set eight points turning against four. Their orbits expand and contract out of sync. At each of 10,000 grid points I measured the distance to the closest moving point.
 
-Each press of `+` raised both ends of every new segment by `3 × zmove` in model coordinates. Pressing `w` exported one comma-separated row per segment, with six numbers for its two endpoints.
+I let a sine wave set the distance to trace. Each press of `+` advanced the points and saved the new contour three model units above the last. Narrow sections gathered into a waist. Pressing `w` wrote one row per segment.
 
-In Grasshopper I gave each point a spherical signed distance field (SDF), blended the fields and extracted a surface. At last the lines had thickness. I checked the sliced paths in Cura before we printed.
+In Grasshopper I placed a spherical field around each point, blended the fields and extracted a surface. That gave the lines enough thickness for us to try a print.
 
 </section>

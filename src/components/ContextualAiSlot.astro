@@ -7,7 +7,7 @@ const dict=t(locale).work;
 const { qa } = work.data.aiContext;
 const verifier = work.data.slug === 'the-emergence';
 const qaLabel = work.data.slug === 'venus'
-  ? (locale === 'en' ? 'Static Q&A · Curated answers' : '静态问答 · 人工精编')
+  ? (locale === 'en' ? 'Static Q&A · Curated answers' : '静态问答')
   : (locale === 'en' ? 'Project Q&A · Curated answers' : '作品问答 · 人工精选');
 const shot = work.data.slug === 'shot';
 const headings: Record<string, string> = {
@@ -17,7 +17,9 @@ const headings: Record<string, string> = {
   'hex-i-lience': locale === 'en' ? 'WORKSHOP SPEC' : '工坊接口字典 / WORKSHOP SPEC',
   shot: locale === 'en' ? 'BENCH NOTEBOOK' : '实验台纪要',
 };
-const heading = headings[work.data.slug] ?? 'BUILD & CODE LOG';
+const heading = work.data.slug === 'venus' && locale === 'zh'
+  ? '建模与试印'
+  : headings[work.data.slug] ?? 'BUILD & CODE LOG';
 ---
 <section class="ai-slot" data-pw-aislot data-enabled={String(work.data.aiContext.enabled)}>
   {qa?.length ? (

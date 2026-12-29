@@ -21,6 +21,7 @@ const meta = disciplineMeta(locale, work.data.discipline);
 const { Content } = await render(work);
 const narrative = work.data.slug === 'parasitism' || work.data.slug === 'dark-journey';
 const venus = work.data.slug === 'venus';
+const useStageCaption = narrative || (venus && locale === 'zh');
 const emergence = work.data.slug === 'the-emergence';
 const timber = work.data.slug === 'hex-i-lience';
 const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-showcase';
@@ -47,7 +48,7 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
         <dt>{narrative ? (locale === 'en' ? 'Credit' : '署名') : dict.work.role}</dt>
         <dd>{work.data.role}</dd>
         <dt>{emergence ? (locale === 'en' ? 'Project' : '项目') : dict.work.stage}</dt>
-        <dd class="pw-label">{emergence ? (locale === 'en' ? 'Four-person concept study' : '四人概念研究') : narrative ? work.data.stage.caption : work.data.stage.mode.toUpperCase()}</dd>
+        <dd class="pw-label">{emergence ? (locale === 'en' ? 'Four-person concept study' : '四人概念研究') : useStageCaption ? work.data.stage.caption : work.data.stage.mode.toUpperCase()}</dd>
       </dl>
       <div class="pw-tagrow pw-mt-5">
         {work.data.tags.map((tag) => (
