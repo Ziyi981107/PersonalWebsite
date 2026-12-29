@@ -8,50 +8,50 @@ import VenusFinale from './VenusFinale.astro';
 interface Props { locale: Locale }
 const en = Astro.props.locale === 'en';
 const photos = {
-  plan: [992, 992, en ? 'Loops overlapping like petals in plan.' : '俯视屏幕，蓝线层层重合，围出花瓣。'],
-  stack: [1080, 1080, en ? 'The same family of contours seen obliquely above the grid.' : '斜看同一组轮廓，蓝线从网格上方盘旋而起。'],
-  trial: [5376, 3024, en ? 'Loose threads hanging off two failed cone prints.' : '两件失败的锥状试件，边缘缠满散丝。'],
-  studies: [6000, 4000, en ? 'Five milky white PLA studies with open ends.' : '五件开口各异的乳白色 PLA 试模。'],
-  layers: [2920, 3285, en ? 'A seam crosses the twisting ribs of the printed sculpture.' : '乳白雕塑的扭转肋条和拼接缝。'],
-  aperture: [4700, 4000, en ? 'Warm light shows the ridges inside a hollow print.' : '从顶部开口看进试模，暖光照亮内壁层纹。'],
-  kuka: [1500, 1080, en ? 'An orange KUKA print head tilts into a curved overhang.' : '橙色 KUKA 喷头倾斜着贴近弯曲悬挑的试件。'],
+  plan: [992, 992, en ? 'Loops overlapping like petals in plan.' : '程序俯视图，蓝色等值线叠成花瓣状。'],
+  stack: [1080, 1080, en ? 'The same family of contours seen obliquely above the grid.' : '同一组等值线的斜视图，各层轮廓在网格上方错开。'],
+  trial: [5376, 3024, en ? 'Loose threads hanging off two failed cone prints.' : '两个没印成的锥形试件，外壁挂着散开的细丝。'],
+  studies: [6000, 4000, en ? 'Five milky white PLA studies with open ends.' : '五个乳白色 PLA 试件，顶端都留有开口。'],
+  layers: [2920, 3285, en ? 'A seam crosses the twisting ribs of the printed sculpture.' : '一道水平拼缝横穿柱身上扭转的肋条。'],
+  aperture: [4700, 4000, en ? 'Warm light shows the ridges inside a hollow print.' : '暖光从试件顶部的开口透进来，照出内壁的层纹。'],
+  kuka: [1500, 1080, en ? 'An orange KUKA print head tilts into a curved overhang.' : 'KUKA 机械臂的橙色喷头斜向试件悬挑的曲面。'],
 } as const;
 
 const steps = [
   {
     key: 'stack', images: ['plan', 'stack'],
-    title: en ? 'Turn the drawing' : '把屏幕转过来',
+    title: en ? 'Turn the drawing' : '同一段录屏，两个角度',
     text: en
       ? 'Two frames from my C++ recording, less than two seconds apart. From above, the loops cross. Tilt the view and you can follow each one up the column.'
-      : '这是我当时录下的程序画面。两帧只隔了一秒多，视角一斜，原本挤在一起的花瓣就沿着高度一圈圈分开了。',
+      : '这两帧截自我在 2024 年录的 C++ 程序演示，前后不到两秒。俯视时，蓝线交叠在一起。视角一放低，就能分清哪一圈在上，哪一圈在下。',
   },
   {
     key: 'trial', images: ['trial'],
-    title: en ? 'The print came loose' : '打印台上，线散了',
+    title: en ? 'The print came loose' : '没印成的两件',
     text: en
       ? 'We tried different speeds and supports on the Ultimaker. On these two tests, strands that should have followed a continuous wall ended up hanging in the air.'
-      : '我们在 Ultimaker 上换速度、调支撑。这两个试件本该沿着外壁一圈圈往上走，拆下来时，边上却挂满了乱丝。',
+      : '我们在 Ultimaker 上试了不同的打印速度和支撑。取下这两个锥形试件时，本该连成外壁的料丝一根根悬在外面。',
   },
   {
     key: 'material', images: ['studies'],
     title: en ? 'Which layer comes next?' : '下一层还能接上吗？',
     text: en
       ? 'We chose milky white PLA. Its adhesion was weaker in our trials, but after a local failure the next few layers could sometimes carry the form past the gap.'
-      : '我们最后选了乳白色 PLA。这批试印里，它的黏附力偏弱，可即使局部断掉一小截，后面几层有时还能接上，把整个形体撑起来。',
+      : '选料时，我们特意去看外壁断开的地方。这批试件里，乳白色 PLA 黏得不算牢。可有些地方空了一小截，往上再印几层，外壁又连上了。我们最后选了它。',
   },
   {
     key: 'print', images: ['layers', 'aperture'],
-    title: en ? 'Four sections, one column' : '四段合起来，再往里看',
+    title: en ? 'Four sections, one column' : '腰间那道横缝',
     text: en
       ? 'We chose the fourth digital prototype and printed the sculpture in four sections. Look for the horizontal seam across the ribs. In the light study, the same ridges become visible inside the opening.'
-      : '我们选中第四个数字原型，把雕塑拆成四段打印。留意腰间那道横缝。再从透光试模的顶部往下看，暖光把内壁的层纹也勾了出来。',
+      : '我们选了第四版数字原型，分四段印。顺着肋条往上看，横着穿过去的那道缝就是两段的接头。另一张是透光试件，开口里能看清内壁一层层的纹路。',
   },
   {
     key: 'kuka', images: ['kuka'],
-    title: en ? 'A parallel test with KUKA' : '另一条试验线，KUKA',
+    title: en ? 'A parallel test with KUKA' : '让喷头顺着曲面走',
     text: en
       ? 'Could the nozzle follow an overhang by tilting with it? Vaibhavi Patil explored non-planar deposition on this curved test piece. We printed the full Venus on the Ultimaker.'
-      : '如果喷头跟着悬挑一起倾斜，材料会怎样落下？Vaibhavi Patil 用 KUKA 机械臂在这件弯曲试样上探索非平面打印。完整的维纳斯由我们在 Ultimaker 上分段印成。',
+      : '遇到悬挑，能不能把喷头也斜过来？Vaibhavi Patil 用 KUKA 机械臂在这块曲面试件上另做了一组非平面打印试验。《维纳斯》的四段，我们都用 Ultimaker 打印。',
   },
 ] as const;
 ---
@@ -62,7 +62,7 @@ const steps = [
   <header>
     <div>
       <p class="label">// AA DRL &nbsp; / &nbsp; 2024</p>
-      <h2 id="gallery-title">{en ? 'From contours to a print' : '从屏幕蓝线到实体打印'}</h2>
+      <h2 id="gallery-title">{en ? 'From contours to a print' : '录屏与试印记录'}</h2>
     </div>
     <a class="pw-link pw-label" href="#lab">{en ? 'Back to the lab' : '回到叠层实验室'} ↑</a>
   </header>

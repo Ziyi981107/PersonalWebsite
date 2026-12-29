@@ -4,15 +4,15 @@ import type { Locale } from '../../i18n/ui';
 interface Props { locale: Locale }
 const en = Astro.props.locale === 'en';
 const steps = [
-  [en ? 'Code in Alice (C++)' : 'Alice 框架写 C++', en ? 'OpenGL · Contour extraction' : 'OpenGL · 提取等值线'],
-  [en ? 'Modify in Grasshopper' : 'Grasshopper 建模', 'SDF & G-code'],
-  [en ? 'Check in Cura' : 'Cura 打印预览', en ? 'Sliced toolpaths' : '核对分层走线'],
-  [en ? 'Print on Ultimaker' : 'Ultimaker 逐层打印', en ? 'Milky white PLA' : '乳白色 PLA'],
-  [en ? '3D-printed model' : '3D 打印成品', en ? 'Four sections' : '四段拼合'],
+  [en ? 'Code in Alice (C++)' : 'Alice · C++', en ? 'OpenGL · Contour extraction' : '提取等值线'],
+  [en ? 'Modify in Grasshopper' : 'Grasshopper', en ? 'SDF & G-code' : '用 SDF 做出薄壁'],
+  [en ? 'Check in Cura' : 'Cura', en ? 'Sliced toolpaths' : '切片后逐层核对走线'],
+  [en ? 'Print on Ultimaker' : 'Ultimaker', en ? 'Milky white PLA' : '用乳白色 PLA 分段打印'],
+  [en ? '3D-printed model' : '原型 IV', en ? 'Four sections' : '四段拼成一整件'],
 ];
 ---
 <section id="venus-workflow" aria-labelledby="workflow-heading">
-  <h2 id="workflow-heading" class="pw-label">{en ? 'Fabrication workflow' : '从设计到制造'}</h2>
+  <h2 id="workflow-heading" class="pw-label">{en ? 'Fabrication workflow' : '制作过程'}</h2>
   <ol>
     {steps.map(([title, detail], i) => (
       <li>

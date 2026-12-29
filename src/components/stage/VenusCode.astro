@@ -6,7 +6,7 @@ import VenusControls from './VenusControls.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const en = locale === 'en';
-const steps = en ? ['Centres', 'Crossings', '+ Layer', 'w Output'] : ['控制点', '求交点', '+ 留层', 'w 导出'];
+const steps = en ? ['Centres', 'Crossings', '+ Layer', 'w Output'] : ['控制点', '求交点', '+ 叠层', 'w 导出'];
 const sources: Record<Study, [number, string][]> = {
   twin: [
     [82, 'rotationAngle += 0.05f;'],
@@ -54,12 +54,12 @@ const notes = en ? {
   iii: 'The six centres move while a second sine wave changes the threshold between 10 and 20.',
   iv: 'The phase starts at 62.5. The six centres turn and the radius changes, but each press sets the threshold to 15.',
 } : {
-  twin: '八个实心点顺时针走，四个空心点反向走。两圈各自收放，原来在外的那圈也会转到里面。',
-  fixed: '六根辐条只伸缩，不转向。上下对照，花瓣始终朝着相同的方向。',
-  i: '半径有正有负。过零时，三个点会穿过原点，出现在各自的反方向。',
-  ii: '六个点一边旋转一边聚拢、散开。它们到原点的距离在 0 到 30 之间变化。',
-  iii: '六个点在转，另一道正弦波同时把阈值控制在 10 到 20 之间。',
-  iv: '相位计数从 62.5 起步。六个点转动、收放，每按一次 +，程序都把阈值设为 15。',
+  twin: '八个实心点顺时针转，四个空心点逆时针转。试着从第 12 层拨到第 13 层，比较两圈的半径。空心点已经从外圈转到了内圈。',
+  fixed: '我把六个方向固定下来，只改半径。拖动层号，六个点沿各自的直线来回走，花瓣上下对齐。',
+  i: '我让半径取负值。看第 25 层前后，三个点穿过原点，换到了另一侧。',
+  ii: '六个点边转边收拢，再向外散开。半径在 0 到 30 之间变化。',
+  iii: '一道正弦波管六个点离中心多远，另一道管阈值。原程序里的阈值在 10 到 20 之间变化。',
+  iv: '相位计数从 62.5 开始。六个点照常旋转、收放，每按一次 +，原程序都把阈值设回 15。',
 };
 const edge = `double percent = ofMap(effecValue, ptv[i], ptv[next], 0, 1);
 newPt_Bool[i] = false;
@@ -90,10 +90,10 @@ for (int i = 0; i < all_line_num; i++) {
     <p class="pw-label">// ZHA CODE Alice · C++ / OpenGL</p>
     <a class="pw-link" href="#lab">{en ? 'Back to the stack' : '回到叠层实验室'} ↑</a>
   </header>
-  <h2 id="source-title" tabindex="-1">{en ? 'Follow one segment' : '一条线段，六个数'}</h2>
+  <h2 id="source-title" tabindex="-1">{en ? 'Follow one segment' : '一条线段，六个坐标值'}</h2>
   <p class="lead" data-live>{en
     ? 'Pick a contour below. Follow two crossings in a single grid cell all the way to a row in contours.txt.'
-    : '点一下轮廓，放大它穿过的那一格。跟着两个交点，看到这段线在 contours.txt 里写成了哪一行。'}</p>
+    : '选「求交点」，在轮廓上点一下。小方格里会标出这段线的两个端点，下面那行坐标也会跟着换。'}</p>
 
   <div class="bench">
     <div class="params" data-live>
@@ -101,7 +101,7 @@ for (int i = 0; i < all_line_num; i++) {
       <VenusControls locale={locale} control="layer" />
       <VenusControls locale={locale} control="threshold" />
     </div>
-    <div class="steps" role="group" aria-label={en ? 'C++ operations' : '查看 C++ 步骤'} data-live>
+    <div class="steps" role="group" aria-label={en ? 'C++ operations' : '按步骤查看 C++ 源码'} data-live>
       {steps.map((step, index) => (
         <button type="button" data-operation={index} aria-pressed={index === 1} aria-controls={`operation-${index}`}>
           <span aria-hidden="true">0{index + 1}</span>{step}
@@ -111,21 +111,21 @@ for (int i = 0; i < all_line_num; i++) {
     <div class="split">
       <div class="plot" data-live>
         <canvas tabindex="0" role="img" aria-describedby="pick-hint"
-          aria-label={en ? 'Contour with a selected segment. Left and right arrows step between segments.' : '等值线与选中线段。用左右方向键前后逐段查看。'}></canvas>
-        <span class="pick" id="pick-hint">{en ? 'Pick a line or use ← →' : '点选轮廓或用 ← → 逐段查看'}</span>
+          aria-label={en ? 'Contour with a selected segment. Left and right arrows step between segments.' : '等值线选段图。按左右方向键切换线段。'}></canvas>
+        <span class="pick" id="pick-hint">{en ? 'Pick a line or use ← →' : '点选线段，或用 ← → 逐段看'}</span>
         <div class="picker">
-          <button type="button" data-prev-segment aria-label={en ? 'Previous segment' : '上一条线段'}>←</button>
+          <button type="button" data-prev-segment aria-label={en ? 'Previous segment' : '上一段'}>←</button>
           <label>
             <span>{en ? 'Segment' : '线段'} <b data-index></b> / <span data-segments></span></span>
             <input type="range" data-segment min="1" value="1" />
           </label>
-          <button type="button" data-next-segment aria-label={en ? 'Next segment' : '下一条线段'}>→</button>
+          <button type="button" data-next-segment aria-label={en ? 'Next segment' : '下一段'}>→</button>
         </div>
       </div>
       <div class="source">
         <div class="file"><span data-file>{studies.twin.file}</span><span data-lines data-live></span></div>
         <div id="operation-0" data-panel="0">
-          <h3>{en ? 'Move the centres' : '控制点怎么走'}</h3>
+          <h3>{en ? 'Move the centres' : '控制点的轨迹'}</h3>
           {Object.entries(sources).map(([key, lines]) => (
             <div data-variant={key} hidden={key !== 'twin'}>
               <pre><code>{lines.map(([n,line]) => <span class="fragment" data-line={n}>{line}</span>)}</code></pre>
@@ -135,7 +135,7 @@ for (int i = 0; i < all_line_num; i++) {
           <p class="live" data-live><span data-radii></span></p>
         </div>
         <div id="operation-1" data-panel="1">
-          <h3>{en ? 'Interpolate the crossings' : '在方格边上插值'}</h3>
+          <h3>{en ? 'Interpolate the crossings' : '等值线从哪儿穿过方格？'}</h3>
           <pre><code>{edge}</code></pre>
           <div class="cell" data-live>
             <svg viewBox="0 0 212 142" role="img" aria-label={en ? 'Distances at the four corners and the selected segment' : '方格四角的距离值与选中线段'}>
@@ -160,38 +160,48 @@ for (int i = 0; i < all_line_num; i++) {
           </div>
           <p>{en
             ? 'Corners show the distance to the nearest centre. Edges run counterclockwise from the bottom. On each crossed edge, t measures how far along it the threshold falls.'
-            : '四个角标的是到最近控制点的距离。从底边起，逆时针给四条边编号。沿边走多远能碰到等值线，就看插值比例 t。'}</p>
+            : <>四个角标的是到最近控制点的距离。我从底边起，逆时针给四条边编号，沿边做线性插值。比如 <code>t = 0.5</code>，交点就在这条边的正中间。</>}</p>
         </div>
         <div id="operation-2" data-panel="2">
-          <h3>{en ? 'Keep both endpoints' : '一起抬高两个端点'}</h3>
+          <h3>{en ? 'Keep both endpoints' : '同一层的线段，Z 值相同'}</h3>
           <pre><code>{plus}</code></pre>
           <p class="live" data-live>Z = 3 × <span data-zmove></span> = <span data-z></span></p>
           <p>{en
             ? 'The first three layers sit at 0, 3 and 6 model units. The loop copies every segment before the height counter increments.'
-            : '先把这一层的线段全部存好，再让计数器加一。前三层的高度依次是 0、3、6 个模型单位。'}</p>
+            : '我把每段线的两个端点抬到同一高度。整层存完，计数器才加一。第一层从 0 开始，往上依次是 3、6、9 个模型单位。'}</p>
           <button type="button" data-add data-live>+ {en ? 'Add layer' : '加一层'}</button>
         </div>
         <div id="operation-3" data-panel="3">
-          <h3>{en ? 'Write the rows in order' : '按存入顺序逐行写出'}</h3>
+          <h3>{en ? 'Write the rows in order' : '一段线写一行'}</h3>
           <pre><code>{write}</code></pre>
-          <p>{en
-            ? 'One row per segment, start XYZ then end XYZ. The browser file includes every layer through the one you selected, with your edits. I prepared G-code later, after modelling in Grasshopper.'
-            : '一行对应一段线，先写起点 XYZ，再写终点 XYZ，各留四位小数。下载包含从首层到当前层的浏览器重演数据和你的调整。G-code 是我在 Grasshopper 建模后另行准备的。'}</p>
+          {en ? (
+            <p>One row per segment, start XYZ then end XYZ. The browser file includes every layer through the one you selected, with your edits. I prepared G-code later, after modelling in Grasshopper.</p>
+          ) : (
+            <>
+              <p>我按存入顺序写出线段。前三列是起点（●）的 XYZ，后三列是终点（○）的 XYZ，都保留四位小数。</p>
+              <p data-live>网页里按 <kbd>w</kbd> 可以预览坐标。点「下载各层坐标」保存第 1 层到当前层的全部线段，包括你改过的轮廓。</p>
+            </>
+          )}
         </div>
       </div>
     </div>
     <div class="output" id="step-row" tabindex="-1">
       <div data-live>
-        <span>contours.txt · {en ? 'Row' : '行'} <b data-row></b> / <span data-total></span></span>
+        <span>contours.txt · {en ? 'Row' : '行号'} <b data-row></b> / <span data-total></span></span>
         <code data-coordinates><span data-xyz0></span><span data-xyz1></span></code>
       </div>
-      <button type="button" data-export data-live>{en ? 'Download .txt' : '下载坐标 .txt'} ↓</button>
-      <p class="still">{en ? 'Each line contains the start and end XYZ coordinates, to four decimal places.' : '每行记录起点和终点的 XYZ 坐标，保留四位小数。'}</p>
+      <button type="button" data-export data-live>{en ? 'Download .txt' : '下载各层坐标 .txt'} ↓</button>
+      <p class="still">{en ? 'Each line contains the start and end XYZ coordinates, to four decimal places.' : '一行六列，先写起点的 XYZ，再写终点的 XYZ，保留四位小数。'}</p>
     </div>
   </div>
-  <p class="boundary">{en
-    ? 'Six C++ studies, replayed in the browser. The 80-layer range and per-layer edits are viewing tools. The output is model coordinates only. We printed Prototype IV, but the workshop record does not link it to a particular source file.'
-    : '这里按六份 C++ 手稿在浏览器中重演。80 层的回放范围和逐层调整是网页功能，导出的是模型坐标。我们选印了第四版原型，现有记录没有指明它对应哪份源码。'}</p>
+  {en ? (
+    <p class="boundary">Six C++ studies, replayed in the browser. The 80-layer range and per-layer edits are viewing tools. The output is model coordinates only. We printed Prototype IV, but the workshop record does not link it to a particular source file.</p>
+  ) : (
+    <div class="boundary">
+      <p><strong>网页演示</strong>这里重现了六份 C++ 源码的算法。回放到第 80 层、逐层改阈值，都是网页里加的功能。下载的只有模型坐标，不能当 G-code 用。</p>
+      <p><strong>实际打印</strong>我们印的是第四版原型。虽然有个文件叫 <code>Prototype iv.cpp</code>，工作坊记录里却没写第四版究竟用了哪份源码。</p>
+    </div>
+  )}
 </section>
 
 <style>

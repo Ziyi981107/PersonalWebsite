@@ -13,18 +13,18 @@ const stage = work.data.stage;
 <section id="lab" class="lab" data-pw-stage data-mode={stage.mode} aria-label={en ? 'Contour lab' : '叠层实验室'}>
   <figure class="physical">
     <img src={assetPath('works/venus/venus.webp')} width="2450" height="3850" fetchpriority="high"
-      alt={en ? 'Venus, a slender white column assembled from four twisting sections.' : '四段乳白色的扭转构件拼合成一尊细长的维纳斯。'} />
+      alt={en ? 'Venus, a slender white column assembled from four twisting sections.' : '《维纳斯》实物，四段乳白色构件拼成一根细长的螺旋柱。'} />
     <figcaption>
-      <span class="pw-label">{en ? 'Physical prototype IV' : '第四版原型实拍'}</span>
+      <span class="pw-label">{en ? 'Physical prototype IV' : '原型 IV · 实拍'}</span>
       <span>{en ? '4 sections' : '四段拼合'} / PLA</span>
-      <a href="#source-title">{en ? 'Trace a segment' : '追踪一条线段'} ↓</a>
+      <a href="#source-title">{en ? 'Trace a segment' : '拆解一条线段'} ↓</a>
       <a href="#step-trial">{en ? 'Print trials' : '看试印记录'} ↓</a>
     </figcaption>
   </figure>
 
   <div class="instrument" data-venus data-view="3d" id="step-field">
     <div class="toolbar">
-      <h2 class="pw-label">{stage.caption}</h2>
+      <h2 class="pw-label">{en ? stage.caption : '叠层实验室 · 网页演示'}</h2>
       <div class="study-select" data-controls><VenusControls locale={locale} control="study" /></div>
       <div class="views" data-controls role="group" aria-label={en ? 'View' : '视角'}>
         <button type="button" data-view="3d" aria-pressed="true">3D<span>{en ? ' Stack' : ' 叠层'}</span></button>
@@ -33,44 +33,44 @@ const stage = work.data.stage;
     </div>
     <div class="viewport">
       <img class="fallback" src={assetPath('works/venus/stack.webp')} width="1080" height="1080"
-        alt={en ? 'Workshop recording, oblique view of stacked contours.' : '工作坊原始录屏，斜看立体叠起的等值线。'} />
+        alt={en ? 'Workshop recording, oblique view of stacked contours.' : '工作坊录屏截图，从斜上方看逐层叠起的等值线。'} />
       <canvas tabindex="0" role="img" data-controls aria-describedby="view-hint"
-        aria-label={en ? 'Stacked contours. Use the arrow keys to rotate and + to add a layer.' : '等值线叠层。用方向键旋转，按 + 加一层。'}
-        data-plan-label={en ? 'Distance field. Pick a line or use the arrow keys to change the selected segment.' : '距离场。点按轮廓或用方向键选择线段。'}></canvas>
+        aria-label={en ? 'Stacked contours. Use the arrow keys to rotate and + to add a layer.' : '等值线叠层。用方向键旋转视角，按 + 加一层。'}
+        data-plan-label={en ? 'Distance field. Pick a line or use the arrow keys to change the selected segment.' : '俯视距离场。点选轮廓，或用左右方向键切换线段。'}></canvas>
       <div class="meter" data-controls>
         <span>{en ? 'Layer' : '当前层'}</span>
         <b data-count>37</b>
         <span>Z <span data-z></span></span>
       </div>
       <div class="metric" data-controls>
-        <span>{en ? 'Segments' : '本层线段'}</span>
+        <span>{en ? 'Segments' : '线段数'}</span>
         <b data-segments></b>
         <span class="field">#<span data-index></span></span>
       </div>
       <span class="hint" id="view-hint" data-controls>
-        <span class="orbit">{en ? 'Drag or use arrow keys to rotate' : '拖动或用方向键旋转'}</span>
-        <span class="field">{en ? 'Pick a line · Use W to see its coordinates' : '点选线段 · 按 W 查看端点坐标'}</span>
+        <span class="orbit">{en ? 'Drag or use arrow keys to rotate' : '拖动画面或用方向键旋转'}</span>
+        <span class="field">{en ? 'Pick a line · Use W to see its coordinates' : '点选线段，再点「坐标」或按 w'}</span>
       </span>
     </div>
 
     <div class="console" data-controls>
       <div class="controls">
         <button type="button" data-add aria-keyshortcuts="+"><strong>+</strong> {en ? 'Add layer' : '加一层'}</button>
-        <button type="button" data-grow data-pause={en ? 'Pause' : '暂停'}>{en ? 'Auto grow' : '自动生长'}</button>
-        <button type="button" data-reset title={en ? 'Clear edits for this study and return to layer 1' : '清除本份手稿的调整，回到第一层'}>{en ? 'Reset' : '重置'}</button>
+        <button type="button" data-grow data-pause={en ? 'Pause' : '暂停'}>{en ? 'Auto grow' : '自动叠层'}</button>
+        <button type="button" data-reset title={en ? 'Clear edits for this study and return to layer 1' : '清除当前版本的所有调整，回到第 1 层'}>{en ? 'Reset' : '重置'}</button>
         <a href="#step-row" aria-keyshortcuts="W"
-          aria-label={en ? 'XYZ · Preview and download segment coordinates' : '坐标 · 预览和下载线段端点'}><kbd>w</kbd> {en ? 'XYZ' : '坐标'}</a>
+          aria-label={en ? 'XYZ · Preview and download segment coordinates' : '坐标 · 查看线段端点，下载各层坐标'}><kbd>w</kbd> {en ? 'XYZ' : '坐标'}</a>
       </div>
       <div class="parameters">
         <VenusControls locale={locale} control="layer" />
         <VenusControls locale={locale} control="threshold" />
       </div>
       <p class="instruction">
-        {en ? 'Adjust one layer at a time. Earlier contours stay put.' : '阈值只改当前层。按 + 往上叠，下面的轮廓留在原处。'}
-        <span class="reduced">{en ? 'Manual steps only.' : '已减少动态，仅手动叠层。'}</span>
+        {en ? 'Adjust one layer at a time. Earlier contours stay put.' : '调阈值只改当前层。按 + 叠上新的一层。'}
+        <span class="reduced">{en ? 'Manual steps only.' : '已关闭自动叠层。'}</span>
       </p>
     </div>
-    <p class="fallback">{en ? 'Still from the original C++ demo · 2024' : '原始 C++ 程序录屏静帧 · 2024'}</p>
+    <p class="fallback">{en ? 'Still from the original C++ demo · 2024' : 'C++ 原程序录屏截图 · 2024'}</p>
   </div>
 </section>
 

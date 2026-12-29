@@ -6,18 +6,18 @@ interface Props { locale: Locale }
 const en = Astro.props.locale === 'en';
 const plates = [
   { n: 'I', fieldSize:375, prototype: [265,344], wire:[360,510], solid:[380,552],
-    field: en ? 'Three separate circles' : '三个彼此分开的圆', shape: en ? 'A short tower with a rounded base' : '底部圆鼓的矮塔' },
+    field: en ? 'Three separate circles' : '三个互不相交的圆', shape: en ? 'A short tower with a rounded base' : '矮柱的底部圆润外鼓' },
   { n: 'II', fieldSize:313, prototype: [355,538], wire:[368,555], solid:[371,591],
-    field: en ? 'Six joined lobes' : '六瓣连成一圈', shape: en ? 'A flared base narrowing at the top' : '底部外扩，颈部收窄' },
+    field: en ? 'Six joined lobes' : '六瓣连成一圈', shape: en ? 'A flared base narrowing at the top' : '柱脚向外张开，越往上越窄' },
   { n: 'III', fieldSize:396, prototype: [294,844], wire:[305,533], solid:[356,581],
-    field: en ? 'A ring of six circles' : '六个圆围成一环', shape: en ? 'Tall, interwoven helices' : '多股螺旋交缠上升' },
+    field: en ? 'A ring of six circles' : '六个圆围成一圈', shape: en ? 'Tall, interwoven helices' : '几股螺旋交织成细长的柱身' },
   { n: 'IV', fieldSize:405, prototype: [266,1183], wire:[329,561], solid:[337,577],
-    field: en ? 'Four lobes reach out from a central ring' : '中央圆环向外伸出四瓣', shape: en ? 'The tallest stack, with two narrow waists' : '最高的一组叠层，两处束腰' },
+    field: en ? 'Four lobes reach out from a central ring' : '中央圆环向外伸出四瓣', shape: en ? 'The tallest stack, with two narrow waists' : '四版里最高的一件，柱身有两处收腰' },
 ];
 ---
 <section id="venus-plates" aria-labelledby="plates-title">
   <p class="label">// {en ? 'Workshop drawings' : '工作坊原图'}</p>
-  <h2 id="plates-title">{en ? 'How the column grew' : '从四次生长到四段拼合'}</h2>
+  <h2 id="plates-title">{en ? 'How the column grew' : '第四版的两处收腰'}</h2>
   <div class="plates">
     <figure>
       <h3>{en ? 'Four prototypes' : '四版原型'} <span>2D → 3D</span></h3>
@@ -36,24 +36,24 @@ const plates = [
       </ol>
       <figcaption>{en
         ? 'Read down from each plan. Three circles make a squat twist. In the fourth study the stack pinches twice as the lobes turn.'
-        : '从每张俯视图往下看。第一版的三个圆只拧出了一个矮墩，到了第四版，花瓣绕着轴线转，塔身收了两次腰。'}</figcaption>
+        : '上排是平面，下排是对应的叠层。第一版从三个圆起步，叠出来又矮又圆。第四版最高，四瓣绕着轴线转，柱身有两处明显的收腰。'}</figcaption>
     </figure>
     <figure>
-      <h3>{en ? 'Inside Prototype IV' : '拆开第四版'} <span>{en ? 'Wire → Solid' : '线框 → 实体'}</span></h3>
+      <h3>{en ? 'Inside Prototype IV' : '原型 IV 的四个分段'} <span>{en ? 'Wire → Solid' : '线框 → 实体'}</span></h3>
       <ol class="parts">
         {plates.map(({n, wire, solid}, i) => (
           <li>
             <img src={assetPath(`works/venus/wire-${i+1}.webp`)} width={wire[0]} height={wire[1]}
-              alt={en ? `Part ${n}, stacked wire contours` : `第 ${n} 段叠层线框`} loading="lazy" decoding="async" />
+              alt={en ? `Part ${n}, stacked wire contours` : `分段 ${n} 的叠层线框`} loading="lazy" decoding="async" />
             <img src={assetPath(`works/venus/solid-${i+1}.webp`)} width={solid[0]} height={solid[1]}
-              alt={en ? `Part ${n}, corresponding solid model` : `第 ${n} 段对应的实体模型`} loading="lazy" decoding="async" />
+              alt={en ? `Part ${n}, corresponding solid model` : `分段 ${n} 加厚后的实体模型`} loading="lazy" decoding="async" />
             <span>{en ? 'Part' : '分段'} {n}</span>
           </li>
         ))}
       </ol>
       <figcaption>{en
         ? 'We split the fourth prototype into four print jobs. Each wireframe sits above its solid model. Follow the openings where the thin lines meet.'
-        : '我们把第四版拆成四段来印。上排是每段的线框，下排一一对应加厚后的实体。沿着开口看，能看出细线在哪里接成了壁。'}</figcaption>
+        : '我们把第四版拆成四段，分别打印。每列是同一段。对着开口看，上排线框里挨得近的几根线，到了下排就连成了一片薄壁。'}</figcaption>
     </figure>
   </div>
 </section>

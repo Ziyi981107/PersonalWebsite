@@ -6,24 +6,24 @@ interface Props { locale: Locale }
 const en = Astro.props.locale === 'en';
 
 const studies = [
-  ['Alice to CSV.cpp · L37–39', en ? 'Place three centres' : '排开三个圆心',
+  ['Alice to CSV.cpp · L37–39', en ? 'Place three centres' : '三个圆心怎么排',
     en ? 'Two rotations space the centres evenly around the axis. This sketch draws points and has no file output.'
-      : '绕原点转两次，三个圆心就均匀地排开了。这份练习只画点，没有写文件。',
+      : '我把第一个圆心绕原点分别转 120° 和 240°，得到另外两个圆心。文件名里有 CSV，这版其实只画点，没写文件。',
     `zPoint c1_center(0, 10, 0);
 zPoint c2_center = rotateZ(c1_center, zPoint(0, 0, 0), 120);
 zPoint c3_center = rotateZ(c1_center, zPoint(0, 0, 0), 240);`],
-  ['method.cpp · L98–102', en ? 'Remove inner samples' : '剔除重叠部分',
+  ['method.cpp · L98–102', en ? 'Remove inner samples' : '跳过落在别的圆里的点',
     en ? 'Each circle has ten samples. A point inside another circle gets a sentinel value so it can be skipped.'
-      : '每个圆取十个点。落在别的圆里面的点标成无效，画的时候就能跳过。',
+      : '我沿每个圆取十个点。哪个点落在另一个圆里，就把它的三个坐标都改成 −999，画图时跳过这些点。',
     `double distance = sqrt(pow(pt.x - otherCenter.x, 2)
                      + pow(pt.y - otherCenter.y, 2));
 if (distance < radius) {
   my_grid[i][circleIndex][layer] = zPoint(-999, -999, -999);
   break;
 }`],
-  ['11111.cpp · L121–135', en ? 'Isolate a layer' : '单看一层',
+  ['11111.cpp · L121–135', en ? 'Isolate a layer' : '把一层单独调出来',
     en ? 'A variant of the same three-circle study. Select one of sixteen layers or set −1 to see the whole stack.'
-      : '同一组三圆练习的另一份手稿。可以从十六层中单选一层，也可以用 −1 查看全部。',
+      : '三个圆叠了十六层。要查哪一层少了点，我就把 selectedLayer 设成那一层的编号。改回 −1，十六层就都显示出来了。',
     `for (int layer = 0; layer < 16; layer++) {
   if (selectedLayer != -1 && layer != selectedLayer) continue;
   for (int circleIndex = 0; circleIndex < 3; circleIndex++) {
@@ -37,16 +37,16 @@ if (distance < radius) {
 }`],
   ['MAD.cpp · L60–67', en ? 'Why the twist disappears' : '为什么看不出扭转？',
     en ? 'Across a 50³ grid the radius drops from 10 to 5. Rotation preserves the distance to the axis, so a circular section still looks round.'
-      : '在 50³ 点阵里，半径从 10 收到 5。绕轴转动不会改变点到轴的距离，圆截面转完还是圆。',
+      : '我在 50³ 的点阵里把半径从 10 收到 5，又逐层加了转角。可算到最后，用的还是点到轴的距离。圆截面绕轴转多少，外形都一样。',
     `float current_radius = radius_base
   - (radius_base - radius_top) * (z / 49.0);
 float angle = twist_angle * (z / 49.0) * M_PI / 180.0;
 float x_rot = x * cos(angle) - y * sin(angle);
 float y_rot = x * sin(angle) + y * cos(angle);
 float distance = sqrt(x_rot * x_rot + y_rot * y_rot);`],
-  ['game.cpp · L117–125', en ? 'Switch to pursuit' : '切换到追逐',
+  ['game.cpp · L117–125', en ? 'Switch to pursuit' : '拿到 30 分以后',
     en ? 'At 30 points the sketch clears the food, places a pursuer and starts a twelve-second survival challenge.'
-      : '分数达到 30 时，程序清空食物，随机放入追逐者并开始计时。练习设定的目标是坚持十二秒。',
+      : '拿到 30 分，食物就清空了，对手随机出现在场上，计时开始。接下来要躲开它，坚持 12 秒。',
     `if (!bossActive && score >= 30) {
   foodPoints.clear();
   bossActive = true;
@@ -57,9 +57,9 @@ float distance = sqrt(x_rot * x_rot + y_rot * y_rot);`],
 ];
 ---
 <details>
-  <summary>200linescode / {en ? 'Five independent sketches' : '五份独立实验手稿'}</summary>
+  <summary>200linescode / {en ? 'Five independent sketches' : '五份独立练习'}</summary>
   <p>{en ? 'Three circle studies, a volume sampler and a chase prototype. These exercises sit outside the print workflow.'
-    : '三份圆形研究、一份体采样和一个追逐原型。这五份手稿是同批练习，各有各的用途，和打印流程分开看。'}</p>
+    : '同一批练习里，还有三份画圆的程序、一次体采样和一个追逐小游戏的原型。这五份都没用来打印《维纳斯》。'}</p>
   <div class="excerpts">
     {studies.map(([source, title, note, code]) => (
       <figure>

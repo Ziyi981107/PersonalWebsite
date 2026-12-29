@@ -6,18 +6,18 @@ interface Props { locale: Locale; control: 'study' | 'layer' | 'threshold' }
 const { locale, control } = Astro.props;
 const en = locale === 'en';
 const choices = {
-  twin:  en ? '8 + 4 · Twin rings' : '8 + 4 · 双环反转',
-  fixed: en ? '6 · Fixed axes' : '6 · 方向固定',
-  i:     en ? 'I · 3 centres' : 'I · 三点过心',
+  twin:  en ? '8 + 4 · Twin rings' : '8 + 4 · 双环对转',
+  fixed: en ? '6 · Fixed axes' : '6 · 固定方向',
+  i:     en ? 'I · 3 centres' : 'I · 三点过原点',
   ii:    en ? 'II · 6 centres' : 'II · 六点收放',
-  iii:   en ? 'III · Sine wave' : 'III · 阈值起伏',
-  iv:    en ? 'IV · Threshold 15' : 'IV · 阈值 15',
+  iii:   en ? 'III · Sine wave' : 'III · 正弦波',
+  iv:    en ? 'IV · Threshold 15' : 'IV · 固定阈值 15',
 };
 ---
 
 {control === 'study' ? (
   <label class="study">
-    <span>{en ? 'C++ study' : '源码变体'}</span>
+    <span>{en ? 'C++ study' : '源码版本'}</span>
     <select data-study>
       {Object.entries(studies).map(([key, {file}]) => (
         <option value={key} title={file}>{choices[key as keyof typeof choices]}</option>
@@ -26,7 +26,7 @@ const choices = {
   </label>
 ) : control === 'layer' ? (
   <label class="track">
-    <span>{en ? 'Layer' : '层数'}</span>
+    <span>{en ? 'Layer' : '层号'}</span>
     <input data-layer type="range" min="1" max={limit} step="1" value="37" />
     <span class="value"><b data-count>37</b> / {limit}</span>
   </label>
@@ -39,7 +39,7 @@ const choices = {
     </label>
     <button type="button" data-restore disabled
       data-default={en ? 'Auto' : '原值'} data-revert={en ? 'Revert' : '还原'}
-      title={en ? 'Use the C++ threshold for this layer' : '还原这一层的源码阈值'}>{en ? 'Auto' : '原值'}</button>
+      title={en ? 'Use the C++ threshold for this layer' : '恢复原程序为这一层算出的阈值'}>{en ? 'Auto' : '原值'}</button>
   </div>
 )}
 
