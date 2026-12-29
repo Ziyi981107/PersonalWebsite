@@ -42,7 +42,7 @@ aiContext:
 **AA DRL Workshop III · Resilient Connections**<br/>
 Architectural Association, London · 2025
 
-In **Team 7** we split the work between digital design and fabrication. As Fabrication Lead, I coordinated timber cutting, assembly and the crew on site. I also contributed to the joint design.
+In **Team 7** we split the work between digital design and fabrication. As Fabrication Lead, I coordinated timber cutting, assembly and the crew on site. I also helped design some of the joints.
 
 We studied how the joints fit together in Team 7 and built the full-scale prototype with **Team 8** in Bedford Square. Our tutors were Hanjun Kim, Jose Paraje Gomez and Anna Kondrashova.
 

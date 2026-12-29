@@ -24,6 +24,7 @@ const venus = work.data.slug === 'venus';
 const useStageCaption = narrative || (venus && locale === 'zh');
 const emergence = work.data.slug === 'the-emergence';
 const timber = work.data.slug === 'hex-i-lience';
+const timberZh = timber && locale === 'zh';
 const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-showcase';
 ---
 
@@ -47,8 +48,8 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
         <dd class="pw-num">{workDate(work.data)}{emergence && ' · ' + work.data.stage.caption}</dd>
         <dt>{narrative ? (locale === 'en' ? 'Credit' : '署名') : dict.work.role}</dt>
         <dd>{work.data.role}</dd>
-        <dt>{emergence ? (locale === 'en' ? 'Project' : '项目') : dict.work.stage}</dt>
-        <dd class="pw-label">{emergence ? (locale === 'en' ? 'Four-person concept study' : '四人概念研究') : useStageCaption ? work.data.stage.caption : work.data.stage.mode.toUpperCase()}</dd>
+        <dt>{emergence ? (locale === 'en' ? 'Project' : '项目') : timberZh ? '实搭' : dict.work.stage}</dt>
+        <dd class="pw-label">{emergence ? (locale === 'en' ? 'Four-person concept study' : '四人概念研究') : timberZh ? '第 7 组与第 8 组联建' : useStageCaption ? work.data.stage.caption : work.data.stage.mode.toUpperCase()}</dd>
       </dl>
       <div class="pw-tagrow pw-mt-5">
         {work.data.tags.map((tag) => (
@@ -131,7 +132,7 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
   @media(max-width:760px) {
     .shot .pw-prose { grid-template-columns:minmax(0,1fr); gap:18px; margin-bottom:20px }
   }
-  .timber { --accent:#f4a261; --lab-accent:var(--accent); --paper:#e4dbcb }
+  .timber { --accent:var(--ink); --lab-accent:var(--ink); --paper:#e4e4e4 }
   .timber .pw-display { white-space:nowrap }
   .timber :global(.specimen) { border:1px solid #414344; padding:10px; background:#161819 }
   .timber :global(.specimen img) { width:100%; filter:brightness(.79) }
@@ -208,5 +209,44 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
     .journey-zh .pw-display { font-size:clamp(1.875rem,9.4vw,3.25rem) }
     .journey-zh .pw-prose { row-gap:32px; margin-block:clamp(36px,6vw,56px) }
     .journey-zh .pw-prose :global(h2) { margin-bottom:12px }
+  }
+
+  /* Keep the drawing codes in Plex. Use the width of a Han character for the copy. */
+  .timber:lang(zh) {
+    --hex-title:clamp(23px,2.55vw,39px);
+    --hex-sub:clamp(19px,1.65vw,25px);
+    --hex-body:clamp(15px,1.14vw,17px);
+    --hex-note:clamp(12px,.92vw,14px);
+    font-family:"IBM Plex Mono","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    font-variant-numeric:tabular-nums;
+    line-break:strict;
+  }
+  .timber:lang(zh) :global(.pw-label) { letter-spacing:.055em; line-height:1.65 }
+  .timber:lang(zh) :global(h2:not(.pw-label,.label)) {
+    font-size:var(--hex-title); line-height:1.42; font-weight:500; letter-spacing:.025em; text-wrap:balance }
+  .timber:lang(zh) :global(h3) {
+    font-size:var(--hex-sub); font-weight:500; letter-spacing:.025em; line-height:1.5; text-wrap:balance }
+  .timber:lang(zh) .pw-lead {
+    max-width:32em; line-height:1.9; font-size:clamp(16px,1.26vw,19px); letter-spacing:.02em; text-wrap:balance }
+  .timber:lang(zh) .pw-kv { gap:12px 18px; line-height:1.7 }
+  .timber:lang(zh) .pw-kv .pw-label { font-size:inherit; text-transform:none; letter-spacing:0 }
+  .timber:lang(zh) .pw-tag { font-size:12px; padding:3px 10px }
+  .timber:lang(zh) .pw-prose {
+    font-size:var(--hex-body); line-height:2; letter-spacing:.02em; gap:clamp(36px,6vw,92px); overflow-wrap:normal }
+  .timber:lang(zh) .pw-prose :global(h2) { font-size:clamp(20px,1.9vw,29px); margin-bottom:1em }
+  .timber:lang(zh) .pw-prose :global(p) { max-width:37em; text-wrap:balance }
+  .timber:lang(zh) .pw-prose :global(p:not(:last-child)) { margin-bottom:1.1em }
+  .timber:lang(zh) .pw-prose :global(.tutors) {
+    color:var(--muted); font-size:var(--hex-note); padding:1em 0 0 3em; text-indent:-3em; border-top:1px solid var(--line) }
+  .timber:lang(zh) .pw-prose :global(:is(strong,span[lang])) { white-space:nowrap; letter-spacing:0 }
+  .timber:lang(zh) :global(.log h2) { font-size:var(--hex-sub); letter-spacing:.03em }
+  .timber:lang(zh) :global(.log summary) { font-size:clamp(15px,1.24vw,18px); line-height:1.75; text-wrap:balance }
+  .timber:lang(zh) :global(.log p) { max-width:43em; font-size:var(--hex-body); line-height:2; text-wrap:pretty }
+  @media(max-width:960px) {
+    .timber:lang(zh) .pw-work__head { gap:18px; margin-bottom:26px }
+    .timber:lang(zh) .pw-work__title>.pw-label { font-size:12px; letter-spacing:.035em }
+    .timber:lang(zh) .pw-kv { gap:4px 16px; color:var(--copy) }
+    .timber:lang(zh) .pw-prose { max-width:38em; margin-inline:auto }
+    .timber:lang(zh) .pw-prose :global(h2) { margin-bottom:14px }
   }
 </style>

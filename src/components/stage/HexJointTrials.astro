@@ -1,0 +1,139 @@
+---
+import { assetPath } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+
+interface Props { locale: Locale }
+const en = Astro.props.locale === 'en';
+// Sheet 6.2, with cutting times and workshop fit observations from the book, p. 10.
+const trials = [
+  {
+    version: 'I', minutes: 15, fit: en ? 'Loose' : '偏松',
+    note: en
+      ? 'A shallow seat was quick to cut. We could still feel play at the top of the joint.'
+      : '第一版的槽浅，切得快。两根木料合上了，手一推，斜杆上端还有些晃。',
+  },
+  {
+    version: 'II', minutes: 20, fit: en ? 'Medium' : '适中',
+    note: en
+      ? 'A short tongue now projects from the foot of the slope. We had to match it to a recess in the lower timber.'
+      : '我们在斜杆下端留了一小截榫头。底下那根方木得跟着开个槽，才能把榫头嵌进去。',
+  },
+  {
+    version: 'III', minutes: 20, fit: en ? 'Medium' : '适中',
+    note: en
+      ? 'The tip reaches further down into the seat. We recorded the same cutting time and fit as in II.'
+      : '把榫头再留长一点，让它往槽里多进一截。切起来还是 20 分钟，试拼的手感跟第二版差不多。',
+  },
+  {
+    version: 'IV', minutes: 30, fit: en ? 'Tight' : '紧密',
+    note: en
+      ? 'The cut now runs down the side of the lower timber. This joint fitted tightly and took twice as long to cut as I.'
+      : '这回把槽开到了方木侧面。两根料咬得最紧，切这一件却花了半小时，是第一版的两倍。',
+  },
+];
+---
+
+<div class="trials">
+  <h3>{en ? 'The angled joint, cut four ways' : '斜角榫的四种切法'}</h3>
+  <p>{en
+    ? 'Pick a version to compare the two mating faces. The workshop log records the cutting time and the fit we felt by hand.'
+    : '选一版，看斜杆下端怎么嵌进槽里。时间只算切割，松紧按我们试拼时的手感来记。'}</p>
+  <fieldset>
+    <legend class="sr-only">{en ? 'Angled joint prototypes' : '切换斜角榫试件版本'}</legend>
+    {trials.map(({ version, minutes, fit, note }, i) => {
+      const src = assetPath(`works/hex-i-lience/drawings/angle-${i + 1}.webp`);
+      return (
+        <>
+          <label>
+            <input type="radio" name="angled-joint" value={version} checked={i === 3} aria-describedby={`angle-note-${version}`} />
+            <b>{version}</b>
+            <img src={src} alt={en ? 'Exploded and assembled views' : '斜角榫分解图和拼合图'} width="236" height="750" loading="lazy" decoding="async"/>
+            <span>{minutes} {en ? 'min' : <small>分钟</small>}</span>
+            <span>{fit}</span>
+          </label>
+          <div class="reading">
+            <div class="caption">
+              <span>{en ? 'Cut detail' : '切口细部'} / {version}</span>
+              <span>{minutes} {en ? 'min' : '分钟'} · {fit}</span>
+            </div>
+            <div class="pair">
+              {[en ? 'Foot' : '斜杆下端', en ? 'Seat' : '下方槽口'].map((face, j) => (
+                <figure>
+                  <div class:list={['crop', { seat: j }]}>
+                    <img src={src} width="236" height="750" alt="" loading="lazy" decoding="async"/>
+                  </div>
+                  <figcaption>{face}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p id={`angle-note-${version}`}>{note}</p>
+          </div>
+        </>
+      );
+    })}
+  </fieldset>
+  <p class="conclusion">{en
+    ? 'We kept two cuts for the next round of assemblies. Prototype I was the quickest to cut. Prototype IV gave us the tightest fit.'
+    : '下一轮试拼，我们把第一版和第四版都留了下来。一个切得快，一个咬得紧。'}</p>
+</div>
+
+<style>
+  h3 { font-weight:500; font-size:clamp(19px,1.75vw,27px); letter-spacing:-.03em; text-wrap:balance }
+  p { color:var(--copy); font-size:15px; line-height:1.8; margin-top:10px; text-wrap:pretty; max-width:82ch }
+  .conclusion { margin-top:16px }
+  fieldset { min-width:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) minmax(300px,2.5fr);
+    margin-top:24px; background:#000; border-block:1px solid var(--line) }
+  label { cursor:pointer; display:grid; justify-items:center; grid-row:1; position:relative;
+    border-top:2px solid transparent; padding:12px 4px 18px; color:var(--muted); font-size:13px; align-content:start }
+  label+div+label { border-left:1px solid var(--line) }
+  label:has(:checked) { border-top-color:var(--ink); color:var(--ink); background:#ffffff0c }
+  label:focus-within { outline:2px solid var(--ink); outline-offset:-3px }
+  label b { font-weight:500; font-size:16px }
+  input { width:14px; height:14px; position:absolute; top:17px; left:11%; cursor:pointer; accent-color:var(--ink) }
+  label img { width:min(87%,105px); margin:12px auto 18px; mix-blend-mode:screen; opacity:.68 }
+  label:hover img,label:has(:checked) img { opacity:1 }
+  label span:first-of-type { font-size:clamp(13px,1.3vw,20px); line-height:1.5 }
+  /* Stack the readings so the controls stay put when a longer note wraps. */
+  .reading { grid-column:5; grid-row:1; display:grid; visibility:hidden; padding:clamp(18px,2.4vw,36px);
+    border-left:1px solid var(--line); background:var(--bg); align-content:center }
+  label:has(:checked) + .reading { visibility:visible }
+  .caption,.pair { display:flex; gap:12px; justify-content:space-between }
+  .caption { font-size:13px; color:var(--ink); flex-wrap:wrap; border-bottom:1px solid var(--line); padding-bottom:12px }
+  .pair { margin:20px 0 8px }
+  figure { flex:1; text-align:center; font-size:12px; color:var(--muted) }
+  .crop { aspect-ratio:1.35; position:relative; overflow:hidden; background:#000; border:1px solid #373a3c }
+  .crop img { position:absolute; width:185%; height:auto; max-width:none; top:50%; left:50%; transform:translate(-50%,-20%) }
+  .seat img { transform:translate(-50%,-40%) }
+  figcaption { margin-top:7px }
+  @media(max-width:820px) {
+    fieldset { grid-template-columns:repeat(4,minmax(0,1fr)) }
+    .reading { grid-column:1/-1; grid-row:2; border-left:0; border-top:1px solid var(--line);
+      grid-template-columns:1fr 1fr; align-items:center; gap:0 20px; padding:18px 0 0 }
+    .caption { grid-column:1/-1; border-bottom:0; padding:0 }
+    .pair { margin:12px 0 0 }
+    .reading p { font-size:14px }
+    label img { width:min(86%,84px) }
+    label { padding-bottom:12px }
+  }
+  @media(max-width:560px) {
+    label { font-size:11px }
+    label b { font-size:14px }
+    input { width:11px; height:11px; left:8%; top:17px }
+    .reading { grid-template-columns:1fr }
+    .pair { width:min(100%,330px); margin-inline:auto }
+    p { font-size:14px }
+    .caption { font-size:12px }
+  }
+  .trials:lang(zh) p { max-width:43em; font-size:var(--hex-body); line-height:1.95; text-wrap:pretty }
+  .trials:lang(zh) :is(label,figure,.caption) { font-size:var(--hex-note); line-height:1.7; letter-spacing:.035em }
+  .trials:lang(zh) label span:first-of-type {
+    font-size:clamp(16px,1.4vw,21px); margin-bottom:4px; letter-spacing:0; white-space:nowrap }
+  .trials:lang(zh) small { font-size:var(--hex-note) }
+  .trials:lang(zh) .reading p { margin-top:16px }
+  .trials:lang(zh) .conclusion { margin-top:20px }
+  @media(max-width:560px) {
+    .trials:lang(zh) p { text-wrap:balance }
+    .trials:lang(zh) label b { letter-spacing:0 }
+    .trials:lang(zh) .reading { padding-bottom:16px; border-bottom:1px solid var(--line) }
+  }
+</style>

@@ -1,64 +1,76 @@
 ---
 import type { Locale } from '../../i18n/ui';
 import { assetPath } from '../../i18n/routes';
+import HexJointTrials from './HexJointTrials.astro';
+import HexLoupe from './HexLoupe.astro';
 interface Props { locale: Locale }
-const en = Astro.props.locale === 'en';
+const { locale } = Astro.props;
+const en = locale === 'en';
+// Workshop book, pp. 8–9. These are cutting studies, separate from the four poses below.
+const sockets = [
+  { width: 307, height: 508, caption: en ? 'End slots' : '两端开槽',
+    alt: en ? 'Two views of the slotted timber, before the central cut.' : '母件的两个视图。两端已开槽，中段还没下锯。' },
+  { width: 310, height: 516, caption: en ? 'Cross cut' : '中段横切',
+    alt: en ? 'Projection lines mark a second cut across the middle of the timber.' : '投影线标出母件中段横向切口的位置。' },
+  { width: 308, height: 513, caption: en ? 'Split body' : '母件分缝',
+    alt: en ? 'The joint line runs through the socket and steps around its dovetail.' : '两半母件的接缝穿过榫孔，在燕尾处转折。' },
+];
 const steps = en ? [
   ['Locked', 'The six faces of the key hold the two members at 120°.'],
   ['Withdraw', 'Pull the key clear of both sockets. The members stay put.'],
   ['Turn', 'With the key out, turn one member through 60° to the next face.'],
   ['Relock', 'Align the sockets and seat the key. The joint now holds at 60°.'],
 ] : [
-  ['锁定', '六角芯贴住榫孔的六个面，两根木料保持 120° 夹角。'],
-  ['退芯', '先把木芯从两道榫孔里完全拔出，木料暂时不动。'],
-  ['换向', '芯已退出。让一根木料转过 60°，对准下一个面。'],
-  ['复锁', '上下榫孔重新对齐，插回木芯，夹角锁在 60°。'],
+  ['锁定', '六角芯的六个面贴住孔壁，夹角固定在 120°。'],
+  ['退芯', '两根方木先别动，把六角芯从上下两个榫孔里完全拔出。'],
+  ['换向', '芯拔出来后，把上面那根方木转过 60°，对准下一个面。'],
+  ['插回', '上下两孔对齐，插回六角芯。这时两根方木的夹角是 60°。'],
 ];
 ---
 
-<section id="step-key" aria-labelledby="joint-title">
+<section id="step-joints" aria-labelledby="joint-title">
   <header>
-    <span class="pw-label">02 / {en ? 'Team 7 · Test joints' : 'Team 7 · 研究试件'}</span>
-    <h2 id="joint-title">{en ? 'When do we commit to an angle?' : '这一锯下去，角度就定了吗？'}</h2>
+    <span class="pw-label">02 / {en ? 'Team 7 · Test joints' : '第 7 组 · 木榫试件'}</span>
+    <h2 id="joint-title">{en ? 'When do we commit to an angle?' : '角度能留到试拼时再定吗？'}</h2>
   </header>
+
+  <HexJointTrials locale={locale} />
 
   <div class="study-grid">
     <div class="tests">
-      <figure class="specimen">
-        <img src={assetPath('works/hex-i-lience/specimens.webp')} width="896" height="380" loading="lazy"
-          alt={en ? 'Five wooden test joints. Below, the removable hexagonal key beside the slotted body, together and in pieces.'
-            : '五种木榫试件并排放置。下排放大了母件的六角孔、取出的木芯和拆开的槽口。'} />
-        <figcaption>
-          <b>01–05</b> {en ? 'Diagonal T-bridle · Through tenon · Three-way cross lap · Angled joint · Adjustable hex joint'
-            : '斜切 T 形开口榫 · 穿榫交叉接头 · 三向交叉搭接 · 斜角榫 · 六角万向榫'}
-          <br/><b>05</b> {en ? 'Socket and key / Body split open' : '下排特写 · 拔出的六角芯与拆开的母件'}
-        </figcaption>
-      </figure>
-      <div class="times">
-        <div><span>04 / {en ? 'Angled' : '斜角初版'}</span><b>15 <small>min</small></b></div>
-        <div><span>05 / {en ? 'Adjustable' : '万向初版'}</span><b>60 <small>min</small></b></div>
-      </div>
+      <h3>{en ? 'A socket that comes apart' : '六角孔里，锯片进不去'}</h3>
       <p>{en
-        ? 'Cutting time for one first attempt at each joint. The angled one felt loose. The hex joint took four times as long and fitted snugly. We could still change its angle by taking it apart.'
-        : '这是初版各做一件的切割时间。斜角榫上手快，试装时偏松。六角万向榫多花了 45 分钟，咬合得紧，拆开后还能换方向。'}</p>
+        ? 'For the adjustable joint we split the body so we could reach the inside faces with a saw. Dovetails brought the halves back together. We sanded the six faces of the key to fit the opening.'
+        : '做六角万向榫时，我们把母件分成两半，露出榫孔的内壁。这样锯片才够得着。切完用燕尾把两半扣回去，再上砂机一面一面磨六角芯，磨到正好能插进去。'}</p>
+      <div class="sockets">
+        {sockets.map(({ width, height, caption, alt }, i) => (
+          <figure>
+            <div class="drawing">
+              <HexLoupe locale={locale} file={`socket-${i + 1}`} title={caption} alt={alt} width={width} height={height} />
+            </div>
+            <figcaption>0{i + 1} / {caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="source">{en ? 'Socket studies · Workshop book, pp. 8–9 · Select a detail to magnify.' : '母件开槽图 · 工坊册第 8–9 页 · 点图放大'}</p>
     </div>
 
-    <div class="demo" data-hex-joint data-pose="0">
+    <div class="demo" id="step-key" data-hex-joint data-pose="0">
       <div class="caption pw-label">
-        <span>{en ? '05 / Removable key' : '05 / 可拆六角芯'}</span>
-        <span>{en ? 'Schematic' : '拆装示意'}</span>
+        <span>{en ? 'Test 05 / Removable key' : '试件 05 / 六角万向榫'}</span>
+        <span>{en ? 'Schematic' : '换向示意'}</span>
       </div>
       <svg viewBox="0 0 520 322" role="img" aria-label={en
-        ? 'The amber key lifts out of the socket before the upper timber changes direction and the key is reinserted.'
-        : '琥珀色木芯先沿虚线退出榫孔，上层木料才可转向，最后插回木芯。'}>
+        ? 'The bright key lifts out of the socket before the upper timber changes direction and the key is reinserted.'
+        : '白色六角芯先沿虚线拔出，上方的木料才能转动。转过 60° 后再插回木芯。'}>
         <defs>
           <pattern id="end-grain" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
-            <path d="M0 0V5" stroke="#cab999" stroke-width="1.4" opacity=".55"/>
+            <path d="M0 0V5" stroke="#bcbcbc" stroke-width="1.4" opacity=".55"/>
           </pattern>
           <path id="socket" d="M-22 0L-11 -19H11L22 0L11 19H-11Z" />
           <path id="moving-arm" d="M-31 -34H199L219 -14V34H-31L-42 17V-17Z" />
         </defs>
-        <g fill="none" stroke="#797a72" stroke-width="1">
+        <g fill="none" stroke="#767676" stroke-width="1">
           <path d="M22 38V24H36M484 24H498V38M22 281V295H36M484 295H498V281" />
           <path d="M31 158H489M267 27V305" stroke-dasharray="4 6" opacity=".6" />
           <ellipse cx="267" cy="158" rx="189" ry="126" stroke-dasharray="2 6" />
@@ -66,19 +78,19 @@ const steps = en ? [
         <g transform="translate(267 158)" fill="none" stroke-linejoin="round">
           <!-- Axonometric schematic. The pivot is the common origin of both sockets. -->
           <g transform="scale(1 .66)" stroke="var(--paper)" stroke-width="1.4">
-            <path d="M-205 -40H42V40H-205Z" fill="#2c2924" />
-            <path d="M-205 40V86H42V40Z" fill="#161716" />
+            <path d="M-205 -40H42V40H-205Z" fill="#292929" />
+            <path d="M-205 40V86H42V40Z" fill="#161616" />
             <path d="M-205 40V86H-191V40Z" fill="url(#end-grain)" />
             <path d="M-137 -40V40L-126 54L-137 66V86M-116 -40V40L-127 54L-116 66V86M-205 63H-137M-116 63H42" opacity=".7"/>
             <path d="M-196 -21L-54 -25M-162 23L-81 18M-199 8L-161 10L-71 6M-178 49H-151M-104 73H-79" opacity=".35" />
             <g class="arm">
-              <use href="#moving-arm" fill="#111619" transform="translate(0 14)" />
-              <use href="#moving-arm" fill="#493b2e" />
+              <use href="#moving-arm" fill="#151515" transform="translate(0 14)" />
+              <use href="#moving-arm" fill="#414141" />
               <path d="M199 -34L219 -14V34H199Z" fill="url(#end-grain)" />
               <path d="M55 -34V34M78 -34V34M55 0H78M89 -27L189 -23M102 17L167 14L194 18M122 0L194 -4M-30 26H40" opacity=".6"/>
-              <path d="M153 -34H177L169 -11H161Z" fill="#0b0e0e" />
+              <path d="M153 -34H177L169 -11H161Z" fill="#0c0c0c" />
             </g>
-            <use href="#socket" fill="#07090a" stroke="var(--accent)" stroke-width="2" />
+            <use href="#socket" fill="#090909" stroke="var(--accent)" stroke-width="2" />
             <g stroke="var(--accent)" stroke-width="2">
               <path class="wide" d="M-99 0A99 99 0 0 0 49.5 85.74" />
               <path class="narrow" d="M-99 0A99 99 0 0 0 -49.5 85.74" />
@@ -92,10 +104,10 @@ const steps = en ? [
           </clipPath>
           <g clip-path="url(#key-slot)">
             <g class="key" stroke="var(--accent)" stroke-width="1.6">
-              <path d="M-22 -5V45L-11 58H11L22 45V-5Z" fill="#8d5426" />
-              <path d="M-11 8V58H11V8Z" fill="#c47e42"/>
+              <path d="M-22 -5V45L-11 58H11L22 45V-5Z" fill="#696969" />
+              <path d="M-11 8V58H11V8Z" fill="#aaa"/>
               <use href="#socket" transform="translate(0 -5) scale(1 .66)" fill="var(--accent)" />
-              <path d="M-12 -9L8 -11M-7 2L14 -2" stroke="#744b2d" opacity=".65" />
+              <path d="M-12 -9L8 -11M-7 2L14 -2" stroke="#555" opacity=".65" />
             </g>
           </g>
           <g fill="var(--accent)" font-size="18">
@@ -111,16 +123,41 @@ const steps = en ? [
           ))}
         </div>
         <input type="range" min="0" max="3" step="1" value="0"
-          aria-label={en ? 'Drag through the four steps' : '拖动查看四步拆装'} />
+          aria-label={en ? 'Drag through the four steps' : '拖动滑块，逐步拆装六角榫'} />
       </div>
       <ol aria-live="polite">
         {steps.map(([label, text]) => <li><b>{label}</b> · {text}</li>)}
       </ol>
       <p class="footnote">{en
         ? '60° and 120° illustrate the turn. Our first hex joint trial recorded 120°. This was a bench test, separate from the pavilion.'
-        : '60° 与 120° 用于演示换向。万向榫初测只记录了 120°。这里拆的是研究试件，实搭亭架另有接法。'}</p>
+        : '六角万向榫是研究试件，实搭没用它。初测只记录了 120°，图里转到 60° 是为了演示换向。'}</p>
     </div>
   </div>
+
+  <details>
+    <summary>{en ? 'Five test pieces at the bench · 15 min vs 60 min' : '五件木榫实拍 · 斜角榫和六角榫各切了多久？'}</summary>
+    <div class="samples">
+      <figure class="specimen">
+        <img src={assetPath('works/hex-i-lience/specimens.webp')} width="896" height="380" loading="lazy"
+          alt={en ? 'Five wooden test joints. Below, the removable hexagonal key beside the slotted body, together and in pieces.'
+            : '上排是五件木榫。下排能看到六角榫孔、拔出的六角芯和分开的两半母件。'} />
+        <figcaption>
+          <b>01–05</b> {en ? 'Diagonal T-bridle · Through tenon · Three-way cross lap · Angled joint · Adjustable hex joint'
+            : '斜切 T 形开口榫 · 穿榫交叉接头 · 三向交叉搭接 · 斜角榫 · 六角万向榫'}
+          <br/><b>05</b> {en ? 'Socket and key / Body split open' : '下排 · 六角芯与拆开的母件'}
+        </figcaption>
+      </figure>
+      <div>
+        <div class="times">
+          <div><span>04 / {en ? 'Angled' : '斜角榫初版'}</span><b>15 <small>{en ? 'min' : '分钟'}</small></b></div>
+          <div><span>05 / {en ? 'Adjustable' : '六角万向榫初版'}</span><b>60 <small>{en ? 'min' : '分钟'}</small></b></div>
+        </div>
+        <p>{en
+          ? 'Cutting time for one first attempt at each joint. The angled one felt loose. The hex joint took four times as long and fitted snugly. We could still change its angle by taking it apart.'
+          : '第一次各切一件，斜角榫一刻钟就锯完了，合上还有点松。六角万向榫整整切了一小时，插上芯就咬紧了。要换方向，得拆开重装。'}</p>
+      </div>
+    </div>
+  </details>
 </section>
 
 <script>
@@ -169,7 +206,18 @@ const steps = en ? [
   header { margin-bottom:26px }
   header span,.caption span:first-child { color:var(--accent) }
   h2 { margin-top:12px; font-size:clamp(25px,3vw,46px); letter-spacing:-.05em; line-height:1.25; text-wrap:balance }
-  .study-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:clamp(24px,4vw,60px) }
+  .study-grid,.samples { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.12fr); gap:clamp(24px,4vw,60px) }
+  .study-grid { margin-top:clamp(40px,5vw,76px); align-items:center }
+  h3 { font-size:clamp(20px,1.9vw,30px); letter-spacing:-.03em; margin-bottom:12px }
+  .sockets { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(8px,1.2vw,20px); margin-block:24px 12px }
+  .drawing { aspect-ratio:3/5; min-height:0 }
+  .sockets figcaption,.source { color:var(--muted); font-size:12px; line-height:1.6 }
+  .sockets figcaption { color:var(--copy); margin-top:10px }
+  details { border-block:1px solid var(--line); margin-top:30px }
+  summary { color:var(--copy); font-size:14px; line-height:1.6; padding:16px 0; cursor:pointer }
+  summary:hover { color:var(--ink) }
+  .samples { align-items:center; padding-block:10px 36px }
+  .samples .specimen img { filter:grayscale(1) brightness(.8) }
   .times { display:flex; margin:24px 0 14px; color:var(--copy); font-size:13px }
   .times div { flex:1; border-top:1px solid var(--line); padding-top:15px }
   .times div+div { border-color:var(--accent) }
@@ -177,10 +225,10 @@ const steps = en ? [
   .times div+div b { color:var(--accent) }
   small { font-size:15px; letter-spacing:0 }
   p,li { color:var(--copy); line-height:1.8; font-size:15px }
-  .demo { display:flex; flex-direction:column; justify-content:center; border:1px solid #393835; background:var(--panel);
+  .demo { display:flex; flex-direction:column; justify-content:center; border:1px solid #393939; background:var(--panel); scroll-margin:4vh;
     padding:clamp(14px,1.65vw,24px); border-radius:4px }
   .caption,.steps { display:flex; justify-content:space-between; gap:6px; color:var(--copy) }
-  svg { width:100%; margin:auto; background:radial-gradient(ellipse,#f4a26108,transparent 70%) }
+  svg { width:100%; margin:auto; background:radial-gradient(ellipse,#ffffff08,transparent 70%) }
   .arm { transform:rotate(60deg) }
   .axis,.narrow,.controls { display:none }
   .demo:is([data-pose="1"],[data-pose="2"]) .key { transform:translateY(-108px) }
@@ -189,9 +237,9 @@ const steps = en ? [
   .demo:is([data-pose="2"],[data-pose="3"]) .wide { display:none }
   .demo:is([data-pose="2"],[data-pose="3"]) .narrow { display:block }
   [data-ready] .controls { display:block }
-  button { flex:1; text-align:left; border:1px solid #393a38; border-radius:3px; padding:8px 10px; font-size:13px }
+  button { flex:1; text-align:left; border:1px solid #393939; border-radius:3px; padding:8px 10px; font-size:13px }
   button span { display:block; color:var(--muted); font-size:11px; margin-bottom:3px }
-  button:hover,button[aria-pressed=true] { background:#f4a2610c; border-color:var(--accent) }
+  button:hover,button[aria-pressed=true] { background:#ffffff0c; border-color:var(--accent) }
   button[aria-pressed=true],button[aria-pressed=true] span,li b { color:var(--accent); font-weight:500 }
   input { display:block; width:100%; height:36px; cursor:ew-resize; accent-color:var(--accent) }
   li { font-size:14px }
@@ -201,15 +249,37 @@ const steps = en ? [
     .arm,.key { transition:transform .24s ease-in-out }
   }
   @media(max-width:960px) {
-    .study-grid { grid-template-columns:minmax(0,1fr) }
+    .study-grid,.samples { grid-template-columns:minmax(0,1fr) }
     .tests,.demo { margin:auto; width:min(100%,680px) }
     svg { max-height:330px }
   }
   @media(max-width:540px) {
+    .sockets figcaption,.source { font-size:11px }
     .steps { gap:4px }
     button { text-align:center; padding:7px 1px; font-size:clamp(10px,2.8vw,13px) }
     .caption { font-size:11px }
     [data-ready] ol { min-height:5.4em }
     p { font-size:14px }
+  }
+  section:lang(zh) :is(p,summary) {
+    font-size:var(--hex-body); line-height:1.95; letter-spacing:.015em; text-wrap:balance }
+  section:lang(zh) :is(.source,.sockets figcaption,.caption,.footnote,.times span) {
+    font-size:var(--hex-note); line-height:1.8; letter-spacing:.025em }
+  section:lang(zh) .sockets { margin-block:28px 18px }
+  .demo:lang(zh) .caption { padding-bottom:10px; border-bottom:1px solid var(--line) }
+  .demo:lang(zh) button { font-size:14px; letter-spacing:.08em; padding-block:10px }
+  .demo:lang(zh) button span { font-size:12px; letter-spacing:.035em; margin-bottom:5px }
+  .demo:lang(zh) :is(ol,li) { font-size:15px; line-height:1.9 }
+  .demo:lang(zh)[data-ready] ol { min-height:3.8em }
+  .demo:lang(zh) li { text-wrap:pretty }
+  .demo:lang(zh) .footnote { padding-top:14px; margin-top:14px }
+  section:lang(zh) .times b { margin-top:6px; letter-spacing:0 }
+  @media(max-width:540px) {
+    .demo:lang(zh) .steps { gap:6px }
+    .demo:lang(zh) :is(li,.footnote) { text-wrap:balance }
+  }
+  @media(max-width:370px) {
+    .demo:lang(zh)[data-ready] ol { min-height:5.7em }
+    .sockets:lang(zh) figcaption { letter-spacing:0 }
   }
 </style>
