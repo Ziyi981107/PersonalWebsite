@@ -31,23 +31,23 @@ const parts = [
 ];
 const wallNote = en
   ? 'The axonometric omits the walls. The dashed rings show their approximate position.'
-  : '原爆炸图未单画环墙，虚线标出大致位置。';
+  : '原轴测图省略了两道环墙，虚线只标出大致位置。';
 const detailNote = en
   ? 'The separate study on the sheet above reveals the parts hidden in the stack.'
-  : '完整体块取自上方图纸的分解视图，补出了轴测图里被遮住的部分。';
+  : '这里用的是上方图纸里的单体图，能看清轴测图中相互遮挡的部分。';
 ---
-<section class="anatomy" data-anatomy aria-label={en ? 'Eight spaces' : '八段空间'}>
+<section class="anatomy" data-anatomy aria-label={en ? 'Eight spaces' : '八处空间的分解图'}>
   <div class="key">
-    <span class="pw-label">{en ? 'Exploded view' : '爆炸轴测'}</span>
+    <span class="pw-label">{en ? 'Exploded view' : '分解轴测图'}</span>
     <span>{en ? 'Select a volume or a dashed ring. Tap the enlarged view or press Esc to return.'
-      : '点选体块或虚线环墙，单独看它的构造。再点大图或按 Esc 回到全图。'}</span>
+      : '点体块或虚线环墙看局部。点编号或按左右键切换，点大图或按 Esc 回到全图。'}</span>
     <a href={photo('exploded')}>{en ? 'Original ↗' : '原图 ↗'}</a>
   </div>
   <div class="explore">
     <div class="drawing">
       <img class="print" src={photo('exploded')} width="2200" height="3338" loading="lazy"
         alt={en ? 'Exploded axonometric of the shell, central tower, four detention blocks and underground maze.'
-          : '爆炸轴测图。缠绕的外壳下方，中央塔楼与四座监禁楼悬在地下迷宫上方。'} />
+          : '分解轴测图，从上到下依次是缠绕的外壳、中央塔楼与四座监禁楼、地下迷宫。'} />
       <svg class="regions" viewBox="0 0 660 1001.4" aria-hidden="true">
         <g class="rings" fill="none" stroke="currentColor" stroke-dasharray="7 6" stroke-width="2">
           <ellipse cx="351" cy="608" rx="294" ry="163" />
@@ -65,7 +65,7 @@ const detailNote = en
             data-part={i} aria-label={route[i][0]} aria-controls={`volume-${i}`}></button>
         </>
       ))}
-      <button type="button" class="overview" aria-label={en ? 'Return to the exploded view' : '回到爆炸轴测全图'}>
+      <button type="button" class="overview" aria-label={en ? 'Return to the exploded view' : '返回分解轴测全图'}>
         <span aria-hidden="true">×</span>
       </button>
     </div>

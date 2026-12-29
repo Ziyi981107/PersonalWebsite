@@ -4,6 +4,7 @@ import { assetPath } from '../../i18n/routes';
 import { timelines, orwell, gilead, functional, blocks, perspective, wrap, gyroid } from '../../lib/parasitism';
 import ParasitismBoard from './ParasitismBoard.astro';
 import ParasitismAnatomy from './ParasitismAnatomy.astro';
+import '../../styles/parasitism-zh.css';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -11,6 +12,7 @@ const en = locale === 'en';
 const photo = (name: string) => assetPath(`works/parasitism/${name}.webp`);
 
 const lang = en ? 0 : 1;
+const fieldTerms = ['F = cos(x) sin(y)', '+ cos(y) sin(z)', '+ cos(z) sin(x)'];
 
 const route = en ? [
   ['The double wall',
@@ -30,42 +32,46 @@ const route = en ? [
   ['The parasite',
     'Step back beyond the walls. Tendrils climb like vines, winding around the entire complex except for the four detention blocks. The threatening silhouette gives the prison away. The institution feeds on the very people it confines.'],
 ] : [
-  ['两重环墙',
-    '两道同心环墙把监狱围成一座圣殿。她独自穿过两墙之间的肃清隔离带，沿途没有一处遮蔽。四面各开一道狭长的门洞，穿门是一场仪式。还没走到圆顶监禁塔，她的市民身份就已被剥去。'],
-  ['四座圆顶监禁区',
-    '每一道门都通向一座方形建筑，方盒子上扣着圆顶。四座监禁区是整座监狱唯一的入口。地面上只露出一层，地下还有三层。她先被暂押在这里，随后一路往下。'],
+  ['两道环墙',
+    '我用两道同心环墙把监狱围成一座圣殿，四面各开一道狭长的门洞。两墙之间是肃清隔离带。她独自走过这段毫无遮蔽的路，如同经历一场宗教仪式。还没走到圆顶下，她就已被剥夺了公民身份。'],
+  ['圆顶下的监禁楼',
+    '四道门各通向一座方形监禁楼，上面扣着圆顶。除此之外，再没有别的入口。从街上看，楼只有一层。剖开来看，还有三层埋在地下。她先被关在这里，随后被押往最底层。'],
   ['地下思想改造区',
-    '只有到了监禁区地下三层，才能进入最底下的迷宫。这里的体块全是三角形，每拐一次弯，锐利的棱角就截断去路。反复受挫是刻意安排的折磨，用来摧毁意志，再重塑思想。直到被判定改造完成，她才能原路折回监禁区，获准进入主楼。'],
-  ['地面生育区',
-    '她第二次回到地面，脚下是正中央的大圆盘。这里检查她的身体，研究生育技术。她能不能生、什么时候生，都由这里决定。'],
-  ['圆柱里的交配区',
-    '一架螺旋楼梯贴着中央圆柱的外壁盘旋而上。每一层换一个主题，供男性享用服务。对被带上楼的女性来说，等待她们的是强制参加的正式受精仪式。整套安排只为提高怀孕率。'],
+    '迷宫的唯一入口开在监禁楼地下三层。这里的体块全是三角形。她刚绕过一道墙，又一个尖角横在眼前。这种反复的折磨，意在摧毁她的意志，重塑她的思想。狱方认定她改造合格后，她才能沿原路折回监禁楼，再进主楼。'],
+  ['地面的生育区',
+    '回到地面，她才踏上正中的大圆盘。检查室沿弧形隔墙排开，她在这里接受身体检查。监狱也在这一层研究生育技术，用来决定她能不能生、什么时候生。'],
+  ['圆柱内的交配区',
+    '我把螺旋梯放在中央圆柱外侧，整段上楼的路都暴露在视线里。圆柱内每层各有主题，供男人享乐。她沿着这架楼梯上去，被迫参加一场受精仪式。狱方安排这场仪式，只为提高受孕率。'],
   ['女性居住区',
-    '圆柱上方托着一只小圆盘。三角框架里嵌着一间间四方的居室。从上往下看，这套几何构造没有一个视线死角。她回到自己的房间，依然无处藏身。'],
-  ['男性活动区',
-    '一座炭黑色的曲面金字塔穹顶，底宽顶收，直接罩在第二层女性居住圆盘和三角框架之上。男人透过脚下的单向玻璃俯视她。她却连上面有没有人都无从知道。这道目光，致敬奥威尔《1984》里的“老大哥”。'],
+    '圆柱顶上托着第二块圆盘，比地面那块小一圈。我把方盒子般的居室嵌进三角框架，成排布置。站在楼上往下看，排与排之间留出的空隙恰好消除了视线死角。她回到自己的房间，也躲不开楼上的目光。'],
+  ['顶冠下的男性活动区',
+    '我把穹顶做成一座炭黑色的曲面金字塔，底宽顶窄，直接罩住居住区的圆盘和三角框架。男人能透过脚下的单向玻璃看见她。她抬起头，连楼上有没有人都不知道。我借用了奥威尔《1984》里“老大哥”的目光。'],
   ['寄生的外壳',
-    '退回墙外再看。触手像藤蔓一样攀附、缠绕，裹住整座建筑主体，唯独露出四座圆顶监禁区。远处那道令人畏惧的轮廓，终于显出了寄生者的形状。养活这所监狱的，恰恰是被它关住的人。'],
+    '退到墙外，才看得清这所监狱的轮廓。我让藤蔓般的触手沿塔身攀上去，缠住整座建筑，唯独把四座圆顶监禁楼留在外面。远看它像个庞大的寄生物，靠关在里面的人养活。'],
 ];
 ---
 <div class="prison">
   <section class="plate">
     <header class="chapter-head">
       <div>
-        <span class="pw-label">{en ? 'I / Two histories' : 'I / 两段历史'}</span>
-        <h2>{en ? 'After the factory whistle' : '下工的汽笛响过以后'}</h2>
+        <span class="pw-label">{en ? 'I / Two histories' : 'I / 两张年表'}</span>
+        <h2>{en ? 'After the factory whistle' : '汽笛响了，谁能下工？'}</h2>
       </div>
       <p>{en
         ? 'Start at 1760. Follow the red line of labour through the wars, then drop two rows to reproduction. One working day ends at the factory gate. The other continues at home. Below, women organise to change the terms of both.'
-        : '从 1760 年出发，沿着“劳动”这条红线穿过两次世界大战，再往下看两行，找到“再生产”。一份工作到厂门口就结束了，另一份回家才开始。下方的女性们走到一起，争取改变这两份工作的规则。'}</p>
+        : '从 1760 年起，沿“劳动”这条红线看过两次世界大战，再往下移两行，就是“再生产”。厂里收了工，回家还有饭要做、孩子要带。下面一张年表里，女性结社、办报，争取受教育和工作的权利。'}</p>
     </header>
     <div class="register">
-      <span>1760–2000 &nbsp; / &nbsp; {en ? 'Capitalism · Patriarchy · Labour · Sexuality · Reproduction' : '资本主义 · 父权制 · 劳动 · 性 · 再生产'}</span>
-      <span>1791–2014 &nbsp; / &nbsp; {en ? 'The Process of Rose and Bread' : '玫瑰与面包 · 女性主义的历程'}</span>
+      <span>{en
+        ? <>1760–2000 &nbsp; / &nbsp; Capitalism · Patriarchy · Labour · Sexuality · Reproduction</>
+        : <><span>1760–2000</span>资本主义、父权制、劳动、性与再生产</>}</span>
+      <span>{en
+        ? <>1791–2014 &nbsp; / &nbsp; The Process of Rose and Bread</>
+        : <><span>1791–2014</span>玫瑰与面包 · 女性主义运动</>}</span>
     </div>
     <div class="instruction">{en
       ? 'Hover or tap a red outline or portrait. Click to hold, tap again or press Esc to close. Use ← → to browse.'
-      : '悬停或轻点红线图块与人物可放大。点击固定，再点一次、点空白或按 Esc 收起。用 ← → 逐个读。'}</div>
+      : '鼠标悬停可预览，点红框或肖像固定。用左右箭头翻看，再点一次、点空白处或按 Esc 收起。'}</div>
     <ParasitismBoard locale={locale} drawings={timelines} />
   </section>
 
@@ -73,15 +79,15 @@ const route = en ? [
     <header class="chapter-head">
       <div>
         <span class="pw-label">{en ? 'II / Film and television' : 'II / 影视分镜'}</span>
-        <h2>{en ? 'Who controls the cut?' : '谁有权喊停？'}</h2>
+        <h2>{en ? 'Who controls the cut?' : '两个镜头之间的路'}</h2>
       </div>
       <p>{en
         ? 'I followed Winston from a private encounter to an interrogation, then Offred from her room to the Ceremony. In one story the state needs to see inside a person’s head. In the other it lays claim to her body. I drew the paths between those rooms.'
-        : '跟着温斯顿从私会走到审讯，再跟着奥芙弗雷德从自己的房间走向仪式。一边要看穿人的思想，一边要支配人的身体。我把镜头间被剪掉的那段路，画成了监狱的动线。'}</p>
+        : '温斯顿从私会的地方到审讯室，奥芙弗雷德从自己的房间到仪式现场，各要经过几道门？一个政权要知道人在想什么，另一个要支配女性的身体。我把镜头之间省去的那段路，画成了监狱里的动线。'}</p>
     </header>
     <div class="instruction">{en
       ? 'Hover or tap a still to read the sequence. The numbers follow the montage on each board.'
-      : '悬停或轻点单帧，沿连线读镜头。编号按各自展板的拼贴顺序排列。'}</div>
+      : '悬停或轻点画面看分镜。两张图各按拼贴顺序编号。'}</div>
     <div class="reels">
       <div>
         <h3><span>I</span>{en ? '1984 · George Orwell' : '《1984》· 乔治·奥威尔'}</h3>
@@ -98,23 +104,23 @@ const route = en ? [
     <header class="chapter-head">
       <div>
         <span class="pw-label">{en ? 'III / Functional Analysis' : 'III / 功能分析'}</span>
-        <h2>{en ? 'Five acts, five endings' : '五幕戏，五种结局'}</h2>
+        <h2>{en ? 'Five acts, five endings' : '入口为什么压得这么低？'}</h2>
       </div>
       <p>{en
         ? 'Read down each column, from prologue to ending. An arrest becomes a low, oppressive entrance. Humiliation breaks the path into pieces. To supervise someone, give the observer a clear line of sight.'
-        : '沿每一列从序幕读到结局。逮捕变成压低的入口，羞辱把道路切得支离破碎。要让一个人始终处于监管之下，就给楼上的人一条毫无遮挡的视线。'}</p>
+        : '我把五个区各写成一幕戏，每列从序幕排到结局。画“逮捕”时，我压低了入口。画“羞辱”时，我把路截成几段。轮到“监管”，我把视点移到楼上，再把挡住视线的隔墙一一挪开。'}</p>
     </header>
     <div class="instruction">{en
       ? 'Hover or tap a column to follow one act. Choose its name below to return to the same sequence.'
-      : '悬停或轻点 A–E 任意一列，放大整幕。下方的幕名也能打开对应的功能分析。'}</div>
+      : '悬停或轻点任一列，放大看这一幕。点下方的幕名，也能回看对应的功能分析。'}</div>
     <ParasitismBoard locale={locale} drawings={[functional]} />
     <div class="matrix">
       <div>
         <span class="pw-label">{en ? 'Block Analysis / A1–E5' : '体块分析 / A1–E5'}</span>
-        <h2>{en ? 'From “freedom” at B5 to rule at E5' : '从 B5 的“自由”到 E5 的“统治”'}</h2>
+        <h2>{en ? 'From “freedom” at B5 to rule at E5' : 'B5 的“自由”与 E5 的“统治”'}</h2>
         <p>{en
           ? 'Find B5 and E5 on the bottom row. What looks like freedom from inside the room is an unobstructed view from above.'
-          : '在最下一排找到 B5 和 E5。从房间里看，四周空旷，像是自由。从楼上看，正好一览无余。'}</p>
+          : '把最下一排的两个体块放在一起看。在 B5，房间越敞，她越能随意走动。从 E5 往下看，房间越敞，她越无处可躲。'}</p>
         <ol class="acts">
           {functional.details.map(({label, note}) => <li>
             <button type="button" data-act>
@@ -131,16 +137,16 @@ const route = en ? [
   <section class="plate" id="step-route">
     <header class="chapter-head">
       <div>
-        <span class="pw-label">{en ? 'IV / Perspective and composition' : 'IV / 透视与构成'}</span>
-        <h2>{en ? 'The way up begins underground' : '要往上走，得先下到地下'}</h2>
+        <span class="pw-label">{en ? 'IV / Perspective and composition' : 'IV / 剖透视与空间构成'}</span>
+        <h2>{en ? 'The way up begins underground' : '上楼之前，先下三层'}</h2>
       </div>
       <p>{en
         ? 'The five acts now occupy a single building. Begin at one of the four domes. Keep the central stair in sight. She has to pass beneath it before she is allowed to climb it.'
-        : '五幕戏叠进同一座建筑。从四座圆顶中的任意一座出发，盯住中央那架楼梯。要踏上它，她得先从它的下方走过。'}</p>
+        : '把五幕戏叠进一张剖面，最显眼的是正中那架螺旋梯。可从四座圆顶中的任何一座进去，都不能直接踏上这架楼梯。她得先从楼梯底下经过，走完地下的迷宫，再折回地面。'}</p>
     </header>
     <div class="instruction">{en
       ? 'Hover or tap a red dot for a closer look. Use the arrows to follow the route from the section to the outer shell.'
-      : '悬停或轻点红点，放大局部。用下方箭头从剖面出发，沿动线读到外壳。'}</div>
+      : '悬停或轻点红点看局部。点图下的箭头，从中央楼梯一路看到外壳。'}</div>
     <ParasitismBoard locale={locale} drawings={[perspective]} />
     <ParasitismAnatomy locale={locale} route={route} />
   </section>
@@ -149,44 +155,46 @@ const route = en ? [
     <header class="chapter-head skin">
       <div>
         <span class="pw-label">{en ? 'V / Envelope studies' : 'V / 表皮研究'}</span>
-        <h2>{en ? 'Where the skin takes hold' : '从一根线到一层皮'}</h2>
+        <h2>{en ? 'Where the skin takes hold' : '外壳上的孔隙'}</h2>
         <p>{en
           ? 'Look between the strands. Where they pull apart, the prison shows through. The drawings below explore two ways of making an opening, by spacing lines apart or by repeating a curved cell.'
-          : '顺着藤蔓之间的空隙看，里面的监狱若隐若现。下方两张图尝试了两种留出孔隙的办法。让线彼此避开，或让一片弯曲的单元反复相接。'}</p>
+          : '隔着藤蔓，塔身还要露出多少？我试了两种做法。一种让缠绕的线彼此避让，在线与线之间留缝。另一种从一小片弯曲的表面开始，反复拼接，直到孔洞彼此连通。'}</p>
         <div class="instruction">{en
           ? 'Hover or tap a component to read its inputs and outputs. Use the menu to find a node by name.'
-          : '悬停或轻点单个电池，查看输入和输出。也可以在图下按名称选择。'}</div>
+          : '悬停或轻点组件，查看输入和输出。图下的菜单可按名称查找组件。'}</div>
       </div>
       <figure>
         <a href={photo('epidermal')}><img src={photo('epidermal')} width="2232" height="868" loading="lazy"
-          alt={en ? 'Four biological references surround a dense tangle of tubular strands.' : '四组生物形态参照围绕着缠绕的管状表皮。'} /></a>
-        <figcaption>{en ? 'Skin / From biological references to a woven shell ↗' : '表皮 / 从生物形态到缠绕外壳 ↗'}</figcaption>
+          alt={en ? 'Four biological references surround a dense tangle of tubular strands.' : '中央是密密缠绕的管状表皮，四周排着四组用作参照的生物形态。'} /></a>
+        <figcaption>{en ? 'Skin / From biological references to a woven shell ↗' : '表皮研究 / 生物形态与缠绕的外壳 ↗'}</figcaption>
       </figure>
     </header>
     <div class="studies">
       <article>
-        <h3>{en ? '01 / Grasshopper · Kangaroo' : '01 / Grasshopper · 缠绕电池'}</h3>
+        <h3>{en ? '01 / Grasshopper · Kangaroo' : '01 / 曲线缠绕 · Kangaroo'}</h3>
         <p>{en
           ? 'OnMesh holds points against the building. SphereCollide pushes them apart. Pipe Variable thickens the resulting paths.'
-          : 'OnMesh 让点贴住建筑，SphereCollide 让点彼此避让。沿着求出的路径，Pipe Variable 生成粗细变化的管。'}</p>
+          : '先用 OnMesh 把点约束在建筑表面，再用 SphereCollide 把挤在一起的点推开。路径定下来后，沿线用 Pipe Variable 生成变径管。'}</p>
         <ParasitismBoard locale={locale} drawings={[wrap]} />
       </article>
       <article>
         <h3>{en ? '02 / Minimal surface · Gyroid' : '02 / 极小曲面 · Gyroid'}</h3>
         <p>{en
           ? 'Inside a box, a field of numbers defines a surface. Box Array repeats the cell. Weaverbird gives the mesh thickness.'
-          : '先在盒子里采样，提取等值面。Box Array 让单元反复相接，最后由 Weaverbird 给网格加厚。'}</p>
+          : '在盒体内逐点采样，提取等值面，得到一个曲面单元。用 Box Array 把单元排成阵列，最后用 Weaverbird 给网格加厚。'}</p>
         <ParasitismBoard locale={locale} drawings={[gyroid]} />
       </article>
     </div>
   </section>
 
   <details class="appendix">
-    <summary>{en ? 'Technical note · The gyroid field' : '技术附录 · Gyroid 场函数'}</summary>
+    <summary>{en ? 'Technical note · The gyroid field' : '技术附注 · Gyroid 场函数'}</summary>
     <p>{en
       ? 'On the left of the gyroid drawing, the expression below defines a value at each point. On the right, Evaluate computes those values and Iso Surface traces a surface through them.'
-      : '极小曲面图左下角的公式给空间中的每一点赋值。右侧的 Evaluate 负责求值，Iso Surface 从这些采样值中提取等值面。'}</p>
-    <code>F = cos(x) sin(y) + cos(y) sin(z) + cos(z) sin(x)</code>
+      : '对照上图左侧的公式看右侧的两个组件。Evaluate 把每个采样点的坐标代入下式，算出场值。Iso Surface 再从这些场值中提取等值面。'}</p>
+    <code>{en ? fieldTerms.join(' ') : fieldTerms.map((term, i) => (
+      <>{i > 0 && ' '}<span>{term}</span></>
+    ))}</code>
   </details>
 </div>
 

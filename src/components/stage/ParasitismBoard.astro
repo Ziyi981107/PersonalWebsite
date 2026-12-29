@@ -9,6 +9,7 @@ const lang = locale === 'en' ? 0 : 1;
 const total = drawings.reduce((n, drawing) => n + drawing.details.length, 0);
 const study = drawings[0].name;
 const graph = study === 'gh-wrap' || study === 'gyroid';
+const unit = reel ? '帧' : graph ? '个组件' : study === 'functional' || study === 'blocks' ? '列' : '处标注';
 const photo = (name: string) => assetPath(`works/parasitism/${name}.webp`);
 let index = 0;
 ---
@@ -42,13 +43,13 @@ let index = 0;
       {drawings.map(({ name, title }) => <a href={photo(name)}>{title[lang]} ↗</a>)}
     </div>
     <div class="paging" hidden>
-      <button type="button" data-move="-1" aria-label={lang ? '上一个图块' : 'Previous detail'}>←</button>
+      <button type="button" data-move="-1" aria-label={lang ? `上一${unit}` : 'Previous detail'}>←</button>
       <span><span data-index>–</span> / {total}</span>
-      <button type="button" data-move="1" aria-label={lang ? '下一个图块' : 'Next detail'}>→</button>
+      <button type="button" data-move="1" aria-label={lang ? `下一${unit}` : 'Next detail'}>→</button>
     </div>
   </figcaption>
-  {graph && <select hidden aria-label={lang ? '按电池名称放大' : 'Inspect a component'}>
-    <option value="">{lang ? '选择电池' : 'Choose a component'}</option>
+  {graph && <select hidden aria-label={lang ? '按名称选择并放大组件' : 'Inspect a component'}>
+    <option value="">{lang ? '按名称查找组件' : 'Choose a component'}</option>
     {drawings[0].details.map(({label}, i) =>
       <option value={i}>{String(i+1).padStart(2,'0')} / {label[lang]}</option>)}
   </select>}
