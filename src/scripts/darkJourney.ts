@@ -1,57 +1,133 @@
-// Without scripts the four plates, the complete network and all readings stay visible.
-const cast = document.querySelector<HTMLElement>('[data-cast]');
-if (cast) {
-  const machines = document.querySelector<HTMLElement>('[data-machines]')!;
-  const parts = document.querySelector<HTMLElement>('[data-parts]')!;
-  const marker = document.querySelector<HTMLElement>('.key i')!;
-  const detail = document.querySelector<HTMLElement>('[data-detail]')!;
-  const pilgrims = document.querySelectorAll<HTMLElement>('[data-pilgrim]');
-  const people = cast.querySelectorAll('button');
-  const objects = Array.from(parts.querySelectorAll('button'));
-  const readings = document.querySelectorAll<HTMLElement>('[data-reading]');
+import { clamp } from './motion';
 
-  function locate(index: number) {
-    const selected = objects[index];
-    marker.hidden = detail.hidden = !selected;
-    if (selected) {
-      // The overview and the 1:1 detail share the original plate's coordinate system.
-      const x = selected.dataset.x + '%';
-      const y = selected.dataset.y + '%';
-      marker.style.left = x;
-      marker.style.top = y;
-      detail.style.setProperty('--x', x);
-      detail.style.setProperty('--y', y);
-    }
-    objects.forEach((button, i) => {
-      button.setAttribute('aria-pressed', String(i === index));
-      readings[i].hidden = i !== index;
-    });
+// Inactive cards stay in the grid for sizing. Inert also removes their controls
+// from keyboard navigation and their duplicate text from the accessibility tree.
+function initPlates(cast: HTMLElement, translation: HTMLElement) {
+  const people = cast.querySelectorAll('button');
+  const profiles = document.querySelectorAll<HTMLElement>('[data-pilgrim], [data-network]');
+  const machines = translation.querySelector<HTMLElement>('[data-machines]')!;
+  const parts = translation.querySelector<HTMLElement>('[data-parts]')!;
+  const banks = parts.querySelectorAll<HTMLElement>('[data-bank]');
+  const readings = translation.querySelectorAll<HTMLElement>('[data-reading]');
+  const marker = translation.querySelector<HTMLElement>('.key i')!;
+  const detail = translation.querySelector<HTMLElement>('[data-detail]')!;
+
+  function locate(selected: HTMLButtonElement) {
+    const x = selected.dataset.x + '%';
+    const y = selected.dataset.y + '%';
+    marker.style.left = x;
+    marker.style.top = y;
+    detail.style.setProperty('--x', x);
+    detail.style.setProperty('--y', y);
+    parts.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
+    readings.forEach(card => card.inert = card.dataset.reading !== selected.dataset.part);
   }
 
   function focusOn(index: number) {
-    const all = index === pilgrims.length;
     people.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    pilgrims[0].parentElement!.hidden = all;
-    pilgrims.forEach((figure, i) => figure.hidden = i !== index);
-    document.querySelectorAll<HTMLElement>('[data-edge]').forEach(edge => {
-      edge.hidden = !all && !edge.dataset.edge!.split(' ').includes(String(index));
-    });
+    profiles.forEach((card, i) => card.inert = i !== index);
+
+    // Only two pilgrims have numbered assemblies. Keep the last inspection
+    // intact when tracing a different pilgrim or opening the complete network.
+    const bank = Array.from(banks).find(group => Number(group.dataset.bank) === index);
+    if (!bank) return;
     machines.querySelectorAll('button').forEach(button => {
       button.setAttribute('aria-pressed', String(Number(button.dataset.machine) === index));
     });
-    objects.forEach(button => button.hidden = !all && Number(button.dataset.actor) !== index);
-    const first = objects.findIndex(button => !button.hidden);
-    document.querySelector<HTMLElement>('[data-no-key]')!.hidden = first !== -1;
-    locate(first);
+    banks.forEach(group => group.inert = group !== bank);
+    locate(bank.querySelector('button')!);
   }
 
   people.forEach((button, i) => button.addEventListener('click', () => focusOn(i)));
   machines.querySelectorAll('button').forEach(button => {
     button.addEventListener('click', () => focusOn(Number(button.dataset.machine)));
   });
-  objects.forEach((button, i) => button.addEventListener('click', () => locate(i)));
+  parts.querySelectorAll('button').forEach(button => button.addEventListener('click', () => locate(button)));
   focusOn(0);
-  cast.hidden = machines.hidden = parts.hidden = false;
+  cast.hidden = machines.hidden = parts.hidden = marker.hidden = detail.hidden = false;
 }
 
-export {};
+function initLenses() {
+  let current: HTMLElement | null = null;
+  const hide = () => {
+    current?.removeAttribute('data-open');
+    current?.setAttribute('aria-expanded', 'false');
+    current = null;
+  };
+  function position() {
+    if (!current) return;
+    const card = current.querySelector<HTMLElement>('.bubble')!;
+    const box = current.getBoundingClientRect();
+    const w = card.offsetWidth, h = card.offsetHeight, gap = 12;
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    if (box.bottom <= 0 || box.top >= vh) return hide();
+
+    // Prefer a free side, then the larger vertical opening on narrow screens.
+    const right = box.right + gap, left = box.left - gap - w;
+    let x = (box.left + box.right - w) / 2;
+    let y = (box.top + box.bottom - h) / 2;
+    if (right + w <= vw - gap) x = right;
+    else if (left >= gap) x = left;
+    else y = box.top > vh - box.bottom ? box.top - h - gap : box.bottom + gap;
+    card.style.left = clamp(x, gap, vw - w - gap) + 'px';
+    card.style.top = clamp(y, gap, vh - h - gap) + 'px';
+  }
+  function show(target: HTMLElement) {
+    if (current !== target) hide();
+    current = target;
+    position();
+    current?.setAttribute('data-open', '');
+    current?.setAttribute('aria-expanded', 'true');
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-lens]').forEach(target => {
+    target.hidden = false;
+    target.setAttribute('aria-expanded', 'false');
+    if (target instanceof HTMLAnchorElement) {
+      // With scripts disabled each drawing is still a direct link.
+      target.setAttribute('role', 'button');
+      target.addEventListener('keydown', e => {
+        if (e.key === ' ') {
+          e.preventDefault();
+          target.click();
+        }
+      });
+    }
+    target.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse') show(target);
+    });
+    target.addEventListener('pointerleave', e => {
+      if (e.pointerType === 'mouse' && current === target) hide();
+    });
+    target.addEventListener('focus', () => {
+      if (target.matches(':focus-visible')) {
+        target.scrollIntoView({ block:'nearest', behavior:'instant' });
+        show(target);
+      }
+    });
+    target.addEventListener('blur', () => {
+      if (current === target) hide();
+    });
+    target.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      if (current === target) hide();
+      else show(target);
+    });
+  });
+  document.addEventListener('pointerdown', e => {
+    if (current && !current.contains(e.target as Node)) hide();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') hide();
+  });
+  window.addEventListener('resize', position);
+  window.addEventListener('scroll', position, { passive:true });
+}
+
+const cast = document.querySelector<HTMLElement>('[data-cast]');
+const translation = document.getElementById('step-translation');
+if (cast && translation) {
+  initPlates(cast, translation);
+  initLenses();
+}
