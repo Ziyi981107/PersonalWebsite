@@ -23,25 +23,25 @@ aiContext:
   qa:
     - question: "If a jolt moves the body, why does the floor matter?"
       answer: "The wire springs back and a moving part strikes the chassis. The body can lurch forward, then slip back as the mechanism resets. How much of that movement survives a full cycle depends on when the feet grip and slide. Changing the surface in the IA tests gave us the first clue."
-      step: "mechanisms"
-      link: "Compare IA and IIIA · pp. 9, 14"
+      step: "matrix"
+      link: "Compare the six releases · p. 9"
     - question: "Did Shot turn through 30°?"
       answer: "The Arduino call rotateMotor(30) asks the stepper for a relative move of 30° in the selected direction. The workshop record gives no calibrated pendulum angle or measured change in heading. The two photographs show distinct positions without a count of the commands between them."
       step: "remote"
       link: "Try the two keys · p. 21"
     - question: "Why does Reverse leave the weight still? Can the robot correct its own course?"
       answer: "Reverse flips a sign in memory. Rotate reads that sign and sends the move. The infrared receiver listens for button presses. The controller has no heading feedback, so a person has to spot the drift and decide what to try next. This was manual, open-loop control."
-      step: "drift"
-      link: "Look for the drift · p. 16"
+      step: "code"
+      link: "Trace Reverse in the sketch · p. 21"
 ---
 
 <section>
 
-## What did the ruler settle?
+## Could we steer back to the ruler?
 
-We could see IIIB veer off line. With IV we could move a weight on command. Could a person at the controls consistently bring the machine back alongside the ruler?
+IIIB drifted towards the ruler. On IV, we could move a weight on command. We still don’t know whether a person at the controls could reliably bring the robot back on course.
 
-That question is still open. The photograph I’d want next would keep the ruler, the moving arm and the robot in one overhead view, with a record of each button press.
+For the next trial I’d keep the ruler, the moving arm and the whole robot in one overhead view. I’d log each keypress and check the path that followed.
 
 </section>
 
