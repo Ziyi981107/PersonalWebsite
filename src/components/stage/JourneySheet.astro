@@ -1,0 +1,154 @@
+---
+import { assetPath } from '../../i18n/routes';
+
+interface Props {
+  sheet: 'analysis' | 'translation';
+  en: boolean;
+  atlas: string[][];
+}
+const { sheet, en, atlas } = Astro.props;
+const first = sheet === 'analysis';
+const photo = (name: string) => assetPath(`works/dark-journey/${name}.webp`);
+
+// The original 2000 × 1414 sheet doubles as the source of each enlarged
+// silhouette. Trace the gaps between interlocking objects, excluding numerals.
+const silhouettes = [
+  'M107 877H197V1165H162V1194H166V1222H107Z',
+  'M107 1248L171 1221L222 1182H295V1275L198 1316V1337H107Z',
+  'M210 1020H256L307 1060H337L350 1088L422 1132V1183H391L310 1156H247L210 1123Z',
+  'M207 877H321V991H288V1016H207Z',
+  'M297 1207H325L360 1275L390 1306L578 1300V1337H353V1311L297 1272Z',
+  'M360 1192H516V1270H491V1296H385L360 1269Z',
+  'M441 1100L470 1085H515L546 1095V1187H441Z',
+  'M327 877H494V1065L438 1100H386V1076H360L327 1052Z',
+  'M494 974L662 876L739 918L586 1005V1032H542L494 1001Z',
+  'M548 1073L633 1024L661 1058L588 1117L548 1103Z',
+  'M548 1135L603 1116H634V1098L652 1087L681 1042H715V1337H649V1310H619L548 1266Z',
+  'M670 1000L888 877H918V905L701 1039L670 1023Z',
+  'M926 911L981 877L1042 909V976L981 1010L926 980Z',
+  'M835 1001H865L910 1108V1172H866V1121L835 1075Z',
+  'M717 1155L783 1067H818L843 1186L888 1215V1299L863 1317V1338H717Z',
+  'M918 1011H998V1210L1041 1283L1017 1339H893V1290L918 1237Z',
+  'M1012 1113H1046L1140 1230L1103 1261L1086 1248V1230L1012 1155Z',
+  'M1051 1264H1141V1338H1051Z',
+  'M1163 1236L1222 1163L1317 1199L1300 1296H1240V1338H1163Z',
+  'M1242 1063L1286 1010L1331 1021V1134L1304 1159V1188L1242 1167Z',
+  'M1077 1070L1113 1039H1164L1194 1078V1188L1122 1179L1077 1137Z',
+  'M1002 1025L1050 989L1080 940L1256 876L1275 901L1212 958L1262 1038L1228 1050L1196 1017L1140 995L1032 1055H1002Z',
+  'M1300 928L1419 876H1569V999H1500V1038H1409L1334 1023L1300 992Z',
+  'M1333 1039H1560V1316H1547V1338H1333Z',
+  'M1581 877H1815V1286L1782 1314V1338H1581Z',
+  'M1848 877H1909V1337H1848Z',
+];
+// Plate 02 has a different reading order and rotates several of the signs.
+const key = [
+  [7,1108,1212], [15,1212,1293], [26,1293,1329], [20,1329,1400],
+  [23,1400,1476], [5,1476,1525], [25,1525,1594], [11,1594,1668],
+  [24,1668,1760], [1,1760,1803], [19,1803,1896], [16,1896,1951],
+];
+const targets = first
+  ? silhouettes.map((path, index) => ({ id: index + 1, path }))
+  : key.map(([id,left,right]) => ({ id, path: `M${left} 61H${right}V174H${left}Z` }));
+const alt = first
+  ? en ? 'The original role analysis, with five TV stills, the power map and 26 numbered white silhouettes along the bottom.'
+    : '角色关系分析原图。五张剧照连着佛道关系网，底部是编号 01 至 26 的白色器物剪影。'
+  : en ? 'Twelve symbols and their meanings above the Tang Priest’s radar pagoda and Zhu Bajie’s orbital station.'
+    : '符号学转译原图。右上方十二组能指与所指，下方是唐僧的雷达佛塔和猪八戒的轨道空间站。';
+---
+<figure data-sheet={sheet}>
+  <div class="viewport">
+    <div class="drawing">
+      <img src={photo(sheet)} width="2000" height="1414" loading="lazy" alt={alt} />
+      <svg viewBox="0 0 2000 1414" role="group" aria-label={en ? 'Inspect an object' : '查看器物'}>
+        {targets.map(({ id, path }) => {
+          const number = String(id).padStart(2, '0');
+          const label = `${number} / ${atlas[id - 1].join(' → ')}`;
+          return <a data-object={number} href={photo(`objects/${number}`)} aria-label={label}>
+            <title>{label}</title>
+            <path d={path} vector-effect="non-scaling-stroke" />
+          </a>;
+        })}
+      </svg>
+      {!first && <i data-locator hidden aria-hidden="true"></i>}
+    </div>
+  </div>
+  <figcaption>
+    <span>{first
+      ? en ? 'Select one of the 26 white silhouettes along the bottom.' : '点击图底的 26 道白色剪影，细看器物。'
+      : en ? 'Select a white silhouette in the key at the upper right.' : '点击右上角的白色剪影，细看十二件器物。'}</span>
+    <button type="button" hidden data-zoom aria-pressed="false">
+      <span>{en ? 'Enlarge symbols' : '放大器物区'}</span><span>{en ? 'Fit sheet' : '查看整板'}</span>
+    </button>
+    <a href={photo(sheet)}>{en ? 'Original sheet ↗' : '原图 ↗'}</a>
+  </figcaption>
+  <dialog aria-labelledby={`object-${sheet}`}>
+    <div class="study">
+      <div class="heading">
+        <strong id={`object-${sheet}`} aria-live="polite"></strong>
+        <button type="button" data-close aria-label={en ? 'Close' : '关闭'}>×</button>
+      </div>
+      <div class="specimen" aria-hidden="true">
+        <canvas></canvas>
+        <div data-engraving></div>
+      </div>
+      <div class="controls">
+        <button type="button" data-turn="-1" aria-label={en ? 'Previous object' : '上一件'}>←</button>
+        <button type="button" data-mode="source">{en ? 'Silhouette' : '原图剪影'}</button>
+        <button type="button" data-mode="art" data-error={en ? 'Unavailable' : '暂无法加载'}>{en ? 'AI engraving' : 'AI 精绘'}</button>
+        <button type="button" data-turn="1" aria-label={en ? 'Next object' : '下一件'}>→</button>
+      </div>
+    </div>
+  </dialog>
+</figure>
+
+<script>
+  import { bindSheet } from '../../scripts/journeySheet';
+  document.querySelectorAll<HTMLElement>('[data-sheet]').forEach(bindSheet);
+</script>
+
+<style>
+  .viewport { aspect-ratio:2000/1414; overflow:hidden; background:#000 }
+  .drawing { position:relative }
+  .drawing img { display:block; width:100% }
+  .viewport.enlarged { overflow:auto; scrollbar-color:var(--muted) #000 }
+  .enlarged .drawing { width:max(2000px,165%) }
+  svg { position:absolute; inset:0; width:100%; height:100%; fill:transparent }
+  svg a { outline:none }
+  svg a:is(:hover,:focus-visible) path { fill:#ffffff12; stroke:#fffb; stroke-width:1 }
+  svg a:focus-visible path { stroke:white; stroke-width:2 }
+  [data-locator] { position:absolute; pointer-events:none; border:2px solid white; border-radius:50%;
+    box-shadow:0 0 0 1px black; transform:translate(-50%,-50%); aspect-ratio:1; width:clamp(18px,4%,54px) }
+  figcaption { display:flex; gap:4px 20px; align-items:center; flex-wrap:wrap }
+  figcaption > span { flex:1 1 32ch }
+  button, figcaption a { min-height:44px; color:var(--copy); font-size:13px }
+  figcaption :is(button,a) { text-decoration:underline; text-underline-offset:5px; line-height:44px }
+  [aria-pressed=true] span:first-child, [aria-pressed=false] span:last-child { display:none }
+  /* Changing the gutter only at open also changes vw-based typography. */
+  :global(html:has([data-sheet])) { scrollbar-gutter:stable }
+  :global(html:has([data-sheet] dialog[open])) { overflow:hidden }
+  dialog { margin:auto; width:min(620px,100vw - 24px); max-width:none; max-height:calc(100dvh - 24px);
+    background:#000; color:var(--ink); border:1px solid #454545; overscroll-behavior:contain }
+  dialog::backdrop { background:#000c }
+  .study { padding:0 clamp(10px,2vw,22px) }
+  .heading, .controls { display:flex; align-items:center; justify-content:space-between; padding:6px 0 }
+  .heading { min-height:58px; border-bottom:1px solid var(--line) }
+  strong { font-size:clamp(14px,2vw,18px); font-weight:500; line-height:1.45; padding-left:6px }
+  .specimen { position:relative; height:clamp(86px,min(84vw,100dvh - 174px),536px); margin:10px 0 }
+  canvas, [data-engraving], [data-engraving] :global(img) { position:absolute; inset:0; width:100%; height:100%; object-fit:contain }
+  canvas { padding:5% }
+  [data-engraving] { opacity:0 }
+  [data-revealed] canvas { opacity:0 }
+  [data-revealed] [data-engraving] { opacity:1 }
+  .controls { border-top:1px solid var(--line) }
+  .study button { flex:none; min-width:44px; font-size:clamp(12px,2vw,14px); padding:0 4px }
+  .study :is([data-turn],[data-close]) { font-size:22px }
+  .study [aria-pressed=true] { color:white; text-decoration:underline; text-underline-offset:5px }
+  .study [aria-disabled=true] { color:var(--muted); cursor:default }
+  @media (max-width:680px) {
+    figcaption > span { flex-basis:100% }
+    figcaption a { margin-left:auto }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    [data-revealed] canvas, [data-revealed] [data-engraving] { transition:opacity .42s ease .18s }
+  }
+</style>

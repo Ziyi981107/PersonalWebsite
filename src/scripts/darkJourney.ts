@@ -9,7 +9,8 @@ function initPlates(cast: HTMLElement, translation: HTMLElement) {
   const parts = translation.querySelector<HTMLElement>('[data-parts]')!;
   const banks = parts.querySelectorAll<HTMLElement>('[data-bank]');
   const readings = translation.querySelectorAll<HTMLElement>('[data-reading]');
-  const marker = translation.querySelector<HTMLElement>('.key i')!;
+  const marker = translation.querySelector<HTMLElement>('[data-locator]')!;
+  const viewport = marker.closest<HTMLElement>('.viewport')!;
   const detail = translation.querySelector<HTMLElement>('[data-detail]')!;
 
   function locate(selected: HTMLButtonElement) {
@@ -17,6 +18,11 @@ function initPlates(cast: HTMLElement, translation: HTMLElement) {
     const y = selected.dataset.y + '%';
     marker.style.left = x;
     marker.style.top = y;
+    // A magnified key can otherwise leave the selected assembly off screen.
+    if (viewport.scrollWidth > viewport.clientWidth) {
+      viewport.scrollLeft = marker.offsetLeft - viewport.clientWidth/2;
+      viewport.scrollTop = marker.offsetTop - viewport.clientHeight/2;
+    }
     detail.style.setProperty('--x', x);
     detail.style.setProperty('--y', y);
     parts.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button === selected)));
@@ -83,16 +89,6 @@ function initLenses() {
   document.querySelectorAll<HTMLElement>('[data-lens]').forEach(target => {
     target.hidden = false;
     target.setAttribute('aria-expanded', 'false');
-    if (target instanceof HTMLAnchorElement) {
-      // With scripts disabled each drawing is still a direct link.
-      target.setAttribute('role', 'button');
-      target.addEventListener('keydown', e => {
-        if (e.key === ' ') {
-          e.preventDefault();
-          target.click();
-        }
-      });
-    }
     target.addEventListener('pointerenter', e => {
       if (e.pointerType === 'mouse') show(target);
     });

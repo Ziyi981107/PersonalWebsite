@@ -1,6 +1,7 @@
 ---
 import type { Locale } from '../../i18n/ui';
 import { assetPath } from '../../i18n/routes';
+import JourneySheet from './JourneySheet.astro';
 import MechanicalCity from './MechanicalCity.astro';
 
 interface Props { locale: Locale }
@@ -127,27 +128,7 @@ const machineIds = [0, 2] as const;
         ? 'Start with an action. The monk relays an order. Which object in the atlas does the same work? The horn tower is the signifier. The act of transmission is what it signifies. Mount the horns on a frame and a line of authority becomes a piece of architecture.'
         : '先从唐僧身上抽出一个动作，传令。再去找一种能做同一件事的器物。喇叭塔是「能指」，传递是「所指」。把喇叭一层层架上机身，关系图里的一根箭头就有了建筑的高度。'}</p>
     </div>
-    <div class="atlas">
-      <div class="index">
-        <span class="pw-label">{en ? 'Object atlas' : '器物图鉴'} / 01–26</span>
-        <span>{en ? '12 recorded meanings' : '十二组能指与所指'}</span>
-        <small>{en ? 'Hover or tap to magnify' : '悬停或轻触，放大线稿'}</small>
-      </div>
-      {atlas.map(([name,meaning], i) => {
-        const id = number(i+1);
-        const src = photo(`objects/${id}`);
-        return <a data-lens href={src}>
-          <span class="serial">{id}</span>
-          <img src={src} width="384" height="384" loading="lazy" alt="" />
-          <span>{name}</span>
-          {meaning && <small>→ {meaning}</small>}
-          <span class="bubble" aria-hidden="true">
-            <img src={src} width="384" height="384" loading="lazy" alt="" />
-            <b>{id} / {name}</b>{meaning && <span> → {meaning}</span>}
-          </span>
-        </a>;
-      })}
-    </div>
+    <JourneySheet sheet="analysis" {en} {atlas} />
   </div>
 </section>
 
@@ -157,17 +138,7 @@ const machineIds = [0, 2] as const;
   <p>{en
     ? 'Read down the twelve columns at the top. Each pairs an object with a meaning. Follow the numbers into the two assemblies below, or start with a machine and read back to the person.'
     : '从右上方的十二列图例往下读。每个编号将一件器物与一个词配对。沿着号码进入下方两台机器，也可以倒过来，从一件构件读回一个人。'}</p>
-  <a href={photo('translation')}>
-    <figure>
-      <div class="key">
-        <img src={photo('translation')} width="2000" height="1414" loading="lazy"
-          alt={en ? 'The complete translation sheet connects signifiers and meanings to the Tang Priest’s radar pagoda and the orbital station of Zhu Bajie.'
-            : '转译整板保留能指、所指、建筑转译图例及支承平台详解，下方编号连回唐僧的雷达佛塔和猪八戒的轨道空间站。'} />
-        <i hidden aria-hidden="true"></i>
-      </div>
-      <figcaption>{en ? 'Signifier → Signified → Architectural translation' : '能指 → 所指 → 建筑转译'}</figcaption>
-    </figure>
-  </a>
+  <JourneySheet sheet="translation" {en} {atlas} />
   <div class="pair inspector">
     <div data-detail hidden aria-hidden="true">
       <img src={photo('translation')} width="2000" height="1414" alt="" loading="lazy" />
@@ -276,7 +247,7 @@ const machineIds = [0, 2] as const;
   .plate .pair { align-items:start }
   .relationships, .ordeal { display:grid; align-items:center; gap:24px clamp(24px,4vw,68px) }
   .relationships { grid-template-columns:minmax(0,2fr) minmax(320px,1fr); margin-top:16px }
-  .relationships img, .key img, .map > img { width:100% }
+  .relationships img, .map > img { width:100% }
   button { font-size:14px; color:var(--muted); min-height:44px; padding:8px 10px; border-bottom:1px solid var(--line) }
   button[aria-pressed=true] { color:var(--ink); border-color:currentColor }
   [data-cast]:not([hidden]), [data-machines]:not([hidden]) { display:flex; flex-wrap:wrap; gap:4px }
@@ -298,15 +269,6 @@ const machineIds = [0, 2] as const;
   [data-cast][hidden] + .focus [data-network] { grid-column:1/-1; columns:2 }
   #step-atlas { margin-top:var(--space); border-top:1px solid var(--line); padding-top:var(--space) }
   .method { margin-bottom:32px }
-  .atlas { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:1px; background:var(--line) }
-  .atlas > * { background:var(--bg); color:var(--copy); font-size:13px; line-height:1.55; padding:14px; overflow-wrap:anywhere }
-  .index { grid-column:span 2; display:grid; align-content:center; gap:10px; padding-inline:8%; text-wrap:pretty }
-  .index .pw-label { color:var(--ink) }
-  .atlas small, .serial { display:block; color:var(--muted); font-size:12px }
-  .atlas [data-lens] > img { width:100%; height:clamp(94px,8vw,130px); object-fit:contain; margin-block:10px 16px; mix-blend-mode:screen }
-  .atlas [data-lens][data-open] { background:#17191a; color:white }
-  .atlas [data-open] .serial { color:white }
-  .serial::after { content:'+'; float:right }
   .map { position:relative }
   .map button { position:absolute; border:0; border-radius:5% / 20%; padding:0; min-height:30px; cursor:zoom-in }
   .map button::before { content:'+'; position:absolute; right:1%; top:0; translate:0 -50%; display:grid; place-content:center;
@@ -325,16 +287,12 @@ const machineIds = [0, 2] as const;
   .map .bubble b { display:block; font-size:17px; margin-bottom:4px }
   .map .bubble:lang(zh) { line-height:1.85 }
   [data-open] .bubble { visibility:visible; opacity:1; transform:none; transition-delay:0s }
-  .key { position:relative }
-  .key i, [data-detail]::after {
-    position:absolute; border:2px solid white; border-radius:50%; box-shadow:0 0 0 1px black;
-    transform:translate(-50%,-50%); aspect-ratio:1; width:clamp(18px,4%,54px)
-  }
   .plate .inspector { margin:32px 0 var(--space); align-items:center }
   .inspector:has([data-detail][hidden]) { grid-template-columns:1fr }
   [data-detail] { position:relative; background:#000; overflow:hidden; height:clamp(186px,23vw,292px); border:1px solid var(--line) }
   [data-detail] img { position:absolute; top:50%; left:50%; width:2000px; max-width:none; transform:translate(calc(-1 * var(--x)),calc(-1 * var(--y))) }
-  [data-detail]::after { content:''; top:50%; left:50%; width:56px }
+  [data-detail]::after { content:''; position:absolute; top:50%; left:50%; width:56px; aspect-ratio:1;
+    transform:translate(-50%,-50%); border:2px solid white; border-radius:50%; box-shadow:0 0 0 1px black }
   [data-machines] { margin-bottom:12px }
   [data-parts]:not([hidden]), [data-machines]:not([hidden]) ~ .notes { display:grid }
   [data-parts] { grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 8px }
@@ -350,9 +308,6 @@ const machineIds = [0, 2] as const;
   .plate :is(.ordeal, .method, .coda, [data-reading]) p { margin-bottom:0 }
   .coda { margin-top:var(--space); padding-top:var(--space); border-top:1px solid var(--line) }
   .coda h3 { margin-top:12px }
-  @media (max-width:1100px) {
-    .atlas { grid-template-columns:repeat(4,minmax(0,1fr)) }
-  }
   @media (max-width:1000px) {
     .relationships { grid-template-columns:1fr }
     [data-cast]:not([hidden]) + .focus > [data-network] { columns:2; column-gap:32px }
@@ -366,10 +321,6 @@ const machineIds = [0, 2] as const;
     .ordeal { grid-template-columns:1fr }
     .ordeal img { width:min(100%,220px) }
     button { font-size:13px; padding-inline:8px }
-    .atlas { grid-template-columns:repeat(3,minmax(0,1fr)) }
-    .atlas > * { padding:12px 7px; font-size:12px }
-    .index { grid-column:span 1 }
-    .index .pw-label { font-size:12px }
     .map button::before { font-size:11px }
   }
   @media (max-height:450px) {

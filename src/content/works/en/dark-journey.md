@@ -26,7 +26,7 @@ aiContext:
       step: "power"
       link: "Return to the pilgrims"
     - question: "Do all 26 objects have a meaning?"
-      answer: "Twelve objects have a word beside them in the original key. The atlas redraws all 26 silhouettes in white lines. For the other fourteen, the labels describe only what I can see."
+      answer: "The original key gives twelve objects a meaning. The other fourteen are named for their shapes. Select a white silhouette on either of the first two sheets to compare it with an AI engraving."
       step: "atlas"
       link: "Read the object key"
     - question: "Where does the AI analogy begin?"
