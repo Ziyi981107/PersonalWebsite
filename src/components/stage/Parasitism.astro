@@ -1,7 +1,7 @@
 ---
 import type { Locale } from '../../i18n/ui';
 import { assetPath } from '../../i18n/routes';
-import { timelines, orwell, gilead, functional, blocks, wrap, gyroid } from '../../lib/parasitism';
+import { timelines, orwell, gilead, functional, blocks, perspective, wrap, gyroid } from '../../lib/parasitism';
 import ParasitismBoard from './ParasitismBoard.astro';
 import ParasitismAnatomy from './ParasitismAnatomy.astro';
 
@@ -138,12 +138,10 @@ const route = en ? [
         ? 'The five acts now occupy a single building. Begin at one of the four domes. Keep the central stair in sight. She has to pass beneath it before she is allowed to climb it.'
         : '五幕戏叠进同一座建筑。从四座圆顶中的任意一座出发，盯住中央那架楼梯。要踏上它，她得先从它的下方走过。'}</p>
     </header>
-    <figure>
-      <a href={photo('perspective')}><img class="full-plate" src={photo('perspective')} width="4961" height="3508" loading="lazy"
-        alt={en ? 'Full drawing with the cutaway perspective, circulation core and composition studies of the prison.'
-          : '完整展板。透视剖面、中央交通核与各功能区的构成分析并列展开。'} /></a>
-      <figcaption>{en ? 'Full drawing / Perspective and composition · 4961 × 3508 ↗' : '完整图纸 / 透视与构成分析 · 4961 × 3508 ↗'}</figcaption>
-    </figure>
+    <div class="instruction">{en
+      ? 'Hover or tap a red dot for a closer look. Use the arrows to follow the route from the section to the outer shell.'
+      : '悬停或轻点红点，放大局部。用下方箭头从剖面出发，沿动线读到外壳。'}</div>
+    <ParasitismBoard locale={locale} drawings={[perspective]} />
     <ParasitismAnatomy locale={locale} route={route} />
   </section>
 
@@ -193,10 +191,14 @@ const route = en ? [
 </div>
 
 <style>
-  .prison { --gutter:clamp(24px,5vw,80px) }
+  .prison { --gutter:clamp(24px,5vw,80px); --trace:#ef6964 }
   .chapter-head,.matrix,.studies,.reels { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gutter) }
   .chapter-head { margin-bottom:20px; align-items:baseline }
   .prison .pw-label,.prison h3 span { color:var(--copy) }
+  .chapter-head .pw-label::before {
+    content:""; display:inline-block; width:5px; height:5px; border-radius:50%;
+    margin-right:10px; vertical-align:.18em; background:var(--trace);
+  }
   .register,.instruction { color:var(--muted); font-size:13px; line-height:1.75 }
   .register { display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px 28px; color:var(--copy) }
   .instruction { margin:8px 0 20px }
@@ -212,9 +214,8 @@ const route = en ? [
   .matrix { margin-top:var(--space); grid-template-columns:minmax(0,1.32fr) minmax(0,1fr); align-items:center }
   .acts li { border-top:1px solid var(--line); font-size:13px; color:var(--copy); line-height:1.75 }
   .acts button { width:100%; padding-block:14px; text-align:left; cursor:zoom-in }
-  .acts button[data-reading] { color:var(--ink); background:var(--panel) }
+  .acts button[data-reading] { color:var(--ink); background:var(--panel); box-shadow:inset 0 1px var(--trace) }
   .acts strong { display:block; color:var(--ink); font-weight:500; font-size:16px; margin-bottom:6px }
-  .full-plate { display:block; width:100%; height:auto; object-fit:contain }
   .skin { align-items:center; padding-bottom:24px }
   .studies { gap:clamp(20px,3vw,44px) }
   .studies article { display:grid; grid-template-rows:auto 1fr auto; border-top:1px solid var(--line); padding-top:20px }

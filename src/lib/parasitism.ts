@@ -218,6 +218,49 @@ export const blocks: Drawing = {
   })),
 };
 
+// Read the section first, then follow the route across the separate studies
+// on the same sheet. Keep the original red outlines inside each crop.
+export const perspective: Drawing = {
+  name: 'perspective', trim: [0,0,4961,3508],
+  title: ['Full drawing · 4961 × 3508', '完整图纸 · 4961 × 3508'],
+  alt: ['A cutaway through the central stair beside studies of the towers, maze and upper floors.',
+    '监狱的剖透视与空间构成分析。中央楼梯贯穿剖面，旁边分列着塔楼、迷宫和各层圆盘。'],
+  details: [
+    milestone([1570,405,2300,1370], [1080,125,2820,1660],
+      ['Section · The central stair', '剖面 · 中央楼梯'],
+      ['Follow the red edges up the cut. The stair runs past one floor after another, in full view.',
+        '沿剖切处的红边往上看，楼梯逐层穿过敞开的楼板，走在上面的人一览无余。']),
+    milestone([510,2060,1230,2730], [308,1880,2150,3420],
+      ['Four entrances', '四座入口'],
+      ['Each dome marks an entrance. Only the top storey meets the street. The other three take her underground.',
+        '一座圆顶对应一道入口。只有最上面一层与街道相接，余下三层把她带到地下。']),
+    milestone([2400,2490,3410,3200], [2250,2380,3550,3310],
+      ['The maze below', '地下迷宫'],
+      ['The red links join eight wedges. Inside each wedge, triangular walls cut the next turn out of sight.',
+        '红线把八组楔形体块串成一圈。走进其中一组，三角隔墙就挡住了下一个转弯。']),
+    milestone([1280,1750,1980,2260], [992,1610,2158,2440],
+      ['Back at ground level', '回到地面'],
+      ['On the broad lower disc, curved partitions wrap the examination rooms around the centre.',
+        '回到下方的大圆盘，弧形隔墙把检查室一间间围在中央。']),
+    milestone([2150,1170,2640,1940], [1930,593,2860,2060],
+      ['Stair around the shaft', '沿柱盘旋'],
+      ['Trace the pale edge around the dark cylinder. The stair winds along the outside of the tower.',
+        '顺着黑色圆柱外那一道亮边看，楼梯贴着塔身外侧盘旋向上。']),
+    milestone([2780,1770,3500,2190], [2650,1550,3690,2350],
+      ['Rooms seen from above', '俯视居室'],
+      ['Look between the parallel rows of rooms. The spaces between them leave the floor open to the gaze from above.',
+        '看两排居室之间留下的空隙。视线能从上层一直落到居住区的地面。']),
+    milestone([3080,665,3610,1130], [2945,510,3760,1290],
+      ['The observation floor', '顶冠下的视线'],
+      ['The crown narrows as it rises. Beneath it, a floor of one-way glass doubles as the ceiling of the rooms below.',
+        '顶冠从宽阔的底部向上收拢。里面的单向玻璃地板，也是楼下居室的天花板。']),
+    milestone([3510,1390,4040,1790], [3320,1280,4190,1940],
+      ['A woven shell', '缠绕的外壳'],
+      ['Where the strands part, the tower shows through. The four detention blocks stand outside the weave.',
+        '藤蔓疏开的地方，塔身从缝里露出来。四座监禁楼则留在缠绕的外壳之外。']),
+  ],
+};
+
 // Include the component caption above its box. Tight pairs of sliders
 // share a boundary but have independent hit areas and reading windows.
 function node(hit: Rect, name: string, zh: string): Detail {

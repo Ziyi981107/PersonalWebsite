@@ -12,9 +12,9 @@ role: "Ziyi Jin (Albert)"
 tags: ["Political allegory", "Semiotics"]
 cover:
   src: "works/dark-journey/cover.webp"
-  width: 1200
-  height: 800
-  alt: "The radar arrays of the Tang Priest’s mechanical pagoda beside the orbital rings of Zhu Bajie’s space station."
+  width: 1280
+  height: 720
+  alt: "Beneath a vast ring, a procession crosses a shaft of light on a sloping bridge. Loudspeakers cover a distant tower."
 synthetic: false
 stage:
   mode: "plate-compare"
