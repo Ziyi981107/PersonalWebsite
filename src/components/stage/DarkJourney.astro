@@ -8,11 +8,11 @@ interface Props { locale: Locale }
 const en = Astro.props.locale === 'en';
 const photo = (name: string) => assetPath(`works/dark-journey/${name}.webp`);
 const cast = [
-  ['tang', 440, 512, en ? 'Tang Priest' : '唐僧', en ? 'He needs protection, yet his voice carries an order.' : '自己需要人护送，开口却能管束别人。'],
-  ['wukong', 576, 368, en ? 'Sun Wukong' : '孙悟空', en ? 'The rebel reaches out in both directions. He disciplines two companions.' : '机体向两边铺开。反叛师父的人，也在规训两个师弟。'],
-  ['zhu', 464, 348, en ? 'Zhu Bajie' : '猪八戒', en ? 'The more he wants, the tighter the ring around him looks.' : '想要的越多，身上的环看起来就越紧。'],
-  ['sha', 432, 364, en ? 'Sha Wujing' : '沙悟净', en ? 'Punishment reaches him. Care passes from him to the horse.' : '惩罚在这里落下，照料从这里出发。'],
-  ['horse', 544, 360, en ? 'White Dragon Horse' : '白龙马', en ? 'The one who carries the party also pushes back.' : '驮着队伍前进的那一个，也有一条向回的反抗线。'],
+  ['tang', 440, 512, en ? 'Tang Priest' : '唐僧', en ? 'He needs protection, yet his voice carries an order.' : '念咒的是他，得靠悟空保命的也是他。'],
+  ['wukong', 576, 368, en ? 'Sun Wukong' : '孙悟空', en ? 'The rebel reaches out in both directions. He disciplines two companions.' : '机身向两侧伸展。他敢违抗师父，也要管住两个师弟。'],
+  ['zhu', 464, 348, en ? 'Zhu Bajie' : '猪八戒', en ? 'The more he wants, the tighter the ring around him looks.' : '他想装下的东西越多，颈上那道环就显得越紧。'],
+  ['sha', 432, 364, en ? 'Sha Wujing' : '沙悟净', en ? 'Punishment reaches him. Care passes from him to the horse.' : '他受了道家的惩罚。上路后，白龙马归他照料。'],
+  ['horse', 544, 360, en ? 'White Dragon Horse' : '白龙马', en ? 'The one who carries the party also pushes back.' : '它驮着师父往西走，也会跟悟空较劲。'],
 ] as const;
 const names = [...cast.map(row => row[3]), en ? 'Buddhism' : '佛教', en ? 'Taoism' : '道教'];
 const links = [
@@ -32,22 +32,22 @@ const atlas = en ? [
   ['Six cartridge forms'], ['Radar', 'Power'], ['Outer skin', 'Desire'], ['Skull'], ['Supported barrel'],
   ['Space station', 'Greed'], ['Platform', 'Foundation'], ['Repair rack', 'Control'], ['Signal station', 'Command'],
 ] : [
-  ['喇叭塔', '传递'], ['机械舱块'], ['多杆组件'], ['不规则圆壳'], ['软管', '软弱'], ['椭圆闭环'],
-  ['项链', '牵系'], ['方座圆体'], ['板状件'], ['短圆柱'], ['脚手架', '懒惰'], ['长杆'], ['多面体线架'],
-  ['弯刃状件'], ['佛像', '信仰'], ['未来机器', '疯狂'], ['双端连接件'], ['六枚弹形件'], ['雷达', '权力'],
-  ['表皮结构', '欲望'], ['颅骨'], ['带撑脚的长管'], ['空间站', '贪婪'], ['支承平台', '根基'], ['维修架', '控制'], ['信号站', '命令'],
+  ['喇叭塔', '传递'], ['机械外壳'], ['成组杆件'], ['不对称圆壳'], ['软管', '软弱'], ['椭圆环'],
+  ['项链', '牵系'], ['方座上的球体'], ['平板'], ['短圆柱'], ['脚手架', '懒惰'], ['长杆'], ['多面体骨架'],
+  ['弧形刀刃'], ['佛像', '信仰'], ['未来机器', '疯狂'], ['双头连接件'], ['六枚弹形构件'], ['雷达', '权力'],
+  ['表皮结构', '欲望'], ['颅骨'], ['带支脚的长管'], ['空间站', '贪婪'], ['支承平台', '根基'], ['维修架', '控制'], ['信号站', '命令'],
 ];
 // Character, object, callout centre on the 2000 × 1414 translation plate, reading.
 const parts = [
-  [0, 1, 417, 869, en ? 'The horn tower on machine 16 carries the monk’s voice across the city.' : '16 号机器托起喇叭塔，唐僧的声音传遍城市。'],
-  [0, 26, 869, 722, en ? 'Orders originate at the signal station and travel out through 01.' : '命令从信号站发出，交给 01 号喇叭塔传递。'],
-  [0, 24, 814, 1243, en ? 'The square base gives the two powers behind the journey a physical footing.' : '方整的基座把佛道两方的支持化作脚下的根基。'],
-  [0, 16, 607, 1053, en ? 'One machine supports both the voice and the order. The key calls it madness.' : '发令与传声共用一个机体。图例给它配的词是“疯狂”。'],
-  [0, 15, 785, 782, en ? 'An image at the heart of the machine gives faith a body.' : '佛像置于机体中央，信仰有了形体。'],
-  [0, 19, 615, 1179, en ? 'The radar dish turns power outwards.' : '顺着雷达盘面看，权力也有了朝向。'],
-  [2, 7, 1591, 1095, en ? 'A necklace at the scale of a building binds the parts and confines the body.' : '项链放大到建筑尺度，既能连接部件，也能箍住身体。'],
-  [2, 20, 1541, 912, en ? 'Desire spreads across the curved outer skin.' : '欲望摊开在弯曲的表皮上。'],
-  [2, 23, 1285, 1006, en ? 'The station gives greed a volume that can always hold more.' : '空间站给贪婪一个可以不断填充的容器。'],
+  [0, 1, 417, 869, en ? 'The horn tower on machine 16 carries the monk’s voice across the city.' : '喇叭塔架在 16 号机身上。唐僧念一遍，全城都听得见。'],
+  [0, 26, 869, 722, en ? 'Orders originate at the signal station and travel out through 01.' : '信号站发令，再由 01 号喇叭塔把声音送出去。'],
+  [0, 24, 814, 1243, en ? 'The square base gives the two powers behind the journey a physical footing.' : '取经靠佛、道两家撑着。我把这层关系画成塔底的方台。'],
+  [0, 16, 607, 1053, en ? 'One machine supports both the voice and the order. The key calls it madness.' : '信号站和喇叭塔共用一副机身。图例给这副机身配的词是「疯狂」。'],
+  [0, 15, 785, 782, en ? 'An image at the heart of the machine gives faith a body.' : '发令、传声的机器围着一尊佛像，塔心留给了信仰。'],
+  [0, 19, 615, 1179, en ? 'The radar dish turns power outwards.' : '雷达朝塔外张开，发令的人借它看向全城。'],
+  [2, 7, 1591, 1095, en ? 'A necklace at the scale of a building binds the parts and confines the body.' : '我把项链放大成轨道环。它扣住各个舱室，也箍住了舱里的人。'],
+  [2, 20, 1541, 912, en ? 'Desire spreads across the curved outer skin.' : '我把欲望画在舱壁外面，顺着曲面包裹整座空间站。'],
+  [2, 23, 1285, 1006, en ? 'The station gives greed a volume that can always hold more.' : '贪婪要占多大地方？空间站可以一舱接一舱地往外加。'],
 ] as const;
 const number = (n: number) => String(n).padStart(2, '0');
 const traits = en ? [
@@ -60,43 +60,43 @@ const traits = en ? [
 // The six rounded frames, measured on the 4961 × 3508 city study.
 const frames = [
   [['ordeals', 368, 332, en ? 'Eighty-One Ordeals' : '八十一难'], 86, 325, 1658, 397,
-    en ? 'A cage gives the trials along the road a physical boundary.' : '铁栅围起一道边界，师徒一路熬过的磨难有了形状。'],
+    en ? 'A cage gives the trials along the road a physical boundary.' : '我用铁栅把八十一难围成一座笼子。取经人得从中穿过。'],
   [cast[0], 121, 940, 1876, 551,
-    en ? 'A ring of horns carries the monk’s voice out from the heart of the pagoda.' : '佛塔四周的喇叭一层层叠起，把塔心的一声咒语传遍全城。'],
+    en ? 'A ring of horns carries the monk’s voice out from the heart of the pagoda.' : '喇叭绕着塔身排了一圈又一圈。咒声从塔心传到街上。'],
   [cast[2], 2828, 1032, 2017, 459,
-    en ? 'The necklace around Bajie’s neck grows into an orbit that holds the station together.' : '八戒颈上的项链放大成一道轨道，把空间站的舱室扣在一起。'],
+    en ? 'The necklace around Bajie’s neck grows into an orbit that holds the station together.' : '八戒颈上那串项链，如今绕着空间站，把舱室扣在一起。'],
   [cast[3], 968, 1646, 1954, 459,
-    en ? 'Follow the struts out from the centre. A skull hangs at the edge of each span.' : '从中心沿着桁架往外走，每一跨的尽头都悬着一颗颅骨。'],
+    en ? 'Follow the struts out from the centre. A skull hangs at the edge of each span.' : '桁架从正中向外挑出，每一跨的尽头都悬着一颗颅骨。'],
   [cast[4], 2463, 2268, 2382, 459,
-    en ? 'The load is split between long, linked carriages. Look for the same formation along the diagonal.' : '长舱并排相连，分担一路的负重。顺着斜线看，还能找到同样的队形。'],
+    en ? 'The load is split between long, linked carriages. Look for the same formation along the diagonal.' : '几节长舱连在一起分担重量。沿对角线看，同样的队形又出现了。'],
   [cast[1], 128, 2906, 2084, 419,
-    en ? 'The shafts radiate from a single hub. A guardian can aim in every direction.' : '一根根长杆从圆心向外辐射。守护者能把武器指向任何方向。'],
+    en ? 'The shafts radiate from a single hub. A guardian can aim in every direction.' : '长杆从同一轴心向外伸展，悟空的武器可以指向四面八方。'],
 ] as const;
 const machineIds = [0, 2] as const;
 ---
 <section class="plate" id="step-power">
-  <span class="pw-label">{en ? 'Plate 01 / Role relationship analysis' : '展板 01 / 角色关系分析'}</span>
-  <h2>{en ? 'Trace a command' : '追一道命令'}</h2>
+  <span class="pw-label">{en ? 'Plate 01 / Role relationship analysis' : '展板 01 / 师徒关系图'}</span>
+  <h2>{en ? 'Trace a command' : '箭头也往回指'}</h2>
   <div class="pair">
     <p>{en
       ? 'Follow the dashed lines from the five TV stills. Two powers make the rules here. Buddhism promises salvation and Taoism speaks for nature. They keep each other in check, yet together they set the ordeals that bend four very different companions to a common purpose.'
-      : '顺着五张剧照下方的虚线往下读，能看见取经路上的两套规矩。在这张图里，佛以「救度」为名，道以「自然」为名，彼此制衡。两方又共同设下一路的考验，要把四个性情迥异的同行者驯服到同一个目标之下。'}</p>
+      : '从五张剧照往下，我用虚线把取经人一一接到图里。佛家讲救度，道家讲自然。两家彼此牵制，却又一道设下八十一难，要性情各异的三个徒弟和白龙马都护着唐僧往西走。'}</p>
     <p>{en
       ? 'Prison, the tightening band, exile and the promise of a reward give that rule its force. The outline marked “utility” gathers the four companions into a single instrument. Follow the arrows back and the instrument has a will of its own.'
-      : '禁锢、紧箍、流放与赏罚，让高处的规矩落到身体上。图里标着「utility」的线框，把四人圈成一件听候差遣的工具。可沿着反向的箭头看，工具有自己的意志。'}</p>
+      : '要他们听命，靠的是监禁、流放、紧箍，还有事成后的奖赏。图上标着「utility」的线框，把四个护送者圈成了一件工具。可悟空敢反抗唐僧，白龙马也敢抵抗悟空。'}</p>
   </div>
   <div class="relationships">
     <a href={photo('power')}>
       <figure>
         <img src={photo('power')} width="1040" height="740" loading="lazy"
           alt={en ? 'Dashed lines run from five TV stills to the Tang Priest, Sun Wukong, Zhu Bajie, Sha Wujing and the White Dragon Horse in the Buddhist and Taoist power map.'
-            : '剧版唐僧、孙悟空、猪八戒、沙悟净、白龙马的五张剧照，分别用虚线连到佛道制衡图里的角色节点。'} />
-        <figcaption>{en ? 'TV stills → lines of authority' : '剧版人物 → 权力关系'}</figcaption>
+            : '五张《西游记》剧照下的虚线，分别连到佛道关系图中的唐僧、孙悟空、猪八戒、沙悟净和白龙马。'} />
+        <figcaption>{en ? 'TV stills → lines of authority' : '剧照与师徒间的权力关系'}</figcaption>
       </figure>
     </a>
     <div>
-      <div data-cast hidden role="group" aria-label={en ? 'Focus on a pilgrim' : '选择人物'}>
-        <span>{en ? 'Choose a pilgrim to trace the arrows.' : '选一位取经人，追踪箭头的来去。'}</span>
+      <div data-cast hidden role="group" aria-label={en ? 'Focus on a pilgrim' : '选择取经人'}>
+        <span>{en ? 'Choose a pilgrim to trace the arrows.' : '选一位取经人，查看相连的箭头。'}</span>
         {[...cast.map(row => row[3]), en ? 'All links' : '全部关系'].map((name, i) =>
           <button type="button" aria-pressed={i === 0}>{name}</button>)}
       </div>
@@ -123,31 +123,31 @@ const machineIds = [0, 2] as const;
 
   <div id="step-atlas">
     <div class="method">
-      <h3>{en ? 'From character to component' : '性格怎样变成构件？'}</h3>
+      <h3>{en ? 'From character to component' : '把传令的动作画成一座塔'}</h3>
       <p>{en
         ? 'Start with an action. The monk relays an order. Which object in the atlas does the same work? The horn tower is the signifier. The act of transmission is what it signifies. Mount the horns on a frame and a line of authority becomes a piece of architecture.'
-        : '先从唐僧身上抽出一个动作，传令。再去找一种能做同一件事的器物。喇叭塔是「能指」，传递是「所指」。把喇叭一层层架上机身，关系图里的一根箭头就有了建筑的高度。'}</p>
+        : <>唐僧要传令，我选了喇叭塔。用符号学的话说，喇叭塔是<span>「能指」</span>，传递是<span>「所指」</span>。真要把这道命令画出来，我就得琢磨喇叭架多高、朝哪边、绕着机身排几层。</>}</p>
     </div>
     <JourneySheet sheet="analysis" {en} {atlas} />
   </div>
 </section>
 
 <section class="plate" id="step-translation">
-  <span class="pw-label">{en ? 'Plate 02 / The diagram of semiotic translation' : '展板 02 / 符号学转译图'}</span>
-  <h2>{en ? 'A tower for command, an orbit for desire' : '命令有了高度，欲望有了轨道'}</h2>
+  <span class="pw-label">{en ? 'Plate 02 / The diagram of semiotic translation' : '展板 02 / 符号学转译'}</span>
+  <h2>{en ? 'A tower for command, an orbit for desire' : '一声咒，一道环'}</h2>
   <p>{en
     ? 'Read down the twelve columns at the top. Each pairs an object with a meaning. Follow the numbers into the two assemblies below, or start with a machine and read back to the person.'
-    : '从右上方的十二列图例往下读。每个编号将一件器物与一个词配对。沿着号码进入下方两台机器，也可以倒过来，从一件构件读回一个人。'}</p>
+    : '右上角的图例分十二列，每列一件器物配一个词。顺着编号往下看，能认出两台机器各用了哪些构件。也可以倒着读，从空间站的轨道一路找到 07 号，原来是八戒颈上那串项链。'}</p>
   <JourneySheet sheet="translation" {en} {atlas} />
   <div class="pair inspector">
     <div data-detail hidden aria-hidden="true">
       <img src={photo('translation')} width="2000" height="1414" alt="" loading="lazy" />
     </div>
     <div>
-      <div data-machines hidden role="group" aria-label={en ? 'Assembly' : '机体'}>
+      <div data-machines hidden role="group" aria-label={en ? 'Assembly' : '选择机体'}>
         {machineIds.map(i => <button type="button" data-machine={i} aria-pressed={i === 0}>{names[i]}</button>)}
       </div>
-      <div data-parts hidden role="group" aria-label={en ? 'Locate a part' : '定位部件'}>
+      <div data-parts hidden role="group" aria-label={en ? 'Locate a part' : '在图上定位构件'}>
         {machineIds.map(i => <div data-bank={i}>
           {parts.filter(([actor]) => actor === i).map(([,id,x,y]) => <button type="button" data-part={id}
             data-x={x/20} data-y={y/1414*100} aria-pressed={id===1}>
@@ -165,43 +165,43 @@ const machineIds = [0, 2] as const;
   </div>
   <div class="pair readings">
     <div>
-      <h3>{en ? 'Tang Priest / A broadcast tower' : '唐僧 / 广播指令的机械佛塔'}</h3>
+      <h3>{en ? 'Tang Priest / A broadcast tower' : '唐僧 / 机械佛塔'}</h3>
       <p>{en
         ? 'The square platform (24) bears a future machine (16). At its heart sits a Buddhist image (15). Radar (19) gives authority a field of vision. The signal station (26) issues a command and the horn tower (01) repeats it. The whole pagoda embodies a protocol for control. Faith occupies the centre and obedience is demanded as far as the signal reaches.'
-        : '方整的支承平台（24）托起未来机器（16），佛像（15）坐在机心。雷达（19）把权力的视线推远，信号站（26）发令，广播喇叭塔（01）接力传声。一套控制协议就这样长成了佛塔。信仰占据中心，信号能抵达多远，强制服从的边界就推到多远。'}</p>
+        : <>我在方形<span>支承平台（24）</span>上架起<span>未来机器（16）</span>，把塔心留给<span>佛像（15）</span>。<span>雷达（19）</span>朝外，替塔里的人看着全城。<span>信号站（26）</span>发令，<span>喇叭塔（01）</span>一遍遍播送。塔外的人，只要听得见，就得听命。</>}</p>
     </div>
     <div>
-      <h3>{en ? 'Zhu Bajie / An engine of appetite' : '猪八戒 / 欲望与吞噬的引擎'}</h3>
+      <h3>{en ? 'Zhu Bajie / An engine of appetite' : '猪八戒 / 轨道空间站'}</h3>
       <p>{en
         ? 'The space station (23) gives greed room to grow. Desire spreads across its curved skin (20). The links of a necklace (07) swell to the size of an orbital ring. Each new chamber promises to hold more, yet the ring that holds the station together also closes around its occupant.'
-        : '空间站（23）给贪婪腾出可以不断扩张的舱室，欲望沿着弯曲的表皮结构（20）蔓延。颈上项链的环扣（07）放大成轨道。每多吞下一间舱室，整座空间站就更依赖那道将它箍紧的环。'}</p>
+        : <>贪婪总嫌地方小。我给八戒画了一座能不断加舱的<span>空间站（23）</span>，让欲望沿弯曲的<span>表皮结构（20）</span>铺开。他颈上那串<span>项链（07）</span>放大成了轨道。它把舱室扣在一起，也把舱里的人箍住了。</>}</p>
     </div>
   </div>
 </section>
 
 <section class="plate" id="step-alignment">
   <span class="pw-label">{en ? 'Plate 03 / Utility · Resistance · Suppression' : '展板 03 / 利用 · 反抗 · 压制'}</span>
-  <h2>{en ? 'What use is a rebel?' : '为什么偏要用一个反叛者？'}</h2>
+  <h2>{en ? 'What use is a rebel?' : '还得请悟空开路'}</h2>
   <div class="pair readings">
     <p>{en
       ? 'Find Wukong in the lower left. His body spreads out in both directions. The powers above him need precisely the force they once imprisoned. Put him at the head of an escort and the rebel who defies his master is suddenly responsible for disciplining Bajie and Wujing.'
-      : '看左下角的悟空，机体向两翼舒展。掌权者要借用的，恰恰是当初不得不囚禁的那股力量。给他一个护送的任务，向上反叛师父的人，转身就要向下规训八戒和悟净。'}</p>
+      : '左下角，悟空的机身向两翼伸开。当初囚禁他的人，如今要借他这身本事保唐僧西行。队伍交到他手里，这个敢违抗师命的大徒弟，又得替师父管住八戒和悟净。'}</p>
     <p>{en
       ? 'I read the mechanical arms, blades, ammunition and heavy gun shapes in the atlas as a warning. Once a guardian can be aimed, it can be made into a weapon. That is where the city acquires its cyberpunk silhouette. The same authority that watches through radar and speaks through horns can also direct force.'
-      : '再看图鉴里那些像机械臂、刀刃、弹药和重炮的剪影。一个能被指定攻击方向的保护者，离武器还有多远？这座城的赛博朋克轮廓就从这里长出来。借雷达看、借喇叭说话的权力，也能借一具强悍的身体动武。'}</p>
+      : '图里有些剪影像机械臂，有些像刀刃、弹药和重炮。拼在一起，就有了这座城的赛博朋克轮廓。塔里的人借雷达看，借喇叭发令。要是连悟空该朝谁出手也由他决定，这位护卫就成了武器。'}</p>
   </div>
   <div class="ordeal">
-    <img src={photo('ordeals')} width="368" height="332" loading="lazy" alt={en ? 'Iron bars meet at a corner.' : '铁栅在转角相接。'} />
+    <img src={photo('ordeals')} width="368" height="332" loading="lazy" alt={en ? 'Iron bars meet at a corner.' : '两排铁栅在转角合拢。'} />
     <p>{en
       ? 'The sixth study, at the upper left, is a cage. Its bars stand for the Eighty-One Ordeals. What the pilgrims endure over time becomes a space with a measurable depth and a boundary they must cross.'
-      : '左上角的第六幅单体画的是牢笼。铁条指代八十一难。取经人一路上要熬过去的时间，在城里变成了有厚度、有边界、必须设法穿过的空间。'}</p>
+      : '左上角那座铁笼，是五个取经人之外的第六个单体。书里的八十一难，要一难一难地熬。我用铁栅把这段日子围起来，给它画出进深。取经人得从笼里一步步走出去。'}</p>
   </div>
   <figure>
     <div class="map">
       <img src={photo('ordeals-map')} width="1980" height="1400" loading="lazy" decoding="async"
         srcset={`${photo('ordeals-map-small')} 960w, ${photo('ordeals-map')} 1980w, ${photo('ordeals-map-full')} 4961w`} sizes="(max-width: 1568px) 88vw, 1380px"
         alt={en ? 'Six insets over the city locate the Eighty-One Ordeals, the Tang Priest, Zhu Bajie, Sha Wujing, the White Dragon Horse and Sun Wukong.'
-          : '城市底图上保留六个图文框，分别标出八十一难、唐僧、猪八戒、沙悟净、白龙马和孙悟空。'} />
+          : '机械城上叠着六幅单体图，从上往下依次是八十一难、唐僧、猪八戒、沙悟净、白龙马和孙悟空。'} />
       {frames.map(([[file,width,height,name],x,y,w,h,caption]) =>
         <button type="button" data-lens hidden aria-label={name} aria-describedby={`study-${file}`}
           style={`left:${100*x/4961}%;top:${100*y/3508}%;width:${100*w/4961}%;height:${100*h/3508}%`}>
@@ -212,27 +212,27 @@ const machineIds = [0, 2] as const;
           </span>
         </button>)}
     </div>
-    <figcaption>{en ? '03 / Hover over or tap a frame to inspect the cage and the five pilgrims.' : '03 / 悬停或轻触图中的六个画框，细看铁栅与五位取经人。'}</figcaption>
+    <figcaption>{en ? '03 / Hover over or tap a frame to inspect the cage and the five pilgrims.' : '03 / 悬停或轻点六处图框，细看铁笼与五位取经人。'}</figcaption>
   </figure>
 </section>
 
 <section class="plate">
   <span class="pw-label">{en ? 'Plate 04 / The mechanical city' : '展板 04 / 机械城'}</span>
-  <h2>{en ? 'Can you find the bars again?' : '还能找到那道铁栅吗？'}</h2>
+  <h2>{en ? 'Can you find the bars again?' : '下一条街，还是这道关'}</h2>
   <p>{en
     ? 'Start with the smallest white figures beside a shaft of light. Follow the diagonal past a dome and a cage. The same structures appear again. In the novel the pilgrims move west. Here the city can set the same test for them over and over.'
-    : '先找斜光旁那些白色的小人。顺着对角线越过穹顶和铁栅，另一组相似的构筑物又出现了。书里，师徒一路向西。城里，同一道考验可以在下一个街口重新布置一遍。'}</p>
+    : '斜光旁边，能看见几个很小的白色人影。顺着对角线，绕过穹顶，穿过铁栅，前面又是一座穹顶、一道铁栅。书里师徒往西走，过一关就少一关。我在城里把同一道关画了好几遍。'}</p>
   <MechanicalCity locale={Astro.props.locale} />
   <div class="pair coda">
     <div>
-      <span class="pw-label">{en ? '2026 / AI alignment' : '2026 / AI 对齐'}</span>
+      <span class="pw-label">{en ? '2026 / AI alignment' : '2026 年重读 / AI 对齐'}</span>
       <h3>{en
         ? 'Radar can tell us when Wukong strays from the route. Can it tell us if he left to save his master?'
-        : '雷达能看见悟空偏离了路线。它看得出他是为了救师父才离队的吗？'}</h3>
+        : '悟空偏离路线，雷达看得见。可它看得出他是去救师父吗？'}</h3>
     </div>
     <p>{en
       ? 'In these drawings I traced the path of an order. In computational design I learned to write rules a machine could execute. Building with AI now, I keep coming back to one thin line on the first sheet. It runs from the White Dragon Horse back to Wukong. Even the one who carries the load can resist.'
-      : '画这座城时，我用线追踪一道命令会落到谁身上。后来做计算设计，我学会了把规则写成机器可以执行的步骤。如今动手搭建 AI 系统，我却总想起第一张图底下那根细线。它从白龙马折回悟空，标着「抵抗」。连那个一路负重的角色，也留着说不的余地。'}</p>
+      : '画这座城时，我用箭头记下谁能命令谁。后来做计算设计，我学着把规则写成机器能执行的指令。如今做 AI 系统，常想起第一张图底下那根细线。它从白龙马指回悟空，旁边写着「抵抗」。一路上驮着师父走的那匹马，也有不肯走的时候。'}</p>
   </div>
 </section>
 
@@ -242,8 +242,6 @@ const machineIds = [0, 2] as const;
 
 <style>
   .plate h3 { font-size:clamp(18px,1.7vw,25px); line-height:1.4; letter-spacing:-.025em; margin-bottom:14px; text-wrap:balance }
-  .plate:lang(zh) :is(h2,h3) { letter-spacing:.01em }
-  .plate:lang(zh) p { line-height:2; max-width:42em }
   .plate .pair { align-items:start }
   .relationships, .ordeal { display:grid; align-items:center; gap:24px clamp(24px,4vw,68px) }
   .relationships { grid-template-columns:minmax(0,2fr) minmax(320px,1fr); margin-top:16px }
@@ -285,7 +283,6 @@ const machineIds = [0, 2] as const;
   .bubble b { color:white; font-weight:500 }
   .map .bubble { width:min(394px,100vw - 24px) }
   .map .bubble b { display:block; font-size:17px; margin-bottom:4px }
-  .map .bubble:lang(zh) { line-height:1.85 }
   [data-open] .bubble { visibility:visible; opacity:1; transform:none; transition-delay:0s }
   .plate .inspector { margin:32px 0 var(--space); align-items:center }
   .inspector:has([data-detail][hidden]) { grid-template-columns:1fr }
@@ -326,5 +323,49 @@ const machineIds = [0, 2] as const;
   @media (max-height:450px) {
     .bubble { padding:10px; font-size:13px }
     .bubble img { height:30dvh; margin-bottom:6px }
+  }
+
+  .plate:lang(zh) .pw-label { font-size:.8125rem; letter-spacing:.09em; color:var(--muted) }
+  .plate:lang(zh) :is(h2,h3) { font-weight:500; letter-spacing:.045em }
+  .plate:lang(zh) h2 { font-size:clamp(1.5rem,2.5vw,2.375rem); line-height:1.38; margin:12px 0 22px }
+  .plate:lang(zh) h3 { font-size:clamp(1.1875rem,1.7vw,1.5625rem); line-height:1.55 }
+  .plate:lang(zh) p { font-size:var(--journey-copy); line-height:1.95; max-width:38em; text-wrap:balance }
+  .plate:lang(zh) > p { margin-bottom:28px }
+  .plate:lang(zh) .pair p { margin-bottom:0 }
+  .plate:lang(zh) :is(.relationships,.ordeal) { margin-top:clamp(28px,2.5vw,40px) }
+  .plate:lang(zh) figcaption { letter-spacing:.035em; line-height:1.85; text-wrap:balance }
+  /* Keep each term or numbered part together across Chinese line breaks. */
+  .plate:lang(zh) p > span { white-space:nowrap }
+
+  /* Six choices in one row or two equal rows. The panels still share grid tracks. */
+  .relationships:lang(zh) > div { container-type:inline-size }
+  [data-cast]:lang(zh):not([hidden]) { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  [data-cast]:lang(zh) span { grid-column:1/-1; letter-spacing:.035em; margin-bottom:4px }
+  @container (min-width:24rem) {
+    [data-cast]:lang(zh):not([hidden]) { grid-template-columns:.8fr repeat(4,1fr) 1.2fr }
+  }
+  .plate:lang(zh) :is([data-cast],[data-machines],[data-parts]) button {
+    font-size:var(--journey-note); line-height:1.65; letter-spacing:.035em;
+  }
+  [data-cast]:lang(zh) button { padding-inline:0 }
+  .focus:lang(zh) { font-size:var(--journey-note); line-height:1.85 }
+  .focus:lang(zh) li { font-size:.875rem; padding-block:6px; letter-spacing:.02em }
+  [data-pilgrim]:lang(zh) strong { font-size:1.125rem; letter-spacing:.05em }
+  [data-pilgrim]:lang(zh) > div + div { margin-top:6px; text-wrap:balance }
+  [data-part]:lang(zh) span { font-size:.8125rem; letter-spacing:.06em }
+  [data-reading]:lang(zh) b { font-size:1rem; line-height:1.65; letter-spacing:.035em }
+  .plate:lang(zh) [data-reading] p { font-size:var(--journey-note); line-height:1.85 }
+
+  .map .bubble:lang(zh) {
+    width:min(24rem,100% - 24px); font-size:var(--journey-note); line-height:1.8;
+    letter-spacing:.025em; text-wrap:balance;
+  }
+  .map .bubble:lang(zh) b { font-size:1.125rem; letter-spacing:.06em; line-height:1.5; margin-bottom:7px }
+  .coda:lang(zh) h3 { max-width:21em; margin-bottom:0 }
+  @media (max-width:820px) {
+    .plate:lang(zh) .pair:not(.inspector) { row-gap:1.25rem }
+    .plate:lang(zh) h2 { margin:9px 0 16px }
+    .plate:lang(zh) h3 { margin-bottom:10px }
+    .plate:lang(zh) .coda h3 { margin-bottom:0 }
   }
 </style>

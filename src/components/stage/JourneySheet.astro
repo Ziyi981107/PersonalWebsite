@@ -51,9 +51,9 @@ const targets = first
   : key.map(([id,left,right]) => ({ id, path: `M${left} 61H${right}V174H${left}Z` }));
 const alt = first
   ? en ? 'The original role analysis, with five TV stills, the power map and 26 numbered white silhouettes along the bottom.'
-    : '角色关系分析原图。五张剧照连着佛道关系网，底部是编号 01 至 26 的白色器物剪影。'
+    : '师徒关系图。五张剧照下的虚线连到佛道两家与取经人，图底排列着编号 01 至 26 的器物剪影。'
   : en ? 'Twelve symbols and their meanings above the Tang Priest’s radar pagoda and Zhu Bajie’s orbital station.'
-    : '符号学转译原图。右上方十二组能指与所指，下方是唐僧的雷达佛塔和猪八戒的轨道空间站。';
+    : '符号学转译图。右上角列出十二组能指与所指，下方是唐僧的机械佛塔和猪八戒的轨道空间站。';
 ---
 <figure data-sheet={sheet}>
   <div class="viewport">
@@ -74,12 +74,12 @@ const alt = first
   </div>
   <figcaption>
     <span>{first
-      ? en ? 'Select one of the 26 white silhouettes along the bottom.' : '点击图底的 26 道白色剪影，细看器物。'
-      : en ? 'Select a white silhouette in the key at the upper right.' : '点击右上角的白色剪影，细看十二件器物。'}</span>
+      ? en ? 'Select one of the 26 white silhouettes along the bottom.' : '图底有 26 件器物，点选白色剪影看细部。'
+      : en ? 'Select a white silhouette in the key at the upper right.' : '点选右上角的白色剪影，对照 12 组图例。'}</span>
     <button type="button" hidden data-zoom aria-pressed="false">
-      <span>{en ? 'Enlarge symbols' : '放大器物区'}</span><span>{en ? 'Fit sheet' : '查看整板'}</span>
+      <span>{en ? 'Enlarge symbols' : '放大剪影'}</span><span>{en ? 'Fit sheet' : '看整张图'}</span>
     </button>
-    <a href={photo(sheet)}>{en ? 'Original sheet ↗' : '原图 ↗'}</a>
+    <a href={photo(sheet)}>{en ? 'Original sheet ↗' : '打开原图 ↗'}</a>
   </figcaption>
   <dialog aria-labelledby={`object-${sheet}`}>
     <div class="study">
@@ -94,7 +94,7 @@ const alt = first
       <div class="controls">
         <button type="button" data-turn="-1" aria-label={en ? 'Previous object' : '上一件'}>←</button>
         <button type="button" data-mode="source">{en ? 'Silhouette' : '原图剪影'}</button>
-        <button type="button" data-mode="art" data-error={en ? 'Unavailable' : '暂无法加载'}>{en ? 'AI engraving' : 'AI 精绘'}</button>
+        <button type="button" data-mode="art" data-error={en ? 'Unavailable' : '精绘加载失败'}>{en ? 'AI engraving' : 'AI 精绘'}</button>
         <button type="button" data-turn="1" aria-label={en ? 'Next object' : '下一件'}>→</button>
       </div>
     </div>
@@ -144,6 +144,11 @@ const alt = first
   .study :is([data-turn],[data-close]) { font-size:22px }
   .study [aria-pressed=true] { color:white; text-decoration:underline; text-underline-offset:5px }
   .study [aria-disabled=true] { color:var(--muted); cursor:default }
+  figcaption:lang(zh) { letter-spacing:.025em; row-gap:6px }
+  figcaption:lang(zh) > span { line-height:1.85; text-wrap:balance }
+  figcaption:lang(zh) :is(button,a) { font-size:.875rem; letter-spacing:.04em }
+  .heading:lang(zh) strong { font-size:clamp(1rem,1.4vw,1.1875rem); letter-spacing:.04em; line-height:1.6 }
+  .controls:lang(zh) [data-mode] { font-size:var(--journey-note); line-height:1.65; letter-spacing:.03em }
   @media (max-width:680px) {
     figcaption > span { flex-basis:100% }
     figcaption a { margin-left:auto }
