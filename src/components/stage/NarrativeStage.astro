@@ -11,12 +11,11 @@ const prison = data.slug === 'parasitism';
 const photo = (name: string) => assetPath(`works/${data.slug}/${name}.webp`);
 ---
 <div class="drawings">
-  <!-- StageRouter can supply the chosen PATRIASITISM scene in slot="hero" for that slug only. -->
   <slot name="hero">
-    <picture>
+    <picture class:list={{ crown: prison }}>
       <source media="(max-width: 600px)" srcset={photo('mobile')}
-        width={prison ? 880 : 960} height={prison ? 1100 : 1200} />
-      <img src={photo('hero')} width={prison ? 1760 : 1920} height={prison ? 990 : 1080}
+        width={prison ? 1440 : 1176} height={prison ? 960 : 882} />
+      <img src={photo('hero')} width={prison ? 1920 : 1536} height={prison ? 1080 : 864}
         alt={data.cover?.alt ?? ''} fetchpriority="high" />
     </picture>
   </slot>
@@ -27,6 +26,17 @@ const photo = (name: string) => assetPath(`works/${data.slug}/${name}.webp`);
 <style>
   .drawings { padding-bottom:clamp(44px,6vw,86px); --space:clamp(36px,5vw,74px) }
   picture img { width:100% }
+  .crown { display:block; overflow:clip }
+  @media (prefers-reduced-motion:no-preference) {
+    @supports (animation-timeline:view()) and (animation-range:exit 0% exit 100%) {
+      .crown img {
+        animation:crown-drift linear both;
+        animation-timeline:view();
+        animation-range:exit 0% exit 100%;
+      }
+      @keyframes crown-drift { to { transform:translateY(.9%) scale(1.02) } }
+    }
+  }
   .drawings :global(.plate) { padding-top:var(--space); border-top:1px solid var(--line); margin-top:var(--space) }
   .drawings :global(.pair) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 6vw; align-items:center }
   .drawings :global(.plate h2) { font-size:clamp(23px,2.65vw,40px); line-height:1.22; letter-spacing:-.045em; margin:10px 0 20px; text-wrap:balance }

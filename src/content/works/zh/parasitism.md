@@ -7,18 +7,18 @@ discipline: "narrative"
 title: "《寄生》"
 subtitle: "她抬头看见天花板。他低头，看见她。"
 summary: "四座圆顶之下，女人被押往地下三层。等她回到地面，头顶那块玻璃已经成了另一个人的地板。"
-year: "Archive"
+year: "2022"
 role: "Ziyi Jin (Albert)"
 tags: ["反乌托邦", "生育控制", "空间叙事"]
 cover:
   src: "works/parasitism/cover.webp"
-  width: 1200
-  height: 800
-  alt: "藤蔓般的外壳从中间剖开，露出贯穿女子监狱的竖向交通核。"
+  width: 1280
+  height: 720
+  alt: "两圈同心围墙之内，炭黑色的曲面金字塔向上收拢，罩住女性居住区。"
 synthetic: false
 stage:
   mode: "plate-compare"
-  caption: "女子监狱剖面"
+  caption: "个人独立作品 · 女子监狱剖面"
 aiContext:
   qa:
     - question: "穿过围墙，为什么还进不了主楼？"

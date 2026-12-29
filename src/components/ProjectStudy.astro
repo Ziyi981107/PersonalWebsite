@@ -6,7 +6,7 @@ interface Props { data: WorkEntry['data']; compact?: boolean }
 const { data: { discipline, cover, title, slug }, compact } = Astro.props;
 ---
 {cover ? (
-  <img class:list={['cover', {compact, timber: slug === 'hex-i-lience', shot: slug === 'shot', thames: slug === 'the-emergence'}]} src={assetPath(cover.src)} alt={cover.alt} width={cover.width} height={cover.height}
+  <img class:list={['cover', {compact, crown: slug === 'parasitism', timber: slug === 'hex-i-lience', shot: slug === 'shot', thames: slug === 'the-emergence'}]} src={assetPath(cover.src)} alt={cover.alt} width={cover.width} height={cover.height}
     loading="lazy" decoding="async" />
 ) : <PlateCard discipline={discipline} label={title} />}
 
@@ -15,6 +15,7 @@ const { data: { discipline, cover, title, slug }, compact } = Astro.props;
   .cover.shot { object-fit:contain; object-position:center; background:#090909 }
   .cover:not(.compact) { border-radius:5px; border:1px solid var(--line) }
   .compact { height:clamp(185px,18vw,270px); object-position:50% 40% }
+  .compact.crown { object-fit:contain; object-position:center }
   .timber { aspect-ratio:8/5; object-position:center 60% }
   .compact.thames { object-position:75% 8% }
   @media(max-width:767px) { .compact { height:210px } }

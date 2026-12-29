@@ -48,47 +48,112 @@ const parts = [
   [2, 23, 1285, 1006, en ? 'The station gives greed a volume that can always hold more.' : '空间站给贪婪一个可以不断填充的容器。'],
 ] as const;
 const number = (n: number) => String(n).padStart(2, '0');
+const traits = en ? [
+  'Belief · Power · Rigidity · Weakness', 'Cruelty · Struggle · Violence · Anger',
+  'Laziness · Desire · Greed', 'Hardness · Timidity', 'Crowd · Frailty',
+] : [
+  '信念 · 权力 · 拘泥 · 软弱', '残酷 · 争斗 · 暴力 · 愤怒',
+  '懒惰 · 欲望 · 贪婪', '冷硬 · 怯懦', '群体 · 弱小',
+];
+const enlarge = en ? 'Enlarge' : '放大看图';
 ---
 <section class="plate" id="step-power">
-  <span class="pw-label">I / III</span>
+  <span class="pw-label">{en ? 'Plate 01 / Role relationship analysis' : '展板 01 / 角色关系分析'}</span>
   <h2>{en ? 'Trace a command' : '追一道命令'}</h2>
   <div class="pair">
-    <a href={photo('power')}><img src={photo('power')} width="1020" height="468" loading="lazy"
-      alt={en ? 'The original power map. Buddhism and Taoism hold each other in check.' : '原图中佛道互相牵制，命令和反抗沿师徒之间的箭头传递。'} /></a>
+    <p>{en
+      ? 'Follow the dashed lines from the five TV stills. Two powers make the rules here. Buddhism promises salvation and Taoism speaks for nature. They keep each other in check, yet together they set the ordeals that bend four very different companions to a common purpose.'
+      : '顺着五张剧照下方的虚线往下读，能看见取经路上的两套规矩。在这张图里，佛以「救度」为名，道以「自然」为名，彼此制衡。两方又共同设下一路的考验，要把四个性情迥异的同行者驯服到同一个目标之下。'}</p>
+    <p>{en
+      ? 'Prison, the tightening band, exile and the promise of a reward give that rule its force. The outline marked “utility” gathers the four companions into a single instrument. Follow the arrows back and the instrument has a will of its own.'
+      : '禁锢、紧箍、流放与赏罚，让高处的规矩落到身体上。图里标着「utility」的线框，把四人圈成一件听候差遣的工具。可沿着反向的箭头看，工具有自己的意志。'}</p>
+  </div>
+  <div class="relationships">
+    <a href={photo('power')}>
+      <figure>
+        <img src={photo('power')} width="1040" height="740" loading="lazy"
+          alt={en ? 'Dashed lines run from five TV stills to the Tang Priest, Sun Wukong, Zhu Bajie, Sha Wujing and the White Dragon Horse in the Buddhist and Taoist power map.'
+            : '剧版唐僧、孙悟空、猪八戒、沙悟净、白龙马的五张剧照，分别用虚线连到佛道制衡图里的角色节点。'} />
+        <figcaption class="legend">
+          <span>{en ? 'TV stills → lines of authority' : '剧版人物 → 权力关系'}</span>
+          <span>{enlarge} ↗</span>
+        </figcaption>
+      </figure>
+    </a>
     <div>
-      <p>{en ? 'Choose a pilgrim. Follow an order in, then see where it goes next.' : '选一个人物。先看命令从哪里来，再看他把它传给了谁。'}</p>
       <div data-cast hidden role="group" aria-label={en ? 'Focus on a pilgrim' : '选择人物'}>
+        <span>{en ? 'Choose a pilgrim to trace the arrows.' : '选一位取经人，追踪箭头的来去。'}</span>
         {[...cast.map(row => row[3]), en ? 'All links' : '全部关系'].map((name, i) =>
           <button type="button" aria-pressed={i === 0}>{name}</button>)}
       </div>
+      <div class="focus" aria-live="polite">
+        <div>
+          {cast.map(([file,w,h,name,caption], i) => <figure data-pilgrim>
+            <img src={photo(file)} width={w} height={h} loading="lazy"
+              alt={en ? `Architectural study of ${name}` : `${name}的建筑原型`} />
+            <figcaption>
+              <strong>{name}</strong> / {traits[i]}<br />{caption}
+            </figcaption>
+          </figure>)}
+        </div>
+        <ul>
+          <li data-edge="all">{names[5]} ↔ {names[6]} · {en ? 'Balance' : '制衡'}</li>
+          {links.map(([from,to,verb]) => <li data-edge={`${from} ${to}`}>
+            {names[from]} → {names[to]} <span> / {verb}</span>
+          </li>)}
+        </ul>
+      </div>
     </div>
   </div>
-  <div class="pair focus" aria-live="polite">
-    <div>
-      {cast.map(([file,w,h,name,caption]) => <figure data-pilgrim>
-        <img src={photo(file)} width={w} height={h} loading="lazy" alt={name} />
-        <figcaption><strong>{name}</strong> / {caption}</figcaption>
-      </figure>)}
+
+  <div id="step-atlas">
+    <div class="method">
+      <div>
+        <h3>{en ? 'From character to component' : '性格怎样变成构件？'}</h3>
+        <p>{en
+          ? 'Start with an action. The monk relays an order. Which object in the atlas does the same work? The horn tower is the signifier. The act of transmission is what it signifies. Mount the horns on a frame and a line of authority becomes a piece of architecture.'
+          : '先从唐僧身上抽出一个动作，传令。再去找一种能做同一件事的器物。喇叭塔是「能指」，传递是「所指」。把喇叭一层层架上机身，关系图里的一根箭头就有了建筑的高度。'}</p>
+      </div>
+      <a class="sheet" href={photo('analysis')}>
+        <img src={photo('analysis')} width="2000" height="1414" loading="lazy"
+          alt={en ? 'The complete first sheet includes the story, design method, personality studies, role map and numbered silhouettes.'
+            : '第一张完整原板含故事、设计方法、五组性格词、角色关系网和器物剪影。'} />
+        <span>{en ? 'Full plate 01' : '查看第 1 页整板'} ↗</span>
+      </a>
     </div>
-    <ul>
-      <li data-edge="all">{names[5]} ↔ {names[6]} · {en ? 'Balance' : '制衡'}</li>
-      {links.map(([from,to,verb]) => <li data-edge={`${from} ${to}`}>
-        {names[from]} → {names[to]} <span> / {verb}</span>
-      </li>)}
-    </ul>
+    <a href={photo('atlas')}><img src={photo('atlas')} width="1860" height="512" loading="lazy"
+      alt={en ? 'Twenty-six silhouettes from horn tower to signal station.' : '从喇叭塔到信号站，二十六件器物剪影。'} /></a>
+    <details>
+      <summary>{en ? '01–26 / Object atlas · 12 recorded meanings' : '01–26 / 器物图鉴 · 十二组能指与所指'}</summary>
+      <ol>{atlas.map(row => <li>{row[0]}{row[1] && <span> → {row[1]}</span>}</li>)}</ol>
+    </details>
   </div>
 </section>
 
-<section class="plate" id="step-atlas">
-  <span class="pw-label">II / III</span>
-  <h2>{en ? 'The machinery behind a voice' : '一张嘴背后的机器'}</h2>
-  <p>{en ? 'Start with the silhouette, read its meaning, then find the part on the drawing. The sheet gives two assemblies a detailed key.' : '先认器物，再读含义，最后找它装在了哪里。原图给唐僧和八戒两台机器标出了部件。'}</p>
-  <div class="pair">
-    <a class="key" href={photo('translation')}>
-      <img src={photo('translation')} width="2000" height="1414" loading="lazy"
-        alt={en ? 'Numbered components of the monk’s tower and Bajie’s ring.' : '转译原图中，唐僧的高塔和八戒的环形机体各有编号。'} />
-      <i hidden aria-hidden="true"></i>
-    </a>
+<section class="plate" id="step-translation">
+  <span class="pw-label">{en ? 'Plate 02 / The diagram of semiotic translation' : '展板 02 / 符号学转译图'}</span>
+  <h2>{en ? 'A tower for command, an orbit for desire' : '命令有了高度，欲望有了轨道'}</h2>
+  <p>{en
+    ? 'Read down the twelve columns at the top. Each pairs an object with a meaning. Follow the numbers into the two assemblies below, or start with a machine and read back to the person.'
+    : '从右上方的十二列图例往下读。每个编号将一件器物与一个词配对。沿着号码进入下方两台机器，也可以倒过来，从一件构件读回一个人。'}</p>
+  <a href={photo('translation')}>
+    <figure>
+      <div class="key">
+        <img src={photo('translation')} width="2000" height="1414" loading="lazy"
+          alt={en ? 'The complete translation sheet connects signifiers and meanings to the Tang Priest’s radar pagoda and the orbital station of Zhu Bajie.'
+            : '转译整板保留能指、所指、建筑转译图例及支承平台详解，下方编号连回唐僧的雷达佛塔和猪八戒的轨道空间站。'} />
+        <i hidden aria-hidden="true"></i>
+      </div>
+      <figcaption class="legend">
+        <span>{en ? 'Signifier → Signified → Architectural translation' : '能指 → 所指 → 建筑转译'}</span>
+        <span>{enlarge} · 2000 × 1414 ↗</span>
+      </figcaption>
+    </figure>
+  </a>
+  <div class="pair inspector">
+    <div data-detail hidden aria-hidden="true">
+      <img src={photo('translation')} width="2000" height="1414" alt="" loading="lazy" />
+    </div>
     <div>
       <div data-machines hidden role="group" aria-label={en ? 'Assembly' : '机体'}>
         {[0, 2].map(i => <button type="button" data-machine={i} aria-pressed={i === 0}>{names[i]}</button>)}
@@ -102,27 +167,86 @@ const number = (n: number) => String(n).padStart(2, '0');
           <b>{names[actor]} / {number(id)} {atlas[id-1].join(' → ')}</b>
           <p>{reading}</p>
         </div>)}
-        <p data-no-key hidden>{en ? 'This character has a drawing and directed links. The sheet gives no individual part numbers.' : '这位角色有单体图和关系箭头，原板未逐件标号。'}</p>
+        <p data-no-key hidden>{en ? 'The sheet gives this pilgrim a drawing and directed links. For a numbered detail, choose the Tang Priest or Zhu Bajie.' : '这位角色有单体图和关系箭头，原板未逐件标号。选择唐僧或猪八戒可放大查看构件。'}</p>
       </div>
     </div>
   </div>
-  <a href={photo('atlas')}><img src={photo('atlas')} width="1860" height="512" loading="lazy"
-    alt={en ? 'Twenty-six silhouettes from horn tower to signal station.' : '从喇叭塔到信号站，二十六件器物剪影。'} /></a>
-  <details>
-    <summary>{en ? '01–26 / Object atlas · 12 recorded meanings' : '01–26 / 器物图鉴 · 十二组能指与所指'}</summary>
-    <ol>{atlas.map(row => <li>{row[0]}{row[1] && <span> → {row[1]}</span>}</li>)}</ol>
-  </details>
+  <div class="pair readings">
+    <div>
+      <h3>{en ? 'Tang Priest / A broadcast tower' : '唐僧 / 广播指令的机械佛塔'}</h3>
+      <p>{en
+        ? 'The square platform (24) bears a future machine (16). At its heart sits a Buddhist image (15). Radar (19) gives authority a field of vision. The signal station (26) issues a command and the horn tower (01) repeats it. The whole pagoda embodies a protocol for control. Faith occupies the centre and obedience is demanded as far as the signal reaches.'
+        : '方整的支承平台（24）托起未来机器（16），佛像（15）坐在机心。雷达（19）把权力的视线推远，信号站（26）发令，广播喇叭塔（01）接力传声。一套控制协议就这样长成了佛塔。信仰占据中心，信号能抵达多远，强制服从的边界就推到多远。'}</p>
+    </div>
+    <div>
+      <h3>{en ? 'Zhu Bajie / An engine of appetite' : '猪八戒 / 欲望与吞噬的引擎'}</h3>
+      <p>{en
+        ? 'The space station (23) gives greed room to grow. Desire spreads across its curved skin (20). The links of a necklace (07) swell to the size of an orbital ring. Each new chamber promises to hold more, yet the ring that holds the station together also closes around its occupant.'
+        : '空间站（23）给贪婪腾出可以不断扩张的舱室，欲望沿着弯曲的表皮结构（20）蔓延。颈上项链的环扣（07）放大成轨道。每多吞下一间舱室，整座空间站就更依赖那道将它箍紧的环。'}</p>
+    </div>
+  </div>
+</section>
+
+<section class="plate" id="step-alignment">
+  <span class="pw-label">{en ? 'Plate 03 / Utility · Resistance · Suppression' : '展板 03 / 利用 · 反抗 · 压制'}</span>
+  <h2>{en ? 'What use is a rebel?' : '为什么偏要用一个反叛者？'}</h2>
+  <div class="pair readings">
+    <p>{en
+      ? 'Find Wukong in the lower left. His body spreads out in both directions. The powers above him need precisely the force they once imprisoned. Put him at the head of an escort and the rebel who defies his master is suddenly responsible for disciplining Bajie and Wujing.'
+      : '看左下角的悟空，机体向两翼舒展。掌权者要借用的，恰恰是当初不得不囚禁的那股力量。给他一个护送的任务，向上反叛师父的人，转身就要向下规训八戒和悟净。'}</p>
+    <p>{en
+      ? 'I read the mechanical arms, blades, ammunition and heavy gun shapes in the atlas as a warning. Once a guardian can be aimed, it can be made into a weapon. That is where the city acquires its cyberpunk silhouette. The same authority that watches through radar and speaks through horns can also direct force.'
+      : '再看图鉴里那些像机械臂、刀刃、弹药和重炮的剪影。一个能被指定攻击方向的保护者，离武器还有多远？这座城的赛博朋克轮廓就从这里长出来。借雷达看、借喇叭说话的权力，也能借一具强悍的身体动武。'}</p>
+  </div>
+  <div class="ordeal">
+    <img src={photo('ordeals')} width="368" height="332" loading="lazy" alt={en ? 'Iron bars meet at a corner.' : '铁栅在转角相接。'} />
+    <p>{en
+      ? 'The sixth study, at the upper left, is a cage. Its bars stand for the Eighty-One Ordeals. What the pilgrims endure over time becomes a space with a measurable depth and a boundary they must cross.'
+      : '左上角的第六幅单体画的是牢笼。铁条指代八十一难。取经人一路上要熬过去的时间，在城里变成了有厚度、有边界、必须设法穿过的空间。'}</p>
+  </div>
+  <a class="map" href={photo('ordeals-map-full')}>
+    <figure>
+      <img src={photo('ordeals-map')} width="1980" height="1400" loading="lazy" decoding="async"
+        srcset={`${photo('ordeals-map-small')} 960w, ${photo('ordeals-map')} 1980w`} sizes="(max-width: 1568px) 88vw, 1380px"
+        alt={en ? 'Six insets over the city locate the Eighty-One Ordeals, the Tang Priest, Zhu Bajie, Sha Wujing, the White Dragon Horse and Sun Wukong.'
+          : '城市底图上保留六个图文框，分别标出八十一难、唐僧、猪八戒、沙悟净、白龙马和孙悟空。'} />
+      <figcaption class="legend">
+        <span>{en ? '03 / The Eighty-One Ordeals and five pilgrims' : '03 / 八十一难与五位取经人'}</span>
+        <span>{enlarge} · 4961 × 3508 ↗</span>
+      </figcaption>
+    </figure>
+  </a>
 </section>
 
 <section class="plate">
-  <span class="pw-label">III / III</span>
+  <span class="pw-label">{en ? 'Plate 04 / The mechanical city' : '展板 04 / 机械城'}</span>
   <h2>{en ? 'Can you find the bars again?' : '还能找到那道铁栅吗？'}</h2>
-  <div class="pair ordeal">
-    <img src={photo('ordeals')} width="368" height="332" loading="lazy" alt={en ? 'Iron bars meet at a corner.' : '铁栅在转角相接。'} />
-    <p>{en ? 'The sixth figure is a cage. Its bars stand for the Eighty-One Ordeals. What takes time to endure on the road becomes an enclosure in the city. Look along the diagonal and the same test appears again.' : '第六幅单体画的是牢笼。铁条指代八十一难，路上一次次要熬过去的考验，在城里有了厚度和边界。沿着对角线看，同一道难关又出现了。'}</p>
+  <p>{en
+    ? 'Start with the smallest white figures beside a shaft of light. Follow the diagonal past a dome and a cage. The same structures appear again. In the novel the pilgrims move west. Here the city can set the same test for them over and over.'
+    : '先找斜光旁那些白色的小人。顺着对角线越过穹顶和铁栅，另一组相似的构筑物又出现了。书里，师徒一路向西。城里，同一道考验可以在下一个街口重新布置一遍。'}</p>
+  <a class="map" href={photo('city-full')}>
+    <figure>
+      <img src={photo('city')} width="2400" height="1697" loading="lazy" decoding="async"
+        srcset={`${photo('city-small')} 960w, ${photo('city')} 2400w`} sizes="(max-width: 1568px) 88vw, 1380px"
+        alt={en ? 'Domes, cages and illuminated machines repeat diagonally across a black ground. Tiny figures stand in the gaps.'
+          : '穹顶、铁栅和发光机械沿对角线重复，白色小人散在构件之间。'} />
+      <figcaption class="legend">
+        <span>{en ? '04 / The city, oblique view' : '04 / 机械城斜俯视全景'}</span>
+        <span>{enlarge} · 4961 × 3508 ↗</span>
+      </figcaption>
+    </figure>
+  </a>
+  <div class="pair coda">
+    <div>
+      <span class="pw-label">{en ? '2026 / AI alignment' : '2026 / AI 对齐'}</span>
+      <h3>{en
+        ? 'Radar can tell us when Wukong strays from the route. Can it tell us if he left to save his master?'
+        : '雷达能看见悟空偏离了路线。它看得出他是为了救师父才离队的吗？'}</h3>
+    </div>
+    <p>{en
+      ? 'In these drawings I traced the path of an order. In computational design I learned to write rules a machine could execute. Building with AI now, I keep coming back to one thin line on the first sheet. It runs from the White Dragon Horse back to Wukong. Even the one who carries the load can resist.'
+      : '画这座城时，我用线追踪一道命令会落到谁身上。后来做计算设计，我学会了把规则写成机器可以执行的步骤。如今动手搭建 AI 系统，我却总想起第一张图底下那根细线。它从白龙马折回悟空，标着「抵抗」。连那个一路负重的角色，也留着说不的余地。'}</p>
   </div>
-  <a href={photo('city')}><img src={photo('city')} width="2400" height="1697" loading="lazy"
-    alt={en ? 'Domes, cages and machines repeat diagonally with tiny figures in between.' : '穹顶、铁栅和发光机械沿对角线重复，白色小人散在构件之间。'} /></a>
 </section>
 
 <script>
@@ -130,20 +254,65 @@ const number = (n: number) => String(n).padStart(2, '0');
 </script>
 
 <style>
+  .plate h3 { font-size:clamp(18px,1.7vw,25px); line-height:1.4; letter-spacing:-.025em; margin-bottom:14px; text-wrap:balance }
+  .plate:lang(zh) :is(h2,h3) { letter-spacing:.01em }
+  .plate:lang(zh) p { line-height:2; max-width:42em }
+  .plate .pair { align-items:start }
+  .legend, .relationships, .method, .ordeal { display:grid; align-items:center; gap:24px clamp(24px,4vw,68px) }
+  .legend { grid-template-columns:1fr auto; gap:4px 16px }
+  .legend span:last-child, .sheet span { color:var(--ink); font-size:12px }
+  a:hover .legend span:last-child, .sheet:hover span { text-decoration:underline; text-underline-offset:4px }
+  .relationships { grid-template-columns:minmax(0,2fr) minmax(310px,1fr); margin-top:16px }
+  .relationships img, .key img, .map img { width:100% }
   button { font-size:14px; color:var(--muted); min-height:44px; padding:8px 10px; border-bottom:1px solid var(--line) }
   button[aria-pressed=true] { color:var(--ink); border-color:currentColor }
-  .focus, .ordeal { margin:32px 0 }
-  .focus:has(>div[hidden]) { grid-template-columns:1fr }
-  [data-machines] { margin-bottom:12px }
-  .focus img, .ordeal img { width:min(100%,340px); height:236px; object-fit:contain; background:white }
-  figure { text-align:center; margin:14px 0 }
+  [data-cast]:not([hidden]), [data-machines]:not([hidden]), [data-parts]:not([hidden]) { display:flex; flex-wrap:wrap; gap:4px }
+  [data-cast] span { flex-basis:100%; font-size:13px; line-height:1.7; color:var(--copy) }
+  .relationships:has([data-cast][hidden]) { grid-template-columns:1fr }
+  [data-cast][hidden] + .focus { display:block }
+  [data-cast][hidden] + .focus > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)); gap:20px }
+  [data-pilgrim] { margin:20px 0 12px }
+  [data-pilgrim] strong { color:var(--ink); font-weight:500 }
+  [data-pilgrim] img { width:min(100%,280px); height:168px; object-fit:contain; background:white }
   li { font-size:14px; line-height:1.7; padding:8px 0; border-bottom:1px solid var(--line); break-inside:avoid }
   li span { color:var(--muted) }
   ol { columns:2; column-gap:5vw; list-style:decimal-leading-zero inside }
+  #step-atlas { margin-top:var(--space); border-top:1px solid var(--line); padding-top:var(--space) }
+  .method { grid-template-columns:1fr minmax(200px,25%); margin-bottom:28px }
+  .sheet { text-align:right }
+  .sheet span { display:block; margin-top:8px }
+  details { margin-top:18px }
   .key { position:relative }
-  i { position:absolute; width:6%; aspect-ratio:1; border:2px solid white; border-radius:50%; box-shadow:0 0 0 1px black; transform:translate(-50%,-50%) }
-  [data-reading], [data-no-key] { margin-top:24px }
+  .key i, [data-detail]::after {
+    position:absolute; border:2px solid white; border-radius:50%; box-shadow:0 0 0 1px black;
+    transform:translate(-50%,-50%); aspect-ratio:1; width:clamp(18px,4%,54px)
+  }
+  .plate .inspector { margin:32px 0 var(--space); align-items:center }
+  .inspector:has([data-detail][hidden]) { grid-template-columns:1fr }
+  [data-detail] { position:relative; background:#000; overflow:hidden; height:clamp(186px,23vw,292px); border:1px solid var(--line) }
+  [data-detail] img { position:absolute; top:50%; left:50%; width:2000px; max-width:none; transform:translate(calc(-1 * var(--x)),calc(-1 * var(--y))) }
+  [data-detail]::after { content:''; top:50%; left:50%; width:56px }
+  [data-machines] { margin-bottom:12px }
+  [data-reading], [data-no-key] { margin-top:22px }
   [data-reading] b { display:block; margin-bottom:8px; font-weight:500 }
-  #step-atlas>.pair { margin:30px 0 }
-  @media(max-width:680px) { ol { columns:1 } }
+  .readings { border-top:1px solid var(--line); padding-top:28px }
+  .ordeal { grid-template-columns:minmax(120px,180px) 1fr; margin:12px 0 32px }
+  .ordeal img { background:white }
+  .plate :is(.ordeal, .method, .coda, [data-reading]) p { margin-bottom:0 }
+  .coda { margin-top:var(--space); padding-top:var(--space); border-top:1px solid var(--line) }
+  .coda h3 { margin-top:12px }
+  @media (max-width:1000px) {
+    .relationships { grid-template-columns:1fr }
+    .focus { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; margin-top:12px }
+    .focus:has(>div[hidden]) { grid-template-columns:1fr }
+  }
+  @media (max-width:680px) {
+    ol { columns:1 }
+    .focus, .method, .legend { grid-template-columns:1fr; gap:8px }
+    .legend span:last-child { justify-self:end }
+    .sheet { margin-top:16px }
+    .ordeal { grid-template-columns:1fr }
+    .ordeal img { width:min(100%,220px) }
+    button { font-size:13px; padding-inline:8px }
+  }
 </style>

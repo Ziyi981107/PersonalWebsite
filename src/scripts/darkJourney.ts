@@ -1,9 +1,10 @@
-// Progressive enhancement. With scripts disabled the two plates and all readings stay visible.
+// Without scripts the four plates, the complete network and all readings stay visible.
 const cast = document.querySelector<HTMLElement>('[data-cast]');
 if (cast) {
   const machines = document.querySelector<HTMLElement>('[data-machines]')!;
   const parts = document.querySelector<HTMLElement>('[data-parts]')!;
   const marker = document.querySelector<HTMLElement>('.key i')!;
+  const detail = document.querySelector<HTMLElement>('[data-detail]')!;
   const pilgrims = document.querySelectorAll<HTMLElement>('[data-pilgrim]');
   const people = cast.querySelectorAll('button');
   const objects = Array.from(parts.querySelectorAll('button'));
@@ -11,10 +12,15 @@ if (cast) {
 
   function locate(index: number) {
     const selected = objects[index];
-    marker.hidden = !selected;
+    marker.hidden = detail.hidden = !selected;
     if (selected) {
-      marker.style.left = selected.dataset.x + '%';
-      marker.style.top = selected.dataset.y + '%';
+      // The overview and the 1:1 detail share the original plate's coordinate system.
+      const x = selected.dataset.x + '%';
+      const y = selected.dataset.y + '%';
+      marker.style.left = x;
+      marker.style.top = y;
+      detail.style.setProperty('--x', x);
+      detail.style.setProperty('--y', y);
     }
     objects.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === index));

@@ -7,18 +7,18 @@ discipline: "narrative"
 title: "PATRIASITISM"
 subtitle: "She looks up and sees a ceiling. He looks down and sees her."
 summary: "Under one of four domes, a woman is taken three storeys below ground. When she comes back up, the glass above her is somebody else’s floor."
-year: "Archive"
+year: "2022"
 role: "Ziyi Jin (Albert)"
 tags: ["Dystopia", "Reproductive control", "Spatial narrative"]
 cover:
   src: "works/parasitism/cover.webp"
-  width: 1200
-  height: 800
-  alt: "A cut through a tangle of vines reveals the vertical core of a women’s prison."
+  width: 1280
+  height: 720
+  alt: "A charcoal-black pyramid curves inward above the women’s quarters at the centre of two concentric walls."
 synthetic: false
 stage:
   mode: "plate-compare"
-  caption: "A prison in section"
+  caption: "Solo project · A prison in section"
 aiContext:
   qa:
     - question: "Why can’t she enter the tower through the gates?"
