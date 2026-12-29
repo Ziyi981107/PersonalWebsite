@@ -26,6 +26,7 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
     const acts = board.dataset.study === 'functional'
       ? Array.from(board.closest('section')!.querySelectorAll<HTMLButtonElement>('[data-act]')) : [];
     let active: HTMLButtonElement | null = null;
+    let openScrollX = 0;
     let tabStop = targets[0];
     let origin: HTMLElement | null = null;
 
@@ -59,6 +60,15 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
       button.setAttribute('aria-pressed', String(pin));
       index.textContent = String(targets.indexOf(button) + 1).padStart(2, '0');
       if (picker) picker.value = String(targets.indexOf(button));
+      // The arrows and picker also move along the enlarged portrait print.
+      if (pin && print.scrollWidth > print.clientWidth) {
+        const frame = print.getBoundingClientRect();
+        const target = button.getBoundingClientRect();
+        if (target.left < frame.left || target.right > frame.right) {
+          print.scrollLeft += target.left + target.width / 2 - frame.left - frame.width / 2;
+        }
+      }
+      openScrollX = print.scrollLeft;
       if (pin || button === document.activeElement) {
         tabStop.tabIndex = -1;
         button.tabIndex = 0;
@@ -138,6 +148,9 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
         if (active && image.parentElement === active.parentElement) show(active, pinned, origin ?? active);
       });
     }
+    print.addEventListener('scroll', () => {
+      if (current === board && print.scrollLeft !== openScrollX) dismiss();
+    });
     // A board is one Tab stop, including when the lens was closed with Esc.
     const targetOf = (event: Event) => (event.target as Element).closest<HTMLButtonElement>('.target');
     // Scrolling a focused detail into view fires pointerover under a

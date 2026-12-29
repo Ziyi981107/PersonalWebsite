@@ -164,7 +164,7 @@ const route = en ? [
           : '悬停或轻点组件，查看输入和输出。图下的菜单可按名称查找组件。'}</div>
       </div>
       <figure>
-        <a href={photo('epidermal')}><img src={photo('epidermal')} width="2232" height="868" loading="lazy"
+        <a data-portrait-open href={photo('epidermal')}><img src={photo('epidermal')} width="2232" height="868" loading="lazy"
           alt={en ? 'Four biological references surround a dense tangle of tubular strands.' : '中央是密密缠绕的管状表皮，四周排着四组用作参照的生物形态。'} /></a>
         <figcaption>{en ? 'Skin / From biological references to a woven shell ↗' : '表皮研究 / 生物形态与缠绕的外壳 ↗'}</figcaption>
       </figure>
@@ -237,5 +237,12 @@ const route = en ? [
     .reels>div:first-child :global(figcaption) { padding-right:0 }
     .register { display:grid }
     .acts button { padding-block:12px }
+  }
+  @media (orientation:portrait) and (max-width:820px) {
+    .prison { --gutter:18px }
+    .skin a { margin-inline:var(--bleed) }
+    .prison .instruction { margin-block:4px 12px }
+    .studies article { padding-top:16px }
+    .studies article p { margin-bottom:14px }
   }
 </style>

@@ -1,4 +1,5 @@
 ---
+import PortraitImage from './PortraitImage.astro';
 import type { Locale } from '../../i18n/ui';
 import { assetPath } from '../../i18n/routes';
 
@@ -51,8 +52,10 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
 
   <div class="spread bends">
     <figure>
-      <img src={photo('wire')} width="865" height="450" loading="lazy" decoding="async"
+      <PortraitImage locale={Astro.props.locale} href={photo('wire')}>
+        <img src={photo('wire')} width="865" height="450" loading="lazy" decoding="async"
         alt={en ? 'Four closed loops at left and four open forms at right. Arrows indicate how each springs back.' : '草图左边是四种闭合的钢丝环，右边是四种开口的弯法。箭头指向钢丝回弹的方向。'} />
+      </PortraitImage>
       <figcaption>
         <h3>{en ? 'Closed loops and open bends' : '钢丝两头要不要接起来？'}</h3>
         <p>{en ? 'A slingshot gave us the starting gesture. Bend the wire slowly to store elastic energy, then let it spring back. In each row we drew the loaded shape first, then the released one.'
@@ -60,8 +63,10 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
       </figcaption>
     </figure>
     <figure>
-      <img src={photo('hand-bends')} width="888" height="450" loading="lazy" decoding="async"
+      <PortraitImage locale={Astro.props.locale} href={photo('hand-bends')}>
+        <img src={photo('hand-bends')} width="888" height="450" loading="lazy" decoding="async"
         alt={en ? 'A hand flattens a wire cage in the upper row. Two hands bend a chain of crossed loops below.' : '上排用一只手压扁钢丝笼，下排用双手弯折一串交叉的钢丝环。'} />
+      </PortraitImage>
       <figcaption>
         <h3>{en ? 'Two fingers are enough to test a fold' : '粗的那根弹得更猛'}</h3>
         <p>{en ? 'The red marks make it easier to follow each bend. At the same length and bend position, thicker wire took more effort to bend and sprang back harder. Would a harder snap carry the frame farther?'
@@ -242,5 +247,16 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
     .matrix:lang(zh) :is(.records,.findings) { row-gap:18px }
     .comparison:lang(zh) p { font-size:14px }
     table:lang(zh) { font-size:clamp(12px,3.2vw,14px) }
+  }
+  @media (orientation:portrait) and (max-width:760px) {
+    .iterations,.iterations:lang(zh) {
+      margin-inline:var(--bleed); padding-inline:var(--pad); gap:12px;
+      grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:82%;
+      overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x mandatory;
+      scroll-padding-inline:var(--pad); scrollbar-width:thin;
+    }
+    .iterations figure { scroll-snap-align:start; padding-bottom:10px }
+    .bends :global(.pw-photo),.records { margin-inline:var(--bleed) }
+    .matrix .trial .shape { padding-inline:var(--pad) }
   }
 </style>

@@ -2,6 +2,7 @@
 import type { WorkEntry } from '../../lib/works';
 import type { Locale } from '../../i18n/ui';
 import { assetPath } from '../../i18n/routes';
+import PortraitImage from './PortraitImage.astro';
 import Parasitism from './Parasitism.astro';
 import DarkJourney from './DarkJourney.astro';
 
@@ -12,11 +13,13 @@ const photo = (name: string) => assetPath(`works/${data.slug}/${name}.webp`);
 ---
 <div class="drawings">
   <slot name="hero">
-    <picture class:list={{ crown: prison }}>
-      <source media="(max-width: 600px)" srcset={photo('mobile')} width="1440" height="960" />
-      <img src={photo('hero')} width="1920" height="1080"
-        alt={data.cover?.alt ?? ''} fetchpriority="high" />
-    </picture>
+    <PortraitImage {locale} href={photo('hero')}>
+      <picture class:list={{ crown: prison }}>
+        <source media="(max-width: 600px)" srcset={photo('mobile')} width="1440" height="960" />
+        <img src={photo('hero')} width="1920" height="1080"
+          alt={data.cover?.alt ?? ''} fetchpriority="high" />
+      </picture>
+    </PortraitImage>
   </slot>
   <slot />
   {prison ? <Parasitism locale={locale} /> : <DarkJourney locale={locale} />}
@@ -47,5 +50,16 @@ const photo = (name: string) => assetPath(`works/${data.slug}/${name}.webp`);
   @media(max-width:820px) {
     .drawings :global(.pair) { grid-template-columns:minmax(0,1fr) }
     .drawings :global(.plate p) { font-size:14px }
+  }
+  @media (orientation:portrait) and (max-width:960px) {
+    .drawings { --space:28px; padding-bottom:32px }
+    .drawings > :global(.pw-photo) { margin-inline:var(--bleed) }
+    .drawings :global(.plate) { padding-top:22px }
+    .drawings :global(.plate h2) { margin:6px 0 12px }
+    .drawings :global(.plate p) { margin-bottom:14px }
+    .drawings :global(.pair) { row-gap:12px }
+  }
+  @media (orientation:portrait) and (max-width:767px) {
+    .crown img { aspect-ratio:1 / 1.08; object-fit:cover; object-position:center }
   }
 </style>

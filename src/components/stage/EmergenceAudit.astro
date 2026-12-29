@@ -173,4 +173,9 @@ const readings = [
   @media(max-width:400px) {
     .F73:lang(zh) ol { grid-template-columns:repeat(2,minmax(0,1fr)) }
   }
+  @media (orientation:portrait) and (max-width:760px) {
+    .reader { margin-inline:var(--bleed); --inset:var(--pad) }
+    .reader .maps { padding:6px 0 }
+    .interpretation { padding-top:16px }
+  }
 </style>

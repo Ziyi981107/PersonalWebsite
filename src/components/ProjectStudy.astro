@@ -15,10 +15,20 @@ const { data: { discipline, cover, title, slug }, compact } = Astro.props;
   .cover.shot { object-fit:contain; object-position:center; background:#090909 }
   .cover:not(.compact) { border-radius:5px; border:1px solid var(--line) }
   .compact { height:clamp(185px,18vw,270px); object-position:50% 40% }
-  /* The approved 3:2 home crop starts 64 px into the 1280 × 720 image. */
-  .cover.pilgrimage:not(.compact) { object-position:32% center }
+  .cover.pilgrimage { object-position:center }
   .compact.crown,.compact.pilgrimage { object-fit:contain; object-position:center }
   .timber { aspect-ratio:8/5; object-position:center 60% }
   .compact.thames { object-position:75% 8% }
   @media(max-width:767px) { .compact { height:210px } }
+  @media (orientation:portrait) and (max-width:960px) {
+    .cover,.cover.compact { height:auto; aspect-ratio:3/2; object-position:center }
+    .cover:not(.compact) { border:0; border-radius:0 }
+    .cover.pilgrimage { object-fit:cover }
+  }
+  @media (orientation:portrait) and (max-width:767px) {
+    .cover.crown { aspect-ratio:1.08; object-fit:cover }
+    .cover.shot { aspect-ratio:1106/783 }
+    .cover.timber { aspect-ratio:6/5; object-position:50% 60% }
+    .cover.thames { aspect-ratio:6/5; object-position:30% center }
+  }
 </style>

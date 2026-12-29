@@ -40,7 +40,7 @@ const drawings = [
 
   <div class="underside">
     <figure>
-      <a href={photo('iiib-shell')} class="full" aria-label={en ? 'Open full-resolution IIIB photograph' : '查看 IIIB 整机原图'}>
+      <a data-portrait-open href={photo('iiib-shell')} class="full" aria-label={en ? 'Open full-resolution IIIB photograph' : '查看 IIIB 整机原图'}>
         <img src={photo('iiib-shell')} width="1300" height="1340" loading="lazy" decoding="async"
           alt={en ? 'IIIB seen from underneath, with the long rack crossing an asymmetric wire frame.' : '从斜下方看 IIIB，一根长齿条穿过不对称的钢丝框。'} />
         <span>IIIB · P.15 ↗</span>
@@ -213,5 +213,9 @@ const drawings = [
     .underside:lang(zh) { gap:36px }
     .weights:lang(zh) { row-gap:24px }
     .parts:lang(zh) label { gap:6px; padding-inline:3px }
+  }
+  @media (orientation:portrait) and (max-width:760px) {
+    .underside .full,.loops { margin-inline:var(--bleed) }
+    .assembly { gap:14px }
   }
 </style>

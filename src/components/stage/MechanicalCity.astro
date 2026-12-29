@@ -7,9 +7,9 @@ const en = Astro.props.locale === 'en';
 const photo = (name: string) => assetPath(`works/dark-journey/${name}.webp`);
 ---
 <figure data-city>
-  <a href={photo('city-full')}>
+  <a data-portrait-open href={photo('city-full')}>
     <img src={photo('city')} width="2400" height="1697" loading="lazy" decoding="async"
-      srcset={`${photo('city-small')} 960w, ${photo('city')} 2400w`} sizes="(max-width: 1568px) 88vw, 1380px"
+      srcset={`${photo('city-small')} 960w, ${photo('city')} 2400w`} sizes="(orientation: portrait) and (max-width: 820px) 100vw, (max-width: 1568px) 88vw, 1380px"
       alt={en ? 'Domes, cages and illuminated machines repeat diagonally across a black ground. Tiny figures stand in the gaps.'
         : '黑底上，穹顶、铁笼和发光的机器沿对角线反复出现。细小的白色人影散在其间。'} />
     <canvas aria-hidden="true"></canvas>
@@ -36,5 +36,8 @@ const photo = (name: string) => assetPath(`works/dark-journey/${name}.webp`);
   button:lang(zh) { font-size:.875rem; letter-spacing:.04em }
   @media (prefers-reduced-motion:reduce) {
     canvas, button { display:none }
+  }
+  @media (orientation:portrait) and (max-width:820px) {
+    a { margin-inline:var(--bleed) }
   }
 </style>

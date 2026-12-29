@@ -146,4 +146,13 @@ const targets = [
     .choice:lang(zh) { row-gap:3px; padding-block:12px }
     .credit:lang(zh) { gap:6px }
   }
+  @media (orientation:portrait) and (max-width:760px) {
+    fieldset { margin-inline:var(--bleed) }
+    .spread { padding:12px 0 }
+    .detail { padding:12px var(--pad) 16px }
+    .choice { min-height:48px }
+  }
+  @media (orientation:portrait) and (max-width:570px) {
+    .drawing { height:clamp(230px,65vw,340px) }
+  }
 </style>

@@ -74,12 +74,12 @@ const builds = [
         </ol>
         <p>{text}</p>
         <figure class:list={{ sequence: id === 'IA' }}>
-          {/* The IA strip contains three 720 × 413 frames. Keep each visible at half column width. */}
-          {id === 'IA' ? [0, 50, 100].map((position, i) => (
+          {/* The IA strip contains three 720 × 413 frames. Keep the registered frame ratio at every width. */}
+          {id === 'IA' ? <div class="frames">{[0, 50, 100].map((position, i) => (
             <img loading="lazy" decoding="async" src={photo('ia-stroke')} width="2160" height="413"
               style={`object-position:${position}% center`}
               alt={en ? `IA hand test, frame ${i + 1} of 3.` : `用手收拢 IA 的钢丝框，三张连拍中的第 ${i + 1} 张。`} />
-          )) : (
+          ))}</div> : (
             <img loading="lazy" decoding="async" src={photo('ib-stroke')} width="888" height="448"
               alt={en ? 'IB and its wire feet in two rows of three views.' : '上排三张是 IB 整机，下排三张是钢丝脚摆动的过程。'} />
           )}
@@ -131,6 +131,7 @@ const builds = [
   li { display:flex; gap:8px; align-items:baseline }
   .routes figure { padding-top:20px; align-self:start }
   .sequence { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center }
+  .frames { display:contents }
   .sequence img { aspect-ratio:720/413; object-fit:cover }
   .sequence figcaption { margin:0; padding-inline:clamp(8px,1vw,16px) }
   .sequence b { display:block; font-size:12px; margin-bottom:4px }
@@ -158,5 +159,16 @@ const builds = [
   @media(max-width:760px) {
     .gallery:lang(zh) .bar label { min-width:5.75em }
     .routes:lang(zh) > section + section { border-top:1px solid var(--line); padding-top:30px }
+  }
+  @media (orientation:portrait) and (max-width:760px) {
+    .diagram,.duo,.lean { margin-inline:var(--bleed) }
+    .diagram .pair { width:95% }
+    .sequence { grid-template-columns:minmax(0,1fr); gap:10px }
+    .frames {
+      display:grid; grid-template-columns:repeat(3,86%); gap:8px; margin-inline:var(--bleed);
+      overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-inline:contain; scrollbar-width:thin;
+    }
+    .sequence img { scroll-snap-align:start }
+    .sequence figcaption { padding:0 }
   }
 </style>

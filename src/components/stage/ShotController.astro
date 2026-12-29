@@ -78,14 +78,14 @@ const hardware = [
   <div class="spread console">
     <div class="wiring">
       <figure>
-        <a href={assetPath('works/shot/controller.webp')}>
+        <a data-portrait-open href={assetPath('works/shot/controller.webp')}>
           <img src={assetPath('works/shot/controller.webp')} width="896" height="306" loading="lazy" decoding="async"
             alt={en ? 'Original Arduino UNO R3, breadboards, receiver, motor and remote diagram.' : '面包板接线草图，画出了 Arduino UNO R3、红外接收器、电机和遥控器。'} />
           <span>{en ? 'Breadboard layout' : '面包板接线图'} ↗</span>
         </a>
       </figure>
       <figure>
-        <a href={assetPath('works/shot/circuit.webp')}>
+        <a data-portrait-open href={assetPath('works/shot/circuit.webp')}>
           <img src={assetPath('works/shot/circuit.webp')} width="974" height="448" loading="lazy" decoding="async"
             alt={en ? 'Workshop schematic with U1 infrared sensor, U4 Arduino, U2 motor driver and 28BYJ-48.' : '电路原理图，从右往左是 U1 红外接收器、U4 Arduino 主板、U2 驱动电路和 28BYJ-48 步进电机。'} />
           <span>{en ? 'Schematic' : '电路原理图'} ↗</span>
@@ -222,5 +222,10 @@ const hardware = [
     .controller:lang(zh) :global(pre) { font-size:clamp(11.5px,3.1vw,13px); letter-spacing:0 }
     .controller:lang(zh) .trace-keys button { gap:5px; padding-block:10px }
     .controller:lang(zh) ol { row-gap:20px }
+  }
+  @media (orientation:portrait) and (max-width:760px) {
+    .wiring a { margin-inline:var(--bleed); border-inline:0 }
+    .wiring img { padding:4px 0 }
+    .wiring span { padding:12px var(--pad) }
   }
 </style>

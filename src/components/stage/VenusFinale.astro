@@ -45,4 +45,8 @@ const photos = [
     img:first-child { grid-column:span 2; grid-row:auto }
     img { height:auto }
   }
+  @media (orientation:portrait) and (max-width:900px) {
+    .prints { margin-inline:var(--bleed) }
+    section { padding-block:28px }
+  }
 </style>

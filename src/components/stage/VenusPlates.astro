@@ -86,4 +86,15 @@ const plates = [
     ol { padding-inline:0 }
     figcaption { font-size:14px }
   }
+  @media (orientation:portrait) and (max-width:600px) {
+    .plates { --height:clamp(300px,84vw,440px); gap:24px }
+    ol {
+      margin-inline:var(--bleed); grid-template-columns:repeat(4,38%);
+      overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x proximity;
+      scrollbar-width:thin; border-inline:0;
+    }
+    li { scroll-snap-align:start }
+    li span { font-size:12px }
+    figcaption { margin-top:12px }
+  }
 </style>

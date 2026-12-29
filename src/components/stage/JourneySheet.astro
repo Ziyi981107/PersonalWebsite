@@ -79,7 +79,7 @@ const alt = first
     <button type="button" hidden data-zoom aria-pressed="false">
       <span>{en ? 'Enlarge symbols' : '放大剪影'}</span><span>{en ? 'Fit sheet' : '看整张图'}</span>
     </button>
-    <a href={photo(sheet)}>{en ? 'Original sheet ↗' : '打开原图 ↗'}</a>
+    <a data-portrait-open href={photo(sheet)}>{en ? 'Original sheet ↗' : '打开原图 ↗'}</a>
   </figcaption>
   <dialog aria-labelledby={`object-${sheet}`}>
     <div class="study">
@@ -155,5 +155,11 @@ const alt = first
   }
   @media (prefers-reduced-motion:no-preference) {
     [data-revealed] canvas, [data-revealed] [data-engraving] { transition:opacity .42s ease .18s }
+  }
+  @media (orientation:portrait) and (max-width:820px) {
+    .viewport { margin-inline:var(--bleed) }
+    .viewport.enlarged { aspect-ratio:auto; height:min(65svh,620px); overscroll-behavior-inline:contain }
+    figcaption { justify-content:space-between; gap:0 12px }
+    figcaption > span { flex-basis:100% }
   }
 </style>

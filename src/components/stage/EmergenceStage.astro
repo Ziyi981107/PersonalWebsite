@@ -8,7 +8,8 @@ import EmergenceAudit from './EmergenceAudit.astro';
 import EmergenceCompare from './EmergenceCompare.astro';
 import EmergenceMedia from './EmergenceMedia.astro';
 import EmergenceFilm from './EmergenceFilm.astro';
-import EmergenceZoom from './EmergenceZoom.astro';
+import WorkImageViewer from './WorkImageViewer.astro';
+import PortraitImage from './PortraitImage.astro';
 
 interface Props { work: WorkEntry; locale: Locale }
 const { work, locale } = Astro.props;
@@ -28,7 +29,9 @@ const chapters = [
   <div class="opening">
     {cover && (
       <figure class="river">
-        <img src={assetPath(cover.src)} alt={cover.alt} width="1926" height="1283" fetchpriority="high" />
+        <PortraitImage {locale} href={assetPath(cover.src)}>
+          <img src={assetPath(cover.src)} alt={cover.alt} width="1926" height="1283" fetchpriority="high" />
+        </PortraitImage>
         <span class="pin" aria-hidden="true">THE EMERGENCE</span>
         <figcaption>F82 &nbsp; / &nbsp; {en ? 'Looking across the Thames' : '从泰晤士河对岸看沃平'}</figcaption>
       </figure>
@@ -85,13 +88,15 @@ const chapters = [
   <EmergenceFilm {locale} src={stage.videoUrl!} />
 
   <figure class="garden">
-    <img src={assetPath('works/the-emergence/garden.webp')} alt={en ? 'A sunlit path curves between trees under projecting blocks.' : '悬挑的体块下，阳光落在林间小路的转弯处。'} width="1962" height="1307" loading="lazy" />
+    <PortraitImage {locale} href={assetPath('works/the-emergence/garden.webp')}>
+      <img src={assetPath('works/the-emergence/garden.webp')} alt={en ? 'A sunlit path curves between trees under projecting blocks.' : '悬挑的体块下，阳光落在林间小路的转弯处。'} width="1962" height="1307" loading="lazy" />
+    </PortraitImage>
     <figcaption>
       <span class="pw-label">F77 / {en ? 'Interior garden' : '室内花园'}</span>
       <span>{en ? 'Some days, a good street just lets you get home.' : '散场以后，我想给回家的人留一条这样的小路。'}</span>
     </figcaption>
   </figure>
-  <EmergenceZoom {locale} />
+  <WorkImageViewer {locale} emergence />
 </div>
 
 <script>
@@ -247,5 +252,26 @@ const chapters = [
     nav:lang(zh) a { flex-direction:column; gap:2px; min-height:52px; font-size:13px; line-height:1.35 }
     nav:lang(zh) span { display:inline; font-size:11px }
     .garden:lang(zh) figcaption { gap:6px; padding:100px 18px 18px }
+  }
+  @media (orientation:portrait) and (max-width:960px) {
+    .emergence-stage,.emergence-stage:lang(zh) { --space:40px; --gap:28px; --gutter:20px }
+    .river,.garden { margin-inline:var(--bleed) }
+    .river .pin,.river figcaption,.garden figcaption { pointer-events:none }
+    .river figcaption,.garden figcaption { padding-right:48px }
+    .river img { aspect-ratio:1.4; object-fit:cover; object-position:30% center }
+    .opening,.models { gap:20px }
+    .brief .screening { margin-top:16px }
+    .brief h2 { margin:6px 0 10px }
+    .emergence-stage nav { margin-inline:var(--bleed); margin-top:14px }
+    .emergence-stage :global(.em-chapter>header) { margin-bottom:16px; padding-top:16px; gap:6px }
+    .emergence-stage :global(.em-chapter>header h2) { font-size:clamp(23px,6vw,36px) }
+    .models .shadows { margin-inline:var(--bleed); gap:4px }
+  }
+  @media (orientation:portrait) and (max-width:600px) {
+    .river img { aspect-ratio:1 / 1.1 }
+    .river .pin { bottom:58% }
+    .emergence-stage nav a { font-size:clamp(11px,3.1vw,14px); min-height:46px }
+    .models .shadows { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .models .shadows :global(a:first-child) { grid-area:1/1/2/-1 }
   }
 </style>

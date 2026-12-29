@@ -1,6 +1,7 @@
 ---
 import { assetPath } from '../../i18n/routes';
 import type { Locale } from '../../i18n/ui';
+import PortraitImage from './PortraitImage.astro';
 import VenusProcess from './VenusProcess.astro';
 import VenusPlates from './VenusPlates.astro';
 import VenusFinale from './VenusFinale.astro';
@@ -71,8 +72,10 @@ const steps = [
       <div class="photos">
         {images.map(name => {
           const [width, height, alt] = photos[name];
-          return <img src={assetPath(`works/venus/${name}.webp`)} width={width} height={height}
-            loading="lazy" decoding="async" alt={alt} />;
+          const src = assetPath(`works/venus/${name}.webp`);
+          return <PortraitImage locale={Astro.props.locale} href={src}>
+            <img src={src} width={width} height={height} loading="lazy" decoding="async" alt={alt} />
+          </PortraitImage>;
         })}
       </div>
       <figcaption>
@@ -94,7 +97,7 @@ const steps = [
   .photos { display:flex; background:#000; overflow:hidden; border:1px solid var(--line) }
   img { width:100%; aspect-ratio:16/9; object-fit:cover }
   .pair img { width:50%; aspect-ratio:5/4; object-fit:contain }
-  .pair img + img { border-left:1px solid var(--line) }
+  .pair :global(.pw-photo + .pw-photo) img { border-left:1px solid var(--line) }
   .print img { aspect-ratio:1.1; object-fit:cover }
   .kuka { display:grid; grid-template-columns:1.3fr 1fr; gap:4vw; align-items:center }
   .kuka img { aspect-ratio:auto }
@@ -109,7 +112,17 @@ const steps = [
     .pair img { aspect-ratio:1 }
     .print .photos { flex-direction:column }
     .print img { width:100%; aspect-ratio:1.25 }
-    .print img+img { border:0 }
+    .print :global(.pw-photo + .pw-photo) img { border:0 }
     figcaption p { font-size:14px }
+  }
+  @media (orientation:portrait) and (max-width:760px) {
+    .gallery { gap:24px; padding-block:28px }
+    .photos { margin-inline:var(--bleed); border-inline:0 }
+    .pair .photos { flex-direction:row; overflow-x:auto; scroll-snap-type:x mandatory; overscroll-behavior-inline:contain; scrollbar-width:thin }
+    .pair :global(.pw-photo) { flex:0 0 87%; scroll-snap-align:start }
+    .pair img { width:100%; aspect-ratio:1; object-fit:contain }
+    .print img { object-fit:cover }
+    figcaption { padding-top:12px }
+    figcaption p { margin-top:6px }
   }
 </style>

@@ -2,6 +2,7 @@
 import type { Locale } from '../../i18n/ui';
 import type { WorkEntry } from '../../lib/works';
 import { assetPath } from '../../i18n/routes';
+import PortraitImage from './PortraitImage.astro';
 import VenusControls from './VenusControls.astro';
 
 interface Props { locale: Locale; work: WorkEntry }
@@ -12,8 +13,10 @@ const stage = work.data.stage;
 
 <section id="lab" class="lab" data-pw-stage data-mode={stage.mode} aria-label={en ? 'Contour lab' : '叠层实验室'}>
   <figure class="physical">
-    <img src={assetPath('works/venus/venus.webp')} width="2450" height="3850" fetchpriority="high"
+    <PortraitImage {locale} href={assetPath('works/venus/venus.webp')}>
+      <img src={assetPath('works/venus/venus.webp')} width="2450" height="3850" fetchpriority="high"
       alt={en ? 'Venus, a slender white column assembled from four twisting sections.' : '《维纳斯》实物，四段乳白色构件拼成一根细长的螺旋柱。'} />
+    </PortraitImage>
     <figcaption>
       <span class="pw-label">{en ? 'Physical prototype IV' : '原型 IV · 实拍'}</span>
       <span>{en ? '4 sections' : '四段拼合'} / PLA</span>
@@ -181,5 +184,20 @@ const stage = work.data.stage;
     figcaption { font-size:11px; padding:8px; gap:2px }
     figcaption .pw-label { font-size:11px }
     .controls>* { font-size:11px }
+  }
+  @media (orientation:portrait) and (max-width:960px) {
+    .lab { margin-inline:var(--bleed); border-inline:0; grid-template-columns:minmax(0,1fr) }
+    .physical { display:block; height:auto }
+    .physical img { position:static; width:100%; height:clamp(300px,51svh,660px); padding:0; object-fit:contain }
+    .physical figcaption { padding:8px var(--pad) 0; margin:0; width:100%; gap:0 12px; justify-content:space-between; border-top:1px solid var(--line) }
+    .physical figcaption span { width:auto }
+    .physical figcaption a { min-height:44px; display:inline-flex; align-items:center }
+    .instrument { border:0; border-top:1px solid var(--line) }
+    .toolbar,.console { padding-inline:var(--pad) }
+    .viewport { height:clamp(320px,48svh,540px) }
+  }
+  @media (orientation:portrait) and (max-width:600px) {
+    .physical figcaption { display:grid; grid-template-columns:1fr auto; align-items:center }
+    .physical figcaption :nth-child(even) { justify-self:end }
   }
 </style>

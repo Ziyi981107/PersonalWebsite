@@ -4,6 +4,7 @@ import type { Locale } from '../../i18n/ui';
 import type { WorkEntry } from '../../lib/works';
 import HexAggregation from './HexAggregation.astro';
 import HexAssembly from './HexAssembly.astro';
+import PortraitImage from './PortraitImage.astro';
 import HexLoupe from './HexLoupe.astro';
 
 interface Props { locale: Locale; cover: NonNullable<WorkEntry['data']['cover']> }
@@ -81,9 +82,9 @@ const shots = [
       <figcaption><b>V</b> {en ? 'Later simulation · Lower edges doubled' : '后续模拟 · 下缘加一层'}</figcaption>
     </figure>
     <div class="legend">
-      <span>{en ? 'These monochrome excerpts show the arrangement of the members. The simulations do not establish the load capacity of the built frame.'
+      <span>{en ? 'These stress plots show the arrangement of the timber members. The simulations do not establish the load capacity of the built frame.'
         : '两张模拟图只用来对照杆件的排布。模拟结果不能用来判定实搭亭架的承载力。'}</span>
-      <a href={assetPath('works/hex-i-lience/stress-studies.webp')}>{en ? 'Original stress plots and colour keys' : '看应力原图和彩色图例'} ↗</a>
+      <a data-portrait-open href={assetPath('works/hex-i-lience/stress-studies.webp')}>{en ? 'Original stress plots and colour keys' : '看应力原图和彩色图例'} ↗</a>
     </div>
   </div>
 </section>
@@ -101,8 +102,10 @@ const shots = [
   <div class="photos">
     {shots.map(({ id, src, width, height, alt, title, note }, i) => (
       <figure id={'step-'+id} class={id}>
-        <img src={assetPath(src ? 'works/hex-i-lience/'+src+'.webp' : cover.src)}
-          width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+        <PortraitImage {locale} href={assetPath(src ? 'works/hex-i-lience/'+src+'.webp' : cover.src)}>
+          <img src={assetPath(src ? 'works/hex-i-lience/'+src+'.webp' : cover.src)}
+            width={width} height={height} alt={alt} loading="lazy" decoding="async" />
+        </PortraitImage>
         <figcaption>
           <h3><b>0{i + 1}</b>{title}</h3>
           <p>{!en && id === 'square' && (
@@ -127,8 +130,10 @@ const shots = [
       : '画这张图时，我们让木格顺着海边的岩石往前接。碰到两块岩石之间的空隙，顶盖就抬高一点，从上面跨过去。岩岸和林地都只画了概念图。'}</p>
   </div>
   <figure>
-    <img src={assetPath('works/hex-i-lience/coast-study.webp')} width="2000" height="1118" loading="lazy"
+    <PortraitImage {locale} href={assetPath('works/hex-i-lience/coast-study.webp')}>
+      <img src={assetPath('works/hex-i-lience/coast-study.webp')} width="2000" height="1118" loading="lazy"
       alt={en ? 'Concept rendering of a timber lattice bridging coastal rocks, viewed from behind a figure.' : '岩岸概念图。越过前景人物的肩头，能看到连成片的木格跨过海边的岩石。'} />
+    </PortraitImage>
     <figcaption>{en ? 'Rendering · Coastal study' : '概念渲染 · 岩岸'}</figcaption>
   </figure>
 </section>
@@ -154,7 +159,7 @@ const shots = [
     grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); align-items:center; gap:4vw }
   .photos .square { grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) }
   .square img { grid-column:2; grid-row:1 }
-  img { width:100%; height:auto; filter:grayscale(1) }
+  img { width:100%; height:auto }
   .photos img { border:1px solid var(--line) }
   h3 { display:flex; align-items:baseline; gap:12px; font-size:clamp(18px,1.65vw,26px); line-height:1.35; letter-spacing:-.04em }
   .photos :is(.mark,.saw,.refit) h3 { margin-top:20px }
@@ -197,5 +202,23 @@ const shots = [
   }
   @media(max-width:370px) {
     .models:lang(zh) b { display:block; margin-bottom:4px }
+  }
+  @media (orientation:portrait) and (max-width:900px) {
+    section { padding-block:28px }
+    .analysis,.concept { gap:18px }
+    .photos,.photos:lang(zh) { row-gap:30px }
+    .photos :is(.hand,.lift,.square) :global(.pw-photo),.concept figure { margin-inline:var(--bleed) }
+    .photos img { border:0 }
+    .concept figcaption { pointer-events:none }
+    .record header { gap:10px; margin-bottom:18px }
+    .photos h3,.photos :is(.mark,.saw,.refit) h3 { margin-top:12px }
+    .photos figcaption p,.photos:lang(zh) figcaption p { margin-top:6px }
+  }
+  @media (orientation:portrait) and (max-width:600px) {
+    .photos :is(.mark,.saw,.refit) { display:block }
+    .photos :is(.mark,.saw,.refit) :global(.pw-photo),.models .plot { margin-inline:var(--bleed) }
+    .models { grid-template-columns:minmax(0,1fr); gap:16px }
+    .models figcaption { margin-top:6px; font-size:12px }
+    .concept figure img { aspect-ratio:5/4; object-fit:cover }
   }
 </style>

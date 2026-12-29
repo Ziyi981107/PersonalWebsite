@@ -1,0 +1,124 @@
+---
+import type { Locale } from '../../i18n/ui';
+interface Props { locale: Locale; emergence?: boolean }
+const en = Astro.props.locale === 'en';
+---
+
+<dialog aria-label={en ? 'Image viewer' : '查看大图'} data-work-viewer data-emergence-zoom={Astro.props.emergence}>
+  <div class="viewer">
+    <div class="paper" tabindex="0"></div>
+    <form method="dialog">
+      <p></p>
+      <button type="button" aria-pressed="false" data-fit={en ? 'Fit' : '查看全图'}>100%</button>
+      <button autofocus>{en ? 'Close' : '关闭'} ×</button>
+    </form>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-work-viewer]');
+  if (dialog?.showModal) {
+    const portrait = matchMedia('(orientation:portrait) and (max-width:960px)');
+    const paper = dialog.querySelector<HTMLElement>('.paper')!;
+    const zoom = dialog.querySelector<HTMLButtonElement>('button[type=button]')!;
+    const setSize = (full: boolean, x = .5, y = .5) => {
+      paper.classList.toggle('full', full);
+      zoom.setAttribute('aria-pressed', String(full));
+      zoom.textContent = full ? zoom.dataset.fit! : '100%';
+      paper.scrollLeft = paper.scrollWidth * x - paper.clientWidth / 2;
+      paper.scrollTop = paper.scrollHeight * y - paper.clientHeight / 2;
+    };
+    zoom.addEventListener('click', () => setSize(!paper.classList.contains('full')));
+    paper.addEventListener('click', event => {
+      if (!portrait.matches || !(event.target instanceof HTMLImageElement)) return;
+      if (paper.classList.contains('full')) return setSize(false);
+      const image = event.target;
+      if (!image.naturalWidth) return;
+      // The visible print may be letterboxed. Centre the tapped detail, not the padding.
+      const box = image.getBoundingClientRect();
+      const scale = Math.min(box.width / image.naturalWidth, box.height / image.naturalHeight);
+      setSize(true, .5 + (event.clientX - box.left - box.width / 2) / (image.naturalWidth * scale),
+        .5 + (event.clientY - box.top - box.height / 2) / (image.naturalHeight * scale));
+    });
+    // Chromium can consume the first tap during inertial panning without issuing a click.
+    // Handle only a stationary touch on the viewer controls while the image is moving.
+    if ('onscrollend' in paper) {
+      let moving = false;
+      paper.addEventListener('scroll', () => { moving = paper.classList.contains('full') });
+      paper.addEventListener('scrollend', () => { moving = false });
+      const controls = dialog.querySelector('form')!;
+      let tap: Touch | undefined;
+      controls.addEventListener('touchstart', event => {
+        tap = moving && portrait.matches && event.touches.length === 1 ? event.touches[0] : undefined;
+      }, { passive:true });
+      controls.addEventListener('touchend', event => {
+        const start = tap;
+        tap = undefined;
+        const button = event.target;
+        if (!start || event.touches.length || !event.cancelable || !(button instanceof HTMLButtonElement)) return;
+        const end = event.changedTouches[0];
+        if (start.identifier !== end.identifier || Math.hypot(end.clientX - start.clientX, end.clientY - start.clientY) > 8) return;
+        if (document.elementFromPoint(end.clientX, end.clientY) !== button) return;
+        event.preventDefault();
+        button.click();
+      }, { passive:false });
+    }
+    dialog.addEventListener('close', () => paper.replaceChildren());
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    document.querySelectorAll<HTMLAnchorElement>('.pw-work a:is([data-enlarge],[data-portrait-open])').forEach(link => {
+      link.addEventListener('click', event => {
+        if (link.hasAttribute('data-portrait-open') && !portrait.matches) return;
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const image = new Image();
+        const source = link.querySelector('img') ?? link.closest('.pw-photo,figure')?.querySelector('img');
+        image.alt = source?.alt || link.textContent?.trim() || '';
+        zoom.disabled = true;
+        image.addEventListener('load', () => {
+          if (paper.contains(image)) zoom.disabled = false;
+        });
+        image.addEventListener('error', () => {
+          if (paper.contains(image)) dialog.close();
+        });
+        image.src = link.href;
+        paper.replaceChildren(image);
+        dialog.querySelector('p')!.textContent = image.alt;
+        dialog.showModal();
+        setSize(false);
+      });
+    });
+  }
+</script>
+
+<style>
+  :global(html:has([data-work-viewer][open])) { overflow:hidden }
+  dialog { width:96vw; max-width:none; max-height:none; margin:auto; color:var(--ink);
+    border:1px solid #444; background:black }
+  dialog::backdrop { background:#000d }
+  .viewer { height:92dvh; display:grid; grid-template-rows:minmax(0,1fr) auto }
+  .paper { min-width:0; display:flex; overflow:auto; overscroll-behavior:contain }
+  .paper:focus-visible { outline-offset:-4px }
+  .paper :global(img) { width:100%; height:100%; object-fit:contain; margin:auto }
+  .paper.full :global(img) { flex:none; max-width:none; width:auto; height:auto }
+  form { display:flex; align-items:center; font-size:13px; background:var(--panel); padding:10px 14px; gap:12px }
+  p { flex:1; color:var(--copy); line-height:1.6 }
+  button { border:1px solid #555; padding:10px 14px; min-height:44px; min-width:72px }
+  button:hover { background:var(--hover) }
+  button:disabled { opacity:.5 }
+  @media(max-width:640px) {
+    form { flex-wrap:wrap; justify-content:end; font-size:12px }
+    p { min-width:100% }
+  }
+  form:lang(zh) { padding:14px 18px; font-size:var(--em-caption) }
+  form:lang(zh) p { margin:0; max-inline-size:none; font-size:inherit; line-height:1.8 }
+  @media (orientation:portrait) and (max-width:960px) {
+    dialog { width:100%; height:100dvh; border:0 }
+    .viewer { height:100% }
+    .paper { min-height:0; cursor:zoom-in }
+    .paper.full { cursor:zoom-out }
+    form,form:lang(zh) { flex-wrap:wrap; padding:10px 16px max(12px,env(safe-area-inset-bottom)); gap:8px; justify-content:end; font-size:13px }
+    form p { flex-basis:100%; max-height:14dvh; overflow:auto; text-wrap:pretty }
+  }
+</style>

@@ -41,7 +41,7 @@ const detailNote = en
     <span class="pw-label">{en ? 'Exploded view' : '分解轴测图'}</span>
     <span>{en ? 'Select a volume or a dashed ring. Tap the enlarged view or press Esc to return.'
       : '点体块或虚线环墙看局部。点编号或按左右键切换，点大图或按 Esc 回到全图。'}</span>
-    <a href={photo('exploded')}>{en ? 'Original ↗' : '原图 ↗'}</a>
+    <a data-portrait-open href={photo('exploded')}>{en ? 'Original ↗' : '原图 ↗'}</a>
   </div>
   <div class="explore">
     <div class="drawing">

@@ -12,7 +12,7 @@ let nodes: number[] = [];
 function layout() {
   // Use the actual ring centres. Text wraps differently across locales and zoom levels.
   const box = flow.getBoundingClientRect();
-  const mobile = matchMedia('(max-width: 767px)').matches;
+  const mobile = matchMedia('(max-width: 767px), (orientation: portrait) and (max-width: 960px)').matches;
   let x = mobile ? 10 : box.width * .13, y = 0;
   let d = 'M ' + x + ' 0';
   nodes = chapters.map(chapter => {

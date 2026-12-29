@@ -14,7 +14,7 @@ cover:
   src: "works/dark-journey/cover.webp"
   width: 1280
   height: 720
-  alt: "Beneath a vast ring, a procession crosses a shaft of light on a sloping bridge. Loudspeakers cover a distant tower."
+  alt: "The Tang Priest sits among loudspeakers beneath a steel ring. Beside him, Zhu Bajie takes the form of an orbital station."
 synthetic: false
 stage:
   mode: "plate-compare"

@@ -1,0 +1,96 @@
+/* Use the shell's actual inset, including on tablets with a scrollbar. */
+@media (orientation:portrait) and (max-width:960px) {
+  :root { --bleed:calc(-1 * var(--pad)) }
+  .hero { min-height:auto }
+  .identity { padding-block:clamp(24px,3svh,40px) 16px; row-gap:12px }
+  .statement p { margin-top:12px; line-height:1.6 }
+  .view-work { min-height:44px; border:0; padding:0; gap:14px }
+  .archive { padding-block:32px 56px }
+  .archive:has(.journey) { padding-top:0 }
+  .about,.missing { padding-block:32px }
+  .chapters { margin-top:32px }
+  .chapters section { gap:10px; padding-block:22px }
+  .contact { padding-bottom:48px }
+  .discipline-index {
+    display:flex; overflow-x:auto; gap:24px; padding:0 var(--pad); margin-inline:var(--bleed);
+    border-block:1px solid var(--line); scroll-snap-type:x proximity; scroll-padding-inline:var(--pad);
+    overscroll-behavior-inline:contain; scrollbar-width:thin; scrollbar-color:var(--line) transparent;
+  }
+  .discipline-index a {
+    flex:none; gap:8px; align-items:center; font-size:13px; min-height:46px;
+    scroll-snap-align:start; white-space:nowrap;
+  }
+  .discipline-index a:focus-visible { outline-offset:-2px }
+
+  /* The cover crosses the exhibition thread. Keep the marker alongside the label. */
+  .archive:has(.journey) :is(.archive-heading,.note) {
+    position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); margin:0;
+  }
+  .journey { margin-top:0; padding-block:18px 32px }
+  .journey ol { gap:34px }
+  .journey .chapter { scroll-margin-top:12px }
+  .journey .chapter a { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 12px; padding:0 }
+  .journey .chapter .story { display:contents }
+  .journey .chapter a .study {
+    grid-area:2/1/3/-1; margin:10px var(--bleed) 16px; width:auto; max-width:none; align-self:auto;
+  }
+  .chapter .waypoint { left:10px; top:13px; z-index:1; pointer-events:none }
+  .story :is(.chapter-label,h3,.synopsis) { grid-column:1/-1; margin-left:30px }
+  .story .chapter-label { grid-area:1/1; font-size:12px; gap:8px; min-height:26px; align-items:center; letter-spacing:0 }
+  .story h3 { grid-row:3; margin-block:0 8px; font-size:clamp(22px,6vw,32px) }
+  .story .synopsis { grid-row:4; max-width:60ch; line-height:1.6 }
+  .story .chapter-meta { display:none }
+  .story .explore { grid-area:1/2; font-size:12px; border:0; padding:0; align-self:center }
+  .story h3:lang(zh) { letter-spacing:0; line-height:1.3 }
+  .synopsis:lang(zh) { line-height:1.75; text-wrap:pretty }
+}
+
+@media (orientation:portrait) and (max-width:767px) {
+  :root { --header:54px }
+  .top :is(a,button) { display:inline-flex; align-items:center; min-height:44px }
+  .top .tools :is(a,button) { min-width:36px }
+  .top .tools { gap:5px }
+  .identity { padding:clamp(18px,3svh,32px) 0 0; row-gap:12px }
+  .identity h1 { font-size:min(22vw,128px); letter-spacing:-.06em }
+  .statement h2 { font-size:clamp(16px,4.8vw,25px); letter-spacing:-.035em; text-wrap:balance }
+  .statement h2 br { display:none }
+  .statement:lang(zh) h2 { font-size:clamp(18px,5.1vw,26px) }
+  .statement p,.statement:lang(zh) p { margin-top:9px; max-width:42ch; font-size:14px; line-height:1.55 }
+  .statement:lang(zh) p { max-width:27em; line-height:1.7 }
+  .view-work { font-size:13px }
+  .view-work svg { width:14px }
+  .cards { gap:32px; margin:24px var(--bleed) 0 }
+  .card { border:0; border-radius:0; background:transparent }
+  .card-head,.card-end { padding:8px var(--pad) }
+  .card-head { border-top:1px solid var(--line) }
+  .card-copy { padding:14px var(--pad) 4px }
+  .card-copy h3 { margin-bottom:6px; font-size:22px }
+  .card-copy p,.archive .note { line-height:1.6 }
+  .card-copy h3:lang(zh) { letter-spacing:0 }
+  .card-end { border:0; font-size:11px }
+  .archive { padding-top:20px }
+  .archive-heading :is(h1,h2) { margin:6px 0 }
+  .archive .note { margin-top:8px }
+  .pw-work__nav { flex-wrap:nowrap; align-items:flex-start; gap:14px }
+  .pw-work__nav a { max-width:48%; padding-block:10px; min-height:44px; text-wrap:balance }
+  .pw-work__nav a:last-child { margin-left:auto; text-align:right }
+  .pw-mt-8 { margin-top:26px }
+  .ai-slot { padding:16px }
+  .pw-palette__input,.pw-palette__item { padding:12px 14px }
+  .pw-palette__item { min-height:44px }
+  .pw-palette__input input { font-size:16px }
+  .pw-palette__list { max-height:min(58dvh,480px) }
+  .contact .pw-lead,.about .pw-lead { font-size:15px; margin-top:12px }
+  .chapters .pw-prose { line-height:1.75 }
+  .about h1,.missing h1 { font-size:clamp(27px,7vw,38px) }
+  footer { padding-block:18px; flex-wrap:wrap }
+}
+
+@media (orientation:portrait) and (max-width:389px) {
+  .story .explore { font-size:0 }
+  .story .explore span { font-size:16px }
+}
+
+@media (orientation:portrait) and (max-width:359px) {
+  .top .tools :is(a,button) { min-width:30px }
+}

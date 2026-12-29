@@ -2,6 +2,7 @@
 import type { Locale } from '../../i18n/ui';
 import { assetPath } from '../../i18n/routes';
 import HexJointTrials from './HexJointTrials.astro';
+import PortraitImage from './PortraitImage.astro';
 import HexLoupe from './HexLoupe.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -138,9 +139,11 @@ const steps = en ? [
     <summary>{en ? 'Five test pieces at the bench · 15 min vs 60 min' : '五件木榫实拍 · 斜角榫和六角榫各切了多久？'}</summary>
     <div class="samples">
       <figure class="specimen">
-        <img src={assetPath('works/hex-i-lience/specimens.webp')} width="896" height="380" loading="lazy"
+        <PortraitImage {locale} href={assetPath('works/hex-i-lience/specimens.webp')}>
+          <img src={assetPath('works/hex-i-lience/specimens.webp')} width="896" height="380" loading="lazy"
           alt={en ? 'Five wooden test joints. Below, the removable hexagonal key beside the slotted body, together and in pieces.'
             : '上排是五件木榫。下排能看到六角榫孔、拔出的六角芯和分开的两半母件。'} />
+        </PortraitImage>
         <figcaption>
           <b>01–05</b> {en ? 'Diagonal T-bridle · Through tenon · Three-way cross lap · Angled joint · Adjustable hex joint'
             : '斜切 T 形开口榫 · 穿榫交叉接头 · 三向交叉搭接 · 斜角榫 · 六角万向榫'}
@@ -217,7 +220,6 @@ const steps = en ? [
   summary { color:var(--copy); font-size:14px; line-height:1.6; padding:16px 0; cursor:pointer }
   summary:hover { color:var(--ink) }
   .samples { align-items:center; padding-block:10px 36px }
-  .samples .specimen img { filter:grayscale(1) brightness(.8) }
   .times { display:flex; margin:24px 0 14px; color:var(--copy); font-size:13px }
   .times div { flex:1; border-top:1px solid var(--line); padding-top:15px }
   .times div+div { border-color:var(--accent) }
@@ -281,5 +283,14 @@ const steps = en ? [
   @media(max-width:370px) {
     .demo:lang(zh)[data-ready] ol { min-height:5.7em }
     .sockets:lang(zh) figcaption { letter-spacing:0 }
+  }
+  @media (orientation:portrait) and (max-width:680px) {
+    .sockets, .demo { margin-inline:var(--bleed) }
+    .demo { width:auto; max-width:none }
+    .sockets figcaption { padding-inline:6px }
+    .samples .specimen { padding:0; border:0; background:none }
+    .samples :global(.pw-photo) { margin-inline:var(--bleed) }
+    .samples { gap:12px; padding-bottom:20px }
+    .times { margin-block:14px 10px }
   }
 </style>

@@ -14,7 +14,7 @@ cover:
   src: "works/dark-journey/cover.webp"
   width: 1280
   height: 720
-  alt: "巨环下，一行人沿斜桥穿过一束光，远处的塔身布满喇叭。"
+  alt: "唐僧端坐在铁环下的机械佛塔里，两侧排满喇叭。右边是猪八戒化身的环形空间站。"
 synthetic: false
 stage:
   mode: "plate-compare"

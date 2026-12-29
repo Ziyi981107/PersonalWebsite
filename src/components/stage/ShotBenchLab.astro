@@ -2,6 +2,7 @@
 import type { WorkEntry } from '../../lib/works';
 import { t, type Locale } from '../../i18n/ui';
 import { assetPath, localePath } from '../../i18n/routes';
+import PortraitImage from './PortraitImage.astro';
 import ShotGallery from './ShotGallery.astro';
 import ShotTrials from './ShotTrials.astro';
 import ShotBalance from './ShotBalance.astro';
@@ -32,8 +33,9 @@ const poses = [
       <p class="course">{data.stage.caption} &nbsp;/&nbsp; {data.year}</p>
     </div>
     <figure class="specimen">
-      {data.cover && <img src={assetPath(data.cover.src)} width="1106" height="783"
-        alt={data.cover.alt} fetchpriority="high" />}
+      {data.cover && <PortraitImage {locale} href={assetPath(data.cover.src)}>
+        <img src={assetPath(data.cover.src)} width="1106" height="783" alt={data.cover.alt} fetchpriority="high" />
+      </PortraitImage>}
       <figcaption class="pw-label">{en ? 'Prototype IV' : '原型 IV'}</figcaption>
     </figure>
   </header>
@@ -365,6 +367,24 @@ const poses = [
   @media(max-width:359px) {
     .opening:lang(zh) { font-size:15px; letter-spacing:.01em }
   }
+  @media (orientation:portrait) and (max-width:960px) {
+    .intake { grid-template-columns:minmax(0,1fr); gap:0; padding:4px 0 14px }
+    .intro { display:contents }
+    .breadcrumb { min-height:44px; gap:8px; font-size:11px }
+    .breadcrumb a { display:inline-flex; align-items:center; min-height:44px }
+    .intro h1 { font-size:clamp(40px,11.5vw,72px); margin:0 0 4px; line-height:1 }
+    .intro .subtitle { margin:0 0 14px; font-size:clamp(16px,4.4vw,21px) }
+    .specimen { grid-row:4; margin-inline:var(--bleed) }
+    .specimen img { max-height:none }
+    .specimen::before,.specimen::after,.specimen figcaption { pointer-events:none }
+    .specimen::after { display:none }
+    .intro .opening { margin-block:16px 10px; font-size:15px; line-height:1.7; max-width:44ch }
+    .jump a { min-height:44px; padding-block:8px }
+  }
+  @media (orientation:portrait) and (max-width:760px) {
+    .station .monitor { margin-inline:var(--bleed); border-inline:0 }
+    .experiments { gap:32px; padding-block:26px }
+  }
 </style>
 
 <style is:global>
@@ -429,5 +449,10 @@ const poses = [
   @media(max-width:760px) {
     .shot-archive:lang(zh) .spread { row-gap:36px }
     .shot-archive:lang(zh) figcaption { margin-top:14px }
+  }
+  @media (orientation:portrait) and (max-width:760px) {
+    .shot-archive,.shot-archive:lang(zh) { --space:30px; --gutter:18px }
+    .shot-archive .heading,.shot-archive:lang(zh) .heading { gap:8px; margin-bottom:14px }
+    .shot-archive .spread,.shot-archive:lang(zh) .spread { row-gap:22px }
   }
 </style>

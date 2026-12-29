@@ -131,4 +131,13 @@ const image = (name: string) => assetPath(`works/the-emergence/${name}.webp`);
     .chapters-row:lang(zh) span { margin-block:10px 4px }
     .titlebar:lang(zh) { padding-inline:10px; letter-spacing:0 }
   }
+  @media (orientation:portrait) and (max-width:800px) {
+    .cinema { margin-inline:var(--bleed); border-inline:0 }
+    .chapters-row:not([hidden]) {
+      grid-template-columns:repeat(6,42%); overflow-x:auto; scroll-snap-type:x proximity;
+      overscroll-behavior-inline:contain; scrollbar-width:thin;
+    }
+    .chapters-row button { scroll-snap-align:start }
+    .film-notes { gap:16px }
+  }
 </style>

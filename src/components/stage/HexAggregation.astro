@@ -136,4 +136,12 @@ const studies = [
     .note:lang(zh) { max-width:none; padding:0 5% 20px }
     .note:lang(zh) small { margin-top:16px; padding-top:12px; text-wrap:balance }
   }
+  @media (orientation:portrait) and (max-width:820px) {
+    section { margin-block:32px; padding-top:22px }
+    header { margin-bottom:16px }
+    fieldset { margin-inline:var(--bleed) }
+    .drawing { height:clamp(252px,74vw,490px); padding:4px }
+    .sheet .note { padding:0 var(--pad) 14px }
+    .note small { margin-top:12px }
+  }
 </style>

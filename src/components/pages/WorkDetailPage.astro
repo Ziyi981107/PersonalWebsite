@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import WorkImageViewer from '../stage/WorkImageViewer.astro';
 import StageRouter from '../stage/StageRouter.astro';
 import VenusGallery from '../stage/VenusGallery.astro';
 import HexTimberGallery from '../stage/HexTimberGallery.astro';
@@ -18,6 +19,7 @@ interface Props {
 const { work, locale, prev, next } = Astro.props;
 const dict = t(locale);
 const meta = disciplineMeta(locale, work.data.discipline);
+const workLabel = (discipline: string) => ` / ${work.data.number} · ${discipline}`;
 const { Content } = await render(work);
 const narrative = work.data.slug === 'parasitism' || work.data.slug === 'dark-journey';
 const venus = work.data.slug === 'venus';
@@ -36,13 +38,16 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
   {!shot && <div class="pw-grid pw-work__head">
     <div class="pw-work__title">
       <p class="pw-label">
-        <a class="pw-link" href={localePath(locale, '/works/')}>{dict.work.back}</a> / {work.data.number} · {meta.code} · {meta.name}
+        <a class="pw-link" href={localePath(locale, '/works/')}>{dict.work.back}</a><span class="discipline-long">{workLabel(`${meta.code} · ${meta.name}`)}</span><span class="discipline-short">{workLabel(meta.short)}</span>
       </p>
       <h1 class="pw-display pw-mt-4">{work.data.title}</h1>
       <p class="pw-lead pw-mt-5">{work.data.subtitle}</p>
     </div>
 
-    <div class="pw-work__meta">
+    <button hidden class="credits-toggle" type="button" aria-controls="work-credits" aria-expanded="false">
+      {locale === 'en' ? 'Info' : '资料'}
+    </button>
+    <div class="pw-work__meta" id="work-credits">
       <dl class="pw-kv">
         <dt>{narrative && work.data.year === 'Archive' ? (locale === 'en' ? 'Collection' : '收录') : emergence ? (locale === 'en' ? 'Studio' : '工作室') : dict.work.year}</dt>
         <dd class="pw-num">{workDate(work.data)}{emergence && ' · ' + work.data.stage.caption}</dd>
@@ -93,10 +98,19 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
       )}
     </div>
   </nav>
+  {!emergence && <WorkImageViewer {locale} />}
 </article>
 
 <script>
   import '../../scripts/stage';
+
+  const credits = document.querySelector<HTMLButtonElement>('.credits-toggle');
+  if (credits) {
+    credits.hidden = false;
+    credits.addEventListener('click', () => {
+      credits.setAttribute('aria-expanded', String(credits.getAttribute('aria-expanded') !== 'true'));
+    });
+  }
 </script>
 
 <style>
@@ -159,7 +173,7 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
   .timber { --accent:var(--ink); --lab-accent:var(--ink); --paper:#e4e4e4 }
   .timber .pw-display { white-space:nowrap }
   .timber :global(.specimen) { border:1px solid #414344; padding:10px; background:#161819 }
-  .timber :global(.specimen img) { width:100%; filter:brightness(.79) }
+  .timber :global(.specimen img) { width:100% }
   .timber :global(.specimen figcaption) { font-size:12px; color:var(--copy); padding:12px 4px 2px; line-height:1.65 }
   .timber :global(.specimen b) { color:var(--accent); font-weight:500 }
   .feature { padding-top:clamp(28px,3vw,52px) }
@@ -272,5 +286,47 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
     .timber:lang(zh) .pw-kv { gap:4px 16px; color:var(--copy) }
     .timber:lang(zh) .pw-prose { max-width:38em; margin-inline:auto }
     .timber:lang(zh) .pw-prose :global(h2) { margin-bottom:14px }
+  }
+  .credits-toggle,.discipline-short { display:none }
+  @media (orientation:portrait) and (max-width:960px) {
+    article.pw-work:not(.shot) { padding-top:0 }
+    article.pw-work .pw-grid.pw-work__head {
+      grid-template-columns:minmax(0,1fr) auto; gap:0 10px; margin-bottom:16px;
+      align-items:center; padding-top:4px;
+    }
+    .pw-work__title { display:contents }
+    .pw-work .pw-work__title > .pw-label {
+      grid-area:1/1; font-size:11px; letter-spacing:.025em; line-height:1.5; color:var(--muted);
+    }
+    .pw-work__title .pw-link { display:inline-flex; align-items:center; min-height:44px }
+    .discipline-long { display:none }
+    .discipline-short { display:inline }
+    article.pw-work .pw-work__title .pw-display {
+      grid-area:2/1/3/-1; font-size:clamp(26px,8.5vw,50px); margin-block:0 6px; line-height:1.1;
+    }
+    .pw-work.narrative:lang(zh) .pw-work__title .pw-display { font-size:clamp(29px,8.7vw,48px); line-height:1.28 }
+    .pw-work.narrative:lang(en) .pw-work__title .pw-display { font-size:clamp(24px,7.3vw,48px) }
+    article.pw-work .pw-work__title .pw-lead {
+      grid-area:3/1/4/-1; margin:0; font-size:clamp(14px,3.6vw,17px); line-height:1.48;
+      letter-spacing:0; text-wrap:pretty;
+    }
+    article.pw-work:lang(zh) .pw-work__title .pw-lead { line-height:1.65; letter-spacing:.02em }
+    article.pw-work .pw-work__meta { grid-column:1/-1; padding-block:12px 0 }
+    article.pw-work .pw-work__meta .pw-kv { display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 14px; font-size:13px }
+    .pw-work .pw-work__meta .pw-kv dt { position:static; clip-path:none }
+    .pw-work .pw-work__meta .pw-kv dd { text-align:left; color:var(--copy); text-transform:none }
+    .pw-work .pw-work__meta .pw-tagrow { margin-top:10px; display:flex; gap:6px }
+    .pw-work__meta .pw-tag { font-size:11px }
+    article.pw-work .pw-prose { margin-block:28px; row-gap:22px; line-height:1.7 }
+    article.pw-work:lang(zh) .pw-prose { line-height:1.82 }
+    article.pw-work .pw-prose :global(h2) { font-size:clamp(19px,5vw,26px); margin-bottom:10px }
+    .pw-work { padding-bottom:36px }
+    .credits-toggle:not([hidden]) {
+      display:flex; grid-area:1/2; align-items:center; justify-content:end; gap:8px;
+      min-height:44px; min-width:54px; font-size:12px; color:var(--copy);
+    }
+    .credits-toggle::after { content:'+'; color:var(--ink); font-size:17px }
+    .credits-toggle[aria-expanded=true]::after { content:'−' }
+    .credits-toggle:not([hidden])[aria-expanded=false] + .pw-work__meta { display:none }
   }
 </style>
