@@ -6,7 +6,7 @@ number: "02"
 discipline: "narrative"
 title: "Dark Journey To The West"
 subtitle: "Who gives the orders on the road west?"
-summary: "A horn tower carries a monk’s orders. A necklace closes around a space station. Five pilgrims take architectural form in a city built from 26 silhouettes."
+summary: "A monk’s spell travels by radio. A necklace closes around a space station. A city drawn from 26 objects asks how much freedom a guardian can be trusted with."
 year: "Archive"
 role: "Ziyi Jin (Albert)"
 tags: ["Political allegory", "Semiotics"]
@@ -14,11 +14,11 @@ cover:
   src: "works/dark-journey/cover.webp"
   width: 1200
   height: 800
-  alt: "A shaft of light crosses a city of domes and iron cages."
+  alt: "The radar arrays of the Tang Priest’s mechanical pagoda beside the orbital rings of Zhu Bajie’s space station."
 synthetic: false
 stage:
   mode: "plate-compare"
-  caption: "Power and objects"
+  caption: "Four architectural plates"
 aiContext:
   qa:
     - question: "Why give the rebel two lines of command?"
@@ -29,20 +29,24 @@ aiContext:
       answer: "The drawings pair twelve objects with words. The remaining fourteen are identified here by silhouette alone."
       step: "atlas"
       link: "Read the object key"
+    - question: "Where does the AI analogy begin?"
+      answer: "The drawings already ask who commands whom. Reading them again in 2026, I see a conflict in the brief given to Wukong. He must judge danger for himself, even when his master cannot see it. What happens if protecting the master requires disobeying him?"
+      step: "alignment"
+      link: "Follow the line of resistance"
 ---
 
 <section>
 
-## Start with the smallest figures
+## How far can a spell travel?
 
-A few stand by a lattice of iron bars. Others are caught in a shaft of light. Look up and the machinery resolves into antennas, horns and a Buddhist image. How did a pilgrim in need of protection acquire a voice that carries across a city?
+In *Journey to the West*, the Tang Priest depends on Sun Wukong to bring him safely to India for the Buddhist scriptures. A few words from the monk can tighten a band around his protector’s head. Give that voice a tower and a bank of loudspeakers. How much of a city could it hold in its grip?
 
 </section>
 
 <section>
 
-## A pilgrimage under orders
+## 2026 / Rereading AI alignment
 
-In this reading of *Journey to the West*, the ordeals along the road are tests arranged by those in power. Buddhism promises salvation and Taoism stands for nature. Each keeps the other in check. The traits the journey is meant to tame give the city its most conspicuous shapes.
+Returning to these drawings in 2026, I recognise a crisis in what we ask of AI. We want autonomous agents with powers of judgement beyond our own. We fear what they might decide, demand a way to overrule them and still want to turn their abilities into weapons. **Whose purposes should such power serve?**
 
 </section>
