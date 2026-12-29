@@ -26,7 +26,11 @@ const timber = work.data.slug === 'hex-i-lience';
 const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-showcase';
 ---
 
-<article class:list={['pw-work shell', { venus, timber, shot, emergence, narrative, feature: venus || timber || narrative }]}>
+<article class:list={[
+  'pw-work shell',
+  { venus, timber, shot, emergence, narrative, feature: venus || timber || narrative },
+  { 'journey-zh': locale === 'zh' && work.data.slug === 'dark-journey' },
+]}>
   {!shot && <div class="pw-grid pw-work__head">
     <div class="pw-work__title">
       <p class="pw-label">
@@ -165,4 +169,43 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
   }
   .narrative .pw-display { font-size:clamp(30px,5vw,76px); text-wrap:balance }
   .narrative .pw-kv dd { text-transform:none; letter-spacing:0; font-size:inherit }
+
+  /* Keep the drawing numbers in Plex, with local Chinese faces for the text. */
+  .journey-zh {
+    --journey-copy:clamp(.9375rem,.875rem + .16vw,1.0625rem);
+    --journey-note:clamp(.875rem,.8125rem + .13vw,.9375rem);
+    font-family:"IBM Plex Mono","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;
+    font-variant-numeric:tabular-nums;
+    line-break:strict;
+    letter-spacing:.025em;
+  }
+  .journey-zh .pw-display {
+    font-size:clamp(2rem,4.65vw,4.25rem); font-weight:500; line-height:1.25; letter-spacing:.035em;
+    margin:12px 0 10px -.42em; text-spacing-trim:space-all;
+  }
+  .journey-zh .pw-lead { font-size:clamp(1rem,1.25vw,1.25rem); letter-spacing:.065em }
+  .journey-zh .pw-kv { line-height:1.65 }
+  .journey-zh .pw-kv dd { letter-spacing:.02em }
+  .journey-zh .pw-prose {
+    font-size:var(--journey-copy); line-height:1.95; overflow-wrap:break-word; text-wrap:balance;
+  }
+  .journey-zh .pw-prose :global(h2) {
+    font-size:clamp(1.3125rem,1.9vw,1.8125rem); line-height:1.45; letter-spacing:.035em;
+    margin-bottom:16px; text-wrap:balance;
+  }
+  .journey-zh .pw-prose :global(p) { max-width:36em; margin-bottom:.75em }
+  .journey-zh .pw-prose :global(strong) { display:block }
+  .journey-zh :global(.ai-slot .log h2) { font-size:1.125rem; letter-spacing:.055em }
+  .journey-zh :global(.ai-slot .log summary) { font-size:var(--journey-copy); line-height:1.75 }
+  .journey-zh :global(.ai-slot .log p) {
+    font-size:var(--journey-note); max-width:40em; line-height:1.95; overflow-wrap:break-word; text-wrap:balance;
+  }
+  @media (min-width:961px) {
+    .journey-zh .pw-prose { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  }
+  @media (max-width:960px) {
+    .journey-zh .pw-display { font-size:clamp(1.875rem,9.4vw,3.25rem) }
+    .journey-zh .pw-prose { row-gap:32px; margin-block:clamp(36px,6vw,56px) }
+    .journey-zh .pw-prose :global(h2) { margin-bottom:12px }
+  }
 </style>
