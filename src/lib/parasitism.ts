@@ -1,5 +1,5 @@
-// Pixels in the 4961 × 3508 print boards. Keep the trim, hit area and reading
-// window in the same coordinate system, including the seam between the timelines.
+// Rectangles use source pixels. For the timelines and films, trim is the
+// window in the 4961 × 3508 print. The studies use local WebP coordinates.
 type Copy = [en: string, zh: string];
 type Rect = [left: number, top: number, right: number, bottom: number];
 
@@ -119,8 +119,8 @@ const history: Detail[] = [
 
 // The collage shares figures between events. A small target can open a wider
 // window to keep the relevant date or caption in view.
-function milestone(hit: Rect, crop: Rect, label: Copy, note: Copy): Detail {
-  return { hit, crop, label, note };
+function milestone(hit: Rect, crop: Rect, label: Copy, note: Copy, shape?: string): Detail {
+  return { hit, crop, label, note, shape };
 }
 
 const pioneers: Detail[] = [
@@ -139,10 +139,12 @@ const pioneers: Detail[] = [
   milestone([1227,2782,1622,3250], [1190,2740,1775,3508],
     ['1907 · Qiu Jin', '1907 · 秋瑾'],
     ['Qiu Jin founds a newspaper where women can address one another in print.', '秋瑾创办《中国女报》，让女性在报纸上彼此发声。']),
-  milestone([1965,2540,2435,2897], [1940,2510,2485,3230],
+  // The 1910 caption sits to the right of Zetkin, above Beauvoir's turban.
+  milestone([1622,2540,2280,3250], [1510,2490,2320,3336],
     ['1910 · Clara Zetkin', '1910 · 克拉拉·蔡特金'],
-    ['A proposal for an annual women’s day gives collective action a date.', '设立妇女节的提议，让女性每年有一天共同行动。']),
-  milestone([2080,2897,2472,3265], [1940,2860,2500,3508],
+    ['A proposal for an annual women’s day gives collective action a date.', '设立妇女节的提议，让女性每年有一天共同行动。'],
+    '0 0,100% 0,100% 27%,69% 27%,69% 100%,0 100%'),
+  milestone([2080,2740,2480,3328], [1920,2690,2530,3508],
     ['1949 · Simone de Beauvoir', '1949 · 西蒙娜·德·波伏瓦'],
     ['The Second Sex asks how society makes a woman of a girl.', '《第二性》追问，社会如何把一个女孩塑造成“女人”。']),
   milestone([3270,2540,3625,2850], [3110,2500,3680,3050],
@@ -151,10 +153,10 @@ const pioneers: Detail[] = [
   milestone([2790,2700,3258,3300], [2650,2670,3280,3508],
     ['1967 · Betty Friedan', '1967 · 贝蒂·弗里丹'],
     ['The struggle over discrimination moves into the workplace.', '反对性别歧视的斗争走进工作场所。']),
-  milestone([3270,2850,3860,3328], [3230,2800,3880,3508],
+  milestone([3270,2850,3750,3328], [3230,2800,3880,3508],
     ['1985 · Guerrilla Girls', '1985 · 游击队女孩'],
     ['Who gets shown on the museum wall, and who gets to make the art?', '谁被挂在美术馆的墙上，谁又能以艺术家的身份参展？']),
-  milestone([3894,2831,4100,3223], [3850,2790,4350,3508],
+  milestone([3750,2730,4250,3328], [3580,2680,4380,3508],
     ['2007 · Ruth Bader Ginsburg', '2007 · 鲁斯·巴德·金斯伯格'],
     ['The timeline turns to the right to decide whether to carry a pregnancy.', '时间轴转向一个切身的问题，是否继续妊娠该由谁决定？']),
   milestone([4340,2732,4644,3156], [4310,2690,4850,3508],
@@ -176,6 +178,113 @@ export const timelines: Drawing[] = [
     details: pioneers,
   },
 ];
+
+const acts: [name: Copy, beats: Copy][] = [
+  [['Detention', '监禁'], ['Arrest → Transfer → Investigation → Deterrence → Imprisonment', '逮捕 → 押送 → 审查 → 威慑 → 囚禁']],
+  [['Residence', '居住'], ['Transition → Security → Monitoring → Supervision → “Freedom”', '过渡 → 设防 → 监测 → 监管 → “自由”']],
+  [['Re-education', '思想改造'], ['Denial → Violence → Humiliation → Betrayal → Acceptance', '否认 → 暴力 → 羞辱 → 背叛 → 接受']],
+  [['Reproduction', '生育'], ['Preparation → Ritual → Intercourse → Birth → Child-rearing', '准备 → 仪式 → 性交 → 分娩 → 抚育']],
+  [['Men’s quarters', '男性活动'], ['Comfort → Openness → Exploitation → Deterrence → Rule', '舒适 → 开放 → 剥削 → 威慑 → 统治']],
+];
+
+// The left margin of the original is an essay. The five columns beyond it
+// have different widths, and the headings extend across the column edges.
+const headings = [476, 1160, 1814, 2511, 3160, 3800];
+const columns = [476, 1234, 1911, 2591, 3238, 3800];
+export const functional: Drawing = {
+  name: 'functional', trim: [0,0,3840,1200], title: ['A–E / Functional analysis', 'A–E / 功能分析原图'],
+  alt: ['Five sequences connect dramatic actions, spatial symbols and architectural elements.',
+    '监禁、居住、思想改造、生育和男性活动五区的戏剧动作、空间符号与建筑元素。'],
+  details: acts.map(([name, note], i) => {
+    const x = headings[i];
+    const right = columns[i+1];
+    const lowerLeft = 100*(columns[i]-x)/(right-x);
+    const upperRight = 100*(headings[i+1]-x)/(right-x);
+    const join = 100*(414-130)/(1196-130);
+    return {
+      hit: [x, 130, right, 1196],
+      shape: `0 0,${upperRight}% 0,${upperRight}% ${join}%,100% ${join}%,100% 100%,${lowerLeft}% 100%,${lowerLeft}% ${join}%,0 ${join}%`,
+      label: [`${'ABCDE'[i]} · ${name[0]}`, `${'ABCDE'[i]} · ${name[1]}`], note,
+    };
+  }),
+};
+
+const blockEdges = [0, 180, 364, 546, 730, 920];
+export const blocks: Drawing = {
+  name: 'blocks', trim: [0,0,920,1200], title: ['A1–E5 / Block studies', 'A1–E5 / 体块分析原图'],
+  alt: ['Twenty-five studies, from detention at A1 to rule at E5.', '五列五行共 25 个空间体块，从 A1 逮捕到 E5 统治。'],
+  details: functional.details.map(({label,note}, i) => ({
+    hit: [blockEdges[i], 388, blockEdges[i+1], 1200], label, note,
+  })),
+};
+
+// Include the component caption above its box. Tight pairs of sliders
+// share a boundary but have independent hit areas and reading windows.
+function node(hit: Rect, name: string, zh: string): Detail {
+  const [x,y,r,b] = hit;
+  return { hit, crop: [x-12,y-3,r+12,b+3], label: [name, zh] };
+}
+
+export const wrap: Drawing = {
+  name: 'gh-wrap', trim: [0,0,2232,1056], title: ['Wrap definition', '缠绕电池图'],
+  alt: ['Grasshopper definition for fitting strands to a mesh and varying their thickness.',
+    'Grasshopper 电池图，从网格贴附、线间避让到变径管。'],
+  details: [
+    node([421,118,519,167], 'Mesh', '网格输入'),
+    node([586,50,816,202], 'OnMesh', '贴附网格'),
+    node([1076,116,1370,169], 'Number Slider · 3000', '数值滑块 · 3000'),
+    node([1415,49,1641,208], 'SphereCollide', '球体碰撞'),
+    node([294,289,394,338], 'Curve', '曲线输入'),
+    node([102,344,395,398], 'Number Slider · 8000', '数值滑块 · 8000'),
+    node([418,248,703,406], 'Divide Curve', '等分曲线'),
+    node([744,249,1019,369], 'Polyline', '连接折线'),
+    node([1060,267,1335,386], 'Explode', '拆分线段'),
+    node([315,438,536,526], 'Length', '测量长度'),
+    node([615,438,934,520], 'Average', '平均长度'),
+    node([639,520,934,569], 'Number Slider · 60', '数值滑块 · 60'),
+    node([997,442,1203,569], 'Multiplication', '乘法'),
+    node([1272,424,1520,587], 'Length (Line)', '线段长度约束'),
+    node([1519,229,1739,282], 'Button', '重置按钮'),
+    node([1446,289,1741,337], 'Number Slider · 0.01', '数值滑块 · 0.01'),
+    node([1433,337,1741,386], 'Boolean Toggle', '布尔开关'),
+    node([1796,158,2057,383], 'Solver', '求解器'),
+    node([1797,407,2076,569], 'NURBS Curve', 'NURBS 曲线'),
+    node([132,681,427,735], 'Number Slider · 300', '数值滑块 · 300'),
+    node([492,613,777,771], 'Divide Curve', '沿路径取样'),
+    node([846,677,1057,771], 'List Length', '列表长度'),
+    node([365,878,660,926], 'Number Slider · 300', '数值滑块 · 300'),
+    node([365,926,660,975], 'Number Slider · 2000', '数值滑块 · 2000'),
+    node([736,844,1057,975], 'Construct Domain', '构造区间'),
+    node([1144,642,1415,798], 'Random', '随机数'),
+    node([1502,618,1788,808], 'Pipe Variable', '变径管'),
+    node([1534,915,1776,970], 'Colour Swatch', '颜色样本'),
+    node([1925,854,2138,976], 'Custom Preview', '自定义预览'),
+  ],
+};
+
+export const gyroid: Drawing = {
+  name: 'gyroid', trim: [0,0,2232,1042], title: ['Gyroid definition', '极小曲面电池图'],
+  alt: ['A gyroid cell beside the Grasshopper components for sampling, extracting and thickening the surface.',
+    'Gyroid 周期单元与右侧采样、提取等值面、阵列和加厚的 Grasshopper 电池。'],
+  details: [
+    node([1111,82,1374,135], 'Number Slider · Domain', '数值滑块 · 区间'),
+    node([1111,144,1391,197], 'Number Slider · Steps', '数值滑块 · 步数'),
+    node([1469,79,1722,197], 'Range', '等距采样'),
+    node([1808,61,2005,216], 'Cross Reference', '交叉组合'),
+    node([1206,278,1455,469], 'Evaluate', '表达式求值'),
+    node([1596,253,1793,443], 'Center Box', '中心盒体'),
+    node([1479,446,1686,566], 'Addition', '加法'),
+    node([1111,513,1374,566], 'Number Slider', '数值滑块'),
+    node([1479,581,1742,630], 'Number Slider · 0.01', '数值滑块 · 0.01'),
+    node([1478,632,1786,682], 'Boolean Toggle', '布尔开关'),
+    node([1811,395,2097,682], 'Iso Surface', '提取等值面'),
+    node([1111,581,1374,631], 'Number Slider · Y', '数值滑块 · Y'),
+    node([1111,632,1374,682], 'Number Slider · Z', '数值滑块 · Z'),
+    node([1139,717,1458,940], 'Box Array', '盒体阵列'),
+    node([1467,847,1730,901], 'Number Slider · Distance', '数值滑块 · 厚度'),
+    node([1754,782,2133,939], 'Weaverbird’s Mesh Thicken', 'Weaverbird 网格加厚'),
+  ],
+};
 
 // Most frames measure 161 × 89. Where the original montage superimposes
 // shots, only the exposed part belongs to the underlying shot. Captions are

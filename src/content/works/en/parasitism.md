@@ -24,11 +24,15 @@ aiContext:
     - question: "Why can’t she enter the tower through the gates?"
       answer: "Every gate leads to detention. To reach the tower she has to descend three storeys, pass through the maze of re-education and return under the same dome. Only on her second visit can she go up."
       step: "route"
-      link: "Trace her route"
+      link: "Trace eight spaces on the drawings"
     - question: "Why is “freedom” in quotation marks?"
       answer: "At the foot of column B, a door seems to open. The last word in column E is “rule”. She can walk anywhere in her room, but she can never choose to disappear from view."
       step: "acts"
       link: "Compare B5 with E5"
+    - question: "Why can I see through parts of the shell?"
+      answer: "The strands vary in thickness, leaving gaps where the prison shows through. In the separate gyroid study, repeating a single curved cell creates openings that connect across the surface."
+      step: "skin"
+      link: "Inspect the Grasshopper components"
 ---
 
 <section>
