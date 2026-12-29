@@ -1,0 +1,130 @@
+---
+import { assetPath } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+import HexLoupe from './HexLoupe.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const en = locale === 'en';
+// The numbering follows sheet 6.3 and the catalogue on pp. 28–29, not the pavilion design numbers.
+const studies = [
+  {
+    width: 1144, height: 850, title: en ? 'Open ends' : '两头都留着接口',
+    alt: en ? 'An open run of timbers with short arms projecting at the ends.' : '一段展开的木构组合，两头各有向外伸出的短杆。',
+    note: en ? 'Follow the long member from one end to the other. At each end a short piece points off in a new direction.'
+      : '顺着长杆从一头看到另一头。两端各伸出短杆，把下一根木料引向不同的方向。',
+  },
+  {
+    width: 968, height: 724, title: en ? 'Closing a loop' : '围出第一个空心',
+    alt: en ? 'Timbers surround a single open polygon with projecting ends.' : '一圈杆件围出空心多边形，外侧仍有杆头伸出。',
+    note: en ? 'Here the path returns to its starting point. The short ends still project beyond the ring, ready to meet another unit.'
+      : '沿着杆件走一圈，能回到起点。围住一块空地以后，圈外还探着一截截可以往外接的杆头。',
+  },
+  {
+    width: 748, height: 528, title: en ? 'Across a shared edge' : '隔着一条边再接一圈',
+    alt: en ? 'A small cluster of adjoining timber cells.' : '几个相邻的多边形木格组成一小簇。',
+    note: en ? 'Look between the openings. A timber on the edge of one cell also defines the edge of the next.'
+      : '看两个空格相接的地方。原来在最外圈的一根杆，如今也成了隔壁那一格的边。',
+  },
+  {
+    width: 1236, height: 865, title: en ? 'Turning the plane' : '网格折了起来',
+    alt: en ? 'A raised loop stands above a spreading cluster of timbers.' : '一圈木杆从横向铺开的组合上立起。',
+    note: en ? 'One loop rises above the others. Trace its lower edge to see where the direction of the grid changes.'
+      : '有一圈从平铺的木格里立了起来。沿它的下边缘往回找，就能看到两片网格在哪里转了向。',
+  },
+  {
+    width: 1308, height: 878, title: en ? 'A longer run' : '向一侧铺开',
+    alt: en ? 'Linked timber loops spread into a long, irregular strip.' : '相连的木格拉成一条不规则的长带。',
+    note: en ? 'The same short junctions now repeat along a strip. At its edge the projecting ends are still visible.'
+      : '一排排短接头把木格接成长带。放大边缘，还能找到第一张图里那些伸出去的杆头。',
+  },
+  {
+    width: 1094, height: 925, title: en ? 'A change of level' : '高低错开的两片',
+    alt: en ? 'Two groups of polygonal frames joined across a change in height.' : '两片多边形木架在高低变化处连在一起。',
+    note: en ? 'Follow the members across the narrow connection. The cells on the two sides sit at different heights.'
+      : '沿着两片木格之间收窄的地方看过去，杆件把不在同一高度的两片网连在了一起。',
+  },
+  {
+    width: 1542, height: 1057, title: en ? 'Inside the lattice' : '回到网格深处',
+    alt: en ? 'An extensive branching field of open timber cells with several raised loops.' : '大片木格向不同方向分叉延伸，局部有几圈向上立起。',
+    note: en ? 'Pick an opening near the middle and trace its outline. The ring from 5-2 is still legible inside this much larger assembly.'
+      : '在中央选一处空隙，顺着边缘绕一圈。即使铺开这么大一片，仍能认出 5-2 里那圈木杆。',
+  },
+];
+---
+
+<section id="step-studies" aria-labelledby="studies-title">
+  <header>
+    <div>
+      <span class="pw-label">{en ? '03 / Team 7 · Digital studies' : '03 / 第 7 组 · 数字组合研究'}</span>
+      <h2 id="studies-title">{en ? 'How does a ring become a lattice?' : '一个接头，能接出多大一片？'}</h2>
+    </div>
+    <p>{en
+      ? 'We tried combining the angled joint with the adjustable hex joint. These seven studies trace the idea from a few pieces to a lattice, before we designed the frame for Bedford Square.'
+      : '我们把斜角榫和六角万向榫放进同一组试验，从几根杆件一直推到成片的网格。做完这轮研究，才有了后来在贝德福德广场实搭的方案。'}</p>
+  </header>
+  <fieldset>
+    <legend class="sr-only">{en ? 'Choose a digital study from series 5' : '切换第 5 系列的组合研究'}</legend>
+    {studies.map(({ width, height, title, alt, note }, i) => {
+      const code = `5-${i + 1}`;
+      const file = `study-${code}`;
+      return (
+        <>
+          <label>
+            <input type="radio" class="sr-only" name="aggregation" value={code} checked={i === 6}
+              aria-label={`${code} / ${title}`} aria-describedby={`study-${code}`} />
+            <img src={assetPath(`works/hex-i-lience/drawings/${file}.webp`)} alt="" width={width} height={height}
+              loading="lazy" decoding="async" />
+            <span>{code}</span>
+          </label>
+          <div class="sheet">
+            <div class="drawing"><HexLoupe {locale} {file} {title} {alt} {width} {height} /></div>
+            <div class="note">
+              <span class="pw-label">{en ? 'Study' : '组合试验'} / {code}</span>
+              <h3>{title}</h3>
+              <p id={`study-${code}`}>{note}</p>
+              <small>{en ? 'Select a drawing below. Click or tap the large view to zoom in and back out.'
+                : '点下方小图切换版本，轻点大图放大，再点还原。'}</small>
+            </div>
+          </div>
+        </>
+      );
+    })}
+  </fieldset>
+</section>
+
+<style>
+  section { margin-block:clamp(44px,6vw,96px); padding-top:clamp(28px,4vw,56px); border-top:1px solid var(--line); scroll-margin:4vh }
+  header { display:grid; grid-template-columns:1fr 1fr; gap:4vw; align-items:end; margin-bottom:28px }
+  h2 { margin-top:12px; font-size:clamp(25px,2.85vw,44px); line-height:1.22; letter-spacing:-.045em; text-wrap:balance }
+  h3 { margin-block:14px 12px; font-size:clamp(22px,2.1vw,32px); line-height:1.28; letter-spacing:-.04em; text-wrap:balance }
+  p { font-size:15px; line-height:1.85; color:var(--copy); text-wrap:pretty }
+  fieldset { display:grid; min-width:0; grid-template-columns:repeat(7,minmax(0,1fr)); background:black }
+  .sheet { grid-area:1/1/2/-1; display:grid; visibility:hidden; grid-template-columns:minmax(0,1.85fr) minmax(285px,1fr); align-items:center }
+  label:has(:checked) + .sheet { visibility:visible }
+  .drawing { height:clamp(350px,39vw,560px); padding:clamp(12px,2vw,32px); min-width:0 }
+  .note { padding:clamp(18px,3vw,48px); max-width:48ch }
+  .note .pw-label,small { color:var(--muted) }
+  small { display:block; padding-top:15px; border-top:1px solid #333; margin-top:24px; font-size:12px; line-height:1.7 }
+  label { grid-row:2; display:flex; flex-direction:column; align-items:center; position:relative;
+    border-top:1px solid #444; padding:14px 6px 12px; gap:10px; font-size:13px; color:var(--muted); cursor:pointer }
+  label img { width:100%; height:clamp(46px,5vw,78px); object-fit:contain; opacity:.58; mix-blend-mode:screen }
+  label:has(:checked) { border-color:var(--ink); box-shadow:inset 0 1px var(--ink); background:#ffffff14; color:var(--ink) }
+  label:focus-within { outline:2px solid var(--ink); outline-offset:-4px }
+  label:hover img,label:has(:checked) img { opacity:1 }
+  @media(max-width:820px) {
+    header,.sheet { grid-template-columns:minmax(0,1fr); gap:14px }
+    .drawing { height:clamp(225px,62vw,430px) }
+    .note { padding:0 18px 18px; max-width:none }
+    h3 { display:inline; margin-left:10px; font-size:20px }
+    p { margin-top:8px; font-size:14px; line-height:1.75 }
+    small { margin-top:12px; padding-top:10px }
+    label { padding:9px 3px; font-size:12px; gap:6px }
+    label img { height:clamp(34px,8vw,48px) }
+  }
+  @media(max-width:550px) {
+    .note { padding-inline:12px }
+    .note .pw-label { font-size:11px; letter-spacing:.03em }
+    h3 { font-size:18px }
+  }
+</style>

@@ -2,6 +2,9 @@
 import { assetPath, workPath } from '../../i18n/routes';
 import type { Locale } from '../../i18n/ui';
 import type { WorkEntry } from '../../lib/works';
+import HexAggregation from './HexAggregation.astro';
+import HexAssembly from './HexAssembly.astro';
+import HexLoupe from './HexLoupe.astro';
 
 interface Props { locale: Locale; cover: NonNullable<WorkEntry['data']['cover']> }
 const { locale, cover } = Astro.props;
@@ -51,28 +54,46 @@ const shots = [
 ];
 ---
 
-<section class="analysis" aria-labelledby="analysis-title">
+<HexAggregation {locale} />
+
+<section class="analysis" id="step-structure" aria-labelledby="analysis-title">
   <div>
-    <span class="pw-label">{en ? '03 / Design study' : '03 / 方案对读'}</span>
+    <span class="pw-label">{en ? '04 / Pavilion · Structural studies' : '04 / 亭架 · 结构推演'}</span>
     <h2 id="analysis-title">{en ? 'A lighter canopy' : '把重量从顶盖上减下来'}</h2>
-    <p>{en ? 'We kept two layers at the bases and used one in the canopy to save timber and weight. That was version IV, the one we built. In a later study, V, we tried a second layer near the bottom of the canopy.'
-      : '底架保留双层，顶盖只做单层，省下木料，也减轻了上部自重。我们搭的是方案 IV。后续的方案 V 试着在顶盖下部局部加回一层，停留在模拟阶段。'}</p>
+    <p>{en ? 'Our angled joints let the grid spread across a plane. Team 8’s joints let it fold. For Bedford Square we kept two layers at the bases and cut the canopy back to one to save timber and weight.'
+      : '第 7 组的斜角榫把网格铺成一片，第 8 组的接头让两片网格折起来。到了广场实搭，我们保留双层底架，顶盖减到单层，既省木料，也减轻上部自重。'}</p>
   </div>
-  <figure class="specimen">
-    <img src={assetPath('works/hex-i-lience/stress-studies.webp')} width="1576" height="468" loading="lazy"
-      alt={en ? 'Two colour stress plots and their legends, comparing canopy designs IV and V.' : '顶盖方案 IV 与 V 的彩色应力分析图，分别保留原图例。'} />
-    <figcaption>
-      <span><b>IV</b> {en ? 'Built design' : '实搭方案'}</span>
-      <span><b>V</b> {en ? 'Later study' : '后续推演'}</span>
-      <span>{en ? 'Stress simulations for comparison only. Load capacity was not tested here.' : '应力模拟仅供方案比较，不能据此判定实物承载力。'}</span>
-    </figcaption>
-  </figure>
+  <div class="models">
+    <figure>
+      <div class="plot">
+        <HexLoupe {locale} file="structure-iv" width={880} height={480}
+          title={en ? 'pavilion IV' : '亭架方案 IV'}
+          alt={en ? 'Geometry from the simulation of IV, with one layer of timber over the span.' : '方案 IV 模拟图局部，两组底架之间只跨一层顶盖。'} />
+      </div>
+      <figcaption><b>IV</b> {en ? 'Built · Single layer overhead' : '实搭方案 · 单层顶盖'}</figcaption>
+    </figure>
+    <figure>
+      <div class="plot">
+        <HexLoupe {locale} file="structure-v" width={880} height={480}
+          title={en ? 'pavilion V' : '亭架方案 V'}
+          alt={en ? 'Geometry from the later simulation of V with a second layer at the lower edges of the canopy.' : '方案 V 后续模拟局部，顶盖下部加回一层。'} />
+      </div>
+      <figcaption><b>V</b> {en ? 'Later simulation · Lower edges doubled' : '后续模拟 · 顶盖下部局部双层'}</figcaption>
+    </figure>
+    <div class="legend">
+      <span>{en ? 'These monochrome excerpts show the arrangement of the members. The simulations do not establish the load capacity of the built frame.'
+        : '黑白局部只看杆件排布。模拟结果不能用来判定实物承载力。'}</span>
+      <a href={assetPath('works/hex-i-lience/stress-studies.webp')}>{en ? 'Original stress plots and colour keys' : '查看原始应力图和彩色图例'} ↗</a>
+    </div>
+  </div>
 </section>
+
+<HexAssembly {locale} />
 
 <section class="record" aria-labelledby="record-title">
   <header>
     <div>
-      <span class="pw-label">{en ? '04 / Photographs · 01–06' : '04 / 实拍手记 · 01–06'}</span>
+      <span class="pw-label">{en ? '06 / Photographs · 01–06' : '06 / 实拍手记 · 01–06'}</span>
       <h2 id="record-title">{en ? 'From the bench to the square' : '从工坊到伦敦广场'}</h2>
     </div>
     <a class="pw-label" href="#step-cuts">{en ? 'Back to the cuts' : '回看切口'} ↑</a>
@@ -114,8 +135,13 @@ const shots = [
   section { padding-block:clamp(38px,5vw,76px); border-top:1px solid var(--line) }
   .analysis,.concept,.photos { display:grid; gap:4vw }
   .analysis,.concept { grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); align-items:center }
-  .analysis figcaption { display:grid; grid-template-columns:1fr 1fr; gap:6px }
-  .analysis figcaption span:last-child { grid-column:1/-1 }
+  .models { display:grid; gap:16px 12px; grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .plot { aspect-ratio:11/6; background:black }
+  .models figcaption,.legend { font-size:12px; line-height:1.6; color:var(--copy) }
+  .models figcaption { margin-top:12px }
+  .models b { font-weight:500 }
+  .legend { grid-column:1/-1; border-top:1px solid var(--line); padding-top:14px; color:var(--muted) }
+  .legend a { display:block; width:fit-content; margin-top:8px; padding-block:5px }
   .pw-label,b,a { color:var(--accent) }
   h2 { font-size:clamp(24px,2.65vw,42px); margin:12px 0 0; line-height:1.25; letter-spacing:-.045em; text-wrap:balance }
   header { display:flex; flex-wrap:wrap; gap:18px; align-items:end; justify-content:space-between; margin-bottom:28px }
@@ -126,7 +152,7 @@ const shots = [
     grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); align-items:center; gap:4vw }
   .photos .square { grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) }
   .square img { grid-column:2; grid-row:1 }
-  img { width:100%; height:auto }
+  img { width:100%; height:auto; filter:grayscale(1) }
   .photos img { border:1px solid var(--line) }
   h3 { display:flex; align-items:baseline; gap:12px; font-size:clamp(18px,1.65vw,26px); line-height:1.35; letter-spacing:-.04em }
   .photos :is(.mark,.saw,.refit) h3 { margin-top:20px }
@@ -146,6 +172,8 @@ const shots = [
     p { font-size:14px }
   }
   @media(max-width:540px) {
+    .models { gap:12px 8px }
+    .models figcaption { font-size:11px }
     .photos :is(.mark,.saw,.refit) { display:block }
     .photos :is(.mark,.saw,.refit) h3 { margin-top:16px }
     .concept figcaption { top:6px; left:6px; font-size:11px }

@@ -1,0 +1,139 @@
+---
+import { assetPath } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+import HexLoupe from './HexLoupe.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const en = locale === 'en';
+// The three registered layers preserve the five positions from p. 39. The individual drawings are from pp. 40–41.
+const parts = [
+  {
+    file: 'base', title: en ? 'Bases' : '底架', count: 2, width: 564, height: 600,
+    alt: en ? 'A single base with two layers of polygonal timber frames tied together.'
+      : '底架装配局部，两层多边形木架由横向构件连在一起。',
+    note: en ? 'We built a double layer at each end. This is where the extra notch on 600A meets another timber.'
+      : '两端各立一组双层底架。开头那根 600A 就用在这里，下缘多出来的槽口要接住另一根方木。',
+  },
+  {
+    file: 'outer', title: en ? 'Side spans' : '两侧顶盖', count: 2, width: 1260, height: 606,
+    alt: en ? 'Canopy 1 from the assembly manual, with projecting members at its edges.'
+      : '装配手册中的一号顶盖，几根木料从边缘探出。',
+    note: en ? 'Each base took one outer section, marked Canopy 1 in the manual. We held both up and left a gap in the middle.'
+      : '装配手册把两侧的顶盖都标作一号。两边各托起一段，和底架对好位置，中间先留出空档。',
+  },
+  {
+    file: 'middle', title: en ? 'Centre span' : '中段顶盖', count: 1, width: 1260, height: 606,
+    alt: en ? 'Canopy 2, the short central section that connects the two sides.'
+      : '装配手册中的二号顶盖。中段跨过空档，连接两侧。',
+    note: en ? 'Canopy 2 closed the gap. With both outer sections in place, we lined up the joints on the left and right together.'
+      : '二号顶盖只有一段。两边都站稳后，我们把它托到中间，左右的榫口一起对齐，整跨才合上。',
+  },
+];
+// Percent coordinates in the 1792 × 1008 crop, from the left base to the right.
+const targets = [
+  { part: 0, area: '0% 50%, 24% 50%, 28% 100%, 0% 100%' },
+  { part: 1, area: '21% 28%, 37% 26%, 45% 35%, 45% 49%, 26% 60%' },
+  { part: 2, area: '37% 17%, 54% 14%, 55% 19%, 62% 26%, 60% 42%, 45% 39%, 37% 26%' },
+  { part: 1, area: '54% 10%, 73% 14%, 78% 30%, 77% 40%, 63% 34%, 62% 26%, 55% 19%, 54% 14%' },
+  { part: 0, area: '73% 0%, 100% 0%, 100% 48%, 78% 48%, 78% 30%, 73% 14%' },
+];
+---
+
+<section id="step-assembly" aria-labelledby="assembly-title">
+  <header>
+    <div>
+      <span class="pw-label">{en ? '05 / Assembly manual · Teams 7 + 8' : '05 / 装配手册 · 第 7 组与第 8 组联建'}</span>
+      <h2 id="assembly-title">{en ? 'The last piece went in the middle' : '最后一段，从中间合拢'}</h2>
+    </div>
+    <p>{en
+      ? 'We sorted 15 member types into five sections. I coordinated cutting, assembly and the crew on site. Pick any section in the drawing to see how it went together.'
+      : '现场要把 15 种构件拼成五个部分。我负责统筹方木切割、组装和人员调配。点分解图里的任意一段，看看它是怎么拼起来的。'}</p>
+  </header>
+  <fieldset>
+    <legend class="sr-only">{en ? 'Locate a section on the exploded drawing' : '在分解图中点亮一组构件'}</legend>
+    {parts.map(({ file, title, width, height, count, alt, note }, i) => (
+      <>
+        <label class="choice">
+          <input type="radio" class="sr-only" id={`section-${file}`} value={file} name="assembly" checked={i === 0} aria-describedby={`manual-${file}`} />
+          <b>0{i + 1}</b>
+          <span>{title} ×{count}</span>
+        </label>
+        <figure class="detail">
+          <div class="drawing">
+            <HexLoupe {locale} {file} {title} {alt} {width} {height} />
+          </div>
+          <figcaption id={`manual-${file}`}>{note}</figcaption>
+        </figure>
+      </>
+    ))}
+    <figure class="spread">
+      <div class="map">
+        {parts.map(({ file }, i) => (
+          <img class={file} src={assetPath(`works/hex-i-lience/drawings/assembly-${i + 1}.webp`)}
+            width="1792" height="1008" alt="" loading="lazy" decoding="async" />
+        ))}
+        {targets.map(({ part, area }) => (
+          <label class="target" for={`section-${parts[part].file}`} aria-hidden="true"
+            title={parts[part].title} style={{ clipPath: `polygon(${area})` }}></label>
+        ))}
+      </div>
+      <figcaption>{en ? 'Exploded view · IV' : '实搭 IV · 分解图'}</figcaption>
+    </figure>
+  </fieldset>
+  <div class="credit">
+    <span>{en ? 'Workshop book, pp. 39–41 · Drawing excerpts for reference only.' : '工坊册第 39–41 页 · 装配示意仅供对读，不作加工依据。'}</span>
+    <a href="#step-lift">{en ? 'See the lift' : '看现场怎么托起顶盖'} ↓</a>
+  </div>
+</section>
+
+<style>
+  section { padding-block:clamp(40px,5vw,76px); border-top:1px solid var(--line); scroll-margin:4vh }
+  header { display:grid; align-items:end; grid-template-columns:1.1fr 1fr; gap:4vw; margin-bottom:28px }
+  h2 { margin-top:12px; font-size:clamp(25px,2.8vw,44px); line-height:1.22; letter-spacing:-.045em; text-wrap:balance }
+  p,.detail figcaption { font-size:15px; color:var(--copy); line-height:1.8; text-wrap:pretty }
+  fieldset { min-width:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) minmax(300px,2fr);
+    grid-template-rows:auto min-content; background:#000; border-block:1px solid var(--line) }
+  .spread { position:relative; display:grid; grid-area:1/1/2/4; align-items:center; padding:clamp(12px,2vw,28px) }
+  .map { position:relative; display:grid; isolation:isolate }
+  .target { position:absolute; inset:0; cursor:pointer }
+  .map:has([for=section-base]:hover) .base,.map:has([for=section-outer]:hover) .outer,
+  .map:has([for=section-middle]:hover) .middle { filter:brightness(1.5) }
+  .spread img { grid-area:1/1; width:100%; opacity:.31; mix-blend-mode:screen }
+  .spread figcaption { position:absolute; left:4%; top:7%; font-size:12px; letter-spacing:.04em; color:var(--muted); pointer-events:none }
+  fieldset:has([value=base]:checked) .base,fieldset:has([value=outer]:checked) .outer,
+  fieldset:has([value=middle]:checked) .middle { opacity:1 }
+  .detail { display:grid; visibility:hidden; grid-area:1/4/3/5; grid-template-rows:1fr auto; border-left:1px solid var(--line);
+    padding:clamp(16px,2.1vw,34px); gap:16px; min-width:0 }
+  label:has(:checked) + .detail { visibility:visible }
+  .drawing { height:clamp(175px,19vw,280px); align-self:center }
+  .detail figcaption { min-height:5.4em; border-top:1px solid var(--line); padding-top:16px }
+  .choice { grid-row:2; cursor:pointer; position:relative; display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;
+    border-top:1px solid #464646; padding:16px; color:var(--muted); font-size:clamp(12px,1vw,15px) }
+  label b { font-weight:500; font-size:12px }
+  label:hover { color:var(--ink) }
+  label:has(:checked) { box-shadow:inset 0 1px var(--ink); border-color:var(--ink); background:#ffffff12; color:var(--ink) }
+  label:focus-within { outline:2px solid var(--ink); outline-offset:-4px }
+  .credit { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap;
+    color:var(--muted); font-size:12px; margin-top:14px; gap:12px; line-height:1.6 }
+  a { color:var(--ink) }
+  a:hover { text-decoration:underline }
+  @media(prefers-reduced-motion:no-preference) { .spread img { transition:opacity .24s ease-out } }
+  @media(max-width:860px) {
+    header { grid-template-columns:minmax(0,1fr); gap:14px }
+    fieldset { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    .detail { grid-area:3/1/4/-1; border-left:0; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+      grid-template-rows:auto; align-items:center; border-top:1px solid var(--line) }
+    .detail figcaption { border-top:0; padding:0; min-height:0 }
+    .spread { padding:18px 12px }
+    .spread figcaption { font-size:11px }
+    .choice { font-size:13px; padding:14px 10px }
+    p,.detail figcaption { font-size:14px }
+  }
+  @media(max-width:570px) {
+    .choice { gap:4px; font-size:clamp(10px,2.9vw,13px); justify-content:center; padding:10px 0 }
+    label b { display:block; width:100%; text-align:center }
+    .detail { grid-template-columns:minmax(0,1fr); gap:10px }
+    .drawing { height:clamp(145px,38vw,200px) }
+  }
+</style>
