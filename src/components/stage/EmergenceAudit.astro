@@ -7,16 +7,16 @@ const { locale } = Astro.props;
 const en = locale === 'en';
 const variants: Record<string, {file: Plate; name: string; detail: string}[]> = {
   F71: [
-    { file: 'step-depth', name: 'F71', detail: en ? 'The original starting point in the Phase I book.' : '阶段册的步深起点。' },
+    { file: 'step-depth', name: 'F71', detail: en ? 'The original starting point in the Phase I book.' : 'F71 · 阶段册中选用的起点。' },
     ...(['origin-1', 'origin-2', 'origin-3', 'origin-4'] as const).map((file, i) => ({
       file, name: '0' + (i + 1),
-      detail: en ? `S47 · Starting point ${i+1} in the final presentation.` : `S47 · 答辩演算的第 ${i+1} 个起点。`,
+      detail: en ? `S47 · Starting point ${i+1} in the final presentation.` : `S47 · 最终答辩 · 起点 ${i+1}`,
     })),
   ],
   F73: [
-    { file: 'connectivity', name: 'F73', detail: en ? 'The connectivity map in the Phase I book.' : '阶段册的连通性分布。' },
-    { file: 'links', name: en ? 'All' : '全部', detail: en ? 'S48 · The complete network in the presentation.' : 'S48 · 答辩时的完整路网。' },
-    { file: 'strong', name: '> 0.68', detail: en ? 'S48 · Only links scoring above 0.68 remain.' : 'S48 · 只保留连通性指标高于 0.68 的路线。' },
+    { file: 'connectivity', name: 'F73', detail: en ? 'The connectivity map in the Phase I book.' : 'F73 · 阶段册中的路网连通性。' },
+    { file: 'links', name: en ? 'All' : '全部', detail: en ? 'S48 · The complete network in the presentation.' : 'S48 · 最终答辩 · 显示全部路线。' },
+    { file: 'strong', name: '> 0.68', detail: en ? 'S48 · Only links scoring above 0.68 remain.' : 'S48 · 只显示连通性大于 0.68 的路段。' },
   ],
 };
 const readings = [
@@ -24,35 +24,35 @@ const readings = [
     ref: 'F71',
     action: en ? 'Switch starting points' : '切换起点',
     label: en ? 'Step depth' : '步深',
-    alt: en ? 'The network grades from blue near the start to red in the deeper branches.' : '路网从起点附近的蓝色渐变到分支深处的红色。',
-    red: en ? 'Red means more steps.' : '红色步数最多，更难抵达。',
-    scale: en ? 'Network steps' : '路网步数',
+    alt: en ? 'The network grades from blue near the start to red in the deeper branches.' : '起点附近为蓝色，越往支路深处，线路越红。',
+    red: en ? 'Red means more steps.' : '红色路段的步深最大',
+    scale: en ? 'Network steps' : '步深 · 从起点经过的连接数',
     bands: ['0–2','3–5','6–10','11–13','14–18','19–20'],
-    reading: en ? 'Each step is a move through the network. Red is 19–20 steps from the start. I changed the starting point and looked for places that stayed red. Many fell inside our private zones. Compare F71 with the four runs in the presentation.' : '这里的一步，指沿路网走过一次连接。到红色区域要走 19 至 20 步。我轮换起点，找那些依然红的地方，其中多处落在原先划出的私密区。先看 F71，再切换答辩中的四个起点。',
-    check: en ? 'A quiet end to a residential branch makes sense. A public entrance this deep deserves a second look.' : '住宅藏在分支尽头，符合留出安静角落的初衷。要是公共入口也这么难找，就得回去查一查。'
+    reading: en ? 'Each step is a move through the network. Red is 19–20 steps from the start. I changed the starting point and looked for places that stayed red. Many fell inside our private zones. Compare F71 with the four runs in the presentation.' : '程序沿路网经过一次连接，算一步。到达红色路段要走 19 到 20 步。我换了几个起点再算，发现一直标红的支路里，有不少通向原先划出的私密区。',
+    check: en ? 'A quiet end to a residential branch makes sense. A public entrance this deep deserves a second look.' : '住宅入口藏深一些，我愿意保留。要是剧场的入口也落在这里，我就得回去查哪一段绕了路。'
   },
   {
     ref: 'F73',
-    action: en ? 'Filter connections' : '筛选连通强度',
+    action: en ? 'Filter connections' : '按连通性筛选',
     label: en ? 'Connectivity' : '连通性',
-    alt: en ? 'Blue lines show weaker connections. Red lines pick out the strongest links across the network.' : '蓝线连通较弱，红线标出整个路网中连通最强的路线。',
-    red: en ? 'Red connects more routes.' : '这一次，红色连通最强。',
-    scale: en ? 'Connectivity score' : '连通性指标',
+    alt: en ? 'Blue lines show weaker connections. Red lines pick out the strongest links across the network.' : '蓝线路段与周围的联系较弱，红线路段的连通性最强。',
+    red: en ? 'Red connects more routes.' : '红色路段的连通性最强',
+    scale: en ? 'Connectivity score' : '连通性 · 分值区间',
     bands: ['0.24–0.33','0.33–0.51','0.51–0.68','0.68–0.85','0.86–1.03','1.03–1.12'],
-    reading: en ? 'Now read the lines themselves. The red band, 1.03–1.12, marks the strongest connections. Many of these routes pass through places we planned as public spaces.' : '这次看路线本身。红线落在 1.03 至 1.12 这一档，连通性最强。许多这样的路，恰好穿过我们预先划出的公共区。',
-    check: en ? 'That fits an atrium. Outside a front door, the same red line might be an invitation to cut through.' : '中庭适合四面来人。若同一条红线经过家门口，就该看看这条路会不会引人抄近道。'
+    reading: en ? 'Now read the lines themselves. The red band, 1.03–1.12, marks the strongest connections. Many of these routes pass through places we planned as public spaces.' : '这张图看每段路和周围路网的联系。红色这一档的分值在 1.03 到 1.12 之间。顺着红线找下去，许多路都穿过我们原先划出的公共区。',
+    check: en ? 'That fits an atrium. Outside a front door, the same red line might be an invitation to cut through.' : '中庭正适合让几股人流汇合。可要是红线贴着住宅门口走，我就担心有人从这里抄近道。'
   }
 ];
 ---
 
 <section id="step-audit" class="em-chapter" aria-labelledby="audit-heading">
   <header>
-    <span class="pw-label">04 / C#</span>
-    <h2 id="audit-heading">{en ? 'What does red mean on this map?' : '同样是红色，怎么读反了？'}</h2>
+    <span class="pw-label">04 / C#{!en && ' 路网分析'}</span>
+    <h2 id="audit-heading">{en ? 'What does red mean on this map?' : '同一张路网，两种红线'}</h2>
   </header>
   <div class="reader">
     <fieldset>
-      <legend class="sr-only">{en ? 'Select a network analysis' : '切换路网分析图'}</legend>
+      <legend class="sr-only">{en ? 'Select a network analysis' : '选择步深或连通性分析'}</legend>
       {readings.map(({ref, label}, i) => (
         <label>
           <input class="sr-only" name="metric" type="radio" value={ref} checked={i === 0} aria-describedby={`meaning-${ref}`} />
@@ -95,7 +95,7 @@ const readings = [
     ))}
   </div>
   <p class="scope">
-    {en ? 'I wrote the C# checks to compare our routes with the intended zoning. These drawings record the results. How people would actually choose to walk remains an open question.' : '我写了 C# 程序，用生成的路网反查原先的分区。这里展示的是当时几次计算的结果，实际走路的人会选哪条路，图上看不出来。'}
+    {en ? 'I wrote the C# checks to compare our routes with the intended zoning. These drawings record the results. How people would actually choose to walk remains an open question.' : '我用 C# 算出这两组图，逐一核对路网和分区。切换起点或筛选路段，看到的都是当时的计算结果。至于人到了岔路口会往哪边走，图上读不出来。'}
   </p>
 </section>
 
@@ -153,5 +153,24 @@ const readings = [
     label { font-size:13px }
     li { gap:5px }
     li::before { width:13px }
+  }
+  .reader:lang(zh) { --inset:clamp(24px,2.7vw,44px) }
+  .reader:lang(zh) label { font-size:var(--em-caption); letter-spacing:.035em; min-height:46px }
+  .maps:lang(zh) legend,figcaption:lang(zh),.scale:lang(zh) div {
+    font-size:var(--em-meta); line-height:1.8; letter-spacing:.045em
+  }
+  figcaption:lang(zh) { padding-top:12px }
+  .scale:lang(zh) { margin:22px 0 26px }
+  ol:lang(zh) { margin-top:12px; font-size:var(--em-meta); line-height:1.6; gap:10px 12px }
+  li:lang(zh)::before { flex:none; width:1.2em }
+  .interpretation:lang(zh) p+p { margin-top:18px; padding-top:18px; border-top:1px solid var(--line) }
+  .em-chapter:lang(zh) .scope { font-size:var(--em-caption); margin-top:20px; line-height:1.85; max-inline-size:54em }
+  @media(max-width:640px) {
+    .reader:lang(zh) { --inset:clamp(14px,5vw,22px) }
+    .scale:lang(zh) { margin:16px 0 20px }
+    ol:lang(zh) { gap:8px }
+  }
+  @media(max-width:400px) {
+    .F73:lang(zh) ol { grid-template-columns:repeat(2,minmax(0,1fr)) }
   }
 </style>

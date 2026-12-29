@@ -4,12 +4,12 @@ interface Props { locale: Locale }
 const en = Astro.props.locale === 'en';
 ---
 
-<dialog aria-label={en ? 'Drawing viewer' : '图纸查看器'} data-emergence-zoom>
+<dialog aria-label={en ? 'Drawing viewer' : '查看大图'} data-emergence-zoom>
   <div class="viewer">
     <div class="paper" tabindex="0"></div>
     <form method="dialog">
       <p></p>
-      <button type="button" aria-pressed="false" data-fit={en ? 'Fit' : '适应窗口'}>100%</button>
+      <button type="button" aria-pressed="false" data-fit={en ? 'Fit' : '查看全图'}>100%</button>
       <button autofocus>{en ? 'Close' : '关闭'} ×</button>
     </form>
   </div>
@@ -65,4 +65,6 @@ const en = Astro.props.locale === 'en';
     form { flex-wrap:wrap; justify-content:end; font-size:12px }
     p { min-width:100% }
   }
+  form:lang(zh) { padding:14px 18px; font-size:var(--em-caption) }
+  form:lang(zh) p { margin:0; max-inline-size:none; font-size:inherit; line-height:1.8 }
 </style>

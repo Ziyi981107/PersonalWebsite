@@ -15,12 +15,12 @@ const { work, locale } = Astro.props;
 const en = locale === 'en';
 const { stage, cover } = work.data;
 const chapters = [
-  ['site', en ? 'Wapping' : '城市研究'],
-  ['form', en ? 'Massing' : '体块推演'],
-  ['gaps', en ? 'Routes' : '流通系统'],
-  ['audit', en ? 'C# maps' : '编程验证'],
-  ['print', en ? 'Models' : '实体模型'],
-  ['film', en ? 'Film' : '设计影片']
+  ['site', en ? 'Wapping' : '场地'],
+  ['form', en ? 'Massing' : '体块'],
+  ['gaps', en ? 'Routes' : '流线'],
+  ['audit', en ? 'C# maps' : '路网'],
+  ['print', en ? 'Models' : '模型'],
+  ['film', en ? 'Film' : '影片']
 ];
 ---
 
@@ -30,21 +30,21 @@ const chapters = [
       <figure class="river">
         <img src={assetPath(cover.src)} alt={cover.alt} width="1926" height="1283" fetchpriority="high" />
         <span class="pin" aria-hidden="true">THE EMERGENCE</span>
-        <figcaption>F82 &nbsp; / &nbsp; {en ? 'Looking across the Thames' : '隔着泰晤士河回望'}</figcaption>
+        <figcaption>F82 &nbsp; / &nbsp; {en ? 'Looking across the Thames' : '从泰晤士河对岸看沃平'}</figcaption>
       </figure>
     )}
     <div class="brief">
-      <span class="pw-label">{en ? 'Wapping, London · Thesis project' : '伦敦 · 沃平 / 毕业设计'}</span>
+      <span class="pw-label">{en ? 'Wapping, London · Thesis project' : '伦敦沃平 · 毕业设计'}</span>
       <h2>500 × 500 × 400 m</h2>
-      <p>{en ? 'We spent a year designing a district inside a single building. A theatre, a stadium, offices and homes would share a site half a kilometre across and rise 400 metres above the Thames.' : '这一年，我们四个人试着把一个城区装进一栋楼。泰晤士河畔，一块边长约半公里的场地，往上长到 400 米。剧场、体育场、办公室和住宅要共用这里的路。'}</p>
-      <p>{en ? 'I designed the circulation and wrote the code for the project. Where would the crowd leaving a show cross paths with someone coming home?' : '我负责流通系统和整个项目的编程。剧场散场的人群和一个刚下班的住户，会在哪里碰上？'}</p>
+      <p>{en ? 'We spent a year designing a district inside a single building. A theatre, a stadium, offices and homes would share a site half a kilometre across and rise 400 metres above the Thames.' : '泰晤士河边，我们画了一个边长约半公里的街区。摊开剖面图才看清，剧场、体育场、办公室和住宅，连同街道，都叠在一栋高 400 米的楼里。'}</p>
+      <p>{en ? 'I designed the circulation and wrote the code for the project. Where would the crowd leaving a show cross paths with someone coming home?' : '我们四个人花了一年做这份毕设。我负责流通系统和项目整体编程。画到剧场出口，既得让观众散得开，又得给住户留一条清静的路。'}</p>
       <a class="screening" href="#step-film">
-        <span>{en ? 'Go to the AIGC film' : '直达 AIGC 放映厅'}</span><span>03:00 ↓</span>
+        <span>{en ? 'Go to the AIGC film' : '看小组的 AIGC 短片'}</span><span>03:00 ↓</span>
       </a>
     </div>
   </div>
 
-  <nav aria-label={en ? 'Project chapters' : '项目章节'}>
+  <nav aria-label={en ? 'Project chapters' : '毕业设计章节'}>
     {chapters.map(([key, title], i) => (
       <a href={`#step-${key}`}><span>0{i+1}</span>{title}</a>
     ))}
@@ -57,27 +57,27 @@ const chapters = [
   <section class="em-chapter" id="step-print">
     <header>
       <span class="pw-label">05 / {en ? '3D printing & models' : '3D 打印与实体模型'}</span>
-      <h2>{en ? 'What a section leaves in the dark' : '把剖面拿到灯下'}</h2>
+      <h2>{en ? 'What a section leaves in the dark' : '把剖面模型放到灯下'}</h2>
     </header>
     <div class="models">
       <div>
-        <h3>{en ? 'The first shadow test' : '先用小模型试光'}</h3>
-        <p>{en ? 'I took primary responsibility for 3D printing and helped with the modelling. In one early test we fixed a light and walked around a small model. Then we held the model still and moved the light.' : '我主要负责项目的 3D 打印，也参与了部分建模。早期试验里，我们先固定灯，围着小模型换角度看。然后把模型留在原地，只移动光源。'}</p>
+        <h3>{en ? 'The first shadow test' : '先换视角，再换光位'}</h3>
+        <p>{en ? 'I took primary responsibility for 3D printing and helped with the modelling. In one early test we fixed a light and walked around a small model. Then we held the model still and moved the light.' : '我是组里 3D 打印的主要负责人，也参与了部分建模。早期拿小模型试光，我们先把灯固定住，绕着模型慢慢走。再站定，模型也不动，只挪那盏灯，看光能照进去多深。'}</p>
         <figure>
           <div class="shadows">
-            <EmergenceMedia {locale} file="light-model" alt={en ? 'A small white physical model with projecting slabs, seen from above.' : '俯看白色实体小模型，楼板向两侧伸出。'} />
-            <EmergenceMedia {locale} file="light-view" alt={en ? 'Light falls across the opening and the stepped interior.' : '光线穿过开口，照在层层退进的内壁上。'} />
-            <EmergenceMedia {locale} file="light-edge" alt={en ? 'The right side catches light while the left side falls into shadow.' : '光照在右边的界面上，左侧藏在阴影中。'} />
-            <EmergenceMedia {locale} file="light-centre" alt={en ? 'Light reaches the centre of the model, framed by darker edges.' : '光照到了模型中央，四周的边缘仍然较暗。'} />
-            <EmergenceMedia {locale} file="light-shift" alt={en ? 'Another photograph of the same model under different shadows.' : '同一模型的另一张实拍，阴影的位置已经改变。'} />
+            <EmergenceMedia {locale} file="light-model" alt={en ? 'A small white physical model with projecting slabs, seen from above.' : '从上方看白色小模型，楼板向两侧挑出。'} />
+            <EmergenceMedia {locale} file="light-view" alt={en ? 'Light falls across the opening and the stepped interior.' : '光从开口照进来，内壁逐层退台。'} />
+            <EmergenceMedia {locale} file="light-edge" alt={en ? 'The right side catches light while the left side falls into shadow.' : '模型右侧迎光，左侧落在阴影里。'} />
+            <EmergenceMedia {locale} file="light-centre" alt={en ? 'Light reaches the centre of the model, framed by darker edges.' : '模型中央亮了起来，四周仍暗。'} />
+            <EmergenceMedia {locale} file="light-shift" alt={en ? 'Another photograph of the same model under different shadows.' : '光源移位后，同一组楼板下的阴影也换了位置。'} />
           </div>
-          <figcaption>{en ? 'F10 · A single frame can read as a room from one angle and a passage from the next.' : 'F10 · 同一个框架，换个角度，原来看着像房间的地方又像一条通道。'}</figcaption>
+          <figcaption>{en ? 'F10 · A single frame can read as a room from one angle and a passage from the next.' : 'F10 · 正面看，几块板围出一间房。往旁边走两步，视线从前穿到后，同一处空间又像一条走廊。'}</figcaption>
         </figure>
       </div>
       <div>
-        <EmergenceCompare {locale} plate="lighting" labels={en ? ['Lit void', 'Lit blocks'] : ['空洞透光', '体块受光']}
-          alt={en ? 'Two photographs of the physical section model. Light shines through the deep central opening in one view and across the surrounding blocks in the other.' : '实体剖面模型的两张实拍。左图的光穿过中间的深洞，右图则照亮四周体块。'} />
-        <p class="note">{en ? 'S33 · Drag across the two photographs. First the opening catches the eye. As the block faces catch the light, the same opening recedes.' : 'S33 · 拖动分界线对照两张实拍。先是空洞亮起来，等周围的体块受光，同一处空洞又退到了背景里。'}</p>
+        <EmergenceCompare {locale} plate="lighting" labels={en ? ['Lit void', 'Lit blocks'] : ['光穿洞口', '光照体块']}
+          alt={en ? 'Two photographs of the physical section model. Light shines through the deep central opening in one view and across the surrounding blocks in the other.' : '同一剖面模型的两张照片。左边，光穿过中央的深洞。右边，光落在洞口周围的体块上。'} />
+        <p class="note">{en ? 'S33 · Drag across the two photographs. First the opening catches the eye. As the block faces catch the light, the same opening recedes.' : 'S33 · 左右拖动分界线，留意中间的洞口。光从里面透出来时，第一眼就看见它。等周围的体块亮起来，同一个洞口便退到了暗处。'}</p>
       </div>
     </div>
   </section>
@@ -85,10 +85,10 @@ const chapters = [
   <EmergenceFilm {locale} src={stage.videoUrl!} />
 
   <figure class="garden">
-    <img src={assetPath('works/the-emergence/garden.webp')} alt={en ? 'A sunlit path curves between trees under projecting blocks.' : '阳光穿过悬挑的体块，落在树间弯曲的步道上。'} width="1962" height="1307" loading="lazy" />
+    <img src={assetPath('works/the-emergence/garden.webp')} alt={en ? 'A sunlit path curves between trees under projecting blocks.' : '悬挑的体块下，阳光落在林间小路的转弯处。'} width="1962" height="1307" loading="lazy" />
     <figcaption>
       <span class="pw-label">F77 / {en ? 'Interior garden' : '室内花园'}</span>
-      <span>{en ? 'Some days, a good street just lets you get home.' : '有些日子，能安安静静地走回家，就很好。'}</span>
+      <span>{en ? 'Some days, a good street just lets you get home.' : '散场以后，我想给回家的人留一条这样的小路。'}</span>
     </figcaption>
   </figure>
   <EmergenceZoom {locale} />
@@ -145,9 +145,7 @@ const chapters = [
     line-height:1.18; font-weight:500; text-wrap:balance }
   .emergence-stage :global(h3) { font-size:clamp(20px,1.75vw,29px); letter-spacing:-.035em;
     line-height:1.35; font-weight:500; text-wrap:balance }
-  .emergence-stage :global(h2:lang(zh)),.emergence-stage :global(h3:lang(zh)) { letter-spacing:.015em; line-height:1.45 }
   .emergence-stage :global(:where(p)) { color:var(--copy); font-size:15px; line-height:1.85; text-wrap:pretty; margin-top:16px }
-  .emergence-stage :global(:where(p:lang(zh))) { line-height:2 }
   .opening,.models { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(324px,1fr); align-items:center;
     gap:var(--gutter) }
   .river,.garden { position:relative; background:#000 }
@@ -207,5 +205,47 @@ const chapters = [
   }
   @media(max-width:550px) {
     .shadows :global(a:first-child) { grid-area:1/1/2/-1 }
+  }
+
+  .emergence-stage:lang(zh) {
+    --space:clamp(76px,8.8vw,136px);
+    --gap:clamp(52px,5.6vw,88px);
+    --gutter:clamp(36px,4.5vw,72px);
+    font-variant-numeric:tabular-nums;
+  }
+  .emergence-stage:lang(zh) :global(.em-chapter>header) {
+    padding-top:clamp(20px,2.1vw,34px); margin-bottom:clamp(30px,3.2vw,52px)
+  }
+  .emergence-stage:lang(zh) :global(.em-chapter>header h2) {
+    font-size:clamp(28px,3vw,44px); line-height:1.4; letter-spacing:.04em
+  }
+  .emergence-stage:lang(zh) :global(.em-chapter>header span),.brief:lang(zh) .pw-label {
+    font-size:var(--em-meta); letter-spacing:.085em; line-height:1.7
+  }
+  .emergence-stage:lang(zh) :global(h3) {
+    font-size:var(--em-subtitle); line-height:1.5; letter-spacing:.035em
+  }
+  .emergence-stage:lang(zh) :global(:where(p)) {
+    font-size:var(--em-body); line-height:1.95; letter-spacing:.02em; max-inline-size:38em
+  }
+  .brief:lang(zh) h2 { font-size:clamp(27px,2.7vw,41px); letter-spacing:-.035em; margin:12px 0 24px }
+  .brief:lang(zh) p { font-size:var(--em-body); line-height:1.9 }
+  .brief:lang(zh) p+p { margin-top:1em }
+  .screening:lang(zh),nav:lang(zh) a { font-size:var(--em-caption); letter-spacing:.06em }
+  .screening:lang(zh) span+span,nav:lang(zh) span { letter-spacing:.02em }
+  .models:lang(zh) :is(figcaption,.note) { font-size:var(--em-caption); line-height:1.85; letter-spacing:.02em;
+    margin-top:20px; text-wrap:pretty }
+  .garden:lang(zh) figcaption { letter-spacing:.04em; line-height:1.75; text-wrap:balance }
+  @media(max-width:960px) {
+    .brief:lang(zh) { max-width:38em; margin-inline:auto; width:100% }
+    .brief:lang(zh) h2 { font-size:clamp(24px,7vw,36px); margin:8px 0 16px }
+    .screening:lang(zh) { margin-top:24px }
+    .models:lang(zh) { gap:var(--gutter) }
+  }
+  @media(max-width:700px) {
+    .emergence-stage:lang(zh) :global(.em-chapter>header h2) { font-size:clamp(21px,6.4vw,28px) }
+    nav:lang(zh) a { flex-direction:column; gap:2px; min-height:52px; font-size:13px; line-height:1.35 }
+    nav:lang(zh) span { display:inline; font-size:11px }
+    .garden:lang(zh) figcaption { gap:6px; padding:100px 18px 18px }
   }
 </style>

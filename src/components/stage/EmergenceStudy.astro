@@ -42,4 +42,11 @@ const { locale, name, legend, items, ratio } = Astro.props;
     label { font-size:clamp(11px,3.2vw,13px); padding-inline:2px; overflow-wrap:anywhere }
     figcaption { font-size:13px; gap:10px; padding-top:12px }
   }
+  label:lang(zh) { font-size:var(--em-caption); letter-spacing:.08em }
+  figcaption:lang(zh) { font-size:var(--em-caption); line-height:1.85; letter-spacing:.02em;
+    padding-top:18px; align-items:baseline }
+  figcaption:lang(zh) span { font-size:var(--em-meta); letter-spacing:.045em; padding-top:0 }
+  @media(max-width:640px) {
+    figcaption:lang(zh) { flex-direction:column; align-items:stretch; gap:4px; padding-top:14px }
+  }
 </style>

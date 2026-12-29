@@ -13,66 +13,66 @@ const gaps = en ? [
   'Wider by shops, narrow by homes.',
   'Widening most gaps invites shortcuts past homes.'
 ] : [
-  '公共区大幅放宽，组团被切散。', '处处等宽，住宅和商铺没了区别。',
-  '商铺和公共区稍放宽，住宅收窄。', '大范围加宽，住宅也成了穿行区。'
+  '公共区留得太宽，体块散成几组。', '间距相同，店前和家门口一样宽。',
+  '店前和公共区放宽，住宅门前收窄。', '多数间隙放宽，容易穿过住宅区抄近道。'
 ];
 const adjustment: Study[] = [
   {
-    file: 'scale', title: en ? 'Scale' : '体量', ref: 'S43 / I',
-    alt: en ? 'Red paths wind between clusters of smaller volumes.' : '红色路线穿过成片的细碎体块。',
-    note: en ? 'We scaled the blocks according to size and use. The space released between two neighbours gave me the first version of a path.' : '我们先按体量大小和用途缩放体块。相邻两块退让出的空间，给了我第一版路径。'
+    file: 'scale', title: en ? 'Scale' : '退让', ref: 'S43 / I',
+    alt: en ? 'Red paths wind between clusters of smaller volumes.' : '红线在几组小体块之间穿行。',
+    note: en ? 'We scaled the blocks according to size and use. The space released between two neighbours gave me the first version of a path.' : '我们按大小和用途调整每个体块的缩放比例。相邻两块各退一点，合起来的这道缝，就是我最初能用来画路的地方。'
   },
   {
     file: 'sun', title: en ? 'Sunlight' : '日照', ref: 'S43 / II',
-    alt: en ? 'A sunlight study across the faces of neighbouring cells.' : '相邻单元表面上的日照强度分析。',
-    note: en ? 'The same offset gives different amounts of light on different faces. We used the sunlight study to vary the depth of the gaps.' : '退让同样的距离，朝向不同，照进来的光也不同。我们根据日照分析，再调整缝隙的深浅。'
+    alt: en ? 'A sunlight study across the faces of neighbouring cells.' : '日照分析图显示相邻体块各面的受光差异。',
+    note: en ? 'The same offset gives different amounts of light on different faces. We used the sunlight study to vary the depth of the gaps.' : '两面墙各退同样的距离，换个朝向，光照进来的深度就变了。我们对着日照分析图，逐处调整进深。'
   },
   {
-    file: 'merge', title: en ? 'Consolidate' : '整合', ref: 'S43 / III',
-    alt: en ? 'An isolated group of cells with selected faces marked in red.' : '单独提取的一组体块，部分界面标红。',
-    note: en ? 'A path through the middle of a large office would split its floor plate. Where one tenant needed a continuous space, we consolidated the gaps around it.' : '让路从大办公室中间穿过，一整层就会被切成两半。遇到要连片使用的空间，我们把缝隙往周边整合。'
+    file: 'merge', title: en ? 'Consolidate' : '合并', ref: 'S43 / III',
+    alt: en ? 'An isolated group of cells with selected faces marked in red.' : '从模型中取出一组体块，用红色标明要调整的面。',
+    note: en ? 'A path through the middle of a large office would split its floor plate. Where one tenant needed a continuous space, we consolidated the gaps around it.' : '同一家租户要用一整层办公室，路从中间穿过去，就把楼面切成了两半。我们把零散的缝并到四周，留出完整的办公平面。'
   }
 ];
 const routes: Study[] = [
   {
-    file: 'trials', title: en ? 'Trials' : '原型', ref: 'S42',
-    alt: en ? 'Eight stages of a three-dimensional circulation study, from scattered points to overlaid routes.' : '八帧流通原型试验，从散布的点到相互叠合的立体路网。',
-    note: en ? 'A straight line saves distance but soon crosses other lines. I tested grids for the busiest links and branches for the quieter last stretch.' : '两点直连，距离最短，线一多却到处交叉。我试着把人流大的路放在网格上，用树枝状的小路接完最后一段。'
+    file: 'trials', title: en ? 'Trials' : '试线', ref: 'S42',
+    alt: en ? 'Eight stages of a three-dimensional circulation study, from scattered points to overlaid routes.' : '八帧动图，从散点到几层路网逐一叠合。',
+    note: en ? 'A straight line saves distance but soon crosses other lines. I tested grids for the busiest links and branches for the quieter last stretch.' : '最初我试着用直线连点。单看一条，确实近，线一多却处处交叉。后来我在人多的地方试了网格，接近住宅时再分出树枝状的支路。'
   },
   {
     file: 'zones', title: en ? 'Zones' : '分区', ref: 'S44',
-    alt: en ? 'Colour-coded office, residential, commercial and garden districts with the main circulation overlaid.' : '办公、住宅、商业、绿地分色显示，主体路网叠加在功能区上。',
-    note: en ? 'I joined public hubs into loops, with up to three routes meeting at a hub in this study. Offices could sit around the loops. A quieter branch led away to each residential cluster.' : '我把公共节点串成回环，这轮试验里一个枢纽最多接三条路。办公区围着环线布置，住宅组团则从主路分出去。'
+    alt: en ? 'Colour-coded office, residential, commercial and garden districts with the main circulation overlaid.' : '主路叠在分色的办公区、住宅区、商业区和绿地上。',
+    note: en ? 'I joined public hubs into loops, with up to three routes meeting at a hub in this study. Offices could sit around the loops. A quieter branch led away to each residential cluster.' : '这一轮，我把公共节点串成环，每个枢纽最多接三条路。办公室沿环路布置，去住宅组团要从环路拐进支路。'
   },
   {
     file: 'interchange', title: en ? 'Transfer' : '换乘', ref: 'S45',
-    alt: en ? 'An example route picks out changes between residential, mechanical and office networks.' : '示例路径逐步标出住宅、机械交通与办公路网之间的转换。',
-    note: en ? 'Watch where the highlighted path changes systems. A lift or a pod carries the longer leg. The smaller routes on either side are on foot.' : '沿着亮起来的线，找出换乘的位置。电梯和舱式交通承担较长的路段，两头的细支路还是靠人步行。'
+    alt: en ? 'An example route picks out changes between residential, mechanical and office networks.' : '高亮路线从住宅区接上机械交通，再进入办公区。',
+    note: en ? 'Watch where the highlighted path changes systems. A lift or a pod carries the longer leg. The smaller routes on either side are on foot.' : '从住宅区出发，沿亮线走到换乘点。中间较长的一段搭电梯或乘交通舱，到办公区后再步行。'
   },
   {
-    file: 'distances', title: en ? 'Distance' : '距离', ref: 'S46',
-    alt: en ? 'A route threaded through the void in a wireframe view of the building.' : '在巨构线框中，路线沿着空腔穿行。',
-    note: en ? 'The highlighted example is 1,082 m. The six other routes in the presentation range from 1,115 to 1,880 m. These are paths through the building, including changes of level.' : '动图里的这条路长 1,082 米。答辩中另六条样本从 1,115 米到 1,880 米不等。把楼层之间的起落也算进来，楼内一趟路就可能超过一公里。'
+    file: 'distances', title: en ? 'Distance' : '里程', ref: 'S46',
+    alt: en ? 'A route threaded through the void in a wireframe view of the building.' : '线框模型中，一条路线穿过楼内的空腔。',
+    note: en ? 'The highlighted example is 1,082 m. The six other routes in the presentation range from 1,115 to 1,880 m. These are paths through the building, including changes of level.' : '算上楼层之间的高差，图里这条路长 1,082 米。答辩时我们还列了六条，短的 1,115 米，长的 1,880 米。'
   }
 ];
 const legs: { file: Plate; label: string; distance: number; time: string }[] = [
-  { file: 'home-short', label: en ? 'Residential' : '住宅', distance: 219, time: '02:36' },
+  { file: 'home-short', label: en ? 'Residential' : '住宅区步行', distance: 219, time: '02:36' },
   { file: 'mechanical', label: en ? 'Mechanical' : '机械交通', distance: 342, time: '01:05' },
-  { file: 'office', label: en ? 'Office' : '办公', distance: 89, time: '01:04' },
-  { file: 'home-long', label: en ? 'Residential' : '住宅', distance: 532, time: '06:23' },
+  { file: 'office', label: en ? 'Office' : '办公区步行', distance: 89, time: '01:04' },
+  { file: 'home-long', label: en ? 'Residential' : '住宅区步行', distance: 532, time: '06:23' },
 ];
 ---
 
 <section id="step-gaps" class="em-chapter">
   <header>
     <span class="pw-label">03 / {en ? 'Circulation' : '流通系统'}</span>
-    <h2>{en ? 'When does a gap become a shortcut?' : '缝再宽一点，谁会从这里抄近路？'}</h2>
+    <h2>{en ? 'When does a gap become a shortcut?' : '剧场门前放宽，住宅门前收窄'}</h2>
   </header>
   <div class="test">
     <div>
-      <h3>{en ? 'Four widths for the same cluster' : '同一组体块，四种留缝方式'}</h3>
-      <p>{en ? 'We chose C. A theatre needs room for an audience to pour out. A resident next door needs a way home that the audience can pass by.' : '我们选了 C。剧场散场时，人群得有地方走。住在隔壁的人，也得有一条不会被人群借道的回家路。'}</p>
-      <div class="trials" aria-label={en ? 'F53 gap studies' : 'F53 留缝试验'} role="group">
+      <h3>{en ? 'Four widths for the same cluster' : '同一组体块，四种留缝方案'}</h3>
+      <p>{en ? 'We chose C. A theatre needs room for an audience to pour out. A resident next door needs a way home that the audience can pass by.' : '我们选了 C。剧场门口要容得下散场的观众，转进住宅区的路却不宜太宽，免得从这里穿过去比走大路还顺。'}</p>
+      <div class="trials" aria-label={en ? 'F53 gap studies' : 'F53 · 四种体块间距对比，选用方案 C'} role="group">
         {gaps.map((text,i) => (
           <figure class:list={{ chosen:i === 2 }}>
             <div><img src={assetPath('works/the-emergence/gaps.webp')} width="1320" height="1320" loading="lazy" alt="" /></div>
@@ -82,28 +82,28 @@ const legs: { file: Plate; label: string; distance: number; time: string }[] = [
       </div>
     </div>
     <div>
-      <h3>{en ? 'Three adjustments to the cut' : '缝隙还要再调三次'}</h3>
-      <p>{en ? 'F53 gave us a rule of thumb. By the final review the same rule had to work around a sunny corner and along the edge of a large office.' : '阶段册 F53 的四组试验定下大方向。到答辩时，还得把这条规则用到向阳的转角、整层办公的楼面上。'}</p>
-      <EmergenceStudy {locale} name="adjustment" legend={en ? 'Gap adjustments' : '缝隙调整'} items={adjustment} ratio="1.23" />
+      <h3>{en ? 'Three adjustments to the cut' : '到了转角，间距还要再调'}</h3>
+      <p>{en ? 'F53 gave us a rule of thumb. By the final review the same rule had to work around a sunny corner and along the edge of a large office.' : 'F53 定下了大致的宽窄。往下画，转角处有多少日照、办公室要不要连成一整层，都会改变这条缝的形状。'}</p>
+      <EmergenceStudy {locale} name="adjustment" legend={en ? 'Gap adjustments' : '比较退让、日照与合并对间隙的影响'} items={adjustment} ratio="1.23" />
     </div>
   </div>
   <div id="step-routes" class="routes">
     <div>
-      <h3>{en ? 'Drawing the network in code' : '把每个体块变成一个点'}</h3>
-      <p>{en ? 'I wrote the program to work with the centre of each block and its use. It could connect public destinations first, then add the branches and fit each route to the gaps. A line through a room meant another pass.' : '我在程序里提取每个体块的中心，保留它的用途。先连公共节点，再接支路，最后把线贴回真实的缝隙。只要一条线穿进房间，就得回去再调。'}</p>
-      <p>{en ? 'Our early light rail loop needed more space than the gaps offered. We also tested cable cars. We kept the idea of a loop and used lifts, pods and walking routes at different scales.' : '早先想让轻轨绕楼一周，缝里却容不下它需要的尺度。我们也试过缆车。最后留下了环线的组织方式，让电梯、交通舱和步道各接一段。'}</p>
+      <h3>{en ? 'Drawing the network in code' : '两点之间，可能隔着一间房'}</h3>
+      <p>{en ? 'I wrote the program to work with the centre of each block and its use. It could connect public destinations first, then add the branches and fit each route to the gaps. A line through a room meant another pass.' : '我写的程序先读入每个体块的中心点和用途，挑出公共节点，连成环，再从环上分出支路。把线放回模型，有的竟穿过了房间。我得沿着体块间的空隙重新调线。'}</p>
+      <p>{en ? 'Our early light rail loop needed more space than the gaps offered. We also tested cable cars. We kept the idea of a loop and used lifts, pods and walking routes at different scales.' : '我们起初想在楼里铺一圈轻轨。把轨道放进模型一试，体块之间的净空不够。我们也试过缆车。最后留下了环线的走法，长距离靠电梯和交通舱，两头步行。'}</p>
       <span class="source">F46–66 · S41–46</span>
     </div>
-    <EmergenceStudy {locale} name="network" legend={en ? 'Circulation animations' : '流通演算动图'} items={routes} ratio="1.5" />
+    <EmergenceStudy {locale} name="network" legend={en ? 'Circulation animations' : '逐帧查看路网推演'} items={routes} ratio="1.5" />
   </div>
   <div class="transfer" id="step-transfer">
     <fieldset>
-      <legend class="sr-only">{en ? 'Trace each segment' : '选择一段路看图'}</legend>
+      <legend class="sr-only">{en ? 'Trace each segment' : '选择路段，在图中查看位置'}</legend>
       <div class="route-table">
         <div class="explain">
           <span class="source">F70 / S45</span>
-          <h3>{en ? 'Which leg takes longer?' : '哪段路更费时间？'}</h3>
-          <p>{en ? 'In our simulation, 342 m by mechanical transport took 65 seconds. Walking 219 m in the residential network took over twice as long. Select a row to locate the segment.' : '在这组模拟中，搭乘机械交通走 342 米，用了 65 秒。住宅区步行只有 219 米，却花了两倍多的时间。选一行，看看这段路在哪。'}</p>
+          <h3>{en ? 'Which leg takes longer?' : '219 米比 342 米更费时'}</h3>
+          <p>{en ? 'In our simulation, 342 m by mechanical transport took 65 seconds. Walking 219 m in the residential network took over twice as long. Select a row to locate the segment.' : '模拟中，搭乘机械交通走完 342 米只要 65 秒。住宅区那段步行只有 219 米，却要 2 分 36 秒。选中表里的一行，就能在图上找到这段路。'}</p>
         </div>
         <div class="row key"><span>{en ? 'Network' : '路段'}</span><span>{en ? 'Length' : '距离'}</span><span>{en ? 'Min / sec' : '分 / 秒'}</span></div>
         {legs.map(({file, label, distance, time}, i) => (
@@ -111,22 +111,22 @@ const legs: { file: Plate; label: string; distance: number; time: string }[] = [
             <input class="sr-only" type="radio" name="leg" id={`leg-${file}`} value={file} checked={i===1} />
             <label class="row" for={`leg-${file}`}><span>{label}</span><span>{distance} m</span><span>{time}</span></label>
             <div class="diagram">
-              <EmergenceMedia {locale} {file} alt={en ? `${distance} m segment of the ${label.toLowerCase()} network picked out in the building.` : `在完整路网中标出${distance}米的${label}路段。`} />
+              <EmergenceMedia {locale} {file} alt={en ? `${distance} m segment of the ${label.toLowerCase()} network picked out in the building.` : `路网中高亮的是${label}路段，长 ${distance} 米。`} />
             </div>
           </div>
         ))}
-        <small>{en ? 'Design estimates. No travel times were measured on site.' : '图中时间来自方案推算，现场没有实测行程。'}</small>
+        <small>{en ? 'Design estimates. No travel times were measured on site.' : '四段路分别估算用时，未经现场实测。'}</small>
       </div>
     </fieldset>
   </div>
   <div class="nodes">
     <figure>
-      <EmergenceMedia {locale} file="station" alt={en ? 'The station and its loops drawn in stages within the surrounding blocks.' : '站点与环线逐层显现在周围体块之间。'} />
-      <figcaption><b>{en ? 'S50 / Station' : 'S50 / 车站'}</b>{en ? 'Where routes converge, the loop gives arriving passengers a place to change direction.' : '几股人流在这里汇合。到站后，沿环线可以换向，接上另一条路。'}</figcaption>
+      <EmergenceMedia {locale} file="station" alt={en ? 'The station and its loops drawn in stages within the surrounding blocks.' : '动图分步画出藏在体块之间的车站和环路。'} />
+      <figcaption><b>{en ? 'S50 / Station' : 'S50 / 车站'}</b>{en ? 'Where routes converge, the loop gives arriving passengers a place to change direction.' : '几条路在车站相接。下车后沿着环路走一段，就能转到另一个方向。'}</figcaption>
     </figure>
     <figure>
-      <EmergenceMedia {locale} file="bridge" alt={en ? 'A bridge isolated from the network, crossing the gap between two clusters.' : '从整张路网中抽出一座跨越空腔的桥。'} />
-      <figcaption><b>{en ? 'S51 / Bridge' : 'S51 / 连桥'}</b>{en ? 'A void can be a long detour. Here a bridge offers a direct crossing and a view of the route below.' : '遇到空腔，沿边走要绕很远。连桥把两岸直接接上，也让人看见下一层的路。'}</figcaption>
+      <EmergenceMedia {locale} file="bridge" alt={en ? 'A bridge isolated from the network, crossing the gap between two clusters.' : '从路网中单独标出一座桥，横跨两组体块之间的空腔。'} />
+      <figcaption><b>{en ? 'S51 / Bridge' : 'S51 / 连桥'}</b>{en ? 'A void can be a long detour. Here a bridge offers a direct crossing and a view of the route below.' : '原本要沿着空腔的边缘绕一大圈。架一座桥，两边就能直接走通，站在桥上还能看见下层的路。'}</figcaption>
     </figure>
   </div>
 </section>
@@ -186,5 +186,19 @@ const legs: { file: Plate; label: string; distance: number; time: string }[] = [
     .row { padding:0 9px }
     label { font-size:13px }
     .nodes figcaption { font-size:13px }
+  }
+  .test:lang(zh) p { margin-bottom:28px }
+  .trials:lang(zh) figcaption { font-size:clamp(13px,.98vw,14px); line-height:1.75; letter-spacing:.015em }
+  .trials:lang(zh) b { letter-spacing:.04em }
+  .source:lang(zh),small:lang(zh) { font-size:var(--em-meta); line-height:1.8; letter-spacing:.035em }
+  .row:lang(zh) { grid-template-columns:minmax(0,1fr) 6ch 8ch; min-height:50px; font-size:var(--em-caption) }
+  .row:lang(zh) span:first-child { letter-spacing:.045em }
+  .row:lang(zh) span+span { white-space:nowrap }
+  .key:lang(zh) { margin-top:14px; font-size:var(--em-meta) }
+  .nodes:lang(zh) { gap:var(--gutter) }
+  .nodes:lang(zh) figcaption { font-size:var(--em-caption); line-height:1.85; letter-spacing:.02em; margin-top:18px }
+  .nodes:lang(zh) b { letter-spacing:.055em }
+  @media(max-width:680px) {
+    .trials:lang(zh) figcaption { padding:10px 12px 14px; gap:5px }
   }
 </style>

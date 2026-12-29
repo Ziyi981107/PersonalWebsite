@@ -46,8 +46,8 @@ const poster = base + '.webp';
     </video>
     {clip.cues.length > 0 && (
       <div class="transport" hidden>
-        <button type="button" class="play" data-play={en ? 'Play loop' : '播放动图'} data-pause={en ? 'Pause' : '暂停'}>
-          {en ? 'Play loop' : '播放动图'}
+        <button type="button" class="play" data-play={en ? 'Play loop' : '循环播放'} data-pause={en ? 'Pause' : '暂停'}>
+          {en ? 'Play loop' : '循环播放'}
         </button>
         <button type="button" value="-1" aria-label={en ? 'Previous frame' : '上一帧'}>←</button>
         <span>{en ? `${clip.cues.length} frames` : `${clip.cues.length} 帧`}</span>
@@ -56,7 +56,7 @@ const poster = base + '.webp';
     )}
   </div>
 ) : (
-  <a class="plate" data-enlarge href={poster} aria-label={`${en ? 'Enlarge' : '放大'} · ${alt}`}>
+  <a class="plate" data-enlarge href={poster} aria-label={`${en ? 'Enlarge' : '放大查看'} · ${alt}`}>
     <img src={poster} width={width} height={height} loading="lazy" decoding="async" alt={alt} />
     <span aria-hidden="true">＋</span>
   </a>
@@ -131,4 +131,6 @@ const poster = base + '.webp';
   .transport span { min-width:8ch; text-align:center }
   button:hover { background:var(--hover) }
   button:focus-visible { outline-offset:-3px }
+  .play:lang(zh) { font-size:var(--em-caption); letter-spacing:.04em }
+  .transport:lang(zh) span { font-size:var(--em-meta) }
 </style>

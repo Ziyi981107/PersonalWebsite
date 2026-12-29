@@ -12,8 +12,8 @@ interface Props {
 const { locale, plate, labels, alt } = Astro.props;
 const src = assetPath(`works/the-emergence/${plate}.webp`);
 const en = locale === 'en';
-const split = en ? 'Split' : '对读';
-const action = en ? 'Drag to compare' : '拖动对读';
+const split = en ? 'Split' : '左右对照';
+const action = en ? 'Drag to compare' : '拖动分界线比较两图';
 ---
 
 <div class:list={['comparison', plate]} data-emergence-compare>
@@ -79,4 +79,6 @@ const action = en ? 'Drag to compare' : '拖动对读';
   button:hover { color:var(--ink) }
   button[aria-pressed=true] { color:var(--ink); border-color:var(--ink); background:#1c1e20; position:relative }
   .comparison:has(button:is(:first-child,:last-child)[aria-pressed=true]) .seam { visibility:hidden }
+  button:lang(zh),.key:lang(zh) { font-size:var(--em-caption); letter-spacing:.04em }
+  [data-ready]:lang(zh) .presets { margin-top:16px }
 </style>

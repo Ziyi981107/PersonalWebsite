@@ -7,34 +7,34 @@ interface Props { locale: Locale; src: string }
 const { locale, src } = Astro.props;
 const en = locale === 'en';
 const scenes = [
-  { at: 9.2, time: '00:09', file: 'street', name: en ? 'Street' : '街头' },
-  { at: 32, time: '00:32', file: 'hall', name: en ? 'Hall' : '大厅' },
+  { at: 9.2, time: '00:09', file: 'street', name: en ? 'Street' : '街边' },
+  { at: 32, time: '00:32', file: 'hall', name: en ? 'Hall' : '挑高大厅' },
   { at: 70.6, time: '01:10', file: 'platform', name: en ? 'Platforms' : '办公平台' },
-  { at: 83, time: '01:23', file: 'home', name: en ? 'Home' : '住宅' },
+  { at: 83, time: '01:23', file: 'home', name: en ? 'Home' : '家中' },
   { at: 136, time: '02:16', file: 'stadium', name: en ? 'Stadium' : '体育场' },
-  { at: 170.3, time: '02:50', file: 'crossing', name: en ? 'Crossing' : '擦肩' }
+  { at: 170.3, time: '02:50', file: 'crossing', name: en ? 'Crossing' : '走廊相遇' }
 ];
 const image = (name: string) => assetPath(`works/the-emergence/${name}.webp`);
 ---
 
 <section id="step-film" class="em-chapter">
   <header>
-    <span class="pw-label">06 / {en ? 'AIGC film' : 'AIGC 影片'}</span>
-    <h2>{en ? 'Three minutes inside the section' : '把剖面里的路走一遍'}</h2>
+    <span class="pw-label">06 / {en ? 'AIGC film' : 'AIGC 设计短片'}</span>
+    <h2>{en ? 'Three minutes inside the section' : '他们在走廊相遇'}</h2>
   </header>
   <div class="cinema" data-emergence-film>
     <div class="titlebar">
       <span>THE EMERGENCE &nbsp; / &nbsp; 03:00</span>
-      <a href={assetPath(src)}>{en ? 'Open film' : '单独打开影片'} ↗</a>
+      <a href={assetPath(src)}>{en ? 'Open film' : '打开原片'} ↗</a>
     </div>
     <video width="1280" height="720" controls playsinline preload="none" {...{loading: 'lazy'}} poster={image('platform')}
-      aria-label={en ? 'The Emergence, team design film with AI-generated views' : 'THE EMERGENCE 团队设计影片，含 AI 生成画面'}
+      aria-label={en ? 'The Emergence, team design film with AI-generated views' : '《THE EMERGENCE》小组设计短片，含 AI 生成画面'}
       aria-describedby="film-synopsis" src={assetPath(src)}>
       <track kind="captions" src={assetPath(`works/the-emergence/film-${locale}.vtt`)}
         srclang={locale} label={en ? 'English' : '中文'} />
-      <a href={assetPath(src)}>{en ? 'Play the design film' : '播放设计影片'}</a>
+      <a href={assetPath(src)}>{en ? 'Play the design film' : '播放设计短片'}</a>
     </video>
-    <div class="chapters-row" hidden role="group" aria-label={en ? 'Play from a scene' : '从选中场景播放'}>
+    <div class="chapters-row" hidden role="group" aria-label={en ? 'Play from a scene' : '选择镜头，从对应时间开始播放'}>
       {scenes.map(({at,time,file,name}) => (
         <button type="button" value={at}>
           <img src={image(file)} alt="" loading="lazy" width={file==='hall'||file==='stadium'?480:1920}
@@ -46,18 +46,18 @@ const image = (name: string) => assetPath(`works/the-emergence/${name}.webp`);
   </div>
   <div class="film-notes">
     <div>
-      <h3>{en ? 'Two ways to reach the same corridor' : '两条路，最后在一条走廊里重叠'}</h3>
-      <p id="film-synopsis">{en ? 'A rider sets off from the street. A man in a white shirt leaves home. Our film moves back and forth between the digital model and AI-generated scenes. Look for the openings above the hall, the paths across the offices and the running track inside the building.' : '骑手从街上来，穿白衬衫的住户从家里出发。团队把数字白模和 AI 生成的场景交替剪在一起。抬头看大厅上方的孔洞，再沿着办公平台走，楼里甚至藏着一圈体育场跑道。'}</p>
-      <p>{en ? 'At 02:50 they pass. We scripted that second. The maps tell me where two journeys can overlap. They leave open a more personal question. What if the resident would rather see no one today?' : '到 02:50，两个人擦肩而过。相遇的这一秒是我们安排的。路网图能算出两条路在哪里相交，却回答不了另一个问题。要是住户今天不想遇见任何人呢？'}</p>
+      <h3>{en ? 'Two ways to reach the same corridor' : '02:50，他们擦肩而过'}</h3>
+      <p id="film-synopsis">{en ? 'A rider sets off from the street. A man in a white shirt leaves home. Our film moves back and forth between the digital model and AI-generated scenes. Look for the openings above the hall, the paths across the offices and the running track inside the building.' : '骑手在街边低头看手机，穿白衬衫的住户从家里出门。我们把数字白模和 AI 生成的镜头交替剪在一起。跟着两个人走，能看到大厅上方的开口、绕着洞口转弯的办公平台，还有楼里的一圈跑道。'}</p>
+      <p>{en ? 'At 02:50 they pass. We scripted that second. The maps tell me where two journeys can overlap. They leave open a more personal question. What if the resident would rather see no one today?' : '两个人在办公区的走廊里遇上。这一秒，是我们写进剧本的。路网图上，我能找出两个人可能在哪儿碰面。可要是住户今天想独自走一段，他还有别的路可选吗？'}</p>
       <div class="links">
-        <a href="#step-gaps">↑ {en ? 'Revisit the gaps' : '回看留缝试验'}</a>
-        <a href="#step-audit">↑ {en ? 'Check the routes' : '回看路网'}</a>
+        <a href="#step-gaps">↑ {en ? 'Revisit the gaps' : '回看四种间距'}</a>
+        <a href="#step-audit">↑ {en ? 'Check the routes' : '查看路网分析'}</a>
       </div>
     </div>
     <div id="step-model">
-      <EmergenceCompare {locale} plate="bridges" labels={en ? ['White model','AIGC'] : ['数字白模','AI 意向']}
-        alt={en ? 'Digital white model and an AI study of bridges crossing a stepped façade, with lighting and planting added.' : '数字白模里的连桥交错在阶梯状立面前，相近视角的 AI 意向图为桥边添了灯带和绿植。'} />
-      <p>{en ? 'F74 · A separate bridge study. Light and planting help us picture the walk at dusk. The details shift between views, so I use the digital model to check the geometry.' : 'F74 · 这是阶段册里单独做的连桥研究。加上灯和树，才容易想象傍晚走在桥上的尺度感。两幅图的细部有出入，核对几何仍要回到数字模型。'}</p>
+      <EmergenceCompare {locale} plate="bridges" labels={en ? ['White model','AIGC'] : ['数字白模','AI 意向图']}
+        alt={en ? 'Digital white model and an AI study of bridges crossing a stepped façade, with lighting and planting added.' : '数字白模中，连桥从层层退台前穿过。AI 意向图里，桥边多了灯和树。'} />
+      <p>{en ? 'F74 · A separate bridge study. Light and planting help us picture the walk at dusk. The details shift between views, so I use the digital model to check the geometry.' : 'F74 · 这是阶段册里单独做的连桥研究。桥边添上树和灯，就容易想象黄昏时走在桥上的情景。两张图的细部有出入，核对跨度和位置还得回到数字模型。'}</p>
     </div>
   </div>
 </section>
@@ -119,5 +119,16 @@ const image = (name: string) => assetPath(`works/the-emergence/${name}.webp`);
     .chapters-row:not([hidden]) { grid-template-columns:repeat(3,minmax(0,1fr)) }
     button { font-size:13px }
     .titlebar { font-size:11px; padding-inline:12px; gap:4px }
+  }
+  .titlebar:lang(zh) { font-size:var(--em-meta); letter-spacing:.025em; min-height:50px }
+  .chapters-row:lang(zh) button { font-size:var(--em-caption); letter-spacing:.035em; padding-bottom:14px }
+  .chapters-row:lang(zh) span { font-size:var(--em-meta); letter-spacing:0 }
+  .film-notes:lang(zh) p+p { margin-top:1em }
+  .links:lang(zh) { font-size:var(--em-caption); gap:8px 24px; letter-spacing:.035em }
+  #step-model:lang(zh) p { font-size:var(--em-caption); margin-top:18px; line-height:1.85 }
+  @media(max-width:800px) {
+    .chapters-row:lang(zh) button { padding-bottom:12px }
+    .chapters-row:lang(zh) span { margin-block:10px 4px }
+    .titlebar:lang(zh) { padding-inline:10px; letter-spacing:0 }
   }
 </style>
