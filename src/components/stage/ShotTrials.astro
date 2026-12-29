@@ -11,10 +11,10 @@ const concepts = en ? [
   'Bend one continuous frame around the drive.',
   'Keep one rack to pull a single end.',
 ] : [
-  '先把成对的齿轮单元串上同一根轴。',
-  '每个齿轮各带一只弯丝脚。',
-  '把散开的脚连成一副包住传动的线框。',
-  '再减到一根齿条，只拉动一端。',
+  '齿轮两两一组，串在同一根轴上。',
+  '每个齿轮带动一只用钢丝弯成的脚。',
+  '把几只脚连成框，围住传动机构。',
+  '只留一根齿条，拉钢丝的一头。',
 ];
 // P.09, in shape order. Keep the printed precision and distinguish missing travel from zero.
 const trials = [
@@ -23,7 +23,7 @@ const trials = [
   { gap: 24, readings: [{ time: '0.21', travel: 1.3 }, { time: '0.26', travel: null }] },
 ] as const;
 const shapes = [1, 2];
-const shapeName = (id: number) => `${en ? 'Shape' : '线形'} 0${id}`;
+const shapeName = (id: number) => en ? `Shape 0${id}` : `弯法 0${id}`;
 const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
   readings.flatMap(({ travel }) => travel === null ? [] : [travel])));
 ---
@@ -31,8 +31,8 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
 <section id="step-trials" aria-labelledby="trial-heading">
   <header class="heading">
     <div>
-      <p class="pw-label">03 / {en ? 'Early prototypes' : '早期构想与弹射实测'}</p>
-      <h2 id="trial-heading">{en ? 'How much machine could we take away?' : '只为弹一下，能省掉多少零件？'}</h2>
+      <p class="pw-label">03 / {en ? 'Early prototypes' : '早期试验'}</p>
+      <h2 id="trial-heading">{en ? 'How much machine could we take away?' : '从一排齿轮试到一根齿条'}</h2>
     </div>
     <span class="source">P.05–09</span>
   </header>
@@ -42,7 +42,7 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
       <figure>
         <img src={photo(`iteration-${i + 1}`)} loading="lazy" decoding="async" alt="" />
         <figcaption>
-          <span class="pw-label">{en ? 'Iteration' : '构想'} 0{i + 1}</span>
+          <span class="pw-label">{en ? 'Iteration' : '方案'} 0{i + 1}</span>
           <p>{caption}</p>
         </figcaption>
       </figure>
@@ -52,20 +52,20 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
   <div class="spread bends">
     <figure>
       <img src={photo('wire')} width="865" height="450" loading="lazy" decoding="async"
-        alt={en ? 'Four closed loops at left and four open forms at right. Arrows indicate how each springs back.' : '手绘形变谱，左边四种闭合环，右边四种开放线形。箭头标出松手后的回弹方向。'} />
+        alt={en ? 'Four closed loops at left and four open forms at right. Arrows indicate how each springs back.' : '草图左边是四种闭合的钢丝环，右边是四种开口的弯法。箭头指向钢丝回弹的方向。'} />
       <figcaption>
-        <h3>{en ? 'Closed loops and open bends' : '闭合的环，敞开的弯'}</h3>
+        <h3>{en ? 'Closed loops and open bends' : '钢丝两头要不要接起来？'}</h3>
         <p>{en ? 'A slingshot gave us the starting gesture. Bend the wire slowly to store elastic energy, then let it spring back. In each row we drew the loaded shape first, then the released one.'
-          : '灵感来自拉弹弓。慢慢弯下钢琴丝，把手上做的功存成弹性势能，再一下松开。手稿每一行都画了收拢和释放两种状态。'}</p>
+          : '我们想到了弹弓。把钢琴丝慢慢压弯，一松手，它就弹回去。左边四种弯成了环，右边四种留着开口。每行先画压紧时的样子，再画松手后往哪儿弹。'}</p>
       </figcaption>
     </figure>
     <figure>
       <img src={photo('hand-bends')} width="888" height="450" loading="lazy" decoding="async"
-        alt={en ? 'A hand flattens a wire cage in the upper row. Two hands bend a chain of crossed loops below.' : '上排单手压扁立体线环，下排双手收拢交叉的弯丝。'} />
+        alt={en ? 'A hand flattens a wire cage in the upper row. Two hands bend a chain of crossed loops below.' : '上排用一只手压扁钢丝笼，下排用双手弯折一串交叉的钢丝环。'} />
       <figcaption>
-        <h3>{en ? 'Two fingers are enough to test a fold' : '两根手指，先试出弯折点'}</h3>
+        <h3>{en ? 'Two fingers are enough to test a fold' : '粗的那根弹得更猛'}</h3>
         <p>{en ? 'The red marks make it easier to follow each bend. At the same length and bend position, thicker wire took more effort to bend and sprang back harder. Would a harder snap carry the frame farther?'
-          : '盯着红色接点看，手指一捏，原先摊开的线圈就拱了起来。同样长的钢丝弯到同一位置，粗丝更费劲，回弹也更有力。弹得猛，就一定走得远吗？'}</p>
+          : '手指一捏，跟着红点就能看清钢丝在哪儿弯。两根钢琴丝一样长，弯折的位置也一样，粗的那根压起来更费劲，松手时回弹的力道也大。'}</p>
       </figcaption>
     </figure>
   </div>
@@ -73,11 +73,11 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
   <section class="matrix" id="step-matrix" aria-labelledby="matrix-heading">
     <header class="heading">
       <div>
-        <p class="pw-label">IA / {en ? 'Single-unit test' : '单元弹射试验'} · P.09</p>
-        <h2 id="matrix-heading">{en ? 'Two wire shapes, six releases' : '两种线形，六次弹射'}</h2>
+        <p class="pw-label">IA / {en ? 'Single-unit test' : '单组钢丝试验'} · P.09</p>
+        <h2 id="matrix-heading">{en ? 'Two wire shapes, six releases' : '两种弯法，各弹三次'}</h2>
       </div>
       <fieldset class="bar">
-        <legend>{en ? 'A–B spacing on the rig' : '试验架上 A–B 两点的间距'}</legend>
+        <legend>{en ? 'A–B spacing on the rig' : '选试验架上 A、B 两点的间距'}</legend>
         {trials.map(({gap}, i) => (
           <label>
             <input class="sr-only" type="radio" name="shot-gap" value={gap} checked={i === 0} />
@@ -93,10 +93,10 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
         return (
           <p data-gap={gap}>
             <strong>{gap} cm</strong>
-            <span>{en ? `Shape 01 took ${timeDiff} s less. ` : `线形 01 少用 ${timeDiff} 秒，`}
+            <span>{en ? `Shape 01 took ${timeDiff} s less. ` : '弯法 01 比 02 少用'}
               {distanceDiff === null
-                ? (en ? 'Travel for Shape 02 was unreported.' : '线形 02 的位移未记录。')
-                : (en ? `It travelled ${distanceDiff} cm farther.` : `多走了 ${distanceDiff} cm。`)}</span>
+                ? (en ? 'Travel for Shape 02 was unreported.' : `${timeDiff} s。这次没记弯法 02 的位移。`)
+                : (en ? `It travelled ${distanceDiff} cm farther.` : `${timeDiff} s，多走了 ${distanceDiff} cm。`)}</span>
           </p>
         );
       })}
@@ -108,19 +108,19 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
             <img src={photo(`shape-${id}`)} width="883" height="588" loading="lazy" decoding="async"
               alt="" />
             <h3>{shapeName(id)}</h3>
-            <span>{en ? 'Loaded' : '收拢'} → {en ? 'Released' : '释放'}</span>
+            <span>{en ? 'Loaded' : '压紧'} → {en ? 'Released' : '松开'}</span>
           </figcaption>
           {trials.map(({gap}) => (
             <img class="record" data-gap={gap} src={photo(`trial-${id}-${gap}`)}
               width="590" height="314" loading="lazy" decoding="async"
               alt={en ? `Shape ${id}, A–B ${gap} cm. Side view above, overhead view below. Loaded on the left and released on the right.`
-                : `线形 ${id}，A–B 间距 ${gap} 厘米。上方侧拍、下方俯拍，左为收拢，右为释放。`} />
+                : `${shapeName(id)}，A、B 相距 ${gap} 厘米。上排侧拍，下排俯拍，左边压紧，右边松开。`} />
           ))}
         </figure>
       ))}
     </div>
     <table>
-      <caption class="sr-only">{en ? 'Time and travel for both shapes at each spacing' : '三种间距下，两种线形的弹射耗时和位移'}</caption>
+      <caption class="sr-only">{en ? 'Time and travel for both shapes at each spacing' : '两种钢丝弯法在三种间距下的弹射用时和位移'}</caption>
       <colgroup><col class="spacing" /></colgroup>
       {shapes.map(() => <colgroup><col class="time" /><col /></colgroup>)}
       <thead>
@@ -129,7 +129,7 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
           {shapes.map(id => <th scope="colgroup" colspan="2">{shapeName(id)}</th>)}
         </tr>
         <tr>
-          {shapes.map(() => <><th scope="col">{en ? 'Time' : '耗时'}</th><th scope="col">{en ? 'Travel' : '位移'}</th></>)}
+          {shapes.map(() => <><th scope="col">{en ? 'Time' : '用时'}</th><th scope="col">{en ? 'Travel' : '位移'}</th></>)}
         </tr>
       </thead>
       <tbody>
@@ -151,9 +151,9 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
     </table>
     <div class="spread findings">
       <p>{en ? 'As we moved the marks apart, Shape 01 travelled less. Changing the floor gave us another clue. Even with a sharp impact, the base needed enough grip to hold on to that gain.'
-        : '两点拉得越开，线形 01 反而走得越短。换过地面再试，我们才发现，就算机身被猛地撞了一下，底座也得有一点抓地力，才能把这一步留下来。'}</p>
+        : '同样是弯法 01，间距从 16 cm 拉到 24 cm，机身反倒少走了 4 mm。换了地面再试，我们才注意到底座也得抓得住地，否则往前蹿了一下，还可能滑回去。'}</p>
       <p>{en ? 'Times follow the printed captions. The timer in the first photo pair spans a different interval. A dash means the distance was unreported. These trials give no speed rating for IV.'
-        : '耗时沿用原册图注，第一组照片里秒表的读数差与图注不同。横线表示没有记录位移，不能填零。这组记录也不能换算成 IV 的速度。'}</p>
+        : '第一组照片里，秒表前后两次的读数差和图注对不上。表里用的是图注时间。「—」表示没记位移，不能当成零。这六次试的是 IA，算不出 IV 的速度。'}</p>
     </div>
   </section>
 </section>
@@ -227,5 +227,20 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
     .shape h3 { font-size:16px }
     .shape img { width:14% }
     th,td { padding-inline:2px }
+  }
+
+  .iterations:lang(zh) p { font-size:var(--shot-small); line-height:1.8; text-wrap:balance }
+  .matrix:lang(zh) legend { font-size:var(--shot-small); margin-bottom:10px }
+  .comparison:lang(zh) p { padding-block:16px }
+  .comparison:lang(zh) span { text-wrap:balance }
+  .trial:lang(zh) .shape span { font-size:var(--shot-small); white-space:nowrap }
+  table:lang(zh) { line-height:1.7; white-space:nowrap }
+  .findings:lang(zh) p:last-child { font-size:var(--shot-small); color:var(--muted) }
+  @media(max-width:760px) {
+    .iterations:lang(zh) { gap:26px 18px }
+    .matrix:lang(zh) .heading { gap:18px }
+    .matrix:lang(zh) :is(.records,.findings) { row-gap:18px }
+    .comparison:lang(zh) p { font-size:14px }
+    table:lang(zh) { font-size:clamp(12px,3.2vw,14px) }
   }
 </style>

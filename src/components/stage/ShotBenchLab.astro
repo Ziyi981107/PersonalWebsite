@@ -13,8 +13,8 @@ const en = locale === 'en';
 const dict = t(locale);
 const times = [0, 10, 20, 30];
 const poses = [
-  { key: 'A', x: 170, y: 239, alt: en ? 'Pendulum below the centre rail.' : '摆锤在画面中轴下方。' },
-  { key: 'B', x: 193, y: 86, alt: en ? 'Pendulum above the centre rail.' : '摆锤在画面中轴上方。' },
+  { key: 'A', x: 170, y: 239, alt: en ? 'Pendulum below the centre rail.' : '照片 A，摆锤在中央导轨下方。' },
+  { key: 'B', x: 193, y: 86, alt: en ? 'Pendulum above the centre rail.' : '照片 B，摆锤在中央导轨上方。' },
 ];
 ---
 
@@ -39,11 +39,11 @@ const poses = [
   </header>
 
   <nav class="jump" aria-label={en ? 'On the bench' : '实验台索引'}>
-    <a href="#step-drift"><b>01</b>{en ? 'Ruler test' : '对齐直尺'} ↓</a>
-    <a href="#step-remote"><b>02</b>{en ? 'IR remote' : '两键遥控'} ↓</a>
-    <a href="#step-trials"><b>03</b>{en ? 'Wire tests' : '弹射实测'} ↓</a>
-    <a href="#step-mechanisms"><b>04</b>{en ? 'Mechanisms' : '机构对读'} ↓</a>
-    <a href="#step-balance"><b>05</b>{en ? 'Balance' : '配重演化'} ↓</a>
+    <a href="#step-drift"><b>01</b>{en ? 'Ruler test' : '直尺试跑'} ↓</a>
+    <a href="#step-remote"><b>02</b>{en ? 'IR remote' : '红外遥控'} ↓</a>
+    <a href="#step-trials"><b>03</b>{en ? 'Wire tests' : '钢丝试验'} ↓</a>
+    <a href="#step-mechanisms"><b>04</b>{en ? 'Mechanisms' : '两种走法'} ↓</a>
+    <a href="#step-balance"><b>05</b>{en ? 'Balance' : '支撑与配重'} ↓</a>
     <a href="#step-controller"><b>06</b>Arduino ↓</a>
   </nav>
 
@@ -52,7 +52,7 @@ const poses = [
       <header>
         <p class="pw-label"><b>01</b> / {en ? 'Prototype IIIB' : '原型 IIIB'}</p>
         <span>P.16</span>
-        <h2 id="drift-title">{en ? 'Track the drift' : '盯住直尺，看机头往哪偏'}</h2>
+        <h2 id="drift-title">{en ? 'Track the drift' : '机头离尺边越来越近'}</h2>
       </header>
       <div class="monitor">
         <div class="film" data-film>
@@ -61,7 +61,7 @@ const poses = [
             <figure data-frame={time}>
               <img src={assetPath('works/shot/iiib-ruler.webp')} width="832" height="608"
                 class:list={{ right: index % 2, bottom: index >= 2 }}
-                alt={en ? `IIIB at ${time} s, viewed from above against the same ruler.` : `第 ${time} 秒俯拍，IIIB 与固定直尺的相对位置。`} />
+                alt={en ? `IIIB at ${time} s, viewed from above against the same ruler.` : `第 ${time} 秒从上往下看，IIIB 旁的直尺固定不动。`} />
               <figcaption>{time} s</figcaption>
             </figure>
           ))}
@@ -79,20 +79,20 @@ const poses = [
         </div>
         <span class="screen-label instrument" aria-live="polite" data-time>0 s</span>
       </div>
-      <div class="instrument controls timeline" role="group" aria-label={en ? 'Trial frames' : '选择试跑帧'}>
+      <div class="instrument controls timeline" role="group" aria-label={en ? 'Trial frames' : '按时间查看试跑照片'}>
         {times.map(time => <button type="button" data-time-key={time} aria-pressed={time === 0}>{time} s</button>)}
         <button type="button" data-time-key="overlay" aria-pressed="false">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true">
             <rect x="2" y="2" width="10" height="10"/><rect x="6" y="6" width="10" height="10"/>
           </svg>
-          {en ? 'Overlay' : '起终叠影'}
+          {en ? 'Overlay' : '首尾叠加'}
         </button>
       </div>
-      <p class="readout"><b>{en ? 'Fixed ruler' : '定尺俯拍'}</b><span>{en ? '4 stills / 30 s' : '30 秒 / 4 帧'}</span></p>
+      <p class="readout"><b>{en ? 'Fixed ruler' : '直尺固定'}</b><span>{en ? '4 stills / 30 s' : '30 秒内拍了 4 张'}</span></p>
       <p class="note">{en
         ? 'Watch the gap between the nose and the ruler close over 30 seconds. The ruler stays put. What if we could shift the weight on purpose?'
-        : '从第 0 秒看到第 30 秒，机头和直尺之间的缝越来越窄。四帧都按尺子对齐。能不能主动把重量挪到一边？'}
-        <a class="trace-link" href="#step-balance">{en ? 'See the wire supports' : '看机身下的双环'} ↓</a>
+        : '我们每隔十秒拍一张。选「首尾叠加」，看机头和尺边之间那道缝，半分钟就窄了不少。翻过来再看，撑着机身的两个钢丝环并不对称。'}
+        <a class="trace-link" href="#step-balance">{en ? 'See the wire supports' : '看机身底下的钢丝环'} ↓</a>
       </p>
     </section>
 
@@ -100,7 +100,7 @@ const poses = [
       <header>
         <p class="pw-label"><b>02</b> / {en ? 'Prototype IV' : '原型 IV'}</p>
         <span>P.21</span>
-        <h2 id="remote-title">{en ? 'Shift the pendulum' : '用两颗按键挪动摆锤'}</h2>
+        <h2 id="remote-title">{en ? 'Shift the pendulum' : '我用两个键控制摆锤'}</h2>
       </header>
       <div class="monitor">
         <div class="poses" data-poses>
@@ -130,23 +130,23 @@ const poses = [
         </button>
       </div>
       <div class="instrument readout" role="status" aria-atomic="true">
-        <span>{en ? 'Next' : '下一次'} <b data-direction data-cw={en ? '↻ CW' : '↻ 顺时针'} data-ccw={en ? '↺ CCW' : '↺ 逆时针'}></b></span>
-        <span>{en ? 'Last command' : '上次旋转指令'} <b data-command>—</b></span>
+        <span>{en ? 'Next' : '下次转向'} <b data-direction data-cw={en ? '↻ CW' : '↻ 顺时针'} data-ccw={en ? '↺ CCW' : '↺ 逆时针'}></b></span>
+        <span>{en ? 'Last command' : '上次指令'} <b data-command>—</b></span>
         <span class="sr-only" data-photo></span>
       </div>
       <p class="note">{en
         ? 'Reverse sets the next direction. Rotate requests 30° from the stepper. The photos alternate for comparison. No pendulum or heading angle was recorded.'
-        : '换向只改变下一次的方向，按旋转才发出 30° 的电机指令。两张实拍轮换供对照，不能据此读出摆锤实转角或机身转角。'}
-        <a class="trace-link instrument" href="#step-code">{en ? 'Trace the key in code' : '追踪按键对应的代码'} ↓</a>
+        : '按「换向」，只改下一次的方向。按「旋转」，程序才给步进电机发出转 30° 的指令。这里两张实拍交替显示，量不出摆锤和机身各转了几度。'}
+        <a class="trace-link instrument" href="#step-code">{en ? 'Trace the key in code' : '看这两个键各执行哪一行'} ↓</a>
       </p>
     </section>
   </div>
 
   <aside class="result">
-    <p class="pw-label">{en ? 'Bench result' : '试验结果'}</p>
+    <p class="pw-label">{en ? 'Bench result' : '试验记录'}</p>
     <p>{en
       ? 'The workshop log records a slight change in balance. A person watched and pressed the infrared remote. This open-loop system had no automatic course correction or autonomous navigation.'
-      : '原册只记下了摆锤对平衡的轻微影响。人看着机器，手按红外遥控器。这套开环控制没有自动纠偏，也不能自主导航。'}</p>
+      : '摆锤挪到一边，机身的平衡只变了一点。Arduino 收得到遥控器的信号，却不知道机头朝哪儿。我们得盯着机器，自己按键。这套开环控制没法自动纠偏，也不能自主导航。'}</p>
   </aside>
 </section>
 
@@ -337,6 +337,34 @@ const poses = [
   @media(prefers-reduced-motion:reduce) {
     button,.jump a { transition:none }
   }
+
+  .subtitle:lang(zh) { font-size:clamp(20px,1.75vw,28px); line-height:1.5; letter-spacing:.06em; font-weight:500 }
+  .opening:lang(zh) { max-width:25em; font-size:clamp(16px,1.24vw,20px); line-height:1.94;
+    letter-spacing:.025em; text-wrap:balance }
+  .byline:lang(zh),.course:lang(zh) { line-height:1.85; letter-spacing:.02em }
+  .jump:lang(zh) a { letter-spacing:.04em; white-space:nowrap }
+  .station:lang(zh) { display:flex; flex-direction:column; min-width:0 }
+  h2:lang(zh) { font-size:clamp(22px,2vw,32px); line-height:1.45; letter-spacing:.025em;
+    margin-block:10px clamp(16px,1.6vw,24px) }
+  .controls:lang(zh) button { font-variant-numeric:tabular-nums; white-space:nowrap }
+  .remote:lang(zh) button { letter-spacing:.08em }
+  .readout:lang(zh) { flex-wrap:wrap; line-height:1.8; font-variant-numeric:tabular-nums }
+  .note:lang(zh),.result:lang(zh) p:last-child { font-size:var(--shot-body); line-height:1.95; letter-spacing:.025em }
+  .note:lang(zh) { display:flex; flex-direction:column; flex:1; gap:12px; margin-top:14px }
+  .trace-link:lang(zh) { margin-top:auto; font-size:var(--shot-small) }
+  .result:lang(zh) { padding-block:clamp(18px,2vw,28px) }
+  .result:lang(zh) p:last-child { max-width:54em; text-wrap:balance }
+  @media(max-width:760px) {
+    .opening:lang(zh) { max-width:30em; margin-block:16px 20px; line-height:1.85 }
+    .jump:lang(zh) a { font-size:clamp(12px,3.5vw,14px); padding-block:13px }
+    .jump:lang(zh) b { color:var(--muted); font-size:11px }
+    .experiments:lang(zh) { gap:48px; margin-block:38px 32px }
+    .readout:lang(zh) { font-size:12px }
+    .result:lang(zh) { padding-inline:18px }
+  }
+  @media(max-width:359px) {
+    .opening:lang(zh) { font-size:15px; letter-spacing:.01em }
+  }
 </style>
 
 <style is:global>
@@ -367,5 +395,39 @@ const poses = [
   @media(max-width:760px) {
     .shot-archive .spread { grid-template-columns:minmax(0,1fr); row-gap:30px }
     .shot-archive p { font-size:14px }
+  }
+
+  /* Keep the Chinese reading rhythm local to Shot, including its Markdown and Q&A. */
+  .pw-work.shot:lang(zh) {
+    --shot-body:clamp(15px,1.1vw,17px);
+    --shot-small:clamp(13px,1vw,15px);
+    --copy:#c4c4c4; --muted:#aaa; --line:#303030;
+    font-family:"IBM Plex Mono","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
+    line-break:strict;
+  }
+  .shot-archive:lang(zh) { --space:clamp(48px,5.25vw,84px); --gutter:clamp(24px,3vw,46px) }
+  .shot-archive:lang(zh) .heading { gap:10px 24px; margin-bottom:clamp(24px,2.4vw,38px) }
+  .shot-archive:lang(zh) h2 { font-size:clamp(23px,2.4vw,38px); margin-top:10px }
+  .shot-archive:lang(zh) h3 { font-size:clamp(18px,1.48vw,23px) }
+  .shot-archive:lang(zh) :is(h2,h3),.pw-work.shot:lang(zh) .pw-prose h2 {
+    line-height:1.48; letter-spacing:.025em; font-weight:500; text-wrap:balance }
+  .shot-archive:lang(zh) p:not(.pw-label),.pw-work.shot:lang(zh) .pw-prose p,.pw-work.shot:lang(zh) .log p {
+    font-size:var(--shot-body); line-height:1.95; letter-spacing:.025em; text-wrap:balance }
+  .shot-archive:lang(zh) .pw-label { letter-spacing:.075em }
+  .shot-archive:lang(zh) figcaption { margin-top:18px }
+  .shot-archive:lang(zh) figcaption p { margin-top:10px }
+  .shot-archive:lang(zh) .bar label { white-space:nowrap; font-variant-numeric:tabular-nums }
+  .pw-work.shot:lang(zh) .pw-prose { gap:clamp(36px,5vw,80px); padding-top:clamp(40px,4vw,64px);
+    margin-bottom:clamp(36px,4vw,64px) }
+  .pw-work.shot:lang(zh) .pw-prose h2 { font-size:clamp(21px,1.9vw,30px) }
+  .pw-work.shot:lang(zh) .pw-prose p:last-child { margin:0 }
+  .pw-work.shot:lang(zh) .pw-prose strong { letter-spacing:0; white-space:nowrap }
+  .pw-work.shot:lang(zh) .log summary { line-height:1.75; font-weight:500; letter-spacing:.025em;
+    font-size:var(--shot-body); text-wrap:balance }
+  .pw-work.shot:lang(zh) .log p { max-width:42em }
+  .pw-work.shot:lang(zh) .log a { font-size:var(--shot-small); line-height:1.8 }
+  @media(max-width:760px) {
+    .shot-archive:lang(zh) .spread { row-gap:36px }
+    .shot-archive:lang(zh) figcaption { margin-top:14px }
   }
 </style>
