@@ -1,0 +1,144 @@
+---
+import type { Locale } from '../../i18n/ui';
+import EmergenceStudy, { type Study } from './EmergenceStudy.astro';
+import EmergenceCompare from './EmergenceCompare.astro';
+import EmergenceMedia from './EmergenceMedia.astro';
+
+interface Props { locale: Locale; labels: [string, string] }
+const { locale, labels } = Astro.props;
+const en = locale === 'en';
+const site: Study[] = [
+  {
+    file: 'site', title: en ? 'Layers' : '叠图', ref: 'S07',
+    alt: en ? 'Seven maps of the same bend of the Thames, with the river, streets and clusters of points picked out in turn.' : '泰晤士河同一处河湾的七帧叠图，依次突出河道、街网和成簇的点位。',
+    note: en ? 'Keep an eye on the inside bend. The river makes the site easy to recognise from a distance. At street level, the approaches are scattered.' : '先认准河湾内侧。远处看，泰晤士河勾出了场地的轮廓。走到街上，能接近它的路却分散在不同方向。'
+  },
+  {
+    file: 'city-side', title: en ? 'City' : '城市侧', ref: 'S35–36',
+    alt: en ? 'Three areas marked on the street map of Wapping.' : '沃平街网图上，三处标记沿着城市一侧的边缘展开。',
+    note: en ? 'We traced the better connected edges of the street network and placed a city entrance on each of three approaches.' : '我们沿着原有道路做空间句法分析，找到几段与周边联系紧密的边界。在城市一侧，三片街区各接入一个入口。'
+  },
+  {
+    file: 'river-side', title: en ? 'River' : '滨水侧', ref: 'S37',
+    alt: en ? 'Two links to the Thames marked along the waterfront.' : '同一张底图上，河岸旁标出了两处接入点。',
+    note: en ? 'The other two arrivals are on the water. A pier takes passengers from boats. A bridge lets people cross from the opposite bank.' : '另两个入口留给河面。一个是下船后登岸的码头，一个是从对岸步行过来的桥头。'
+  },
+  {
+    file: 'approach', title: en ? 'Skyline' : '城市实景', ref: 'S84 · 85 · 90',
+    alt: en ? 'Three silent film excerpts place the proposed megastructure in London’s skyline.' : '三段无声实景合成镜头，将方案中的巨构放入伦敦天际线。',
+    note: en ? 'In these composites we approach from Waterloo Bridge and Tower Bridge, then look back from Canary Wharf Pier. Three four-second excerpts from the presentation.' : '从滑铁卢桥、塔桥逐步靠近，再从金丝雀码头回望。每段取四秒，把方案合成进真实的伦敦街景。'
+  },
+];
+const mass: Study[] = [
+  {
+    file: 'ground', title: en ? 'Plan' : '平面', ref: 'S23',
+    alt: en ? 'Regular and scattered points meet along the main roads in plan.' : '平面上的主路两侧，规则点阵与散点交接。',
+    note: en ? 'We kept the main directions of the streets below. A regular grid of points gives offices a repeatable footprint. Scattered points leave more variation for public rooms.' : '首层顺着几条主路铺点。规则点阵让办公室有可重复的平面，散点则给公共空间留下大小不一的地块。'
+  },
+  {
+    file: 'lift', title: en ? 'Cells' : '体胞', ref: 'S24–25',
+    alt: en ? 'A field of points lifted into a three-dimensional array of Voronoi cells.' : '平面的点抬升后，空间被划成一层层三维 Voronoi 单元。',
+    note: en ? 'Each point claims the space closest to it. Moving points closer makes smaller cells. We changed the spacing again at each height as the mix of uses changed.' : '每个点分到离自己最近的空间。点挨得越近，分到的单元越小。往上每换一层，功能不同，点的疏密也跟着变。'
+  },
+  {
+    file: 'carve', title: en ? 'Cuts' : '挖空', ref: 'S26',
+    alt: en ? 'Red traces through the dense field of cells mark the volumes set aside for voids.' : '密集的体块中，红色标出将要挖去的部分。',
+    note: en ? 'We cut along the principal routes on each level. Openings running across storeys give a walker a glimpse of where the next turn leads.' : '各层沿主路挖空，开口跨过楼面。人还走在这一层，就能透过开口看见下一处转弯。'
+  },
+  {
+    file: 'volume', title: en ? 'Voids' : '成形', ref: 'S26–27',
+    alt: en ? 'A white mass with deep, irregular openings cut into its sides and top.' : '白色巨构的侧面和顶部出现进深不一的开口。',
+    note: en ? 'A stadium needs an uninterrupted span. A flat can sit in a smaller cell. We fitted the stadium, the theatre and elevated gardens into the larger openings.' : '体育场得占一整块连续的空间，一户住宅却能嵌进小单元。我们把体育场、剧场和空中绿地安放在较大的开口里。'
+  }
+];
+---
+
+<section id="step-site" class="em-chapter">
+  <header>
+    <span class="pw-label">01 / {en ? 'Site' : '城市研究'}</span>
+    <h2>{en ? 'Five ways into Wapping' : '从伦敦走进来，有五个入口'}</h2>
+  </header>
+  <div class="site">
+    <EmergenceStudy {locale} name="site" legend={en ? 'Study the site' : '切换场地分析'} items={site} ratio="3/2" />
+    <div class="reading">
+      <h3>{en ? 'Between the City and Canary Wharf' : '两个金融区之间的河湾'}</h3>
+      <p>{en ? 'Our population study picked out a quieter patch of London between two busy financial districts. In Wapping, we could follow the lines of existing streets into the building. The harder question was how to keep our bearings once inside.' : '伦敦金融城与金丝雀码头之间，人口分布图上有一段相对疏落的河湾。顺着沃平原有的街巷，可以把人引进楼里。接下来，怎样让人进门后还认得路？'}</p>
+      <p>{en ? 'We took three questions from our research on architectural transparency.' : '研究建筑的“透明性”时，我们把它拆成了三个走路时能回答的问题。'}</p>
+      <dl>
+        <dt>{en ? 'Choice' : '选择'}</dt><dd>{en ? 'Can I see a second way across?' : '站在岔口，看得见另一条路吗？'}</dd>
+        <dt>{en ? 'Orientation' : '辨向'}</dt><dd>{en ? 'Can I follow a street one level up?' : '抬头看，能接着认出上一层的街吗？'}</dd>
+        <dt>{en ? 'A place to stay' : '停留'}</dt><dd>{en ? 'Is there room to stop at the edge?' : '走到边缘，有地方停下来吗？'}</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="step-form" class="em-chapter">
+  <header>
+    <span class="pw-label">02 / {en ? 'Massing' : '体块推演'}</span>
+    <h2>{en ? 'What should we leave empty?' : '先决定哪里要空出来'}</h2>
+  </header>
+  <div class="pair">
+    <div>
+      <h3>{en ? 'From a street plan to a solid' : '从街道平面长出体块'}</h3>
+      <p>{en ? 'We used a Voronoi diagram to divide the site into cells. Changing the density of the points changed the size of the spaces we could make.' : '我们用 Voronoi 把场地分成许多单元。调节点的疏密，就能让大体量和小房间在同一套几何规则下共存。'}</p>
+      <EmergenceStudy {locale} name="massing" legend={en ? 'Massing sequence' : '体块生成步骤'} items={mass} ratio="1.23" />
+    </div>
+    <div id="step-section">
+      <h3>{en ? 'Read the same cut twice' : '同一刀剖下去，看两遍'}</h3>
+      <p>{en ? 'Black is solid. White is open. At first the eye picks out the larger rooms. Reveal the fine gaps between them and a second figure comes into view.' : '黑是实体，白是空隙。第一眼先看几个大空间。再把体块间的细缝显出来，另一幅图形就浮现了。'}</p>
+      <div class="cut">
+        <EmergenceCompare {locale} plate="section" {labels}
+          alt={en ? 'Two drawings of one section. Thin white lines in the second view trace the gaps between solids.' : '同一位置的两张剖面，第二张用细白线显出体块之间的缝。'} />
+      </div>
+      <p class="note">{en ? 'F84 · Those fine lines were my starting point. I had to find which ones could join up into a street.' : 'F84 · 这些白线是我画路的起点。接下来得分辨，哪些缝真能连成一条街。'}</p>
+    </div>
+  </div>
+  <details>
+    <summary>{en ? 'How the team developed the structure and façade' : '展开看团队怎样处理结构和立面'}</summary>
+    <div class="systems">
+      <figure>
+        <EmergenceMedia {locale} file="supports" alt={en ? 'Structural studies for a theatre, residential platform and interlocking office platforms.' : '剧场、住宅平台与交错办公平台的结构研究。'} />
+        <figcaption>{en ? 'S61 / Structure · The broad span of a theatre and the overlapping decks of an office need different arrangements of supports. The team studied these side by side.' : 'S61 / 结构 · 剧场要跨过一整个大厅，办公平台却彼此咬合。队友把它们和住宅平台并列起来，比较支撑点的布置。'}</figcaption>
+      </figure>
+      <figure>
+        <EmergenceMedia {locale} file="envelope" alt={en ? 'Black and white model of the outer faces and their openings.' : '将巨构外表面和开口归类的黑白模型。'} />
+        <figcaption>{en ? 'S68 / Façade · The façade study sorted the outer faces and roof into regular surfaces, irregular surfaces and voids. A deep opening could become a garden.' : 'S68 / 立面 · 负责立面的队友把四面外墙和屋顶归成规则面、不规则面和空洞三类。进深足够的开口，可以容下一座花园。'}</figcaption>
+      </figure>
+    </div>
+  </details>
+</section>
+
+<style>
+  .site,.pair,.systems { display:grid; align-items:start; gap:var(--gutter) }
+  .site { grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr) }
+  .reading { align-self:center }
+  dl { display:grid; grid-template-columns:auto 1fr; font-size:14px; line-height:1.65; margin-top:24px }
+  dt,dd { border-top:1px solid var(--line); padding:14px 0 }
+  dt { padding-right:1.5em; font-weight:500 }
+  dd,figcaption { color:var(--copy) }
+  .pair { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .pair>div { display:grid; grid-template-rows:subgrid; grid-row:span 4; row-gap:0 }
+  .pair h3,.pair p { margin:0 0 16px }
+  .pair .cut { padding-top:46px }
+  .pair .note,figcaption { font-size:14px; line-height:1.7; margin:16px 0 0 }
+  details { margin-top:32px; border-block:1px solid var(--line) }
+  summary { display:flex; justify-content:space-between; align-items:center; padding:18px 0; gap:18px;
+    color:var(--copy); font-size:14px; cursor:pointer; list-style:none }
+  summary::-webkit-details-marker { display:none }
+  summary:hover { color:white }
+  summary::after { content:'+'; font-size:20px }
+  details[open] summary::after { content:'−' }
+  .systems { grid-template-columns:1.78fr 1fr; padding:8px 0 24px }
+  @media(max-width:960px) {
+    .site,.pair { grid-template-columns:minmax(0,1fr) }
+    .pair>div { display:block }
+    .pair .cut { padding-top:0 }
+  }
+  @media(max-width:640px) {
+    .systems { grid-template-columns:1fr }
+    .systems figure:last-child { --frame:1.6 }
+    dl { font-size:13px }
+    dt { padding-right:1em }
+  }
+</style>

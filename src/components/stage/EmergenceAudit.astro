@@ -1,22 +1,39 @@
 ---
-import { assetPath } from '../../i18n/routes';
+import EmergenceMedia, { type Plate } from './EmergenceMedia.astro';
 import type { Locale } from '../../i18n/ui';
 
 interface Props { locale: Locale }
-const en = Astro.props.locale === 'en';
+const { locale } = Astro.props;
+const en = locale === 'en';
+const variants: Record<string, {file: Plate; name: string; detail: string}[]> = {
+  F71: [
+    { file: 'step-depth', name: 'F71', detail: en ? 'The original starting point in the Phase I book.' : '阶段册的步深起点。' },
+    ...(['origin-1', 'origin-2', 'origin-3', 'origin-4'] as const).map((file, i) => ({
+      file, name: '0' + (i + 1),
+      detail: en ? `S47 · Starting point ${i+1} in the final presentation.` : `S47 · 答辩演算的第 ${i+1} 个起点。`,
+    })),
+  ],
+  F73: [
+    { file: 'connectivity', name: 'F73', detail: en ? 'The connectivity map in the Phase I book.' : '阶段册的连通性分布。' },
+    { file: 'links', name: en ? 'All' : '全部', detail: en ? 'S48 · The complete network in the presentation.' : 'S48 · 答辩时的完整路网。' },
+    { file: 'strong', name: '> 0.68', detail: en ? 'S48 · Only links scoring above 0.68 remain.' : 'S48 · 只保留连通性指标高于 0.68 的路线。' },
+  ],
+};
 const readings = [
   {
-    ref: 'F71', src: 'step-depth', width: 846, height: 837,
+    ref: 'F71',
+    action: en ? 'Switch starting points' : '切换起点',
     label: en ? 'Step depth' : '步深',
-    alt: en ? 'A white dot marks the start. The network grades from blue nearby to red in the deeper branches.' : '白点是起点，路网从邻近的蓝色渐变到分支深处的红色。',
+    alt: en ? 'The network grades from blue near the start to red in the deeper branches.' : '路网从起点附近的蓝色渐变到分支深处的红色。',
     red: en ? 'Red means more steps.' : '红色步数最多，更难抵达。',
     scale: en ? 'Network steps' : '路网步数',
     bands: ['0–2','3–5','6–10','11–13','14–18','19–20'],
-    reading: en ? 'Start at the white dot. It takes 19–20 steps through the network to reach red. Change the start and some places still lie deep inside. Many coincide with areas we set aside for privacy.' : '从白点出发，沿路网走 19 至 20 步才到红色区域。换几个起点，有些地方仍然藏得很深，其中多处落在原先划出的私密区。',
+    reading: en ? 'Each step is a move through the network. Red is 19–20 steps from the start. I changed the starting point and looked for places that stayed red. Many fell inside our private zones. Compare F71 with the four runs in the presentation.' : '这里的一步，指沿路网走过一次连接。到红色区域要走 19 至 20 步。我轮换起点，找那些依然红的地方，其中多处落在原先划出的私密区。先看 F71，再切换答辩中的四个起点。',
     check: en ? 'A quiet end to a residential branch makes sense. A public entrance this deep deserves a second look.' : '住宅藏在分支尽头，符合留出安静角落的初衷。要是公共入口也这么难找，就得回去查一查。'
   },
   {
-    ref: 'F73', src: 'connectivity', width: 399, height: 475,
+    ref: 'F73',
+    action: en ? 'Filter connections' : '筛选连通强度',
     label: en ? 'Connectivity' : '连通性',
     alt: en ? 'Blue lines show weaker connections. Red lines pick out the strongest links across the network.' : '蓝线连通较弱，红线标出整个路网中连通最强的路线。',
     red: en ? 'Red connects more routes.' : '这一次，红色连通最强。',
@@ -28,11 +45,11 @@ const readings = [
 ];
 ---
 
-<section id="step-audit" aria-labelledby="audit-heading">
-  <div class="heading">
-    <span class="pw-label">03 / C#</span>
-    <h2 id="audit-heading">{en ? 'What does red mean here?' : '同样是红色，怎么读反了？'}</h2>
-  </div>
+<section id="step-audit" class="em-chapter" aria-labelledby="audit-heading">
+  <header>
+    <span class="pw-label">04 / C#</span>
+    <h2 id="audit-heading">{en ? 'What does red mean on this map?' : '同样是红色，怎么读反了？'}</h2>
+  </header>
   <div class="reader">
     <fieldset>
       <legend class="sr-only">{en ? 'Select a network analysis' : '切换路网分析图'}</legend>
@@ -43,11 +60,26 @@ const readings = [
         </label>
       ))}
     </fieldset>
-    {readings.map(({ref, src, width, height, alt, red, scale, bands, reading, check}) => (
+    {readings.map(({ref, action, alt, red, scale, bands, reading, check}) => (
       <div class={ref}>
-        <figure>
-          <img src={assetPath(`works/the-emergence/${src}.webp`)} width={width} height={height} alt={alt} loading="lazy" />
-        </figure>
+        <div class="maps">
+          <fieldset>
+            <legend>{action}</legend>
+            <div class="variants">
+              {variants[ref].map(({file, name, detail}, i) => (
+                <div class="variant">
+                  <input id={file} class="sr-only" name={`map-${ref}`} type="radio" value={file}
+                    checked={i===0} aria-describedby={`note-${file}`} />
+                  <label for={file}>{name}</label>
+                  <figure>
+                    <EmergenceMedia {locale} {file} alt={`${detail} ${alt}`} />
+                    <figcaption id={`note-${file}`}>{detail}</figcaption>
+                  </figure>
+                </div>
+              ))}
+            </div>
+          </fieldset>
+        </div>
         <div class="interpretation">
           <h3 id={`meaning-${ref}`}>{red}</h3>
           <div class="scale">
@@ -63,33 +95,38 @@ const readings = [
     ))}
   </div>
   <p class="scope">
-    {en ? 'I used C# to check our design against our zoning. Neither map measures walking time or records which way people went.' : '我用 C# 核对路网与原先的分区是否吻合。两张图都没有测量步行时间，也没有记录人们实际怎么走。'}
+    {en ? 'I wrote the C# checks to compare our routes with the intended zoning. These drawings record the results. How people would actually choose to walk remains an open question.' : '我写了 C# 程序，用生成的路网反查原先的分区。这里展示的是当时几次计算的结果，实际走路的人会选哪条路，图上看不出来。'}
   </p>
 </section>
 
 <style>
-  section { margin-block:clamp(48px,6vw,96px); scroll-margin-top:5vh }
-  .heading { display:flex; gap:18px; align-items:baseline; margin-bottom:22px }
-  .heading span { color:var(--amber); white-space:nowrap }
-  h2 { font-size:clamp(22px,2.4vw,38px); line-height:1.25; letter-spacing:-.045em }
-  .reader { display:grid; grid-template-columns:1.06fr 1fr; grid-template-rows:auto 1fr;
+  .reader { display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,1fr); grid-template-rows:auto 1fr;
     background:var(--panel); border:1px solid var(--line); --inset:clamp(22px,3vw,48px) }
   .F71,.F73 { display:contents }
   .reader:has([value="F71"]:checked) .F73,.reader:has([value="F73"]:checked) .F71 { display:none }
-  figure { grid-area:1/1/3/2; display:grid; place-items:center; background:black; border-right:1px solid var(--line);
-    min-width:0; padding:20px }
-  img { object-fit:contain; height:clamp(430px,37vw,540px); width:100% }
-  fieldset,.interpretation { grid-column:2; min-width:0; margin-inline:var(--inset) }
-  fieldset { display:flex; padding-top:var(--inset) }
+  .maps { grid-area:1/1/3/2; min-width:0; background:#000; border-right:1px solid var(--line);
+    padding:20px; display:grid; align-items:center }
+  .maps legend,figcaption { font-size:12px; color:var(--copy); line-height:1.7; text-align:center }
+  .maps legend { margin:auto; padding-bottom:12px }
+  .variants { display:grid; grid-auto-columns:1fr }
+  .variant { display:contents }
+  .variants label { grid-row:1; font-size:13px }
+  .F71 .variants { grid-template-columns:repeat(5,minmax(0,1fr)) }
+  .F73 .variants { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  figure { display:none; grid-area:2/1/3/-1 }
+  input:checked~figure { display:block }
+  figure :global(img) { height:clamp(360px,32vw,510px); object-fit:contain }
+  .variant:not(:first-child) :global(img) { filter:brightness(1.65) }
+  .reader>fieldset,.interpretation { grid-column:2; min-width:0; margin-inline:var(--inset) }
+  .reader>fieldset { display:flex; padding-top:var(--inset) }
   label { flex:1; position:relative; cursor:pointer; font-size:14px; color:var(--copy); padding:12px 0;
     text-align:center; border:1px solid #3b4246 }
   label span { font-size:12px; margin-right:6px }
   label+label { margin-left:-1px }
-  label:hover,label:has(:checked) { color:var(--amber); background:#ffc28b0c }
-  label:has(:checked) { border-color:#b48862; z-index:1 }
-  label:has(:focus-visible) { outline:2px solid var(--amber); outline-offset:3px }
+  label:hover,label:has(:checked),input:checked+label { color:var(--ink); background:#1c1e20 }
+  label:has(:checked),input:checked+label { border-color:var(--ink); z-index:1 }
+  label:has(:focus-visible),input:focus-visible+label { outline:2px solid var(--ink); outline-offset:3px }
   .interpretation { padding:24px 0 var(--inset); align-self:center }
-  h3 { font-size:clamp(20px,1.8vw,30px); color:#ff8c7e; letter-spacing:-.035em }
   .scale { margin:18px 0 24px }
   .scale div { font-size:11px; color:var(--muted) }
   ol { display:grid; grid-template-columns:repeat(3,1fr); gap:10px 14px; margin-top:10px; font-size:13px }
@@ -100,17 +137,15 @@ const readings = [
   li:nth-child(4)::before { background:#965633 }
   li:nth-child(5)::before { background:#f3da39 }
   li:last-child::before { background:#ff382d }
-  li:last-child { color:#ff9083 }
   p { font-size:15px; color:var(--copy); line-height:1.8; text-wrap:pretty }
   p+p { margin-top:12px; color:var(--ink) }
   .scope { font-size:13px; color:var(--muted); margin-top:16px }
   @media(max-width:960px) {
     .reader { grid-template-columns:1fr; --inset:20px }
-    fieldset,.interpretation,figure { grid-column:1 }
-    fieldset { padding-block:14px }
-    figure { grid-row:2; border:0; padding:10px }
-    img { height:clamp(255px,76vw,430px) }
-    .heading { align-items:start; flex-direction:column; gap:8px; margin-bottom:16px }
+    .reader>fieldset,.interpretation,.maps { grid-column:1 }
+    .reader>fieldset { padding-block:14px }
+    .maps { grid-row:2; border:0; padding:14px }
+    figure :global(img) { height:clamp(240px,76vw,430px) }
     .interpretation { padding-top:16px }
     .scale { margin:12px 0 }
     p { font-size:14px }

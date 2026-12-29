@@ -94,12 +94,12 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
 </script>
 
 <style>
-  .emergence { --amber:#ffc28b; padding-top:clamp(22px,2vw,36px) }
+  .emergence { --amber:var(--ink); padding-top:clamp(22px,2vw,36px) }
   .emergence .pw-work__head { grid-template-columns:minmax(0,1fr) minmax(398px,34%); align-items:center; margin-bottom:24px }
-  .emergence .pw-display { font-size:clamp(44px,5.4vw,82px); margin:7px 0; color:#f6f2eb }
+  .emergence .pw-display { font-size:clamp(44px,5.4vw,82px); margin:7px 0; color:var(--ink) }
   .emergence .pw-lead { margin:0; font-size:clamp(16px,1.28vw,20px); text-wrap:pretty }
   .emergence .pw-kv { font-size:13px; gap:9px 14px }
-  .emergence .pw-kv dd { color:#e1ddd6; text-transform:none; letter-spacing:0; font-size:inherit }
+  .emergence .pw-kv dd { color:var(--copy); text-transform:none; letter-spacing:0; font-size:inherit }
   .emergence .pw-kv dd:first-of-type { color:var(--amber) }
   .emergence .pw-tagrow { display:none }
   .emergence .pw-prose { display:grid; grid-template-columns:1fr 1fr; max-width:none; gap:7vw;

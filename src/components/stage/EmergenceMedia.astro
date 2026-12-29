@@ -1,0 +1,134 @@
+---
+import { assetPath } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+
+const stills = {
+  'city-side': [1620, 1080], 'river-side': [1620, 1080],
+  ground: [974, 974], lift: [1198, 985], carve: [1170, 1195], volume: [1260, 1296],
+  supports: [1680, 945], envelope: [1024, 1024],
+  scale: [1260, 1270], sun: [1120, 894], merge: [994, 726],
+  'home-short': [1100, 851], mechanical: [1100, 851], office: [1100, 851], 'home-long': [1100, 851],
+  'step-depth': [846, 837], connectivity: [399, 475],
+  'origin-1': [1107, 1108], 'origin-2': [1107, 1108], 'origin-3': [1107, 1108], 'origin-4': [1107, 1108],
+  links: [1107, 1108], strong: [1107, 1108],
+  'light-model': [1280, 1271], 'light-view': [838, 838], 'light-edge': [838, 838],
+  'light-centre': [838, 838], 'light-shift': [838, 838],
+};
+
+// Preserve the GIFs' individual holds. Each cue is the start of an original frame, in seconds.
+const frames = (count: number, interval: number) => Array.from({ length: count }, (_, i) => i * interval);
+const clips = {
+  site: { size: [1080, 720], cues: frames(7, 4 / 3) },
+  approach: { size: [1152, 648], cues: [] },
+  trials: { size: [1188, 704], cues: frames(8, 2 / 3) },
+  zones: { size: [1152, 720], cues: frames(5, 2 / 3) },
+  interchange: { size: [1080, 836], cues: frames(6, 2 / 3) },
+  distances: { size: [1080, 836], cues: frames(5, 2 / 3) },
+  station: { size: [1280, 720], cues: [0, 16, 24, 25, 32, 40, 48, 56, 64].map(n => n / 12) },
+  bridge: { size: [1280, 720], cues: [0, 4/3, 2, 10/3, 14/3] },
+};
+
+export type Plate = keyof typeof stills | keyof typeof clips;
+interface Props { file: Plate; alt: string; locale: Locale }
+const { file, alt, locale } = Astro.props;
+const en = locale === 'en';
+const clip = file in clips ? clips[file as keyof typeof clips] : undefined;
+const [width, height] = clip?.size ?? stills[file as keyof typeof stills];
+const base = assetPath(`works/the-emergence/${file}`);
+const poster = base + '.webp';
+---
+
+{clip ? (
+  <div class="reel" data-reel={clip.cues.join(',')}>
+    <video width={width} height={height} muted playsinline controls loop={!!clip.cues.length} {...{loading: 'lazy'}}
+      preload="none" poster={poster} aria-label={alt} src={base + '.mp4'}>
+      <a href={base + '.mp4'}>{alt}</a>
+    </video>
+    {clip.cues.length > 0 && (
+      <div class="transport" hidden>
+        <button type="button" class="play" data-play={en ? 'Play loop' : '播放动图'} data-pause={en ? 'Pause' : '暂停'}>
+          {en ? 'Play loop' : '播放动图'}
+        </button>
+        <button type="button" value="-1" aria-label={en ? 'Previous frame' : '上一帧'}>←</button>
+        <span>{en ? `${clip.cues.length} frames` : `${clip.cues.length} 帧`}</span>
+        <button type="button" value="1" aria-label={en ? 'Next frame' : '下一帧'}>→</button>
+      </div>
+    )}
+  </div>
+) : (
+  <a class="plate" data-enlarge href={poster} aria-label={`${en ? 'Enlarge' : '放大'} · ${alt}`}>
+    <img src={poster} width={width} height={height} loading="lazy" decoding="async" alt={alt} />
+    <span aria-hidden="true">＋</span>
+  </a>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-reel]').forEach(root => {
+    const controls = root.querySelector<HTMLElement>('.transport');
+    if (!controls) return;
+    const video = root.querySelector('video')!;
+    const play = controls.querySelector<HTMLButtonElement>('[data-play]')!;
+    const readout = controls.querySelector('span')!;
+    const cues = root.dataset.reel!.split(',').map(Number);
+    let pending: number | undefined;
+
+    const index = () => cues.filter(t => t <= video.currentTime + .001).length - 1;
+    const update = () => {
+      play.textContent = video.paused ? play.dataset.play! : play.dataset.pause!;
+      play.classList.toggle('running', !video.paused);
+      readout.textContent = `${index() + 1} / ${cues.length}`;
+    };
+    const step = () => {
+      if (pending === undefined) return;
+      video.currentTime = cues[pending] + .025;
+      pending = undefined;
+    };
+    const native = () => {
+      controls.hidden = true;
+      video.controls = true;
+    };
+    play.addEventListener('click', () => {
+      if (video.paused) video.play().catch(error => {
+        if (error.name !== 'AbortError') native();
+      });
+      else video.pause();
+    });
+    controls.querySelectorAll<HTMLButtonElement>('button[value]').forEach(button => {
+      button.addEventListener('click', () => {
+        video.pause();
+        const direction = Number(button.value);
+        const current = pending ?? (video.readyState ? index() : direction > 0 ? -1 : 0);
+        pending = (current + direction + cues.length) % cues.length;
+        if (video.readyState) step();
+        else if (video.preload !== 'auto') {
+          video.preload = 'auto';
+          video.load();
+        }
+      });
+    });
+    video.addEventListener('loadedmetadata', step);
+    for (const event of ['play', 'pause', 'timeupdate', 'seeked']) video.addEventListener(event, update);
+    video.addEventListener('error', native);
+    video.controls = false;
+    controls.hidden = false;
+  });
+</script>
+
+<style>
+  .plate,.reel { position:relative; display:block; background:#000; min-width:0 }
+  img,video { width:100%; height:auto; aspect-ratio:var(--frame,auto); object-fit:contain }
+  .plate { cursor:zoom-in }
+  .plate span { position:absolute; bottom:0; right:0; display:grid; place-items:center; width:40px; height:40px;
+    font-size:18px; background:#000b; color:white }
+  .plate:is(:focus-visible,:hover) span { background:white; color:black }
+  .transport:not([hidden]) { display:flex; align-items:center; border-top:1px solid var(--line);
+    background:#101213; color:var(--copy); font-size:12px; font-variant-numeric:tabular-nums }
+  button { min-width:44px; min-height:44px; font-size:17px; color:var(--ink) }
+  .play { text-align:left; margin-right:auto; padding:0 14px; font-size:13px }
+  .play::before { content:'▶'; display:inline-block; width:1.6em; font-size:11px }
+  .play.running::before { content:'Ⅱ' }
+  .play::after { content:''; position:absolute; inset:0 0 44px }
+  .transport span { min-width:8ch; text-align:center }
+  button:hover { background:var(--hover) }
+  button:focus-visible { outline-offset:-3px }
+</style>

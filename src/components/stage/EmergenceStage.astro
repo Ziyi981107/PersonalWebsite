@@ -2,202 +2,210 @@
 import type { Locale } from '../../i18n/ui';
 import type { WorkEntry } from '../../lib/works';
 import { assetPath } from '../../i18n/routes';
-import EmergenceCompare from './EmergenceCompare.astro';
-import EmergenceFilm from './EmergenceFilm.astro';
+import EmergenceResearch from './EmergenceResearch.astro';
+import EmergenceRoutes from './EmergenceRoutes.astro';
 import EmergenceAudit from './EmergenceAudit.astro';
+import EmergenceCompare from './EmergenceCompare.astro';
+import EmergenceMedia from './EmergenceMedia.astro';
+import EmergenceFilm from './EmergenceFilm.astro';
+import EmergenceZoom from './EmergenceZoom.astro';
 
 interface Props { work: WorkEntry; locale: Locale }
 const { work, locale } = Astro.props;
 const en = locale === 'en';
 const { stage, cover } = work.data;
-const studies = en ? [
-  'Wide public gaps cut the cluster apart.',
-  'Uniform gaps treat every door alike.',
-  'Wider by shops, narrow by homes.',
-  'Widening across the site costs privacy.',
-] : [
-  '公共区大幅放宽，组团被切散。',
-  '处处等宽，住宅和商铺没了区别。',
-  '商业和公共区适度放宽，住宅收窄。',
-  '大范围加宽，住宅也成了穿行区。',
+const chapters = [
+  ['site', en ? 'Wapping' : '城市研究'],
+  ['form', en ? 'Massing' : '体块推演'],
+  ['gaps', en ? 'Routes' : '流通系统'],
+  ['audit', en ? 'C# maps' : '编程验证'],
+  ['print', en ? 'Models' : '实体模型'],
+  ['film', en ? 'Film' : '设计影片']
 ];
 ---
 
 <div data-pw-stage data-mode={stage.mode} class="emergence-stage">
-  <section class="laboratory" aria-label={en ? 'City and section' : '城与剖面'}>
+  <div class="opening">
     {cover && (
       <figure class="river">
         <img src={assetPath(cover.src)} alt={cover.alt} width="1926" height="1283" fetchpriority="high" />
         <span class="pin" aria-hidden="true">THE EMERGENCE</span>
-        <figcaption>
-          <span class="pw-label">F82 &nbsp;/&nbsp; {en ? 'River Thames, London' : '伦敦 · 泰晤士河'}</span>
-          <span>{en ? 'Proposed footprint' : '方案平面范围'} ≈ 500 m × 500 m</span>
-        </figcaption>
+        <figcaption>F82 &nbsp; / &nbsp; {en ? 'Looking across the Thames' : '隔着泰晤士河回望'}</figcaption>
       </figure>
     )}
-    <div class="cut bench" id="step-section">
-      <div class="bar">
-        <h2 class="pw-label">F84 &nbsp;/&nbsp; {en ? 'Fixed section' : '同切位剖面'}</h2>
-        <span class="drag">{en ? 'Drag the seam' : '拖动切缝'} ↔</span>
-      </div>
-      <EmergenceCompare locale={locale} plate="section" labels={stage.compareLabels!}
-        alt={en ? 'Two drawings of the same cut. Black is solid and white is void. Fine white lines on the right trace gaps between blocks.' : '同一切位的两张剖面。黑为实体，白为空隙，右图用白色细线显出体块之间的缝。'} />
-      <p>{en ? 'Black is solid. White is open. Hold the cut still and the fine gaps between blocks begin to read as streets.' : '黑是实体，白是空隙。剖面一动不动，只把体块之间的细缝显出来，街道就有了轮廓。'}</p>
+    <div class="brief">
+      <span class="pw-label">{en ? 'Wapping, London · Thesis project' : '伦敦 · 沃平 / 毕业设计'}</span>
+      <h2>500 × 500 × 400 m</h2>
+      <p>{en ? 'We spent a year designing a district inside a single building. A theatre, a stadium, offices and homes would share a site half a kilometre across and rise 400 metres above the Thames.' : '这一年，我们四个人试着把一个城区装进一栋楼。泰晤士河畔，一块边长约半公里的场地，往上长到 400 米。剧场、体育场、办公室和住宅要共用这里的路。'}</p>
+      <p>{en ? 'I designed the circulation and wrote the code for the project. Where would the crowd leaving a show cross paths with someone coming home?' : '我负责流通系统和整个项目的编程。剧场散场的人群和一个刚下班的住户，会在哪里碰上？'}</p>
+      <a class="screening" href="#step-film">
+        <span>{en ? 'Go to the AIGC film' : '直达 AIGC 放映厅'}</span><span>03:00 ↓</span>
+      </a>
     </div>
-    <nav aria-label={en ? 'Project chapters' : '项目章节'}>
-      <a href="#step-gaps"><span>01</span>{en ? 'Gap studies' : '缝宽取舍'} ↓</a>
-      <a href="#step-film"><span>02</span>{en ? 'Two paths' : '两条路'} ↓</a>
-      <a href="#step-audit"><span>03</span>{en ? 'C# audit' : 'C# 审计'} ↓</a>
-    </nav>
-  </section>
+  </div>
 
-  <section id="step-gaps" class="gaps">
-    <div class="decision">
-      <span class="pw-label">01 / F53</span>
-      <h2>{en ? 'When a gap becomes a shortcut' : '缝再宽一点，谁会从这里抄近路？'}</h2>
-      <p>{en ? 'The building spans roughly half a kilometre in each direction. We wanted a crowd to spill out of a theatre without spilling past someone’s front door.' : '这座巨构的平面长宽都约有半公里。剧场散场时，人群得有地方走。住在旁边的人，也得有一条安静的路回家。'}</p>
-      <p>{en ? 'We chose C. Public and commercial gaps open up a little. Near homes they stay narrow. I linked public spaces in loops and let the residential paths end at the door.' : '我们选了 C。公共区和商铺之间的缝稍稍放宽，靠近住宅就收窄。我把公共空间串成回环，把回家的路留在分支末端。'}</p>
-      <aside>
-        <span class="pw-label">F54–60 / {en ? 'Set aside' : '舍弃的方案'}</span>
-        <p>{en ? 'A light rail line through the whole building needed more room than the gaps could offer. We kept local walks and transfers between levels.' : '整楼轻轨所需的尺度，和体块间能留出的空间合不上。我们保留了局部步行路径和跨层换乘。'}</p>
-      </aside>
-    </div>
-    <div class="trials">
-      {studies.map((text,i) => (
-        <figure class:list={{ chosen:i === 2 }}>
-          <div><img src={assetPath('works/the-emergence/gaps.webp')} width="1320" height="1320" loading="lazy" alt="" /></div>
-          <figcaption><span>{'ABCD'[i]}{i === 2 && ' ✓'}</span>{text}</figcaption>
-        </figure>
-      ))}
-    </div>
-  </section>
+  <nav aria-label={en ? 'Project chapters' : '项目章节'}>
+    {chapters.map(([key, title], i) => (
+      <a href={`#step-${key}`}><span>0{i+1}</span>{title}</a>
+    ))}
+  </nav>
 
-  <section id="step-film">
-    <div class="heading">
-      <span class="pw-label">02 / {en ? 'Film stills' : '影片静帧'}</span>
-      <h2>{en ? 'Two departures, one corridor' : '两个人，从不同的地方出发'}</h2>
-    </div>
-    <div class="montage">
-      <EmergenceFilm locale={locale} />
-      <div class="bench model" id="step-model">
-        <div class="bar">
-          <h3 class="pw-label">F74 &nbsp;/&nbsp; {en ? 'A bridge at dusk' : '入夜的连桥'}</h3>
-          <span class="drag">{en ? 'Drag to compare' : '拖动对读'} ↔</span>
-        </div>
-        <EmergenceCompare locale={locale} plate="bridges" labels={en ? ['White model','AIGC'] : ['白模','AIGC 意向']}
-          alt={en ? 'Bridges crossing in front of a stepped façade in a white model and a related AI study with lit edges and planting.' : '白模里的连桥交错在阶梯状立面前。相近视角的 AI 意向图为桥边添了灯带和绿植。'} />
-        <p>{en ? 'Follow the diagonal bridge. The white model sets the view. With lights and trees in the AI study, we could picture how wide the walk might feel.' : '沿着斜桥看过去。白模把视角和体块关系定下来，AI 意向图点亮桥边、种上树，让我们想象走在上面会觉得有多宽。'}</p>
-        <p>{en ? 'The two views differ in detail. This is a separate scale study from the book.' : '细部并不完全重合。这是阶段册里单独做的一组尺度研究。'}</p>
-      </div>
-    </div>
-    <div class="question">
-      <p>{en ? 'The film stages a meeting. We have no record of real journeys, or of anyone choosing to avoid the encounter.' : '影片安排了这次擦肩。我们没有真实的出行记录，也不知道人们会怎样选路。'}</p>
-      <h3>{en ? 'What if the resident would rather see no one today?' : '如果住户今天不想遇见任何人呢？'}</h3>
+  <EmergenceResearch {locale} labels={stage.compareLabels!} />
+  <EmergenceRoutes {locale} />
+  <EmergenceAudit {locale} />
+
+  <section class="em-chapter" id="step-print">
+    <header>
+      <span class="pw-label">05 / {en ? '3D printing & models' : '3D 打印与实体模型'}</span>
+      <h2>{en ? 'What a section leaves in the dark' : '把剖面拿到灯下'}</h2>
+    </header>
+    <div class="models">
       <div>
-        <a href="#step-gaps">↑ F53 · {en ? 'Revisit the gaps' : '回看缝宽'}</a>
-        <a href="#step-audit">↓ C# · {en ? 'Check the routes' : '核对路网'}</a>
+        <h3>{en ? 'The first shadow test' : '先用小模型试光'}</h3>
+        <p>{en ? 'I took primary responsibility for 3D printing and helped with the modelling. In one early test we fixed a light and walked around a small model. Then we held the model still and moved the light.' : '我主要负责项目的 3D 打印，也参与了部分建模。早期试验里，我们先固定灯，围着小模型换角度看。然后把模型留在原地，只移动光源。'}</p>
+        <figure>
+          <div class="shadows">
+            <EmergenceMedia {locale} file="light-model" alt={en ? 'A small white physical model with projecting slabs, seen from above.' : '俯看白色实体小模型，楼板向两侧伸出。'} />
+            <EmergenceMedia {locale} file="light-view" alt={en ? 'Light falls across the opening and the stepped interior.' : '光线穿过开口，照在层层退进的内壁上。'} />
+            <EmergenceMedia {locale} file="light-edge" alt={en ? 'The right side catches light while the left side falls into shadow.' : '光照在右边的界面上，左侧藏在阴影中。'} />
+            <EmergenceMedia {locale} file="light-centre" alt={en ? 'Light reaches the centre of the model, framed by darker edges.' : '光照到了模型中央，四周的边缘仍然较暗。'} />
+            <EmergenceMedia {locale} file="light-shift" alt={en ? 'Another photograph of the same model under different shadows.' : '同一模型的另一张实拍，阴影的位置已经改变。'} />
+          </div>
+          <figcaption>{en ? 'F10 · A single frame can read as a room from one angle and a passage from the next.' : 'F10 · 同一个框架，换个角度，原来看着像房间的地方又像一条通道。'}</figcaption>
+        </figure>
+      </div>
+      <div>
+        <EmergenceCompare {locale} plate="lighting" labels={en ? ['Lit void', 'Lit blocks'] : ['空洞透光', '体块受光']}
+          alt={en ? 'Two photographs of the physical section model. Light shines through the deep central opening in one view and across the surrounding blocks in the other.' : '实体剖面模型的两张实拍。左图的光穿过中间的深洞，右图则照亮四周体块。'} />
+        <p class="note">{en ? 'S33 · Drag across the two photographs. First the opening catches the eye. As the block faces catch the light, the same opening recedes.' : 'S33 · 拖动分界线对照两张实拍。先是空洞亮起来，等周围的体块受光，同一处空洞又退到了背景里。'}</p>
       </div>
     </div>
   </section>
 
-  <EmergenceAudit locale={locale} />
+  <EmergenceFilm {locale} src={stage.videoUrl!} />
 
   <figure class="garden">
-    <img src={assetPath('works/the-emergence/garden.webp')} alt={en ? 'A sunlit walkway curves between trees and golden overhangs above an interior garden.' : '暖光穿过层层悬挑的体块，落在树间弯曲的步道上。'} width="1962" height="1307" loading="lazy" />
+    <img src={assetPath('works/the-emergence/garden.webp')} alt={en ? 'A sunlit path curves between trees under projecting blocks.' : '阳光穿过悬挑的体块，落在树间弯曲的步道上。'} width="1962" height="1307" loading="lazy" />
     <figcaption>
-      <span class="pw-label">F77 &nbsp;/&nbsp; {en ? 'Interior garden' : '室内花园'}</span>
+      <span class="pw-label">F77 / {en ? 'Interior garden' : '室内花园'}</span>
       <span>{en ? 'Some days, a good street just lets you get home.' : '有些日子，能安安静静地走回家，就很好。'}</span>
     </figcaption>
   </figure>
+  <EmergenceZoom {locale} />
 </div>
 
+<script>
+  document.querySelectorAll<HTMLElement>('.emergence-stage').forEach(stage => {
+    const links = Array.from(stage.querySelectorAll<HTMLAnchorElement>('nav a'));
+    const sections = links.map(link => document.getElementById(link.hash.slice(1))!);
+    let active = -1;
+    const markChapter = () => {
+      const line = Math.min(innerHeight * .32, 260);
+      const next = sections.filter(section => section.getBoundingClientRect().top <= line).length - 1;
+      if (next === active) return;
+      links[active]?.removeAttribute('aria-current');
+      links[next]?.setAttribute('aria-current', 'location');
+      active = next;
+    };
+    document.addEventListener('scroll', markChapter, {passive:true});
+    window.addEventListener('resize', markChapter);
+    markChapter();
+
+    const videos = stage.querySelectorAll('video');
+    const pauseOthers = (active?: HTMLVideoElement) => {
+      videos.forEach(video => { if (video !== active && !video.paused) video.pause(); });
+    };
+    videos.forEach(video => video.addEventListener('play', () => pauseOthers(video)));
+    stage.addEventListener('change', () => {
+      videos.forEach(video => { if (!video.getClientRects().length) video.pause(); });
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) pauseOthers();
+    });
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        for (const {target, isIntersecting} of entries) {
+          if (!isIntersecting && target instanceof HTMLVideoElement) target.pause();
+        }
+      });
+      videos.forEach(video => { if (video.loop) observer.observe(video); });
+    }
+  });
+</script>
+
 <style>
-  .emergence-stage { --space:clamp(48px,6vw,96px); --edge:#343537 }
-  [id] { scroll-margin-top:5vh }
-  .laboratory,.montage { display:grid; grid-template-columns:minmax(0,1.64fr) minmax(360px,1fr) }
-  .laboratory,.bench { border:1px solid var(--edge); background:var(--panel) }
-  .river,.garden { position:relative; background:black }
-  .river { align-self:center }
+  .emergence-stage { --space:clamp(72px,8vw,120px); --gap:clamp(44px,5vw,80px);
+    --gutter:clamp(32px,4.2vw,68px); --edge:#383b3c }
+  .emergence-stage :global([id^=step-]) { scroll-margin-top:4vh }
+  .emergence-stage :global(.em-chapter) { margin-top:var(--space) }
+  .emergence-stage :global(.em-chapter>header) { border-top:1px solid var(--edge); padding-top:24px;
+    margin-bottom:clamp(24px,3vw,48px); display:grid; grid-template-columns:23% minmax(0,1fr); align-items:baseline }
+  .emergence-stage :global(.em-chapter>header span),.brief .pw-label { color:var(--muted) }
+  .emergence-stage :global(h2) { font-size:clamp(27px,3.2vw,50px); letter-spacing:-.055em;
+    line-height:1.18; font-weight:500; text-wrap:balance }
+  .emergence-stage :global(h3) { font-size:clamp(20px,1.75vw,29px); letter-spacing:-.035em;
+    line-height:1.35; font-weight:500; text-wrap:balance }
+  .emergence-stage :global(h2:lang(zh)),.emergence-stage :global(h3:lang(zh)) { letter-spacing:.015em; line-height:1.45 }
+  .emergence-stage :global(:where(p)) { color:var(--copy); font-size:15px; line-height:1.85; text-wrap:pretty; margin-top:16px }
+  .emergence-stage :global(:where(p:lang(zh))) { line-height:2 }
+  .opening,.models { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(324px,1fr); align-items:center;
+    gap:var(--gutter) }
+  .river,.garden { position:relative; background:#000 }
   .river img { width:100%; height:auto }
-  .pin { position:absolute; bottom:55.5%; left:30%; transform:translateX(-50%); color:#252725;
-    font-size:clamp(9px,.8vw,12px); letter-spacing:.06em; text-align:center; font-weight:600 }
-  .pin::after { content:''; display:block; margin:5px auto 0; width:1px; height:clamp(12px,2vw,30px); background:currentColor }
+  .pin { position:absolute; bottom:56%; left:30%; transform:translateX(-50%); color:#151515;
+    font-size:clamp(9px,.82vw,12px); font-weight:600; letter-spacing:.06em }
+  .pin::after { content:''; display:block; width:1px; height:clamp(12px,2vw,30px);
+    background:currentColor; margin:5px auto 0 }
   .river figcaption,.garden figcaption { display:flex; gap:8px 18px; position:absolute; inset:auto 0 0;
-    padding:70px 26px 21px; background:linear-gradient(transparent,#030404eb); flex-wrap:wrap; font-size:12px;
+    padding:76px 24px 20px; background:linear-gradient(transparent,#000e); flex-wrap:wrap; font-size:12px;
     justify-content:space-between; align-items:center }
-  .pw-label,.question a { color:var(--amber) }
-  .bench { display:flex; flex-direction:column; padding:clamp(18px,1.7vw,28px); justify-content:center }
-  .cut { border:0; border-left:1px solid var(--edge); padding-block:15px }
-  .bar,.heading,.question div { display:flex; align-items:baseline; gap:18px }
-  .bar { justify-content:space-between; font-size:12px; color:var(--muted); margin-bottom:16px; gap:8px; flex-wrap:wrap }
-  .bench:not(:has([data-ready])) .drag { display:none }
-  p { color:var(--copy); line-height:1.8; font-size:15px; margin-top:16px; text-wrap:pretty }
-  .bench p { font-size:13px; line-height:1.65 }
-  .bench p+p { color:var(--muted) }
-  nav { display:flex; grid-column:1/-1; border-top:1px solid var(--edge); background:#0b0d0f }
-  nav a { flex:1; display:flex; gap:18px; justify-content:center; align-items:center; min-height:52px;
-    font-size:14px; color:var(--copy) }
-  nav a+a { border-left:1px solid var(--edge) }
-  nav span { color:var(--amber); font-size:12px }
-  a:hover { color:var(--amber); background:#ffc28b09 }
-  .gaps { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.24fr); align-items:center;
-    gap:6vw; margin-block:var(--space) }
-  h2:not(.pw-label),.question h3 { font-size:clamp(22px,2.4vw,38px); line-height:1.25; letter-spacing:-.045em; text-wrap:balance }
-  .decision h2 { margin:12px 0 22px }
-  aside { padding:4px 0 4px 18px; border-left:2px solid #986f4d; margin-top:26px }
-  aside p { margin-top:6px; font-size:14px }
-  .trials { display:grid; grid-template-columns:1fr 1fr; gap:10px }
-  .trials figure { border:1px solid var(--line); background:black; display:flex; flex-direction:column }
-  .trials div { position:relative; aspect-ratio:1.34; width:100%; overflow:hidden }
-  .trials img { position:absolute; max-width:none; width:auto; height:200%; left:50%; top:0 }
-  .trials figure:nth-child(odd) img { transform:translateX(-25%); clip-path:inset(0 50% 0 0) }
-  .trials figure:nth-child(even) img { transform:translateX(-75%); clip-path:inset(0 0 0 50%) }
-  .trials figure:nth-child(n+3) img { top:-100% }
-  .trials figcaption { display:flex; gap:10px; font-size:12px; line-height:1.6; color:var(--copy); padding:12px;
-    background:var(--panel); flex:1 }
-  .trials span { white-space:nowrap; font-weight:600 }
-  .trials .chosen { border-color:#c99669 }
-  .chosen figcaption { color:var(--amber); background:#1d1814 }
-  .heading { margin-bottom:22px }
-  .montage { gap:18px }
-  .model { justify-content:start }
-  .model p { font-size:14px; line-height:1.8 }
-  .model p+p { border-top:1px solid var(--edge); padding-top:16px }
-  .question { margin-top:clamp(30px,4vw,60px); padding:clamp(24px,3vw,44px) 0;
-    border-block:1px solid var(--edge); text-align:center }
-  .question p { margin:0 auto 16px; max-width:79ch; font-size:14px }
-  .question div { justify-content:center; gap:30px; margin-top:14px; flex-wrap:wrap }
-  .question a { padding-block:10px; font-size:14px }
+  .brief h2 { font-size:clamp(25px,2.8vw,42px); margin:12px 0 20px; white-space:nowrap }
+  .screening,nav a { display:flex; align-items:center; gap:12px; min-height:50px; font-size:14px }
+  .screening { margin-top:26px; justify-content:space-between; border-block:1px solid var(--edge) }
+  nav { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin-top:24px; border-block:1px solid var(--edge) }
+  nav a { justify-content:center; min-height:60px }
+  nav span { font-size:12px; color:var(--muted) }
+  nav a+a { border-left:1px solid var(--line) }
+  nav a[aria-current] { box-shadow:inset 0 -2px var(--ink); background:var(--panel) }
+  a:hover { background:var(--hover) }
+  @media(min-height:560px) {
+    nav { position:sticky; top:0; z-index:2; background:var(--bg) }
+    .emergence-stage :global([id^=step-]) { scroll-margin-top:80px }
+    .emergence-stage :global(:focus-visible) { scroll-margin-top:80px }
+  }
+  .models { grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) }
+  .shadows { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:24px; --frame:1 }
+  .shadows :global(a:first-child) { grid-area:1/1/3/3; align-self:center }
+  .shadows :global(a:not(:first-child) span) { width:24px; height:24px; font-size:14px }
+  .models figcaption,.models .note { color:var(--copy); margin-top:16px; font-size:14px; line-height:1.7 }
+  .garden { margin-top:var(--gap) }
   .garden img { width:100%; aspect-ratio:2.6; object-fit:cover; object-position:center 62% }
   .garden figcaption { font-size:clamp(15px,1.35vw,21px); padding-top:110px; text-wrap:pretty }
   @media(max-width:1100px) {
-    .laboratory,.montage { grid-template-columns:minmax(0,1.45fr) minmax(348px,1fr) }
-    .gaps { gap:4vw; grid-template-columns:1fr 1fr }
-    .trials div { aspect-ratio:1 }
-    .decision p { font-size:14px }
+    .opening { grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr) }
+    .brief p { font-size:14px; line-height:1.7; margin-top:12px }
+    .brief h2 { margin:6px 0 12px }
+    .screening { margin-top:16px }
   }
   @media(max-width:960px) {
-    .laboratory,.montage,.gaps { grid-template-columns:minmax(0,1fr) }
-    .cut { border:0; border-top:1px solid var(--edge) }
-    .bench { align-items:center }
-    .bench :global(.comparison),.bench p,.bar { width:100%; max-width:490px }
-    .trials div { aspect-ratio:1.32 }
-    .heading { flex-direction:column; gap:8px; margin-bottom:16px }
-    .river figcaption,.garden figcaption { padding-inline:16px; padding-bottom:14px }
+    .opening,.models { grid-template-columns:minmax(0,1fr); gap:28px }
+    .brief h2 { font-size:clamp(24px,6vw,36px) }
+    .models>div { width:100%; max-width:640px; margin:auto }
+    .emergence-stage :global(.em-chapter>header) { grid-template-columns:1fr; gap:10px; padding-top:18px }
+    nav a { font-size:13px; gap:8px }
     .garden img { aspect-ratio:1.6 }
   }
-  @media(max-width:600px) {
+  @media(max-width:700px) {
+    .emergence-stage { --space:60px; --gutter:30px }
+    .emergence-stage :global(:where(p)) { font-size:14px }
+    nav { margin-top:20px }
+    nav a { min-height:46px; font-size:clamp(11px,3vw,13px); letter-spacing:-.025em; text-align:center }
     nav span { display:none }
-    nav a { font-size:12px; min-height:46px }
-    .river figcaption,.garden figcaption { flex-direction:column; align-items:start; gap:4px }
-    .river figcaption,.river .pw-label,.bar,.bar .pw-label { font-size:11px }
-    .bench { padding:15px }
-    .bar { margin-bottom:12px }
-    .trials { gap:8px }
-    .trials div { aspect-ratio:1 }
-    .trials figcaption { flex-direction:column; gap:3px; padding:9px }
-    .question div { gap:5px 18px }
-    .question a { font-size:12px }
+    .emergence-stage :global([id^=step-]) { scroll-margin-top:60px }
+    .river figcaption,.garden figcaption { flex-direction:column; align-items:start; padding-inline:14px; padding-bottom:14px }
     .garden img { aspect-ratio:1 }
+  }
+  @media(max-width:550px) {
+    .shadows :global(a:first-child) { grid-area:1/1/2/-1 }
   }
 </style>
