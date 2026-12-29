@@ -1,0 +1,206 @@
+---
+import { assetPath } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+import EmergenceStudy, { type Study } from './EmergenceStudy.astro';
+import EmergenceMedia, { type Plate } from './EmergenceMedia.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const en = locale === 'en';
+const gaps = en ? [
+  'Very wide public gaps break the cluster apart.',
+  'Uniform gaps treat every front door alike.',
+  'Wider by shops, narrow by homes.',
+  'Widening most gaps invites shortcuts past homes.'
+] : [
+  '公共区留得太宽，体块散成几组。', '间距相同，店前和家门口一样宽。',
+  '店前和公共区放宽，住宅门前收窄。', '多数间隙放宽，容易穿过住宅区抄近道。'
+];
+const adjustment: Study[] = [
+  {
+    file: 'scale', title: en ? 'Scale' : '退让', ref: 'S43 / I',
+    alt: en ? 'Red paths wind between clusters of smaller volumes.' : '红线在几组小体块之间穿行。',
+    note: en ? 'We scaled the blocks according to size and use. The space released between two neighbours gave me the first version of a path.' : '我们按大小和用途调整每个体块的缩放比例。相邻两块各退一点，合起来的这道缝，就是我最初能用来画路的地方。'
+  },
+  {
+    file: 'sun', title: en ? 'Sunlight' : '日照', ref: 'S43 / II',
+    alt: en ? 'A sunlight study across the faces of neighbouring cells.' : '日照分析图显示相邻体块各面的受光差异。',
+    note: en ? 'The same offset gives different amounts of light on different faces. We used the sunlight study to vary the depth of the gaps.' : '两面墙各退同样的距离，换个朝向，光照进来的深度就变了。我们对着日照分析图，逐处调整进深。'
+  },
+  {
+    file: 'merge', title: en ? 'Consolidate' : '合并', ref: 'S43 / III',
+    alt: en ? 'An isolated group of cells with selected faces marked in red.' : '从模型中取出一组体块，用红色标明要调整的面。',
+    note: en ? 'A path through the middle of a large office would split its floor plate. Where one tenant needed a continuous space, we consolidated the gaps around it.' : '同一家租户要用一整层办公室，路从中间穿过去，就把楼面切成了两半。我们把零散的缝并到四周，留出完整的办公平面。'
+  }
+];
+const routes: Study[] = [
+  {
+    file: 'trials', title: en ? 'Trials' : '试线', ref: 'S42',
+    alt: en ? 'Eight stages of a three-dimensional circulation study, from scattered points to overlaid routes.' : '八帧动图，从散点到几层路网逐一叠合。',
+    note: en ? 'A straight line saves distance but soon crosses other lines. I tested grids for the busiest links and branches for the quieter last stretch.' : '最初我试着用直线连点。单看一条，确实近，线一多却处处交叉。后来我在人多的地方试了网格，接近住宅时再分出树枝状的支路。'
+  },
+  {
+    file: 'zones', title: en ? 'Zones' : '分区', ref: 'S44',
+    alt: en ? 'Colour-coded office, residential, commercial and garden districts with the main circulation overlaid.' : '主路叠在分色的办公区、住宅区、商业区和绿地上。',
+    note: en ? 'I joined public hubs into loops, with up to three routes meeting at a hub in this study. Offices could sit around the loops. A quieter branch led away to each residential cluster.' : '这一轮，我把公共节点串成环，每个枢纽最多接三条路。办公室沿环路布置，去住宅组团要从环路拐进支路。'
+  },
+  {
+    file: 'interchange', title: en ? 'Transfer' : '换乘', ref: 'S45',
+    alt: en ? 'An example route picks out changes between residential, mechanical and office networks.' : '高亮路线从住宅区接上机械交通，再进入办公区。',
+    note: en ? 'Watch where the highlighted path changes systems. A lift or a pod carries the longer leg. The smaller routes on either side are on foot.' : '从住宅区出发，沿亮线走到换乘点。中间较长的一段搭电梯或乘交通舱，到办公区后再步行。'
+  },
+  {
+    file: 'distances', title: en ? 'Distance' : '里程', ref: 'S46',
+    alt: en ? 'A route threaded through the void in a wireframe view of the building.' : '线框模型中，一条路线穿过楼内的空腔。',
+    note: en ? 'The highlighted example is 1,082 m. The six other routes in the presentation range from 1,115 to 1,880 m. These are paths through the building, including changes of level.' : '算上楼层之间的高差，图里这条路长 1,082 米。答辩时我们还列了六条，短的 1,115 米，长的 1,880 米。'
+  }
+];
+const legs: { file: Plate; label: string; distance: number; time: string }[] = [
+  { file: 'home-short', label: en ? 'Residential' : '住宅区步行', distance: 219, time: '02:36' },
+  { file: 'mechanical', label: en ? 'Mechanical' : '机械交通', distance: 342, time: '01:05' },
+  { file: 'office', label: en ? 'Office' : '办公区步行', distance: 89, time: '01:04' },
+  { file: 'home-long', label: en ? 'Residential' : '住宅区步行', distance: 532, time: '06:23' },
+];
+---
+
+<section id="step-gaps" class="em-chapter">
+  <header>
+    <span class="pw-label">03 / {en ? 'Circulation' : '流通系统'}</span>
+    <h2>{en ? 'When does a gap become a shortcut?' : '剧场门前放宽，住宅门前收窄'}</h2>
+  </header>
+  <div class="test">
+    <div>
+      <h3>{en ? 'Four widths for the same cluster' : '同一组体块，四种留缝方案'}</h3>
+      <p>{en ? 'We chose C. A theatre needs room for an audience to pour out. A resident next door needs a way home that the audience can pass by.' : '我们选了 C。剧场门口要容得下散场的观众，转进住宅区的路却不宜太宽，免得从这里穿过去比走大路还顺。'}</p>
+      <div class="trials" aria-label={en ? 'F53 gap studies' : 'F53 · 四种体块间距对比，选用方案 C'} role="group">
+        {gaps.map((text,i) => (
+          <figure class:list={{ chosen:i === 2 }}>
+            <div><img src={assetPath('works/the-emergence/gaps.webp')} width="1320" height="1320" loading="lazy" alt="" /></div>
+            <figcaption><b>{'ABCD'[i]}{i === 2 && ' ✓'}</b>{text}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+    <div>
+      <h3>{en ? 'Three adjustments to the cut' : '到了转角，间距还要再调'}</h3>
+      <p>{en ? 'F53 gave us a rule of thumb. By the final review the same rule had to work around a sunny corner and along the edge of a large office.' : 'F53 定下了大致的宽窄。往下画，转角处有多少日照、办公室要不要连成一整层，都会改变这条缝的形状。'}</p>
+      <EmergenceStudy {locale} name="adjustment" legend={en ? 'Gap adjustments' : '比较退让、日照与合并对间隙的影响'} items={adjustment} ratio="1.23" />
+    </div>
+  </div>
+  <div id="step-routes" class="routes">
+    <div>
+      <h3>{en ? 'Drawing the network in code' : '两点之间，可能隔着一间房'}</h3>
+      <p>{en ? 'I wrote the program to work with the centre of each block and its use. It could connect public destinations first, then add the branches and fit each route to the gaps. A line through a room meant another pass.' : '我写的程序先读入每个体块的中心点和用途，挑出公共节点，连成环，再从环上分出支路。把线放回模型，有的竟穿过了房间。我得沿着体块间的空隙重新调线。'}</p>
+      <p>{en ? 'Our early light rail loop needed more space than the gaps offered. We also tested cable cars. We kept the idea of a loop and used lifts, pods and walking routes at different scales.' : '我们起初想在楼里铺一圈轻轨。把轨道放进模型一试，体块之间的净空不够。我们也试过缆车。最后留下了环线的走法，长距离靠电梯和交通舱，两头步行。'}</p>
+      <span class="source">F46–66 · S41–46</span>
+    </div>
+    <EmergenceStudy {locale} name="network" legend={en ? 'Circulation animations' : '逐帧查看路网推演'} items={routes} ratio="1.5" />
+  </div>
+  <div class="transfer" id="step-transfer">
+    <fieldset>
+      <legend class="sr-only">{en ? 'Trace each segment' : '选择路段，在图中查看位置'}</legend>
+      <div class="route-table">
+        <div class="explain">
+          <span class="source">F70 / S45</span>
+          <h3>{en ? 'Which leg takes longer?' : '219 米比 342 米更费时'}</h3>
+          <p>{en ? 'In our simulation, 342 m by mechanical transport took 65 seconds. Walking 219 m in the residential network took over twice as long. Select a row to locate the segment.' : '模拟中，搭乘机械交通走完 342 米只要 65 秒。住宅区那段步行只有 219 米，却要 2 分 36 秒。选中表里的一行，就能在图上找到这段路。'}</p>
+        </div>
+        <div class="row key"><span>{en ? 'Network' : '路段'}</span><span>{en ? 'Length' : '距离'}</span><span>{en ? 'Min / sec' : '分 / 秒'}</span></div>
+        {legs.map(({file, label, distance, time}, i) => (
+          <div class="leg">
+            <input class="sr-only" type="radio" name="leg" id={`leg-${file}`} value={file} checked={i===1} />
+            <label class="row" for={`leg-${file}`}><span>{label}</span><span>{distance} m</span><span>{time}</span></label>
+            <div class="diagram">
+              <EmergenceMedia {locale} {file} alt={en ? `${distance} m segment of the ${label.toLowerCase()} network picked out in the building.` : `路网中高亮的是${label}路段，长 ${distance} 米。`} />
+            </div>
+          </div>
+        ))}
+        <small>{en ? 'Design estimates. No travel times were measured on site.' : '四段路分别估算用时，未经现场实测。'}</small>
+      </div>
+    </fieldset>
+  </div>
+  <div class="nodes">
+    <figure>
+      <EmergenceMedia {locale} file="station" alt={en ? 'The station and its loops drawn in stages within the surrounding blocks.' : '动图分步画出藏在体块之间的车站和环路。'} />
+      <figcaption><b>{en ? 'S50 / Station' : 'S50 / 车站'}</b>{en ? 'Where routes converge, the loop gives arriving passengers a place to change direction.' : '几条路在车站相接。下车后沿着环路走一段，就能转到另一个方向。'}</figcaption>
+    </figure>
+    <figure>
+      <EmergenceMedia {locale} file="bridge" alt={en ? 'A bridge isolated from the network, crossing the gap between two clusters.' : '从路网中单独标出一座桥，横跨两组体块之间的空腔。'} />
+      <figcaption><b>{en ? 'S51 / Bridge' : 'S51 / 连桥'}</b>{en ? 'A void can be a long detour. Here a bridge offers a direct crossing and a view of the route below.' : '原本要沿着空腔的边缘绕一大圈。架一座桥，两边就能直接走通，站在桥上还能看见下层的路。'}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .test,.routes,.nodes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gutter) }
+  .test>div { display:flex; flex-direction:column }
+  .test p { margin:16px 0 24px }
+  .trials { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+  .trials figure { display:flex; flex-direction:column; border:1px solid var(--line); background:#000 }
+  .trials div { position:relative; aspect-ratio:1.32; overflow:hidden }
+  .trials img { position:absolute; max-width:none; width:auto; height:200%; left:50%; top:0 }
+  .trials figure:nth-child(odd) img { transform:translateX(-25%); clip-path:inset(0 50% 0 0) }
+  .trials figure:nth-child(even) img { transform:translateX(-75%); clip-path:inset(0 0 0 50%) }
+  .trials figure:nth-child(n+3) img { top:-100% }
+  figcaption { color:var(--copy); line-height:1.65; font-size:14px; text-wrap:pretty }
+  .trials figcaption { display:flex; gap:10px; background:var(--panel); flex:1; padding:12px; font-size:13px }
+  b { font-weight:500; white-space:nowrap; color:var(--ink) }
+  .trials .chosen { border-color:var(--ink) }
+  .chosen figcaption { color:var(--ink); background:#1b1d1e }
+  .routes,.transfer,.nodes { margin-top:var(--gap) }
+  .routes { grid-template-columns:minmax(0,1fr) minmax(0,1.55fr); align-items:center }
+  .source,small { display:block; font-size:12px; line-height:1.65; color:var(--muted); margin-top:18px }
+  fieldset { min-width:0 }
+  .route-table { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(345px,1fr);
+    grid-template-rows:1fr repeat(5,auto) 1fr; column-gap:var(--gutter) }
+  .explain,.row,small { grid-column:2 }
+  .explain { align-self:end }
+  .explain .source { margin:0 0 10px }
+  .key { font-size:12px; color:var(--muted); margin-top:20px }
+  .row { display:grid; grid-template-columns:minmax(0,1fr) 22% 29%; align-items:center; min-height:46px;
+    text-align:right; padding:0 14px; font-variant-numeric:tabular-nums }
+  .row span:first-child { text-align:left }
+  .leg { display:contents }
+  label { border-block-start:1px solid #444; color:var(--copy); cursor:pointer; font-size:14px }
+  label:hover { background:var(--hover) }
+  input:checked+label { color:#080808; background:var(--ink) }
+  input:focus-visible+label { outline:2px solid white; outline-offset:3px }
+  .diagram { display:none; grid-area:1/1/8/2; align-self:center }
+  input:checked~.diagram { display:block }
+  .diagram :global(img) { filter:brightness(1.55) }
+  .nodes { gap:24px }
+  .nodes figcaption { margin-top:16px }
+  .nodes b { display:block; margin-bottom:6px }
+  @media(max-width:960px) {
+    .test,.routes,.route-table { grid-template-columns:minmax(0,1fr) }
+    .route-table { grid-template-rows:auto }
+    .explain,.row,small,.diagram { grid-column:1 }
+    .diagram { grid-row:2; margin-top:18px }
+    .trials div { aspect-ratio:1.5 }
+  }
+  @media(max-width:680px) {
+    .nodes { grid-template-columns:minmax(0,1fr); gap:32px }
+    .trials { gap:8px }
+    .trials div { aspect-ratio:1 }
+    .trials figcaption { flex-direction:column; gap:3px; padding:10px; font-size:12px }
+    .row { padding:0 9px }
+    label { font-size:13px }
+    .nodes figcaption { font-size:13px }
+  }
+  .test:lang(zh) p { margin-bottom:28px }
+  .trials:lang(zh) figcaption { font-size:clamp(13px,.98vw,14px); line-height:1.75; letter-spacing:.015em }
+  .trials:lang(zh) b { letter-spacing:.04em }
+  .source:lang(zh),small:lang(zh) { font-size:var(--em-meta); line-height:1.8; letter-spacing:.035em }
+  .row:lang(zh) { grid-template-columns:minmax(0,1fr) 6ch 8ch; min-height:50px; font-size:var(--em-caption) }
+  .row:lang(zh) span:first-child { letter-spacing:.045em }
+  .row:lang(zh) span+span { white-space:nowrap }
+  .key:lang(zh) { margin-top:14px; font-size:var(--em-meta) }
+  /* Keep the film anchor in place while the route drawing and two posters load. */
+  .diagram:lang(zh) { --frame:1100/851 }
+  .nodes:lang(zh) { --frame:16/9; gap:var(--gutter) }
+  .nodes:lang(zh) figcaption { font-size:var(--em-caption); line-height:1.85; letter-spacing:.02em; margin-top:18px }
+  .nodes:lang(zh) b { letter-spacing:.055em }
+  @media(max-width:680px) {
+    .trials:lang(zh) figcaption { padding:10px 12px 14px; gap:5px }
+  }
+</style>

@@ -1,108 +1,134 @@
 ---
 import { assetPath } from '../../i18n/routes';
 import type { Locale } from '../../i18n/ui';
+import EmergenceCompare from './EmergenceCompare.astro';
 
-interface Props { locale: Locale }
-const en = Astro.props.locale === 'en';
-const frames = {
-  street: ['00:09', en ? 'Street' : '街头', en ? 'A rider in a black helmet checks a phone beside a scooter. Two red buses go by.' : '两辆红巴士开过。戴黑头盔的人站在滑板车旁，看了一眼手机。'],
-  platform: ['01:10', en ? 'Platform' : '平台', en ? 'Above the office platforms you can see the next turn, and the people one level down.' : '从办公平台望下去，能看见下一处转弯，也能看见下一层的人。'],
-  home: ['01:23', en ? 'Home' : '住宅', en ? 'Across the building, the man in the white shirt is still in his living room.' : '另一边，穿白衬衫的人还在客厅。窗帘透进一层柔光。'],
-  crossing: ['02:50.4', en ? 'Cross' : '擦肩', en ? 'The black helmet and the white shirt come face to face in an office corridor.' : '黑头盔和白衬衫，终于出现在同一条办公走廊里。'],
-  apart: ['02:51.3', en ? 'Part' : '分开', en ? 'Less than a second later, each is on the other side of the frame.' : '不到一秒钟，两个人已经换了位置，各自往前走。'],
-};
-const routes = [
-  { id: 'street', label: en ? 'From the street' : '从街上来', stops: ['street','platform','crossing','apart'] },
-  { id: 'home', label: en ? 'From home' : '从家里出发', stops: ['home','crossing','apart'] },
-] as const;
-const image = (key: string) => assetPath(`works/the-emergence/${key}.webp`);
+interface Props { locale: Locale; src: string }
+const { locale, src } = Astro.props;
+const en = locale === 'en';
+const scenes = [
+  { at: 9.2, time: '00:09', file: 'street', name: en ? 'Street' : '街边' },
+  { at: 32, time: '00:32', file: 'hall', name: en ? 'Hall' : '挑高大厅' },
+  { at: 70.6, time: '01:10', file: 'platform', name: en ? 'Platforms' : '办公平台' },
+  { at: 83, time: '01:23', file: 'home', name: en ? 'Home' : '家中' },
+  { at: 136, time: '02:16', file: 'stadium', name: en ? 'Stadium' : '体育场' },
+  { at: 170.3, time: '02:50', file: 'crossing', name: en ? 'Crossing' : '走廊相遇' }
+];
+const image = (name: string) => assetPath(`works/the-emergence/${name}.webp`);
 ---
 
-<div class="film" data-emergence-film>
-  <fieldset class="origins">
-    <legend class="sr-only">{en ? 'Choose a starting point' : '选择出发点'}</legend>
-    {routes.map(({ id, label }, i) => (
-      <label>
-        <input class="sr-only" type="radio" name="departure" value={id} checked={i === 0} />
-        <img src={image(id)} alt="" width="1920" height="1080" loading="lazy" />
-        <span>{label}<small>{frames[id][0]}</small></span>
-      </label>
-    ))}
-  </fieldset>
-  {routes.map(({ id, stops, label }) => (
-    <fieldset class={id}>
-      <legend class="sr-only">{label}</legend>
-      <div class="sequence">
-        {stops.map((key, i) => {
-          const [time, title, caption] = frames[key];
-          return (
-            <div class="stop">
-              <label>
-                <input class="sr-only" type="radio" name={id} value={key} checked={i === 0} aria-describedby={`still-${id}-${key}`} />
-                <span>{time}</span>{title}
-              </label>
-              <figure>
-                <img src={image(key)} alt="" width="1920" height="1080" loading="lazy" />
-                <figcaption id={`still-${id}-${key}`}><span>{time}</span>{caption}</figcaption>
-              </figure>
-            </div>
-          );
-        })}
+<section id="step-film" class="em-chapter">
+  <header>
+    <span class="pw-label">06 / {en ? 'AIGC film' : 'AIGC 设计短片'}</span>
+    <h2>{en ? 'Three minutes inside the section' : '他们在走廊相遇'}</h2>
+  </header>
+  <div class="cinema" data-emergence-film>
+    <div class="titlebar">
+      <span>THE EMERGENCE &nbsp; / &nbsp; 03:00</span>
+      <a href={assetPath(src)}>{en ? 'Open film' : '打开原片'} ↗</a>
+    </div>
+    <video width="1280" height="720" controls playsinline preload="none" {...{loading: 'lazy'}} poster={image('platform')}
+      aria-label={en ? 'The Emergence, team design film with AI-generated views' : '《THE EMERGENCE》小组设计短片，含 AI 生成画面'}
+      aria-describedby="film-synopsis" src={assetPath(src)}>
+      <track kind="captions" src={assetPath(`works/the-emergence/film-${locale}.vtt`)}
+        srclang={locale} label={en ? 'English' : '中文'} />
+      <a href={assetPath(src)}>{en ? 'Play the design film' : '播放设计短片'}</a>
+    </video>
+    <div class="chapters-row" hidden role="group" aria-label={en ? 'Play from a scene' : '选择镜头，从对应时间开始播放'}>
+      {scenes.map(({at,time,file,name}) => (
+        <button type="button" value={at}>
+          <img src={image(file)} alt="" loading="lazy" width={file==='hall'||file==='stadium'?480:1920}
+            height={file==='hall'||file==='stadium'?270:1080} />
+          <span>{time}</span>{name}
+        </button>
+      ))}
+    </div>
+  </div>
+  <div class="film-notes">
+    <div>
+      <h3>{en ? 'Two ways to reach the same corridor' : '02:50，他们擦肩而过'}</h3>
+      <p id="film-synopsis">{en ? 'A rider sets off from the street. A man in a white shirt leaves home. Our film moves back and forth between the digital model and AI-generated scenes. Look for the openings above the hall, the paths across the offices and the running track inside the building.' : '骑手在街边低头看手机，穿白衬衫的住户从家里出门。我们把数字白模和 AI 生成的镜头交替剪在一起。跟着两个人走，能看到大厅上方的开口、绕着洞口转弯的办公平台，还有楼里的一圈跑道。'}</p>
+      <p>{en ? 'At 02:50 they pass. We scripted that second. The maps tell me where two journeys can overlap. They leave open a more personal question. What if the resident would rather see no one today?' : '两个人在办公区的走廊里遇上。这一秒，是我们写进剧本的。路网图上，我能找出两个人可能在哪儿碰面。可要是住户今天想独自走一段，他还有别的路可选吗？'}</p>
+      <div class="links">
+        <a href="#step-gaps">↑ {en ? 'Revisit the gaps' : '回看四种间距'}</a>
+        <a href="#step-audit">↑ {en ? 'Check the routes' : '查看路网分析'}</a>
       </div>
-    </fieldset>
-  ))}
-</div>
+    </div>
+    <div id="step-model">
+      <EmergenceCompare {locale} plate="bridges" labels={en ? ['White model','AIGC'] : ['数字白模','AI 意向图']}
+        alt={en ? 'Digital white model and an AI study of bridges crossing a stepped façade, with lighting and planting added.' : '数字白模中，连桥从层层退台前穿过。AI 意向图里，桥边多了灯和树。'} />
+      <p>{en ? 'F74 · A separate bridge study. Light and planting help us picture the walk at dusk. The details shift between views, so I use the digital model to check the geometry.' : 'F74 · 这是阶段册里单独做的连桥研究。桥边添上树和灯，就容易想象黄昏时走在桥上的情景。两张图的细部有出入，核对跨度和位置还得回到数字模型。'}</p>
+    </div>
+  </div>
+</section>
 
 <script>
-  // Native radios also work without scripting. Rewind a route when its origin is reselected.
-  document.querySelectorAll('[data-emergence-film]').forEach((film) => {
-    film.querySelectorAll<HTMLInputElement>('[name="departure"]').forEach((origin) => {
-      origin.addEventListener('change', () => {
-        const first = film.querySelector<HTMLInputElement>(`input[name="${origin.value}"]`);
-        if (first) first.checked = true;
+  document.querySelectorAll<HTMLElement>('[data-emergence-film]').forEach(root => {
+    const video = root.querySelector('video')!;
+    const scenes = root.querySelectorAll<HTMLButtonElement>('button');
+    const highlight = () => {
+      const time = video.currentTime;
+      scenes.forEach((button, i) => {
+        const next = scenes[i+1];
+        const current = time >= Number(button.value) && (!next || time < Number(next.value));
+        if (current) button.setAttribute('aria-current', 'time');
+        else button.removeAttribute('aria-current');
       });
-    });
+    };
+    scenes.forEach(button => button.addEventListener('click', () => {
+      video.currentTime = Number(button.value);
+      video.play().catch(() => {
+        // Native controls stay available when the browser requires another gesture.
+        video.focus({preventScroll:true});
+      });
+    }));
+    video.addEventListener('timeupdate', highlight);
+    video.addEventListener('seeked', highlight);
+    root.querySelector<HTMLElement>('.chapters-row')!.hidden = false;
   });
 </script>
 
 <style>
-  .film { background:#08090a; border:1px solid var(--line); min-width:0; align-self:start }
-  fieldset { min-width:0 }
-  .origins { display:grid; grid-template-columns:1fr 1fr }
-  label { display:flex; cursor:pointer; position:relative; color:var(--copy); align-items:center }
-  .origins label { gap:16px; padding:12px 18px; font-size:15px; background:var(--panel); border-bottom:2px solid transparent }
-  .origins img { width:23%; opacity:.65 }
-  .origins label:has(:checked) { background:#1d1916; border-color:currentColor }
-  .origins label:has(:checked) img { opacity:1 }
-  small { display:block; font-size:12px; margin-top:3px }
-  .film:has(.origins [value="street"]:checked) .home,
-  .film:has(.origins [value="home"]:checked) .street { display:none }
-  .sequence { display:grid; grid-auto-columns:1fr; padding-bottom:12px }
-  .stop { display:contents }
-  .stop label { grid-row:2; flex-direction:column; gap:4px; font-size:13px; padding:20px 0 6px }
-  .stop label::before,.stop label::after { content:''; position:absolute; top:6px }
-  .stop label::before { height:1px; inset-inline:0; background:#434448 }
-  .stop:first-child label::before { left:50% }
-  .stop:last-child label::before { right:50% }
-  .stop label::after { width:9px; height:9px; border:1px solid currentColor; background:var(--bg); transform:translateY(-50%) }
-  .stop label:has(:checked)::after { background:currentColor; box-shadow:0 0 0 4px #ffc28b1f }
-  label:has(:checked),label:hover,figcaption span { color:var(--amber) }
-  label:has(:focus-visible) { outline:2px solid var(--amber); outline-offset:-3px }
-  figure { display:none; grid-area:1 / 1 / 2 / -1 }
-  .street .sequence { grid-template-columns:repeat(4,minmax(0,1fr)) }
-  .home .sequence { grid-template-columns:repeat(3,minmax(0,1fr)) }
-  label:has(:checked)+figure { display:block }
-  figure img { width:100%; aspect-ratio:16/9 }
-  figcaption { display:flex; gap:16px; padding:17px 20px; font-size:13px; color:var(--copy); min-height:6.2em; line-height:1.7 }
-  figcaption span { min-width:7ch }
-  @media(prefers-reduced-motion:no-preference) {
-    label:has(:checked)+figure img { animation:develop .32s ease-out }
-    @keyframes develop { from { opacity:.55 } }
+  .cinema { background:#000; border:1px solid var(--edge) }
+  .titlebar,.links { display:flex; justify-content:space-between; gap:8px 18px; align-items:center; flex-wrap:wrap;
+    font-size:13px; color:var(--copy) }
+  .titlebar { padding:0 18px; font-variant-numeric:tabular-nums }
+  a { min-height:44px; display:flex; align-items:center }
+  a:hover { text-decoration:underline; text-underline-offset:4px }
+  video { display:block; width:100%; max-height:clamp(60svh,100svh - 266px,76svh); aspect-ratio:16/9; object-fit:contain }
+  .chapters-row:not([hidden]) { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:1px;
+    background:var(--line); border-top:1px solid var(--line) }
+  button { min-width:0; font-size:14px; text-align:left; background:var(--panel); padding:0 0 12px;
+    color:var(--copy); border-bottom:2px solid transparent }
+  button span { display:inline-block; margin:12px 14px 0; font-size:12px; color:var(--muted) }
+  button img { width:100%; aspect-ratio:16/9; object-fit:cover; opacity:.72 }
+  button:is([aria-current],:hover,:focus-visible) { color:white; border-bottom-color:currentColor; background:var(--hover) }
+  button:is([aria-current],:hover,:focus-visible) img { opacity:1 }
+  button:focus-visible { outline-offset:-3px }
+  .film-notes { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:var(--gutter);
+    align-items:center; margin-top:var(--gap) }
+  .links { justify-content:start; margin-top:18px }
+  #step-model p { font-size:14px; line-height:1.7 }
+  @media(max-width:1150px) {
+    button { padding:0 0 10px 12px }
+    button span { display:block; margin:9px 0 3px }
+    button img { width:calc(100% + 12px); max-width:none; margin-left:-12px }
   }
-  @media(max-width:600px) {
-    .origins label { font-size:12px; gap:8px; padding:10px 8px }
-    .origins img { width:22%; height:36px; object-fit:cover }
-    .stop label,small,figcaption { font-size:12px }
-    figcaption { padding:12px; gap:10px; min-height:7.5em }
+  @media(max-width:800px) {
+    .film-notes { grid-template-columns:minmax(0,1fr) }
+    .chapters-row:not([hidden]) { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    button { font-size:13px }
+    .titlebar { font-size:11px; padding-inline:12px; gap:4px }
+  }
+  .titlebar:lang(zh) { font-size:var(--em-meta); letter-spacing:.025em; min-height:50px }
+  .chapters-row:lang(zh) button { font-size:var(--em-caption); letter-spacing:.035em; padding-bottom:14px }
+  .chapters-row:lang(zh) span { font-size:var(--em-meta); letter-spacing:0 }
+  .film-notes:lang(zh) p+p { margin-top:1em }
+  .links:lang(zh) { font-size:var(--em-caption); gap:8px 24px; letter-spacing:.035em }
+  #step-model:lang(zh) p { font-size:var(--em-caption); margin-top:18px; line-height:1.85 }
+  @media(max-width:800px) {
+    .chapters-row:lang(zh) button { padding-bottom:12px }
+    .chapters-row:lang(zh) span { margin-block:10px 4px }
+    .titlebar:lang(zh) { padding-inline:10px; letter-spacing:0 }
   }
 </style>

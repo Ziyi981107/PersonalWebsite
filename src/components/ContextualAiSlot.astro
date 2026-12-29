@@ -13,7 +13,7 @@ const shot = work.data.slug === 'shot';
 const headings: Record<string, string> = {
   parasitism: locale === 'en' ? 'Reading the section' : '读剖面',
   'dark-journey': locale === 'en' ? 'Reading the city' : '再看这座城',
-  'the-emergence': locale === 'en' ? 'SYSTEM VERIFIER' : '城市校验官',
+  'the-emergence': locale === 'en' ? 'SYSTEM VERIFIER' : '关于路网和模型',
   'hex-i-lience': locale === 'en' ? 'WORKSHOP SPEC' : '工坊里的三个问题',
   shot: locale === 'en' ? 'BENCH NOTEBOOK' : '实验台纪要',
 };
@@ -26,7 +26,7 @@ const heading = work.data.slug === 'venus' && locale === 'zh'
     <div class:list={['log', { shot, verifier }]}>
       <header>
         <h2 class="label">{heading}</h2>
-        <span class="pw-coord">{qaLabel}</span>
+        <span class="pw-coord">{verifier && locale === 'zh' ? '设计问答 · 附图号' : qaLabel}</span>
       </header>
       {qa.map(({ question, answer, step, link }, i) => (
         <details open={i === 0}>
@@ -57,6 +57,12 @@ const heading = work.data.slug === 'venus' && locale === 'zh'
   .log [open] summary::after { content:'−' }
   .log p,.log a { margin:0 0 16px 32px; display:block; max-width:78ch; overflow-wrap:anywhere }
   .log a:hover { text-decoration:underline }
+  .verifier:lang(zh) h2 { font-size:var(--em-body); letter-spacing:.06em }
+  .verifier:lang(zh) summary { font-size:var(--em-body); line-height:1.75; letter-spacing:.025em;
+    padding-block:1.25em; text-wrap:balance }
+  .verifier:lang(zh) p { max-width:40em; font-size:var(--em-caption); line-height:2; letter-spacing:.02em;
+    overflow-wrap:break-word; text-wrap:pretty }
+  .verifier:lang(zh) a { margin-bottom:24px; line-height:1.8 }
   @media(max-width:600px) {
     .ai-slot:has(.log) { padding:18px }
     .log summary { font-size:14px; gap:10px }

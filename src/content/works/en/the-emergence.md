@@ -6,7 +6,7 @@ number: "06"
 discipline: "software"
 title: "THE EMERGENCE"
 subtitle: "How far should a city street follow you home?"
-summary: "Two strangers pass in a corridor above the Thames. I designed the routes through this megabuilding and wrote C# checks to find out where a shortcut might cost someone their privacy."
+summary: "Four of us spent a year fitting a district into one building in London. I designed its circulation, wrote the code and led 3D printing. Follow the routes from the Thames to a front door."
 year: "2025"
 role: "Ziyi Jin (Albert) · Circulation & code"
 tags: ["C#", "AIGC", "3D printing"]
@@ -18,6 +18,7 @@ synthetic: false
 stage:
   mode: "plate-compare"
   caption: "AA DRL Studio 2 · Phase I Book"
+  videoUrl: "works/the-emergence/emergence.mp4"
   compareLabels: ["Solid", "Voids"]
 aiContext:
   enabled: false
@@ -26,6 +27,14 @@ aiContext:
       answer: "Picture the quickest way to the theatre running past your front door. We kept public destinations on loops and homes at the ends of branches. On F53 we also tested how much room to leave between blocks. A narrow gap can discourage through traffic. It can’t promise a quiet walk."
       step: "gaps"
       link: "Compare the four gap studies · F53"
+    - question: "How did a building block become part of the network?"
+      answer: "I started with each block’s centre and whether the space was public or private. The program used selected public points as hubs. It connected the hubs, added the smaller branches and adjusted the lines to fit the gaps. That last pass mattered. Two points can be close together with a whole room between them."
+      step: "routes"
+      link: "Step through the route studies · S42–46"
+    - question: "Can two routes be compared in metres alone?"
+      answer: "Our 89 m office walk took an estimated 64 seconds, almost exactly the same time as a 342 m mechanical segment. The mode of travel changes the comparison. The four examples come from a design exercise, so they cannot predict a real commute."
+      step: "transfer"
+      link: "Compare the four segments · F70"
     - question: "How can red mean opposite things on two maps?"
       answer: "F71 counts steps from one starting point. Red marks the hardest places to reach. F73 measures the strength of connections along each route. Its red lines are the best connected. A deeply tucked-away public entrance or a well-connected residential shortcut would send me back to the drawing."
       step: "audit"
@@ -38,11 +47,11 @@ aiContext:
 
 <section>
 
-## The part I built
+## My part in the team
 
-At **AA DRL Studio 2**, the four of us divided the concept study into massing design, circulation, façade and structure. I led circulation and programming across the project, including the **C# route checks for accessibility and step depth**. I took primary responsibility for 3D printing and contributed to the modelling.
+At **AA DRL Studio 2**, the four of us divided the work into massing design, circulation, façade and structure. I was responsible for **circulation and programming across the project**, including the C# checks for step depth and connectivity. I led 3D printing and contributed to parts of the modelling.
 
-One test I kept coming back to was changing the starting point. If a public entrance still took a lot of steps to reach, I wanted to know what stood in the way.
+The most useful test for me was changing the starting point. A pocket of the network might stay hard to reach from several directions. Before I added another link, I needed to know whose door it led to.
 
 </section>
 
@@ -56,6 +65,6 @@ Architectural Association, London · Design Research Laboratory · Schumacher St
 
 Studio Master **Patrik Schumacher** · Studio Tutors **José Pareja Gómez** and **Ashwin Shah**. Special thanks to **AKT II**.
 
-The year refers to the **2025 Phase I Book**. F numbers locate plates in that book. Timecodes mark stills from our team's design film.
+**2025** dates the Phase I book. F numbers refer to its PDF pages. S numbers refer to the final presentation. The model studies, London composites and AIGC film are part of our team’s thesis.
 
 </section>

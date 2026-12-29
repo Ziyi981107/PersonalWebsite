@@ -1,0 +1,70 @@
+---
+import type { Locale } from '../../i18n/ui';
+interface Props { locale: Locale }
+const en = Astro.props.locale === 'en';
+---
+
+<dialog aria-label={en ? 'Drawing viewer' : '查看大图'} data-emergence-zoom>
+  <div class="viewer">
+    <div class="paper" tabindex="0"></div>
+    <form method="dialog">
+      <p></p>
+      <button type="button" aria-pressed="false" data-fit={en ? 'Fit' : '查看全图'}>100%</button>
+      <button autofocus>{en ? 'Close' : '关闭'} ×</button>
+    </form>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-emergence-zoom]');
+  if (dialog?.showModal) {
+    const paper = dialog.querySelector<HTMLElement>('.paper')!;
+    const zoom = dialog.querySelector<HTMLButtonElement>('button[type=button]')!;
+    const setSize = (full: boolean) => {
+      paper.classList.toggle('full', full);
+      zoom.setAttribute('aria-pressed', String(full));
+      zoom.textContent = full ? zoom.dataset.fit! : '100%';
+      paper.scrollLeft = (paper.scrollWidth - paper.clientWidth) / 2;
+      paper.scrollTop = (paper.scrollHeight - paper.clientHeight) / 2;
+    };
+    zoom.addEventListener('click', () => setSize(!paper.classList.contains('full')));
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close();
+    });
+    document.querySelectorAll<HTMLAnchorElement>('.emergence-stage [data-enlarge]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const image = new Image();
+        image.src = link.href;
+        image.alt = link.querySelector('img')!.alt;
+        paper.replaceChildren(image);
+        dialog.querySelector('p')!.textContent = image.alt;
+        dialog.showModal();
+        setSize(false);
+      });
+    });
+  }
+</script>
+
+<style>
+  :global(html:has([data-emergence-zoom][open])) { overflow:hidden }
+  dialog { width:96vw; max-width:none; max-height:none; margin:auto; color:var(--ink);
+    border:1px solid #444; background:black }
+  dialog::backdrop { background:#000d }
+  .viewer { height:92dvh; display:grid; grid-template-rows:minmax(0,1fr) auto }
+  .paper { min-width:0; display:flex; overflow:auto; overscroll-behavior:contain }
+  .paper:focus-visible { outline-offset:-4px }
+  .paper :global(img) { width:100%; height:100%; object-fit:contain; margin:auto }
+  .paper.full :global(img) { flex:none; max-width:none; width:auto; height:auto }
+  form { display:flex; align-items:center; font-size:13px; background:var(--panel); padding:10px 14px; gap:12px }
+  p { flex:1; color:var(--copy); line-height:1.6 }
+  button { border:1px solid #555; padding:10px 14px; min-height:44px; min-width:72px }
+  button:hover { background:var(--hover) }
+  @media(max-width:640px) {
+    form { flex-wrap:wrap; justify-content:end; font-size:12px }
+    p { min-width:100% }
+  }
+  form:lang(zh) { padding:14px 18px; font-size:var(--em-caption) }
+  form:lang(zh) p { margin:0; max-inline-size:none; font-size:inherit; line-height:1.8 }
+</style>
