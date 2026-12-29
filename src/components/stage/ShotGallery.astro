@@ -16,8 +16,8 @@ const builds = [
       : ['齿轮与齿条', '随齿条移动的固定点', '机架固定点', '导轨'],
     // Point on the drawing, then end of the leader, in source pixels.
     marks: [[300,246,218,99],[135,281,58,190],[467,228,550,200],[165,362,321,400]],
-    strip: en ? 'Hand test in three frames. Follow the two wire anchors as their spacing changes.'
-      : '三帧手动测试。盯着两端的固定点，看线框怎样收拢。',
+    strip: en ? 'Follow the two anchors as the wire closes.'
+      : '盯着两端的固定点，看线框怎样收拢。',
   },
   {
     id: 'IB', page: '10', height: 518,
@@ -28,13 +28,13 @@ const builds = [
     parts: en ? ['Crank pin', 'Connecting rod', 'Slider guide', 'Leg arm']
       : ['曲柄偏心销', '连杆', '滑动导向件', '腿部支臂'],
     marks: [[171,319,56,212],[263,251,150,112],[428,171,542,97],[389,307,502,392]],
-    strip: en ? 'Whole assembly above, hand-driven legs below. The side arms carry the contact points.'
-      : '上排是整机，下排用手带动腿部，顺着横伸的支臂能找到触地点。',
+    strip: en ? 'Assembly above, hand-driven feet below.'
+      : '上排是整机，下排用手带动两侧的弯丝脚。',
   },
 ];
 ---
 
-<section class="chapter gallery" id="step-mechanisms" aria-labelledby="gallery-title">
+<section class="gallery" id="step-mechanisms" aria-labelledby="gallery-title">
   <header class="heading">
     <div>
       <p class="pw-label">04 / {en ? 'Parallel builds' : '两条机械路线'} · IA + IB</p>
@@ -73,10 +73,17 @@ const builds = [
           {parts.map((name,i) => <li><b>{i+1}</b> {name}</li>)}
         </ol>
         <p>{text}</p>
-        <figure>
-          <img loading="lazy" decoding="async" src={photo(id.toLowerCase() + '-stroke')} alt=""
-            width={id === 'IA' ? 2160 : 888} height={id === 'IA' ? 413 : 448} />
-          <figcaption>{strip}</figcaption>
+        <figure class:list={{ sequence: id === 'IA' }}>
+          {/* The IA strip contains three 720 × 413 frames. Keep each visible at half column width. */}
+          {id === 'IA' ? [0, 50, 100].map((position, i) => (
+            <img loading="lazy" decoding="async" src={photo('ia-stroke')} width="2160" height="413"
+              style={`object-position:${position}% center`}
+              alt={en ? `IA hand test, frame ${i + 1} of 3.` : `手动收拢 IA 线框，第 ${i + 1} 帧，共三帧。`} />
+          )) : (
+            <img loading="lazy" decoding="async" src={photo('ib-stroke')} width="888" height="448"
+              alt={en ? 'IB and its wire feet in two rows of three views.' : '上下两排各三帧，展示 IB 整机与弯丝脚。'} />
+          )}
+          <figcaption>{id === 'IA' && <b>{en ? 'Hand test' : '手动测试'}</b>}{strip}</figcaption>
         </figure>
       </section>
     ))}
@@ -86,14 +93,14 @@ const builds = [
     <figure>
       <div class="duo">
         <div class="slice"><img src={photo('prototype-ii')} loading="lazy" width="912" height="1392"
-          alt={en ? 'Prototype II, compact drive and a long sliding rail.' : 'II 的实物，缩小的传动集中在长导轨一端。'} /></div>
+          alt={en ? 'Prototype II, compact drive and a long sliding rail.' : 'II 的实物，缩小的传动集中在长导轨一端。'} /><span>II</span></div>
         <div class="slice"><img src={photo('prototype-iiia')} loading="lazy" width="608" height="928"
-          alt={en ? 'IIIA, inclined rack and wire frame above the floor.' : 'IIIA 实物，钢丝撑住倾斜的机架。'} /></div>
+          alt={en ? 'IIIA, inclined rack and wire frame above the floor.' : 'IIIA 实物，钢丝撑住倾斜的机架。'} /><span>IIIA</span></div>
       </div>
       <figcaption>
         <h3><b>II</b>{en ? 'The teeth still caught' : '缩小了，齿却还会卡'}</h3>
-        <p>{en ? 'Left to right, II and IIIA. We took the rack from IA into II, shrinking the drive and turning the gear train into a different plane. II went straight in the workshop test, though the teeth still snagged.'
-          : '左图是 II，右图是 IIIA。II 沿用 IA 的齿轮齿条，缩小传动，再换个平面安装，才塞进更紧凑的机身。实测能走直线，但啮合时还会卡顿。'}</p>
+        <p>{en ? 'We kept the rack from IA, shrank the drive and turned the gear train into a different plane. II went straight in the workshop test, though the teeth still snagged.'
+          : 'II 沿用 IA 的齿轮齿条，缩小传动，再换个平面安装，才塞进更紧凑的机身。实测能走直线，但啮合时还会卡顿。'}</p>
       </figcaption>
     </figure>
     <figure>
@@ -122,18 +129,24 @@ const builds = [
   ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; padding:16px 0; margin-bottom:14px;
     border-bottom:1px solid var(--line); font-size:clamp(13px,1vw,15px) }
   li { display:flex; gap:8px; align-items:baseline }
-  .routes section { display:flex; flex-direction:column }
-  .routes figure { margin-top:auto; padding-top:20px }
-  .routes figure img { aspect-ratio:2.9; object-fit:contain }
+  .routes figure { padding-top:20px; align-self:start }
+  .sequence { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center }
+  .sequence img { aspect-ratio:720/413; object-fit:cover }
+  .sequence figcaption { margin:0; padding-inline:clamp(8px,1vw,16px) }
+  .sequence b { display:block; font-size:12px; margin-bottom:4px }
   .routes figcaption { font-size:13px; color:var(--copy); line-height:1.6 }
   .tilt { margin-top:var(--space) }
   .duo,.lean { display:flex; align-items:center; aspect-ratio:2; background:black }
-  .slice { width:50%; aspect-ratio:608/464; overflow:hidden }
+  .slice { width:50%; aspect-ratio:608/464; overflow:hidden; position:relative }
+  .slice span { position:absolute; top:4px; left:6px; font-size:12px; background:#000c; padding:2px 5px }
   .tilt h3 { margin-bottom:8px }
+  @media(min-width:761px) {
+    .routes section { display:grid; grid-row:span 5; grid-template-rows:subgrid; row-gap:0 }
+  }
   @media(max-width:760px) {
-    .routes figure img { aspect-ratio:auto }
     .pair { width:87% }
     .diagram .source { font-size:10px }
     ol { font-size:12px }
+    .routes figcaption { font-size:12px }
   }
 </style>

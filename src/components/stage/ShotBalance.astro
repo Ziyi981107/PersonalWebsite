@@ -29,32 +29,39 @@ const drawings = [
 ];
 ---
 
-<section class="chapter balance" id="step-balance" aria-labelledby="balance-heading">
+<section class="balance" id="step-balance" aria-labelledby="balance-heading">
   <header class="heading">
     <div>
       <p class="pw-label">05 / IIIB → IIIC → IV</p>
-      <h2 id="balance-heading">{en ? 'When the spring became the chassis' : '当弹簧撑起了整台机器'}</h2>
+      <h2 id="balance-heading">{en ? 'From wire supports to a moving weight' : '从钢丝支撑到可动配重'}</h2>
     </div>
     <a class="pw-link" href="#step-drift">{en ? 'Revisit the ruler test' : '回看贴尺试跑'} ↑</a>
   </header>
 
-  <div class="spread underside">
-    <a href={photo('iiib-shell')} class="full" aria-label={en ? 'Open full-resolution IIIB photograph' : '打开 IIIB 整机原尺寸照片'}>
-      <img src={photo('iiib-shell')} width="1300" height="1340" loading="lazy" decoding="async"
-        alt={en ? 'IIIB seen from underneath, with the long rack crossing an asymmetric wire frame.' : 'IIIB 斜下方实拍，齿条穿过不对称的钢丝线框。'} />
-      <span class="source">IIIB · P.15 ↗</span>
-    </a>
-    <div class="loops">
-      <h3>{en ? 'IIIB / Take the prop away' : 'IIIB / 撤掉后支架'}</h3>
-      <p>{en ? 'The twin loops beneath the frame were asymmetric along one axis. They held up the chassis at an angle and flexed against the ground with each stroke.'
-        : '机身底下这对双环，沿一个轴向并不对称。它们接替了后支架，撑住机身的倾角。每次收放，钢丝自己也在和地面打交道。'}</p>
-      <img src={photo('iiib-base')} width="480" height="246" loading="lazy" alt={en ? 'The flat double loops and their location under IIIB.' : '双环钢丝的平面形状和在机身下的安装位置。'} />
-      <div class="stroke">
+  <div class="underside">
+    <figure>
+      <a href={photo('iiib-shell')} class="full" aria-label={en ? 'Open full-resolution IIIB photograph' : '打开 IIIB 整机原尺寸照片'}>
+        <img src={photo('iiib-shell')} width="1300" height="1340" loading="lazy" decoding="async"
+          alt={en ? 'IIIB seen from underneath, with the long rack crossing an asymmetric wire frame.' : 'IIIB 斜下方实拍，齿条穿过不对称的钢丝线框。'} />
+        <span>IIIB · P.15 ↗</span>
+      </a>
+      <figcaption>
+        <h3>{en ? 'IIIB / Take the prop away' : 'IIIB / 撤掉后支架'}</h3>
+        <p>{en ? 'A pair of wire loops took the place of the rear prop on IIIA. Asymmetric along one axis, the loops held the chassis at an angle while still flexing against the floor.'
+          : 'IIIA 的后支架撤掉后，机身底下的一对钢丝环接过了支撑的工作。双环沿一个轴向不对称，既能撑住机身的倾角，又能在触地时弯曲。'}</p>
+      </figcaption>
+    </figure>
+    <figure>
+      <div class="loops">
+        <img src={photo('iiib-base')} width="480" height="246" loading="lazy" alt={en ? 'The flat double loops and their location under IIIB.' : '双环钢丝的平面形状和在机身下的安装位置。'} />
         <img src={photo('iiib-stroke')} width="480" height="356" loading="lazy" alt={en ? 'Four side views with arrows marking friction and rail extension.' : '四帧侧视试跑，箭头标出触地摩擦和导向件前伸。'} />
-        <p>{en ? 'In side view we could follow the guide sliding forward as the wire gripped. Only the overhead view showed how far off line we were going.'
-          : '侧面看，弯丝抓住地面，导向件向前探。换成俯拍，把尺子放进去，才发现它一路走偏。'}</p>
       </div>
-    </div>
+      <figcaption>
+        <h3>{en ? 'IIIB / Follow the contact points' : 'IIIB / 顺着双环看触地点'}</h3>
+        <p>{en ? 'Find the two loops in the base above, then follow them through the four side views. As the wire gripped, the guide slid forward. From overhead we could see the drift.'
+          : '上图是双环和它在底部的位置。再看下方四帧侧拍，弯丝抓住地面，导向件向前探。换成俯拍，把尺子放进去，才发现它一路走偏。'}</p>
+      </figcaption>
+    </figure>
   </div>
 
   <div class="spread cage">
@@ -71,7 +78,7 @@ const drawings = [
       <img src={photo('iiic-cage')} width="904" height="637" loading="lazy"
         alt={en ? 'Overhead view of the IIIC drive encircled by bowed wire ribs.' : 'IIIC 俯拍，拱起的钢丝从两侧包住驱动机构。'} />
       <figcaption>
-        <h3>{en ? 'Wrap them around the drive' : '把平面弯成立体笼架'}</h3>
+        <h3>{en ? 'IIIC / Wrap them around the drive' : 'IIIC / 把平面弯成立体笼架'}</h3>
         <p>{en ? 'Bow those loops around the drive and they form a near-spherical cage. We found the revised assembly compressed, released and travelled more smoothly.'
           : '把这些线圈向外拱起来，再围着机芯收拢，就得到一个近球形的钢丝笼。原册记录了这一版的变化，线框收放更顺，前进也更平稳。'}</p>
       </figcaption>
@@ -79,24 +86,31 @@ const drawings = [
   </div>
 
   {drawings.map(({id, name, title, text, w, h, pins, parts}) => (
-    <section class="assembly">
+    <section class="assembly" data-shot-assembly>
       <div class="drawing">
         <img src={photo(name)} width={w} height={h} loading="lazy"
           alt={en ? `${id} assembly with numbered component leaders.` : `${id} 总成，编号对应零件清单。`} />
-        <svg viewBox={`0 0 ${w} ${h}`} aria-hidden="true">
-          {pins.map(([x,y],i) => (
-            <g>
-              <circle cx={x} cy={y} r="16" fill="#ff5a5f"/>
-              <text x={x} y={y} text-anchor="middle" dy=".34em" font-weight="600" font-size="24">{i+1}</text>
-            </g>
-          ))}
-        </svg>
+        {pins.map(([x,y],i) => (
+          <span class="pin" aria-hidden="true" style={`left:${x/w*100}%;top:${y/h*100}%`}>{i+1}</span>
+        ))}
       </div>
       <div class="legend">
-        <p class="pw-label">{id} / {id === 'IIIC' ? 'P.18' : 'P.20'}</p>
-        <h3>{title}</h3>
-        <p>{text}</p>
-        <ol>{parts.map((part, i) => <li><b>{i+1}</b>{part}</li>)}</ol>
+        <div>
+          <p class="pw-label">{id} / {id === 'IIIC' ? 'P.18' : 'P.20'}</p>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+        <fieldset disabled>
+          <legend>{en ? 'Locate a part in the drawing' : '点选零件，在图上定位'}</legend>
+          <div class:list={['parts', { mounts: id === 'IIIC' }]}>
+            {parts.map((part, i) => (
+              <label>
+                <input type="radio" class="sr-only" name={`shot-part-${id}`} value={i} />
+                <b>{i+1}</b>{part}
+              </label>
+            ))}
+          </div>
+        </fieldset>
       </div>
     </section>
   ))}
@@ -120,37 +134,73 @@ const drawings = [
   </div>
 </section>
 
+<script>
+  document.querySelectorAll<HTMLElement>('[data-shot-assembly]').forEach(assembly => {
+    const pins = assembly.querySelectorAll<HTMLElement>('.pin');
+    const parts = assembly.querySelector('fieldset')!;
+    function locate() {
+      const selected = parts.querySelector<HTMLInputElement>('input:checked');
+      pins.forEach((pin, i) => pin.classList.toggle('located', selected?.value === String(i)));
+    }
+    parts.disabled = false;
+    parts.addEventListener('change', locate);
+    locate();
+  });
+</script>
+
 <style>
   .heading a,.weights figcaption { font-size:13px }
-  .underside { align-items:center }
-  .full { position:relative }
-  .full span { position:absolute; inset:14px auto auto 14px; color:var(--ink) }
-  .full:hover span { color:var(--accent) }
+  /* The two detail plates stack to 480 × 602, opposite a 1300 × 1340 portrait. */
+  .underside { display:grid; grid-template-columns:minmax(0,1.23fr) minmax(0,1fr); gap:var(--gutter) }
+  .full { display:block; position:relative }
+  .full span { position:absolute; inset:12px auto auto 12px; color:var(--ink); font-size:12px;
+    background:#090909db; border:1px solid #444; padding:6px 9px }
+  .full:is(:hover,:focus-visible) span { color:#080808; background:var(--accent) }
+  .loops { display:grid; gap:clamp(4px,.5vw,8px) }
   h3 { margin:8px 0 14px }
-  .loops > img { max-width:420px; margin:20px auto }
-  .stroke { display:grid; grid-template-columns:1.25fr 1fr; align-items:center; gap:18px }
-  .stroke p { font-size:14px }
   .cage,.assembly,.weights { margin-top:var(--space) }
   .cage img { aspect-ratio:1.4; object-fit:contain }
-  .assembly { display:grid; grid-template-columns:1.5fr 1fr; align-items:center; gap:var(--gutter) }
+  .assembly { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); align-items:center; gap:var(--gutter) }
   .drawing { position:relative }
-  svg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
-  ol { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 14px;
-    margin-top:18px; border-top:1px solid var(--line); padding-top:16px }
-  li { display:flex; gap:10px; align-items:baseline; font-size:14px }
-  b { color:var(--accent); font-weight:500 }
-  .weights { display:grid; grid-template-columns:1.55fr 1fr .75fr; gap:16px }
-  .weights figure { display:flex; flex-direction:column }
-  .weights img { flex:1; object-fit:contain; min-height:0 }
+  .pin { position:absolute; transform:translate(-50%,-50%); display:grid; place-items:center;
+    width:clamp(16px,1.85vw,29px); aspect-ratio:1; border-radius:50%; background:var(--ink);
+    color:#050505; font-size:clamp(11px,1.25vw,19px); font-weight:600; line-height:1 }
+  .pin.located { background:#000; color:#fff; outline:2px solid; outline-offset:3px;
+    box-shadow:0 0 0 4px #000; width:clamp(24px,2.4vw,36px); font-size:clamp(16px,1.55vw,22px) }
+  fieldset { margin-top:18px }
+  legend { font-size:13px; color:var(--muted); margin-bottom:8px }
+  fieldset:disabled legend { display:none }
+  .parts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px }
+  label { display:flex; gap:9px; align-items:center; font-size:13px; min-height:44px;
+    padding:6px; border-top:1px solid var(--line); line-height:1.4 }
+  b { font-weight:500 }
+  fieldset:enabled label { cursor:pointer }
+  fieldset:enabled label:hover { background:#191919 }
+  .parts label:has(:checked) { background:var(--accent); color:#090909 }
+  label:has(:focus-visible) { outline:2px solid var(--ink); outline-offset:2px }
+  .weights { display:grid; grid-template-columns:2.43fr 1.12fr .8fr; gap:16px }
   .weights figcaption { color:var(--copy) }
-  @media(max-width:970px) {
-    .stroke,.assembly { grid-template-columns:minmax(0,1fr) }
-    .stroke img { max-width:360px; margin:auto }
+  @media(min-width:761px) {
+    .underside figure { display:grid; grid-row:span 2; grid-template-rows:subgrid; row-gap:0; align-items:start }
+  }
+  @media(min-width:900px) {
+    .mounts { grid-template-columns:repeat(3,minmax(0,1fr)) }
+  }
+  @media(min-width:1160px) {
+    .parts label { min-height:clamp(44px,3.6vw,60px) }
+  }
+  @media(max-width:1159px) {
+    .assembly { grid-template-columns:minmax(0,1fr) }
+  }
+  @media(min-width:761px) and (max-width:1159px) {
+    .legend { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gutter); align-items:center }
+    fieldset { margin-top:0; min-width:0 }
   }
   @media(max-width:760px) {
-    .weights { grid-template-columns:1fr 1fr }
+    .underside { grid-template-columns:minmax(0,1fr); gap:30px }
+    .loops { gap:8px }
+    .weights { grid-template-columns:1.12fr .8fr }
     .weights figure:first-child { grid-column:1/-1 }
-    .weights figcaption,li { font-size:12px }
-    .drawing { margin-inline:-2vw }
+    .weights figcaption,label { font-size:12px }
   }
 </style>

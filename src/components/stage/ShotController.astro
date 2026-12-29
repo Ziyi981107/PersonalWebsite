@@ -5,6 +5,11 @@ import { assetPath } from '../../i18n/routes';
 
 interface Props { locale: Locale }
 const en = Astro.props.locale === 'en';
+const commands = {
+  reverse: { label: en ? 'Reverse' : '换向', code: '0xBF40FF00', statement: 'direction = -direction;' },
+  rotate: { label: en ? 'Rotate' : '旋转', code: '0xBA45FF00', statement: 'rotateMotor(30);' },
+};
+const keys = Object.entries(commands);
 // P.21, selected lines in source order. Omit comments and normalise the typographic quotes.
 const pins = `#include <IRremote.h>
 #include <AccelStepper.h>
@@ -14,16 +19,16 @@ const pins = `#include <IRremote.h>
 #define IN4 11
 const int receiverPin = 3;
 AccelStepper stepper(AccelStepper::HALF4WIRE, IN1, IN3, IN2, IN4);
-const unsigned long rotate10DegreeCode = 0xBA45FF00;
-const unsigned long changeDirectionCode = 0xBF40FF00;
+const unsigned long rotate10DegreeCode = ${commands.rotate.code};
+const unsigned long changeDirectionCode = ${commands.reverse.code};
 int direction = 1;`;
 const loop = `void loop() {
   if (IrReceiver.decode()) {
     unsigned long receivedCode = IrReceiver.decodedIRData.decodedRawData;
     if (receivedCode == rotate10DegreeCode) {
-      rotateMotor(30);
+      ${commands.rotate.statement}
     } else if (receivedCode == changeDirectionCode) {
-      direction = -direction;
+      ${commands.reverse.statement}
       Serial.println("Direction changed!");
     }
     IrReceiver.resume();
@@ -35,6 +40,7 @@ const move = `void rotateMotor(float degrees) {
   float stepsToMove = (stepsPerRevolution / 360.0) * degrees;
   stepper.move(stepsToMove * direction);
 }`;
+const loopLines = loop.split('\n');
 const hardware = [
   ['01', en ? 'Infrared remote' : '红外遥控器', en
     ? 'Two key codes. One changes the stored sign. The other requests a rotation.'
@@ -57,7 +63,7 @@ const hardware = [
 ];
 ---
 
-<section class="chapter controller" id="step-controller" aria-labelledby="control-heading">
+<section class="controller" id="step-controller" aria-labelledby="control-heading">
   <header class="heading">
     <div>
       <p class="pw-label">06 / {en ? 'Hardware & control code' : '硬件与控制代码'} · P.21</p>
@@ -66,10 +72,10 @@ const hardware = [
     <a class="pw-link" href="#step-remote">{en ? 'Try the two keys' : '回到两键遥控台'} ↑</a>
   </header>
   <p class="credit"><strong>Ziyi Jin (Albert)</strong>{en
-    ? ' / I built the electronics and wrote the Arduino code for the pendulum. Here is the path from a button press to the motor.'
-    : ' / 从面包板上的每根跳线，到指挥摆锤的 Arduino 程序，都是我负责的。沿着按键发出的信号，可以一路追到电机。'}</p>
+    ? ' / My teammates designed the mechanical body. I handled all the hardware and programming, from the Arduino and electronic components to the breadboard circuits and control code.'
+    : ' / 队友设计机械主体。我负责全部硬件和编程，从 Arduino 和元器件、面包板接线，到驱动摆锤的控制代码。'}</p>
 
-  <div class="spread console" id="step-code">
+  <div class="spread console">
     <div class="wiring">
       <figure>
         <a href={assetPath('works/shot/controller.webp')}>
@@ -85,20 +91,40 @@ const hardware = [
           <span>{en ? 'Schematic' : '原册电路图'} ↗</span>
         </a>
       </figure>
+      <p class="fine">{en
+        ? 'The breadboard drawing shows only two motor wires. The schematic omits the U2 supply connections. Use these drawings to follow the signal. They are incomplete as wiring instructions.'
+        : '面包板图只画了两根电机引线，原理图也省略了 U2 的供电连接。两图可以用来追踪信号，不能按图照接。'}</p>
     </div>
-    <div class="logic">
+    <div class="logic" id="step-code" data-shot-trace>
+      <div class="trace" hidden>
+        <div class="trace-keys" role="group" aria-label={en ? 'Trace a keypress through the Arduino sketch' : '按键追踪 Arduino 代码'}>
+          {keys.map(([action, {label, code}]) => (
+            <button type="button" data-action={action}>{label}<code>{code}</code></button>
+          ))}
+        </div>
+        <div class="bus" aria-hidden="true">
+          <span>IR</span><span>D3</span><span>UNO</span><span>D8–11</span><span>U2</span><span>28BYJ-48</span>
+        </div>
+        <p data-trace-result
+          data-reverse={en ? 'Direction stored. Next command' : '只改方向，下次旋转指令为'}
+          data-rotate={en ? 'Relative motor command' : '已发出相对转动指令'}>
+          {en ? 'Press either key to find its line in the code.' : '试按任一键，看信号走到哪一行。'}
+        </p>
+      </div>
       <figure>
         <figcaption><span>01</span>{en ? 'Decode the button' : '解出按键'}<small>Arduino / C++</small></figcaption>
-        <Code code={loop} lang="cpp" wrap />
+        <Code code={loop} lang="cpp" wrap transformers={[{
+          line(node, number) {
+            const key = keys.find(([, {statement}]) => statement === loopLines[number - 1]?.trim());
+            if (key) node.properties['data-branch'] = key[0];
+          },
+        }]} />
       </figure>
       <p>{en
-        ? 'The name rotate10DegreeCode survived in the sketch. Look one line below the comparison. The call is '
-        : '原稿里的按键名还叫 rotate10DegreeCode。顺着判断往下看一行，实际调用的是 '}<code>rotateMotor(30)</code>{en
-        ? '. Reverse only flips the sign. No move is queued until Rotate is pressed.'
-        : '。按换向只改正负号，按旋转才会设定新的运动目标。'}</p>
-      <p class="fine">{en
-        ? 'The two drawings differ. The breadboard shows only two motor wires, and U2 supply connections are missing in the schematic. Use them to trace the signal, not as a wiring guide.'
-        : '两张图并不完全一致。面包板图只画了两根电机引线，原理图也省略了 U2 的供电连接。这里只用来追踪信号，不能按图照接。'}</p>
+        ? 'The key is still named rotate10DegreeCode, but the call is '
+        : '按键名还叫 rotate10DegreeCode，程序实际调用的是 '}<code>rotateMotor(30)</code>{en
+        ? '. Reverse changes the sign. Only Rotate queues a move.'
+        : '。换向只改正负号，按旋转才会设定新的运动目标。'}</p>
     </div>
   </div>
 
@@ -128,30 +154,53 @@ const hardware = [
 <style>
   .heading a,.fine,.wiring a { font-size:13px }
   .credit { max-width:92ch; margin-bottom:28px }
-  .console,.code-pair { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) }
-  .console { align-items:start }
-  .wiring { display:grid; gap:16px }
+  .controller .console { grid-template-columns:min(48%,540px) minmax(0,1fr) }
+  .wiring,.logic { display:flex; flex-direction:column; justify-content:space-between; min-width:0 }
+  .wiring { gap:16px }
   .wiring a { display:block; background:#090909; border:1px solid var(--line) }
+  .wiring a:hover { border-color:var(--accent) }
   .wiring img { padding:12px; background:#090909 }
   .wiring span { display:block; padding:8px 12px; border-top:1px solid var(--line) }
+  .logic { scroll-margin-top:24px }
+  .trace { margin-bottom:20px }
+  .trace-keys { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+  .trace-keys button { display:flex; align-items:center; justify-content:center; gap:12px;
+    padding:10px; min-height:48px; font-size:14px; background:#121212; border:1px solid #484848 }
+  .trace-keys code { font-size:12px; color:inherit }
+  .trace-keys button:hover { border-color:var(--accent) }
+  [data-key=reverse] [data-action=reverse],[data-key=rotate] [data-action=rotate] {
+    background:var(--accent); border-color:var(--accent); color:#090909 }
+  .bus { display:flex; align-items:center; margin:16px 0 8px; font-size:13px }
+  .bus span { display:flex; align-items:center; color:#888 }
+  .bus span + span { flex:auto }
+  .bus span + span::before { content:''; flex:1; border-top:1px dashed; margin:0 9px }
+  [data-key=reverse] .bus span:nth-child(-n+3),[data-key=rotate] .bus span { color:var(--ink) }
+  [data-key=reverse] .bus span:nth-child(-n+3)::before,[data-key=rotate] .bus span::before { border-top-style:solid }
+  .logic .trace p { margin:0; font-size:13px; color:var(--ink) }
+  [data-key=reverse] :global([data-branch=reverse]),[data-key=rotate] :global([data-branch=rotate]) {
+    box-shadow:inset 2px 0 #fff; background:#353535 }
   .controller figcaption { display:flex; align-items:center; gap:12px; margin:0; font-size:15px;
-    background:#131719; border-top:1px solid #373b3f; padding:12px 14px }
+    background:#161616; border-top:1px solid #383838; padding:12px 14px }
   span,code { color:var(--accent) }
   small { color:var(--muted); font-size:12px; margin-left:auto }
-  .controller :global(pre) { background:#0b0e11!important; font-size:clamp(12px,.96vw,15px);
+  .controller :global(pre) { background:#0e0e0e!important; filter:grayscale(1); font-size:clamp(12px,.96vw,15px);
     line-height:1.65; padding:16px; border-left:2px solid var(--accent); overflow-wrap:anywhere }
   .logic p,.code-pair p { margin-top:16px; overflow-wrap:anywhere }
   .controller .fine { margin-top:16px; color:#a7afb3; font-size:13px }
+  .wiring .fine { margin-top:0 }
   ol { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:36px 0; gap:26px var(--gutter) }
   li { border-top:1px solid var(--line); padding-top:14px }
   li h3 { display:flex; align-items:baseline; gap:12px; margin-bottom:10px; font-size:18px }
   li span { font-size:13px }
   li p { font-size:14px }
   @media(max-width:960px) {
-    .console,.code-pair { grid-template-columns:minmax(0,1fr) }
+    .controller .console,.controller .code-pair { grid-template-columns:minmax(0,1fr) }
     ol { grid-template-columns:repeat(2,minmax(0,1fr)) }
   }
   @media(max-width:600px) {
+    .trace-keys button { flex-direction:column; gap:2px; padding:8px }
+    .bus { font-size:clamp(10px,3vw,12px) }
+    .bus span + span::before { margin:0 4px }
     ol { grid-template-columns:minmax(0,1fr); gap:16px }
     .controller :global(pre) { font-size:clamp(11px,2.9vw,13px); padding:12px 9px; letter-spacing:-.025em }
     .controller figcaption { font-size:14px; padding:10px; gap:8px }
