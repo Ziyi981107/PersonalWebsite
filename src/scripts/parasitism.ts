@@ -4,6 +4,7 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
   if (!boards.length) return;
   let current: HTMLElement | null = null;
   let pinned = false;
+  let openScrollY = 0;
   let close = () => {};
   const dismiss = () => {
     if (current) close();
@@ -18,7 +19,9 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
     const ctx = canvas.getContext('2d');
     if (!ctx) continue;
     const index = board.querySelector<HTMLElement>('[data-index]')!;
+    const print = board.querySelector<HTMLElement>('.print')!;
     const film = !!board.dataset.reel;
+    const section = board.dataset.study === 'perspective';
     const picker = board.querySelector('select');
     const acts = board.dataset.study === 'functional'
       ? Array.from(board.closest('section')!.querySelectorAll<HTMLButtonElement>('[data-act]')) : [];
@@ -51,6 +54,7 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
       origin.setAttribute('data-reading', '');
       active = button;
       pinned = pin;
+      openScrollY = window.scrollY;
       button.classList.add('active');
       button.setAttribute('aria-pressed', String(pin));
       index.textContent = String(targets.indexOf(button) + 1).padStart(2, '0');
@@ -60,9 +64,9 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
         button.tabIndex = 0;
         tabStop = button;
       }
-      lens.hidden = true;
       if (!image.complete || !image.naturalWidth) {
         // A reader may use the arrows before a lazy-loaded strip arrives.
+        lens.hidden = true;
         image.loading = 'eager';
         return;
       }
@@ -77,26 +81,48 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
 
       const vw = document.documentElement.clientWidth;
       const vh = window.innerHeight;
-      const box = anchor.getBoundingClientRect();
-      // Use a common reading width, independent of the thumbnail's grid.
-      // Measure translated copy after wrapping so a tall portrait still fits.
-      const axisWidth = Math.min(540, vw - 26);
-      const width = film ? Math.round(axisWidth * 0.92)
-        : picker ? Math.min(380, axisWidth)
+      // A pinned image belongs to its drawing, even when opened from the
+      // controls underneath it. Hover previews stay clear of the pointer.
+      const center = (film || section || !!picker) && (pin || button.matches(':focus-visible'));
+      const box = (center ? print : anchor).getBoundingClientRect();
+      // Reserve the whole footer before measuring the translated caption.
+      // On a short screen the controls may be all that remains of the board.
+      let start = 12;
+      let end = vh - 12;
+      if (center && box.bottom < end) {
+        const below = board.getBoundingClientRect().bottom + 8;
+        const needed = picker ? Math.min(132, box.height * .65) : 240;
+        if (box.bottom - start < Math.min(needed, end - below)) start = below;
+        else end = box.bottom + 4;
+      }
+      const onGraph = center && !!picker && box.bottom > start;
+      const mid = (Math.max(0, box.top) + Math.min(vh, box.bottom)) / 2;
+      const axisWidth = Math.min(section ? 680 : 540, vw - 26, center ? box.width : Infinity);
+      const nodeHeight = onGraph ? Math.min(box.height * .86, 2 * (mid - start - 1)) : Infinity;
+      const width = film ? Math.min(496, axisWidth)
+        : picker ? Math.min(380, axisWidth, Math.max(240, nodeHeight * w / h))
         : Math.min(axisWidth, Math.max(320, w));
       lens.style.width = `${width + 2}px`;
       lens.hidden = false;
       const caption = lens.querySelector('div')!.offsetHeight;
-      const size = Math.min(width, Math.max(1, vh - caption - 28) * w / h);
+      // The picker repeats the name. At the top edge keep the live label
+      // accessible without pushing the node off the drawing.
+      const nodeOnly = onGraph && mid - nodeHeight / 2 - caption < start;
+      lens.classList.toggle('node-only', nodeOnly);
+      const room = Math.min(nodeHeight, end - start - (nodeOnly ? 0 : caption) - 3);
+      const size = Math.min(width, Math.max(1, room) * w / h);
       canvas.style.width = `${size}px`;
 
-      // Keep the active mark clickable. Prefer the side with more space and
-      // clamp both axes when the board fills the viewport.
       const lw = lens.offsetWidth;
       const lh = lens.offsetHeight;
       let left = box.left + (box.width - lw) / 2;
       let top = box.top + (box.height - lh) / 2;
-      if (box.right + lw + 28 <= vw) left = box.right + 16;
+      if (center) {
+        // Node titles sit above the canvas, leaving the node itself centred
+        // on the definition. Films sit just above the viewport midpoint.
+        const ideal = onGraph ? mid - canvas.offsetTop - canvas.offsetHeight / 2 - 1 : vh * .46 - lh / 2;
+        top = Math.max(start, Math.min(ideal, end - lh));
+      } else if (box.right + lw + 28 <= vw) left = box.right + 16;
       else if (box.left >= lw + 28) left = box.left - lw - 16;
       else top = box.top > vh - box.bottom ? box.top - lh - 16 : box.bottom + 16;
       lens.style.left = `${Math.max(12, Math.min(left, vw - lw - 12))}px`;
@@ -135,10 +161,17 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
       else if (target) show(target, true);
     });
     board.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
       const target = targetOf(event);
-      if (!target || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+      const step = event.key === 'ArrowLeft' ? -1 : 1;
+      if (event.target instanceof HTMLElement && event.target.hasAttribute('data-move')) {
+        event.preventDefault();
+        show(next(active, step), true, event.target);
+        return;
+      }
+      if (!target) return;
       event.preventDefault();
-      next(target, event.key === 'ArrowLeft' ? -1 : 1).focus();
+      next(target, step).focus();
     });
     board.addEventListener('focusout', event => {
       if (current === board && !board.contains(event.relatedTarget as Node | null)
@@ -182,6 +215,9 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
   });
   window.addEventListener('resize', dismiss);
   window.addEventListener('scroll', () => {
+    // A queued scroll event can arrive after a pointer or key opened a
+    // lens at the new position. Its anchor has not moved since opening.
+    if (!current || window.scrollY === openScrollY) return;
     const focus = document.activeElement;
     if (focus?.matches('[data-reading]:focus-visible')) {
       const box = focus.getBoundingClientRect();
@@ -191,99 +227,94 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
   }, { passive: true });
 }
 
-/** The original drawing stays put. Only a transparent, non-interactive
- * cutout moves to the foreground, so it cannot steal a neighbouring hit. */
+/** Only explicit activation opens a volume. A pointer passing over the
+ * drawing, or Tab moving across its hotspots, leaves the overview intact. */
 export function bindAnatomy(root: HTMLElement) {
   const frame = root.querySelector<HTMLElement>('.explore')!;
+  const paper = frame.querySelector<HTMLElement>('.drawing')!;
   const card = frame.querySelector<HTMLElement>('.stories')!;
   const stories = Array.from(card.querySelectorAll('article'));
-  const layers = Array.from(frame.querySelectorAll<HTMLElement>('.cutout'));
-  const controls = frame.querySelectorAll<HTMLButtonElement>('button[data-part]');
-  const paths = frame.querySelectorAll<SVGPathElement>('.leader path');
-  let pinned = -1;
+  const layers = Array.from(paper.querySelectorAll<HTMLImageElement>('.cutout'));
+  const hits = Array.from(paper.querySelectorAll<HTMLButtonElement>('.hit'));
+  const controls = Array.from(frame.querySelectorAll<HTMLButtonElement>('.route button'));
+  const overview = paper.querySelector<HTMLButtonElement>('.overview')!;
+  const path = frame.querySelector<SVGPathElement>('.leader path')!;
+  const dot = frame.querySelector<SVGCircleElement>('.leader circle')!;
   let active = -1;
 
   function connect() {
     if (active < 0) return;
     const layer = layers[active];
     const bounds = frame.getBoundingClientRect();
-    const end = card.getBoundingClientRect();
-    // Layout dimensions ignore the brief lift animation. All coordinates
-    // are local to the overlay, including when the card wraps below.
-    const paper = layer.parentElement!.getBoundingClientRect();
-    const below = end.top >= paper.bottom;
-    const x = paper.left - bounds.left + layer.offsetLeft + (below ? 0 : layer.offsetWidth/2);
-    const y = paper.top - bounds.top + layer.offsetTop + (below ? layer.offsetHeight/2 : 0);
-    const tx = end.left - bounds.left + (below ? end.width/2 : -4);
-    const ty = end.top - bounds.top + (below ? -4 : end.height/2);
-    const bend = (tx + x) / 2;
-    const d = below
-      ? `M${x} ${y} L${tx} ${ty} m-6 -9 l6 9 6 -9`
-      : `M${x} ${y} C${bend} ${y} ${bend} ${ty} ${tx} ${ty} m-9 -6 l9 6 -9 6`;
-    paths.forEach(path => path.setAttribute('d', d));
+    const sheet = paper.getBoundingClientRect();
+    const below = card.getBoundingClientRect().top >= sheet.bottom;
+    const end = (below ? controls[active] : card).getBoundingClientRect();
+    // offset sizes exclude the entrance animation. On narrow screens the
+    // destination is the selected item in the strip immediately below.
+    const x = sheet.left - bounds.left + layer.offsetLeft + layer.offsetWidth * (below ? .5 : 1);
+    const y = sheet.top - bounds.top + layer.offsetTop + layer.offsetHeight * (below ? 1 : .5);
+    const tx = end.left - bounds.left + (below ? end.width / 2 : 0);
+    const ty = end.top - bounds.top + (below ? 0 : end.height / 2);
+    const bend = below ? (y + ty) / 2 : (x + tx) / 2;
+    path.setAttribute('d', below
+      ? `M${x} ${y} C${x} ${bend} ${tx} ${bend} ${tx} ${ty}`
+      : `M${x} ${y} C${bend} ${y} ${bend} ${ty} ${tx} ${ty}`);
+    dot.setAttribute('cx', String(x));
+    dot.setAttribute('cy', String(y));
   }
 
   function display(i: number) {
     active = i;
-    root.classList.toggle('inspecting', i >= 0);
-    const selected = Math.max(0, i);
+    root.classList.toggle('inspecting', active >= 0);
+    if (i >= 0) overview.setAttribute('aria-describedby', stories[i].id);
+    else overview.removeAttribute('aria-describedby');
     stories.forEach((story, n) => {
-      story.classList.toggle('selected', n === selected);
+      story.classList.toggle('selected', n === i);
       layers[n].classList.toggle('selected', n === i);
-    });
-    controls.forEach(button => {
-      const n = Number(button.dataset.part);
-      button.classList.toggle('selected', n === selected);
-      button.setAttribute('aria-pressed', String(n === pinned));
+      controls[n].setAttribute('aria-pressed', String(n === i));
     });
     connect();
   }
 
-  const target = (node: EventTarget | null) => node instanceof Element
-    ? node.closest<HTMLElement>('[data-part]') : null;
-  const reset = () => {
-    pinned = -1;
+  function reset(restoreFocus: boolean) {
+    const hit = hits[active];
     display(-1);
-  };
-  frame.addEventListener('pointerover', event => {
-    const hit = target(event.target);
-    if (event.pointerType === 'mouse' && hit) display(Number(hit.dataset.part));
-  });
-  frame.addEventListener('pointerout', event => {
-    if (event.pointerType === 'mouse' && target(event.target) && !target(event.relatedTarget)) display(pinned);
-  });
-  frame.addEventListener('focusin', event => {
-    const hit = target(event.target);
-    if (hit?.matches(':focus-visible')) display(Number(hit.dataset.part));
-  });
-  frame.addEventListener('focusout', event => {
-    if (!frame.contains(event.relatedTarget as Node | null)) display(pinned);
-  });
+    if (restoreFocus) hit.focus({ preventScroll: true });
+  }
+
   frame.addEventListener('click', event => {
-    const hit = target(event.target);
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const hit = target.closest<HTMLElement>('[data-part]');
+    if (overview.contains(target) || (hit && Number(hit.dataset.part) === active)) {
+      reset(true);
+      return;
+    }
     if (!hit) return;
-    const i = Number(hit.dataset.part);
-    pinned = pinned === i ? -1 : i;
-    display(pinned);
-    if (pinned < 0 || event.detail === 0) return;
-    // On a phone the list can be a screen below the drawing. Bring the
-    // cutout and its caption together without moving any content in flow.
-    const art = layers[i].parentElement!.getBoundingClientRect();
+    const opening = active < 0;
+    display(Number(hit.dataset.part));
+    if (!opening) return;
+    overview.focus({ preventScroll: true });
+
+    // Keep the isolated study and the start of its text in the same view.
+    const art = paper.getBoundingClientRect();
     const text = card.getBoundingClientRect();
-    if (text.top < art.bottom) return;
-    const top = art.top + layers[i].offsetTop - layers[i].offsetHeight/2;
-    const bottom = text.top + 84;
+    const top = Math.min(art.top, text.top);
+    const bottom = Math.max(art.bottom, Math.min(text.bottom, text.top + 90));
     const delta = Math.min(top - 12, Math.max(0, bottom - innerHeight + 12));
     if (delta) window.scrollBy({ top:delta, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   });
-  document.addEventListener('pointerdown', event => {
-    if (active >= 0 && !frame.contains(event.target as Node)) reset();
+  frame.addEventListener('keydown', event => {
+    if (active < 0 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+    event.preventDefault();
+    const step = event.key === 'ArrowLeft' ? -1 : 1;
+    display((active + step + layers.length) % layers.length);
+    if (event.target !== overview) controls[active].focus({ preventScroll: true });
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && active >= 0) reset();
+    if (event.key === 'Escape' && active >= 0) reset(frame.contains(document.activeElement));
   });
   const observer = new ResizeObserver(connect);
-  [frame, card, ...layers].forEach(element => observer.observe(element));
+  [frame, paper, card, ...layers].forEach(element => observer.observe(element));
   root.classList.add('ready');
-  display(-1);
 }

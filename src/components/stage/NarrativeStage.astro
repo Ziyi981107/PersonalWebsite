@@ -13,9 +13,8 @@ const photo = (name: string) => assetPath(`works/${data.slug}/${name}.webp`);
 <div class="drawings">
   <slot name="hero">
     <picture class:list={{ crown: prison }}>
-      <source media="(max-width: 600px)" srcset={photo('mobile')}
-        width={prison ? 1440 : 1176} height={prison ? 960 : 882} />
-      <img src={photo('hero')} width={prison ? 1920 : 1536} height={prison ? 1080 : 864}
+      <source media="(max-width: 600px)" srcset={photo('mobile')} width="1440" height="960" />
+      <img src={photo('hero')} width="1920" height="1080"
         alt={data.cover?.alt ?? ''} fetchpriority="high" />
     </picture>
   </slot>

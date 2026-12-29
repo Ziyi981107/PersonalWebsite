@@ -12,9 +12,9 @@ role: "Ziyi Jin (Albert)"
 tags: ["政治寓言", "符号学"]
 cover:
   src: "works/dark-journey/cover.webp"
-  width: 1200
-  height: 800
-  alt: "唐僧的机械佛塔伸出雷达阵列，旁边是猪八戒空间站层层嵌套的轨道环。"
+  width: 1280
+  height: 720
+  alt: "巨环下，一行人沿斜桥穿过一束光，远处的塔身布满喇叭。"
 synthetic: false
 stage:
   mode: "plate-compare"
