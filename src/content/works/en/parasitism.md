@@ -5,48 +5,48 @@ locale: "en"
 number: "01"
 discipline: "narrative"
 title: "PATRIASITISM"
-subtitle: "Parasitism · A prison for women, drawn in five acts"
-summary: "The residential wing ends in “freedom”. The men’s wing ends in rule. Who gets to walk out of this fictional prison?"
+subtitle: "She looks up and sees a ceiling. He looks down and sees her."
+summary: "Under one of four domes, a woman is taken three storeys below ground. When she comes back up, the glass above her is somebody else’s floor."
 year: "Archive"
 role: "Ziyi Jin (Albert)"
-tags: ["Dystopia", "Grasshopper", "Gyroid"]
+tags: ["Dystopia", "Reproductive control", "Spatial narrative"]
 cover:
   src: "works/parasitism/cover.webp"
   width: 1200
   height: 800
-  alt: "A cut through a tangled skin exposes a vertical circulation core."
+  alt: "A cut through a tangle of vines reveals the vertical core of a women’s prison."
 synthetic: false
 stage:
-  mode: "algorithm-lab"
-  caption: "Gyroid section"
+  mode: "plate-compare"
+  caption: "A prison in section"
 aiContext:
   qa:
-    - question: "What is feeding on what?"
-      answer: "The institution depends on the unpaid work of raising children. Its skin takes that dependence literally. It needs a host to cling to, then grows thick enough to obscure the host."
-      step: "skin"
-      link: "Follow the wrap"
-    - question: "Does the slider change the wall thickness?"
-      answer: "It moves a horizontal cut through a periodic field. Thickening the mesh comes later, in a separate Weaverbird operation."
-      step: "pore"
-      link: "Inspect one period"
+    - question: "Why can’t she enter the tower through the gates?"
+      answer: "Every gate leads to detention. To reach the tower she has to descend three storeys, pass through the maze of re-education and return under the same dome. Only on her second visit can she go up."
+      step: "route"
+      link: "Trace her route"
+    - question: "Why is “freedom” in quotation marks?"
+      answer: "At the foot of column B, a door seems to open. The last word in column E is “rule”. She can walk anywhere in her room, but she can never choose to disappear from view."
+      step: "acts"
+      link: "Compare B5 with E5"
 ---
 
 <section>
 
-## Who gets to walk out?
+## A gate on every side
 
-*This fiction deals with confinement and reproductive coercion.*
+In this imagined future, a government and its corporate partners face a labour shortage. They imprison women and schedule their work, pregnancies, deliveries and care of the next generation. Men can work outside or stay to run the prison.
 
-A government and its corporate partners respond to a labour shortage by imprisoning women. They control childbirth, work and care through permits and roll calls. Men can work outside or run the institution. One core connects the floors. The right to leave depends on who you are.
+*This story deals with confinement, surveillance and reproductive coercion.*
 
 </section>
 
 <section>
 
-## A home on the production floor
+## Who lives off whom?
 
-Chizuko Ueno’s *Patriarchy and Capitalism* raises a question that the section makes visible. Who raises the next generation of workers, and whose labour goes unpaid?
+A worker clocks in each morning. Who cooked his dinner, cared for his family and raised the next shift of workers? Reading Chizuko Ueno’s *Patriarchy and Capitalism*, I tried to draw all that unpaid work in a single architectural section.
 
-Read alongside Orwell’s *Nineteen Eighty-Four* and Atwood’s *The Handmaid’s Tale*, the plan becomes a timetable. Surveillance follows each person through rooms arranged around the demands of the state.
+If the factory and the home shared a perimeter wall, where would I draw it?
 
 </section>

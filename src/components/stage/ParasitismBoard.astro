@@ -1,0 +1,97 @@
+---
+import { assetPath } from '../../i18n/routes';
+import type { Locale } from '../../i18n/ui';
+import type { Drawing } from '../../lib/parasitism';
+
+interface Props { locale: Locale; drawings: Drawing[]; reel?: 'I' | 'II' }
+const { locale, drawings, reel } = Astro.props;
+const lang = locale === 'en' ? 0 : 1;
+const total = drawings.reduce((n, drawing) => n + drawing.details.length, 0);
+const photo = (name: string) => assetPath(`works/parasitism/${name}.webp`);
+let index = 0;
+---
+<figure class="board" data-parasitism-board data-reel={reel}>
+  <div class="print">
+    {drawings.map(({ name, trim: [left, top, right, bottom], alt, details }) => (
+      <div class="strip">
+        <img src={photo(name)} width={right-left} height={bottom-top} alt={alt[lang]} loading="lazy" />
+        {details.map(({ hit, crop = hit, label, note, shape }) => {
+          const [x,y,r,b] = hit;
+          const [cx,cy,cr,cb] = crop;
+          const id = String(++index).padStart(2, '0');
+          const title = `${reel ? reel + '.' : ''}${id} / ${label[lang]}`;
+          return (
+            <button type="button" class="target" tabindex={index === 1 ? 0 : -1}
+              aria-label={title} aria-pressed="false"
+              data-crop={[cx-left,cy-top,cr-cx,cb-cy].join(' ')} data-note={note?.[lang]}
+              style={{
+                left: `${100*(x-left)/(right-left)}%`, top: `${100*(y-top)/(bottom-top)}%`,
+                width: `${100*(r-x)/(right-left)}%`, height: `${100*(b-y)/(bottom-top)}%`,
+                '--shape': shape ? `polygon(${shape})` : undefined,
+              }}
+            ></button>
+          );
+        })}
+      </div>
+    ))}
+  </div>
+  <figcaption>
+    <div class="originals">
+      {drawings.map(({ name, title }) => <a href={photo(name)}>{title[lang]} ↗</a>)}
+    </div>
+    <div class="paging" hidden>
+      <button type="button" data-move="-1" aria-label={lang ? '上一个图块' : 'Previous detail'}>←</button>
+      <span><span data-index>–</span> / {total}</span>
+      <button type="button" data-move="1" aria-label={lang ? '下一个图块' : 'Next detail'}>→</button>
+    </div>
+  </figcaption>
+  <div class="lens" hidden>
+    <canvas aria-hidden="true"></canvas>
+    <div aria-live="polite" aria-atomic="true">
+      <strong></strong>
+      <span></span>
+    </div>
+  </div>
+</figure>
+
+<script>
+  import { bindBoards } from '../../scripts/parasitism';
+  bindBoards(document.querySelectorAll<HTMLElement>('[data-parasitism-board]'));
+</script>
+
+<style>
+  .board { min-width:0 }
+  .print { background:#000 }
+  .strip { position:relative }
+  .strip img { width:100%; display:block }
+  .target { position:absolute; pointer-events:none; padding:0; display:none; touch-action:manipulation }
+  .ready .target { display:block }
+  .target::after { content:""; position:absolute; inset:0; clip-path:var(--shape,none); pointer-events:auto; cursor:zoom-in }
+  .target:focus-visible,.target.active {
+    outline:1px solid var(--red); outline-offset:1px; box-shadow:0 0 0 1px #000;
+    background:rgb(255 48 68 / 12%);
+  }
+  .target[aria-pressed=true]::after { cursor:zoom-out }
+  figcaption,.originals,.paging:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap }
+  figcaption { justify-content:space-between; gap:4px 16px }
+  .originals { gap:0 16px }
+  .originals a { padding:9px 0 }
+  .paging { gap:8px; font-variant-numeric:tabular-nums }
+  .paging button { width:42px; height:42px; font-size:19px; color:var(--ink); border:1px solid var(--line) }
+  .paging button:hover { border-color:var(--red) }
+  .lens {
+    position:fixed; z-index:8; pointer-events:none; max-width:calc(100vw - 24px);
+    border:1px solid var(--red); background:#080a0c; box-shadow:0 12px 42px #000b;
+    font-size:13px; line-height:1.6; color:var(--copy); text-align:left;
+  }
+  .lens canvas { display:block; margin-inline:auto; max-width:100%; height:auto }
+  .lens div { border-top:1px solid var(--line); padding:10px 13px; text-wrap:pretty }
+  .lens strong { display:block; color:var(--ink); font-weight:500 }
+  .lens span:not(:empty) { display:block; margin-top:4px }
+  [data-reel] .lens { text-align:center; background:#000 }
+  [data-reel] .lens div { padding:7px 10px }
+  @media(prefers-reduced-motion:no-preference) {
+    .lens:not([hidden]) { animation:develop .22s cubic-bezier(.18,.85,.32,1.12) both }
+    @keyframes develop { from { opacity:0; transform:scale(.93) } to { opacity:1; transform:scale(1) } }
+  }
+</style>
