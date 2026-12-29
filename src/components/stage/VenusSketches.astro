@@ -1,0 +1,84 @@
+---
+import { Code } from 'astro:components';
+import type { Locale } from '../../i18n/ui';
+
+interface Props { locale: Locale }
+const en = Astro.props.locale === 'en';
+
+const studies = [
+  ['Alice to CSV.cpp · L37–39', en ? 'Place three centres' : '排开三个圆心',
+    en ? 'Two rotations space the centres evenly around the axis. This sketch draws points and has no file output.'
+      : '绕原点转两次，三个圆心就均匀地排开了。这份练习只画点，没有写文件。',
+    `zPoint c1_center(0, 10, 0);
+zPoint c2_center = rotateZ(c1_center, zPoint(0, 0, 0), 120);
+zPoint c3_center = rotateZ(c1_center, zPoint(0, 0, 0), 240);`],
+  ['method.cpp · L98–102', en ? 'Remove inner samples' : '剔除重叠部分',
+    en ? 'Each circle has ten samples. A point inside another circle gets a sentinel value so it can be skipped.'
+      : '每个圆取十个点。落在别的圆里面的点标成无效，画的时候就能跳过。',
+    `double distance = sqrt(pow(pt.x - otherCenter.x, 2)
+                     + pow(pt.y - otherCenter.y, 2));
+if (distance < radius) {
+  my_grid[i][circleIndex][layer] = zPoint(-999, -999, -999);
+  break;
+}`],
+  ['11111.cpp · L121–135', en ? 'Isolate a layer' : '单看一层',
+    en ? 'A variant of the same three-circle study. Select one of sixteen layers or set −1 to see the whole stack.'
+      : '同一组三圆练习的另一份手稿。可以从十六层中单选一层，也可以用 −1 查看全部。',
+    `for (int layer = 0; layer < 16; layer++) {
+  if (selectedLayer != -1 && layer != selectedLayer) continue;
+  for (int circleIndex = 0; circleIndex < 3; circleIndex++) {
+    for (int i = 0; i < numPoints; i++) {
+      zPoint Drawnpt = my_grid[i][circleIndex][layer];
+      if (Drawnpt.x == -999) continue;
+      glColor3f(0, 1, 1);
+      drawPt(Drawnpt);
+    }
+  }
+}`],
+  ['MAD.cpp · L60–67', en ? 'Why the twist disappears' : '为什么看不出扭转？',
+    en ? 'Across a 50³ grid the radius drops from 10 to 5. Rotation preserves the distance to the axis, so a circular section still looks round.'
+      : '在 50³ 点阵里，半径从 10 收到 5。绕轴转动不会改变点到轴的距离，圆截面转完还是圆。',
+    `float current_radius = radius_base
+  - (radius_base - radius_top) * (z / 49.0);
+float angle = twist_angle * (z / 49.0) * M_PI / 180.0;
+float x_rot = x * cos(angle) - y * sin(angle);
+float y_rot = x * sin(angle) + y * cos(angle);
+float distance = sqrt(x_rot * x_rot + y_rot * y_rot);`],
+  ['game.cpp · L117–125', en ? 'Switch to pursuit' : '切换到追逐',
+    en ? 'At 30 points the sketch clears the food, places a pursuer and starts a twelve-second survival challenge.'
+      : '分数达到 30 时，程序清空食物，随机放入追逐者并开始计时。练习设定的目标是坚持十二秒。',
+    `if (!bossActive && score >= 30) {
+  foodPoints.clear();
+  bossActive = true;
+  bossPt = zPoint(rand() % 51 - 40, rand() % 51 - 40, 0);
+  bossStartTime = time(0);
+  cout << " BOSS Appears!" << endl;
+}`],
+];
+---
+<details>
+  <summary>200linescode / {en ? 'Five independent sketches' : '五份独立实验手稿'}</summary>
+  <p>{en ? 'Three circle studies, a volume sampler and a chase prototype. These exercises sit outside the print workflow.'
+    : '三份圆形研究、一份体采样和一个追逐原型。这五份手稿是同批练习，各有各的用途，和打印流程分开看。'}</p>
+  <div class="excerpts">
+    {studies.map(([source, title, note, code]) => (
+      <figure>
+        <figcaption>{title}<small>{source}</small></figcaption>
+        <Code lang="cpp" code={code} wrap />
+        <p>{note}</p>
+      </figure>
+    ))}
+  </div>
+</details>
+
+<style>
+  details { margin-bottom:clamp(40px,5vw,76px); border-block:1px solid var(--line) }
+  p { color:var(--copy); font-size:14px; line-height:1.75; margin:14px 0 20px; max-width:90ch }
+  summary { padding:16px 0; cursor:pointer; font-size:15px }
+  .excerpts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 3vw }
+  figcaption { font-size:15px; margin-bottom:10px }
+  small { display:block; margin-top:6px; color:var(--muted); font-size:12px }
+  figure :global(pre) { font-size:clamp(12px,.94vw,14px); padding:14px; line-height:1.65;
+    border-left:2px solid var(--muted); background:#090909!important; overflow-wrap:anywhere; filter:grayscale(1) }
+  @media(max-width:960px) { .excerpts { grid-template-columns:minmax(0,1fr) } }
+</style>

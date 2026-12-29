@@ -63,15 +63,15 @@ const plates = [
   h2 { font-size:clamp(26px,3.2vw,48px); line-height:1.2; margin:12px 0 30px; letter-spacing:-.05em }
   .plates { --height:clamp(308px,27vw,410px); display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2vw }
   h3 { display:flex; align-items:baseline; justify-content:space-between; font-size:clamp(17px,1.4vw,22px); margin-bottom:14px }
-  h3 span { color:#4cc9f0; font-size:13px }
+  h3 span { color:var(--copy); font-size:13px }
   ol { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); padding:22px 6px 16px; border:1px solid var(--line); background:#000 }
   li { display:flex; flex-direction:column; align-items:center; justify-content:space-between; height:var(--height) }
-  li+li { border-left:1px solid #17191a }
+  li+li { border-left:1px solid #222 }
   li span { text-transform:uppercase; color:var(--copy); font-size:clamp(11px,.86vw,13px); line-height:1.5 }
   img { width:90%; object-fit:contain }
   .prototypes li>img { width:66%; height:24%; object-fit:contain }
   .tower { height:62%; display:flex; align-items:end; justify-content:center; width:100%; position:relative }
-  .tower::before { content:''; position:absolute; top:-3%; bottom:0; left:50%; border-left:1px dashed #40535c }
+  .tower::before { content:''; position:absolute; top:-3%; bottom:0; left:50%; border-left:1px dashed #555 }
   .tower img { position:relative; object-position:bottom; height:100% }
   li:nth-child(1) .tower img { height:45% }
   li:nth-child(2) .tower img { height:61% }

@@ -74,9 +74,7 @@ function renderer(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, iter
     const {line, mesh} = march(field, level);
     for (let i = 0; i < field.length; i++) {
       const t = Math.max(0, 1 - field[i] / 16);
-      pixels.data[i * 4] = 2 + 136 * t ** 4;
-      pixels.data[i * 4 + 1] = 6 + 151 * t ** 1.5;
-      pixels.data[i * 4 + 2] = 14 + 166 * t;
+      pixels.data.fill(7 + 180 * t ** 1.6, i * 4, i * 4 + 3);
       pixels.data[i * 4 + 3] = 255;
     }
     buffer.putImageData(pixels, 0, 0);
@@ -88,7 +86,7 @@ function renderer(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, iter
       ctx.globalAlpha = [1, .65, .18][row];
       ctx.drawImage(raster, .5, .5, cells, cells, 0, 0, size, size);
       ctx.globalAlpha = 1;
-      ctx.strokeStyle = '#809fa974';
+      ctx.strokeStyle = '#99999974';
       ctx.lineWidth = .7;
       ctx.strokeRect(0, 0, size, size);
       ctx.beginPath();
@@ -99,13 +97,13 @@ function renderer(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, iter
       ctx.stroke();
       ctx.scale(step, step);
       if (row === 1) {
-        ctx.strokeStyle = '#97e0f665';
+        ctx.strokeStyle = '#ededed70';
         ctx.lineWidth = .55 / step;
         ctx.stroke(mesh);
       }
       if (row > 0) {
         ctx.lineCap = 'round';
-        ctx.strokeStyle = row === 1 ? '#e2f5ff' : '#4cc9f0';
+        ctx.strokeStyle = '#fff';
         ctx.lineWidth = (row === 1 ? 1 : 1.55) / step;
         ctx.stroke(line);
       }
@@ -115,6 +113,7 @@ function renderer(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, iter
 }
 
 export function mountMatrix(root: HTMLElement) {
+  if (typeof Path2D === 'undefined' || !root.querySelector('canvas')?.getContext('2d')) return;
   const play = root.querySelector<HTMLButtonElement>('[data-play]')!;
   const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
   const controls = root.querySelector<HTMLElement>('.transport')!;
@@ -149,4 +148,5 @@ export function mountMatrix(root: HTMLElement) {
   media.addEventListener('change', () => transport(false));
   transport(running);
   controls.hidden = false;
+  root.dataset.ready = '';
 }

@@ -1,0 +1,59 @@
+import { corners, formatRow, gridX, gridY, studies, type Layer } from '../lib/venus';
+
+export function tracePanel(root: HTMLElement) {
+  const stages = root.querySelectorAll<HTMLButtonElement>('[data-operation]');
+  const panels = root.querySelectorAll<HTMLElement>('[data-panel]');
+  const variants = root.querySelectorAll<HTMLElement>('[data-variant]');
+  const cornerLabels = root.querySelectorAll<SVGTextElement>('[data-corner]');
+  const chord = root.querySelector<SVGLineElement>('[data-chord]')!;
+  const start = root.querySelector<SVGCircleElement>('[data-start]')!;
+  const end = root.querySelector<SVGCircleElement>('[data-end]')!;
+  const slider = root.querySelector<HTMLInputElement>('[data-segment]')!;
+  const prev = root.querySelector<HTMLButtonElement>('[data-prev-segment]')!;
+  const next = root.querySelector<HTMLButtonElement>('[data-next-segment]')!;
+  const set = (name: string, value: string | number) => {
+    root.querySelector<HTMLElement>(`[data-${name}]`)!.textContent = String(value);
+  };
+
+  function update(layer: Layer, index: number, before: number, operation: number) {
+    const { file, lines } = studies[layer.study];
+    stages.forEach((button, i) => button.setAttribute('aria-pressed', String(i === operation)));
+    panels.forEach((panel, i) => { panel.hidden = i !== operation; });
+    variants.forEach(v => { v.hidden = v.dataset.variant !== layer.study; });
+    set('file', file);
+    set('lines', operation === 0 ? '100 × 100' : 'L' + lines[operation - 1]);
+    const second = layer.second ? ` · R₂ = ${layer.second.toFixed(3)}` : '';
+    set('radii', `R₁ = ${layer.radius.toFixed(3)}${second}\nC++ T = ${layer.threshold.toFixed(3)} · T = ${layer.level.toFixed(3)}`);
+    set('zmove', layer.n - 1);
+    set('row', before + index + 1);
+    set('total', before + layer.segments.length);
+    const segment = layer.segments[index];
+    const row = formatRow(segment, layer.z);
+    const split = row.indexOf(' ') + 1;
+    set('xyz0', row.slice(0, split));
+    set('xyz1', row.slice(split));
+    slider.max = String(layer.segments.length);
+    slider.value = String(index + 1);
+    slider.setAttribute('aria-valuetext', `${index + 1} / ${layer.segments.length} · ${row}`);
+    prev.disabled = index === 0;
+    next.disabled = index === layer.segments.length - 1;
+
+    const x = gridX(segment.cell), y = gridY(segment.cell);
+    const values = corners.map(offset => layer.field[segment.cell + offset]);
+    cornerLabels.forEach((label, i) => { label.textContent = values[i].toFixed(3); });
+    const fraction = (e: number) => ((layer.level - values[e]) / (values[(e + 1) % 4] - values[e])).toFixed(3);
+    set('cell', `XY (${x}, ${y})`);
+    set('fractions', `● t${segment.a} = ${fraction(segment.a)}\n○ t${segment.b} = ${fraction(segment.b)}`);
+    function endpoint(dot: SVGCircleElement, n: number, px: number, py: number) {
+      const cx = String(54 + (px - x) * 104), cy = String(123 - (py - y) * 104);
+      dot.setAttribute('cx', cx);
+      dot.setAttribute('cy', cy);
+      chord.setAttribute('x' + n, cx);
+      chord.setAttribute('y' + n, cy);
+    }
+    endpoint(start, 1, segment.x0, segment.y0);
+    endpoint(end, 2, segment.x1, segment.y1);
+  }
+
+  return { stages, slider, prev, next, update };
+}

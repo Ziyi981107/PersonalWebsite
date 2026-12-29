@@ -1,119 +1,286 @@
 ---
-import { Code } from 'astro:components';
 import type { Locale } from '../../i18n/ui';
+import { studies, type Study } from '../../lib/venus';
+import VenusControls from './VenusControls.astro';
 
 interface Props { locale: Locale }
-const en = Astro.props.locale === 'en';
+const { locale } = Astro.props;
+const en = locale === 'en';
+const steps = en ? ['Centres', 'Crossings', '+ Layer', 'w Output'] : ['控制点', '求交点', '+ 留层', 'w 导出'];
+const sources: Record<Study, [number, string][]> = {
+  twin: [
+    [82, 'rotationAngle += 0.05f;'],
+    [84, 'radial = 5 * (sin(2 * PI * angle / 50)) + 15;'],
+    [122, 'rotationAngle += 0.03f;'],
+    [125, 'double smallerRadial = 10 * (cos(2 * PI * angle / 50)) + 20;'],
+    [130, 'float angleOffset = -rotationAngle + (2.0f * PI * j / E1NUM);'],
+    [358, 'effecAngle += 0.1f;'],
+    [359, 'Grid1.effecValue = 8 + 4 * sin(effecAngle);'],
+  ],
+  fixed: [
+    [31, 'double effecValue = 10;'],
+    [68, 'radial = 10 * (cos(2.0f * PI * angle / 50)) + 20;'],
+    [71, 'direction[j].x = cos(2.0f * PI * j / ENUM);'],
+    [72, 'direction[j].y = sin(2.0f * PI * j / ENUM);'],
+  ],
+  i: [
+    [31, 'double effecValue = 15;'],
+    [72, 'rotationAngle += 0.05f;'],
+    [74, 'radial = 10 * (sin(2 * PI * angle / 50)) ;'],
+  ],
+  ii: [
+    [31, 'double effecValue = 10;'],
+    [72, 'rotationAngle += 0.05f;'],
+    [74, 'radial = 15 * (sin(2 * PI * angle / 50)) + 15;'],
+  ],
+  iii: [
+    [72, 'rotationAngle += 0.05f;'],
+    [74, 'radial = 5 * (sin(2 * PI * angle / 50)) + 20;'],
+    [295, 'effecAngle += 0.1f;'],
+    [296, 'Grid1.effecValue = 15 + 5 * sin(effecAngle);'],
+  ],
+  iv: [
+    [65, 'double angle = 62.5;'],
+    [72, 'rotationAngle += 0.05f;'],
+    [74, 'radial = 10 * (sin(2 * PI * angle / 50)) + 20;'],
+    [296, 'Grid1.effecValue = 15 ;'],
+  ],
+};
+const notes = en ? {
+  twin: 'Eight solid points turn clockwise. Four hollow points turn the other way. Either ring can pass inside the other.',
+  fixed: 'The six spokes hold their bearings. Only their length changes, so the lobes stay aligned.',
+  i: 'The signed radius passes through zero. The three centres cross the origin and reappear on the opposite side.',
+  ii: 'Six centres draw together and spread out again. Their distance from the origin ranges from 0 to 30.',
+  iii: 'The six centres move while a second sine wave changes the threshold between 10 and 20.',
+  iv: 'The phase starts at 62.5. The six centres turn and the radius changes, but each press sets the threshold to 15.',
+} : {
+  twin: '八个实心点顺时针走，四个空心点反向走。两圈各自收放，原来在外的那圈也会转到里面。',
+  fixed: '六根辐条只伸缩，不转向。上下对照，花瓣始终朝着相同的方向。',
+  i: '半径有正有负。过零时，三个点会穿过原点，出现在各自的反方向。',
+  ii: '六个点一边旋转一边聚拢、散开。它们到原点的距离在 0 到 30 之间变化。',
+  iii: '六个点在转，另一道正弦波同时把阈值控制在 10 到 20 之间。',
+  iv: '相位计数从 62.5 起步。六个点转动、收放，每按一次 +，程序都把阈值设为 15。',
+};
+const edge = `double percent = ofMap(effecValue, ptv[i], ptv[next], 0, 1);
+newPt_Bool[i] = false;
 
-const layers = [
-  ['final 2.cpp · L371–378', en ? '+ / Keep this layer' : '+ / 留下这一层',
-    en ? 'Both ends rise together. The first three layers sit at 0, 3 and 6 model units. Earlier lines stay put.'
-      : '每条线的两端一起抬高，头三层依次落在 0、3、6 个模型单位。下面的线留在原处。',
-    `for (int i = 0; i < Grid1.line_num; i += 1) {
+if (percent >= 0.0 && percent <= 1.0)
+{
+  newPt_Bool[i] = true;
+  newPt[i] = pt[i] + ((pt[next] - pt[i]).normalise()) * percent;
+}`;
+const plus = `for (int i = 0; i < Grid1.line_num; i += 1) {
   all_Contours[all_line_num] = Grid1.contourline[i];
   all_Contours[all_line_num].start.z += 3 * zmove;
   all_Contours[all_line_num].end.z += 3 * zmove;
   all_line_num += 1;
 }
-zmove += 1;`],
-  ['final 2.cpp · L394–399', en ? 'w / Six numbers per segment' : 'w / 一条线变成六个数',
-    en ? 'Each row of contours.txt holds two XYZ triples to four decimal places. I gave these lines thickness in Grasshopper.'
-      : 'contours.txt 每行先写起点再写终点，各有三个坐标，保留四位小数。到了 Grasshopper，我才给线条加上厚度。',
-    `char s[200];
+zmove += 1;`;
+const write = `char s[200];
 for (int i = 0; i < all_line_num; i++) {
   sprintf(s, "%1.4f,%1.4f,%1.4f, %1.4f, %1.4f, %1.4f",
     all_Contours[i].start.x, all_Contours[i].start.y,
     all_Contours[i].start.z, all_Contours[i].end.x,
     all_Contours[i].end.y, all_Contours[i].end.z);
   myfile << s << endl;
-}`],
-];
-const studies = [
-  ['Alice to CSV.cpp · L37–39', en ? 'Place three centres' : '排开三个圆心',
-    en ? 'Two rotations space the centres evenly around the axis. This sketch draws points and has no file output.'
-      : '绕原点转两次，三个圆心就均匀地排开了。这份练习只画点，没有写文件。',
-    `zPoint c1_center(0, 10, 0);
-zPoint c2_center = rotateZ(c1_center, zPoint(0, 0, 0), 120);
-zPoint c3_center = rotateZ(c1_center, zPoint(0, 0, 0), 240);`],
-  ['method.cpp · L98–102', en ? 'Remove inner samples' : '剔除重叠部分',
-    en ? 'Each circle has ten samples. A point inside another circle gets a sentinel value so it can be skipped.'
-      : '每个圆取十个点。落在别的圆里面的点标成无效，画的时候就能跳过。',
-    `double distance = sqrt(pow(pt.x - otherCenter.x, 2)
-                     + pow(pt.y - otherCenter.y, 2));
-if (distance < radius) {
-  my_grid[i][circleIndex][layer] = zPoint(-999, -999, -999);
-  break;
-}`],
-  ['11111.cpp · L121–135', en ? 'Isolate a layer' : '单看一层',
-    en ? 'A variant of the same three-circle study. Select one of sixteen layers or set −1 to see the whole stack.'
-      : '同一组三圆练习的另一份手稿。可以从十六层中单选一层，也可以用 −1 查看全部。',
-    `for (int layer = 0; layer < 16; layer++) {
-  if (selectedLayer != -1 && layer != selectedLayer) continue;
-  for (int circleIndex = 0; circleIndex < 3; circleIndex++) {
-    for (int i = 0; i < numPoints; i++) {
-      zPoint Drawnpt = my_grid[i][circleIndex][layer];
-      if (Drawnpt.x == -999) continue;
-      glColor3f(0, 1, 1);
-      drawPt(Drawnpt);
-    }
-  }
-}`],
-  ['MAD.cpp · L60–67', en ? 'Why the twist disappears' : '为什么看不出扭转？',
-    en ? 'Across a 50³ grid the radius drops from 10 to 5. Rotation preserves the distance to the axis, so a circular section still looks round.'
-      : '在 50³ 点阵里，半径从 10 收到 5。绕轴转动不会改变点到轴的距离，圆截面转完还是圆。',
-    `float current_radius = radius_base
-  - (radius_base - radius_top) * (z / 49.0);
-float angle = twist_angle * (z / 49.0) * M_PI / 180.0;
-float x_rot = x * cos(angle) - y * sin(angle);
-float y_rot = x * sin(angle) + y * cos(angle);
-float distance = sqrt(x_rot * x_rot + y_rot * y_rot);`],
-  ['game.cpp · L117–125', en ? 'Switch to pursuit' : '切换到追逐',
-    en ? 'At 30 points the sketch clears the food, places a pursuer and starts a twelve-second survival challenge.'
-      : '分数达到 30 时，程序清空食物，随机放入追逐者并开始计时。练习设定的目标是坚持十二秒。',
-    `if (!bossActive && score >= 30) {
-  foodPoints.clear();
-  bossActive = true;
-  bossPt = zPoint(rand() % 51 - 40, rand() % 51 - 40, 0);
-  bossStartTime = time(0);
-  cout << " BOSS Appears!" << endl;
-}`],
-];
+}`;
 ---
-<section aria-labelledby="source-title">
-  <h2 class="pw-label" id="source-title">// ZHA CODE Alice · C++ / OpenGL</h2>
-  <p>{en
-    ? 'Workshop source excerpts. This double-ring study checks eight plus four moving centres on a 100 × 100 grid. The browser reconstruction above simplifies the parameters. The archive does not identify the file used for the final print.'
-    : '工作坊 C++ 源码节选。双环实验用 100 × 100 个采样点追踪两组反向旋转的中心，分别为 8 个和 4 个。上方的浏览器重演简化了参数。档案没有指明最终打印采用哪份源码。'}</p>
-  {[layers, studies].map((group, i) => {
-    const Wrapper = i === 0 ? 'div' : 'details';
-    return <Wrapper>
-      {i === 1 && <>
-        <summary>200linescode / {en ? 'Five sketches beyond Venus' : '五份独立实验手稿'}</summary>
-        <p>{en ? 'Three related circle studies, a volume sampler and a chase prototype. These are fragments from separate files, outside the print workflow.'
-          : '三份关联的圆形研究、一份体采样和一个追逐原型。这里按文件摘录，单独读这些练习，与打印流程分开。'}</p>
-      </>}
-      <div class="excerpts">
-        {group.map(([source, title, note, code]) => (
-          <figure>
-            <figcaption>{title}<small>{source}</small></figcaption>
-            <Code lang="cpp" code={code} wrap />
-            <p>{note}</p>
-          </figure>
-        ))}
+<section data-trace aria-labelledby="source-title">
+  <header>
+    <p class="pw-label">// ZHA CODE Alice · C++ / OpenGL</p>
+    <a class="pw-link" href="#lab">{en ? 'Back to the stack' : '回到叠层实验室'} ↑</a>
+  </header>
+  <h2 id="source-title" tabindex="-1">{en ? 'Follow one segment' : '一条线段，六个数'}</h2>
+  <p class="lead" data-live>{en
+    ? 'Pick a contour below. Follow two crossings in a single grid cell all the way to a row in contours.txt.'
+    : '点一下轮廓，放大它穿过的那一格。跟着两个交点，看到这段线在 contours.txt 里写成了哪一行。'}</p>
+
+  <div class="bench">
+    <div class="params" data-live>
+      <VenusControls locale={locale} control="study" />
+      <VenusControls locale={locale} control="layer" />
+      <VenusControls locale={locale} control="threshold" />
+    </div>
+    <div class="steps" role="group" aria-label={en ? 'C++ operations' : '查看 C++ 步骤'} data-live>
+      {steps.map((step, index) => (
+        <button type="button" data-operation={index} aria-pressed={index === 1} aria-controls={`operation-${index}`}>
+          <span aria-hidden="true">0{index + 1}</span>{step}
+        </button>
+      ))}
+    </div>
+    <div class="split">
+      <div class="plot" data-live>
+        <canvas tabindex="0" role="img" aria-describedby="pick-hint"
+          aria-label={en ? 'Contour with a selected segment. Left and right arrows step between segments.' : '等值线与选中线段。用左右方向键前后逐段查看。'}></canvas>
+        <span class="pick" id="pick-hint">{en ? 'Pick a line or use ← →' : '点选轮廓或用 ← → 逐段查看'}</span>
+        <div class="picker">
+          <button type="button" data-prev-segment aria-label={en ? 'Previous segment' : '上一条线段'}>←</button>
+          <label>
+            <span>{en ? 'Segment' : '线段'} <b data-index></b> / <span data-segments></span></span>
+            <input type="range" data-segment min="1" value="1" />
+          </label>
+          <button type="button" data-next-segment aria-label={en ? 'Next segment' : '下一条线段'}>→</button>
+        </div>
       </div>
-    </Wrapper>;
-  })}
+      <div class="source">
+        <div class="file"><span data-file>{studies.twin.file}</span><span data-lines data-live></span></div>
+        <div id="operation-0" data-panel="0">
+          <h3>{en ? 'Move the centres' : '控制点怎么走'}</h3>
+          {Object.entries(sources).map(([key, lines]) => (
+            <div data-variant={key} hidden={key !== 'twin'}>
+              <pre><code>{lines.map(([n,line]) => <span class="fragment" data-line={n}>{line}</span>)}</code></pre>
+              <p>{notes[key as keyof typeof notes]}</p>
+            </div>
+          ))}
+          <p class="live" data-live><span data-radii></span></p>
+        </div>
+        <div id="operation-1" data-panel="1">
+          <h3>{en ? 'Interpolate the crossings' : '在方格边上插值'}</h3>
+          <pre><code>{edge}</code></pre>
+          <div class="cell" data-live>
+            <svg viewBox="0 0 212 142" role="img" aria-label={en ? 'Distances at the four corners and the selected segment' : '方格四角的距离值与选中线段'}>
+              <rect x="54" y="19" width="104" height="104" stroke="#888" fill="#111" />
+              {[[106,114],[148,75],[106,33],[64,75]].map(([x,y],i) => (
+                <text x={x} y={y} fill="#aaa" text-anchor="middle">{i}</text>
+              ))}
+              {[[54,123],[158,123],[158,19],[54,19]].map(([x,y]) => (
+                <g>
+                  <circle cx={x} cy={y} r="3" fill="white" />
+                  <text data-corner x={x < 100 ? 46 : 166} y={y+4} text-anchor={x < 100 ? 'end' : 'start'}></text>
+                </g>
+              ))}
+              <line data-chord stroke="white" stroke-width="2.5" />
+              <circle data-start r="4" fill="white" stroke="#111" />
+              <circle data-end r="4" fill="#111" stroke="white" stroke-width="2" />
+            </svg>
+            <div>
+              <p data-cell></p>
+              <p class="live" data-fractions></p>
+            </div>
+          </div>
+          <p>{en
+            ? 'Corners show the distance to the nearest centre. Edges run counterclockwise from the bottom. On each crossed edge, t measures how far along it the threshold falls.'
+            : '四个角标的是到最近控制点的距离。从底边起，逆时针给四条边编号。沿边走多远能碰到等值线，就看插值比例 t。'}</p>
+        </div>
+        <div id="operation-2" data-panel="2">
+          <h3>{en ? 'Keep both endpoints' : '一起抬高两个端点'}</h3>
+          <pre><code>{plus}</code></pre>
+          <p class="live" data-live>Z = 3 × <span data-zmove></span> = <span data-z></span></p>
+          <p>{en
+            ? 'The first three layers sit at 0, 3 and 6 model units. The loop copies every segment before the height counter increments.'
+            : '先把这一层的线段全部存好，再让计数器加一。前三层的高度依次是 0、3、6 个模型单位。'}</p>
+          <button type="button" data-add data-live>+ {en ? 'Add layer' : '加一层'}</button>
+        </div>
+        <div id="operation-3" data-panel="3">
+          <h3>{en ? 'Write the rows in order' : '按存入顺序逐行写出'}</h3>
+          <pre><code>{write}</code></pre>
+          <p>{en
+            ? 'One row per segment, start XYZ then end XYZ. The browser file includes every layer through the one you selected, with your edits. I prepared G-code later, after modelling in Grasshopper.'
+            : '一行对应一段线，先写起点 XYZ，再写终点 XYZ，各留四位小数。下载包含从首层到当前层的浏览器重演数据和你的调整。G-code 是我在 Grasshopper 建模后另行准备的。'}</p>
+        </div>
+      </div>
+    </div>
+    <div class="output" id="step-row" tabindex="-1">
+      <div data-live>
+        <span>contours.txt · {en ? 'Row' : '行'} <b data-row></b> / <span data-total></span></span>
+        <code data-coordinates><span data-xyz0></span><span data-xyz1></span></code>
+      </div>
+      <button type="button" data-export data-live>{en ? 'Download .txt' : '下载坐标 .txt'} ↓</button>
+      <p class="still">{en ? 'Each line contains the start and end XYZ coordinates, to four decimal places.' : '每行记录起点和终点的 XYZ 坐标，保留四位小数。'}</p>
+    </div>
+  </div>
+  <p class="boundary">{en
+    ? 'Six C++ studies, replayed in the browser. The 80-layer range and per-layer edits are viewing tools. The output is model coordinates only. We printed Prototype IV, but the workshop record does not link it to a particular source file.'
+    : '这里按六份 C++ 手稿在浏览器中重演。80 层的回放范围和逐层调整是网页功能，导出的是模型坐标。我们选印了第四版原型，现有记录没有指明它对应哪份源码。'}</p>
 </section>
 
 <style>
-  section { padding-bottom:clamp(44px,5vw,78px) }
-  p { color:var(--copy); font-size:14px; line-height:1.75; margin:14px 0 20px; max-width:90ch }
-  details { border-block:1px solid var(--line) }
-  summary { padding:16px 0; cursor:pointer; font-size:15px }
-  .excerpts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 3vw }
-  figcaption { font-size:15px; margin-bottom:10px }
-  small { display:block; margin-top:6px; color:var(--muted); font-size:12px }
-  figure :global(pre) { font-size:clamp(12px,.94vw,14px); padding:14px; line-height:1.65;
-    border-left:2px solid var(--muted); background:#090909!important; overflow-wrap:anywhere; filter:grayscale(1) }
-  @media(max-width:960px) { .excerpts { grid-template-columns:minmax(0,1fr) } }
+  section { border-top:1px solid var(--line); padding-block:clamp(34px,4vw,64px); scroll-margin:2vh }
+  section:not([data-ready]) [data-live],section[data-ready] .still,[hidden] { display:none!important }
+  header,.params,.file,.output,.picker,.cell { display:flex; align-items:center; justify-content:space-between; gap:16px }
+  header { color:var(--copy); flex-wrap:wrap; gap:10px; font-size:12px }
+  header a:hover { text-decoration:underline; text-underline-offset:4px }
+  h2 { font-size:clamp(26px,3.2vw,48px); line-height:1.16; margin:12px 0; letter-spacing:-.05em; scroll-margin:3vh }
+  h2:lang(zh) { letter-spacing:0 }
+  p:not(.pw-label) { font-size:14px; line-height:1.7; color:var(--copy); max-width:88ch; text-wrap:pretty }
+  .lead { margin-bottom:22px }
+  .boundary { margin-top:14px }
+  .bench { background:#0b0b0b; border:1px solid var(--line) }
+  .params { padding:12px 18px; gap:clamp(18px,3vw,48px); display:grid; grid-template-columns:auto 1fr 1.18fr }
+  .steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-block:1px solid var(--line) }
+  button { min-height:42px; padding:8px 14px; border:1px solid #555; font-size:13px; color:var(--copy) }
+  button:hover:enabled { color:white; border-color:white }
+  button:disabled { opacity:.45 }
+  .steps button { border:0; min-height:48px; font-size:14px; padding:9px 4px }
+  .steps button+button { border-left:1px solid var(--line) }
+  .steps button span { font-size:11px; margin-right:12px; opacity:.76 }
+  .steps button:hover { background:#222 }
+  .steps button[aria-pressed=true] { background:#eee; color:black; font-weight:500 }
+  .split { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) }
+  .plot { display:grid; grid-template-rows:1fr auto auto; background:#050505; border-right:1px solid var(--line); min-width:0 }
+  canvas { align-self:center; width:100%; height:clamp(320px,29vw,424px); cursor:crosshair; touch-action:pan-y }
+  canvas:focus-visible,.steps button:focus-visible { outline-offset:-4px; outline-color:#888 }
+  .pick { display:block; margin:4px auto 15px; color:var(--muted); font-size:12px }
+  .picker { padding:9px 16px; border-top:1px solid var(--line) }
+  .picker button { font-size:18px; line-height:1 }
+  .picker label { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; flex:1; gap:0 14px; color:var(--copy); font-size:12px }
+  input { height:34px; flex:1; min-width:90px; width:100%; accent-color:white; cursor:pointer }
+  .file { color:var(--muted); font-size:12px; margin-bottom:14px }
+  .source { padding:clamp(16px,1.8vw,28px); min-width:0 }
+  h3 { font-size:clamp(18px,1.65vw,24px); letter-spacing:-.03em; margin-bottom:14px; line-height:1.3 }
+  pre { background:#050505; padding:12px; font-size:clamp(12px,.94vw,14px); line-height:1.6; border-left:2px solid #888;
+    overflow-wrap:anywhere; white-space:pre-wrap; margin-bottom:14px; color:#dedede; tab-size:2 }
+  .fragment { display:grid; grid-template-columns:4ch minmax(0,1fr) }
+  .fragment::before { content:attr(data-line); color:#999; user-select:none }
+  .cell { justify-content:start; flex-wrap:wrap; margin-block:12px }
+  .cell svg { width:clamp(186px,17vw,240px); fill:#eee; font-size:11px }
+  .cell p { font-size:12px }
+  p.live { color:white; margin:12px 0; white-space:pre-line }
+  .source button { margin-top:14px }
+  .output { border-top:1px solid var(--line); padding:16px 22px; flex-wrap:wrap; scroll-margin-top:clamp(120px,100svh - 190px,740px) }
+  .output>div { min-width:0; display:grid; gap:6px; font-size:12px; color:var(--muted) }
+  b { color:white; font-weight:500 }
+  .output code { font-size:clamp(13px,1.08vw,16px); color:white; line-height:1.7 }
+  .output code span { white-space:pre }
+  .output code span::before { content:'●'; color:#fafafa; margin-right:1ch }
+  .output code span+span::before { content:'○'; margin-left:1ch }
+  section:not([data-ready]) .split { grid-template-columns:1fr }
+  section:not([data-ready]) [data-panel] { margin-block:18px }
+  @media(max-width:1100px) {
+    .params { grid-template-columns:1fr 1fr; gap:6px 22px }
+    .params>:first-child { grid-column:1/-1 }
+    .cell { gap:10px }
+    .source p { font-size:13px }
+  }
+  @media(max-width:810px) {
+    .split { grid-template-columns:minmax(0,1fr) }
+    .plot { border:0; border-bottom:1px solid var(--line) }
+    canvas { height:clamp(260px,38svh,375px) }
+    .picker { padding:8px 12px }
+    .steps button { font-size:13px }
+    .steps button span { display:none }
+    .output { padding:16px; gap:12px }
+    .cell { gap:4vw }
+  }
+  @media(max-width:640px) {
+    .params { grid-template-columns:minmax(0,1fr); padding:12px; gap:2px }
+    header,.pw-label { font-size:11px }
+    p:not(.pw-label) { font-size:13px }
+    .steps button { font-size:12px; letter-spacing:-.03em }
+    .cell { justify-content:space-evenly }
+    .cell svg { width:min(58%,210px) }
+    .cell p { font-size:11px; margin:0 }
+    .picker { gap:10px }
+    .picker label { flex-direction:column }
+    input { flex:auto; min-width:30px; width:100%; height:26px }
+    .output button { width:100% }
+    .output code span { display:block }
+    .output code span+span::before { margin-left:0 }
+  }
+  @media(max-width:390px) {
+    .steps button { font-size:11px; padding-inline:1px }
+    .source { padding:12px }
+    .cell { gap:6px; justify-content:center }
+    .cell svg { width:62% }
+  }
 </style>
