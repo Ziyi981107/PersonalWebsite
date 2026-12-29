@@ -11,23 +11,23 @@ const parts = [
   {
     file: 'base', title: en ? 'Bases' : '底架', count: 2, width: 564, height: 600,
     alt: en ? 'A single base with two layers of polygonal timber frames tied together.'
-      : '底架装配局部，两层多边形木架由横向构件连在一起。',
+      : '一组底架由两层多边形木格组成，横杆把两层连在一起。',
     note: en ? 'We built a double layer at each end. This is where the extra notch on 600A meets another timber.'
-      : '两端各立一组双层底架。开头那根 600A 就用在这里，下缘多出来的槽口要接住另一根方木。',
+      : '左右各立一组底架，每组拼两层。再看那根 600A，另一根方木正好嵌进它下缘的斜边槽。',
   },
   {
     file: 'outer', title: en ? 'Side spans' : '两侧顶盖', count: 2, width: 1260, height: 606,
     alt: en ? 'Canopy 1 from the assembly manual, with projecting members at its edges.'
-      : '装配手册中的一号顶盖，几根木料从边缘探出。',
+      : '装配手册中的一号顶盖，边缘伸出几根方木。',
     note: en ? 'Each base took one outer section, marked Canopy 1 in the manual. We held both up and left a gap in the middle.'
-      : '装配手册把两侧的顶盖都标作一号。两边各托起一段，和底架对好位置，中间先留出空档。',
+      : '手册上写的“一号顶盖”要拼两段。两边各托起一段，对准各自的底架，中间先空着。',
   },
   {
     file: 'middle', title: en ? 'Centre span' : '中段顶盖', count: 1, width: 1260, height: 606,
     alt: en ? 'Canopy 2, the short central section that connects the two sides.'
-      : '装配手册中的二号顶盖。中段跨过空档，连接两侧。',
+      : '装配手册中的二号顶盖，较短的一段横跨中间的空当。',
     note: en ? 'Canopy 2 closed the gap. With both outer sections in place, we lined up the joints on the left and right together.'
-      : '二号顶盖只有一段。两边都站稳后，我们把它托到中间，左右的榫口一起对齐，整跨才合上。',
+      : '二号顶盖短些，只拼一段。等两侧就位，我们托着它往中间送，左右两头的榫口要同时对准。',
   },
 ];
 // Percent coordinates in the 1792 × 1008 crop, from the left base to the right.
@@ -43,15 +43,15 @@ const targets = [
 <section id="step-assembly" aria-labelledby="assembly-title">
   <header>
     <div>
-      <span class="pw-label">{en ? '05 / Assembly manual · Teams 7 + 8' : '05 / 装配手册 · 第 7 组与第 8 组联建'}</span>
-      <h2 id="assembly-title">{en ? 'The last piece went in the middle' : '最后一段，从中间合拢'}</h2>
+      <span class="pw-label">{en ? '05 / Assembly manual · Teams 7 + 8' : '05 / 装配图 · 第 7 组与第 8 组联建'}</span>
+      <h2 id="assembly-title">{en ? 'The last piece went in the middle' : '中间那一段，最后装'}</h2>
     </div>
     <p>{en
       ? 'We sorted 15 member types into five sections. I coordinated cutting, assembly and the crew on site. Pick any section in the drawing to see how it went together.'
-      : '现场要把 15 种构件拼成五个部分。我负责统筹方木切割、组装和人员调配。点分解图里的任意一段，看看它是怎么拼起来的。'}</p>
+      : '15 种构件拼成五个部分。图上从左到右，两端是底架，中间三段是顶盖。点其中一段，看看它怎么装。'}</p>
   </header>
   <fieldset>
-    <legend class="sr-only">{en ? 'Locate a section on the exploded drawing' : '在分解图中点亮一组构件'}</legend>
+    <legend class="sr-only">{en ? 'Locate a section on the exploded drawing' : '选底架或顶盖，查看对应的装配图'}</legend>
     {parts.map(({ file, title, width, height, count, alt, note }, i) => (
       <>
         <label class="choice">
@@ -82,8 +82,8 @@ const targets = [
     </figure>
   </fieldset>
   <div class="credit">
-    <span>{en ? 'Workshop book, pp. 39–41 · Drawing excerpts for reference only.' : '工坊册第 39–41 页 · 装配示意仅供对读，不作加工依据。'}</span>
-    <a href="#step-lift">{en ? 'See the lift' : '看现场怎么托起顶盖'} ↓</a>
+    <span>{en ? 'Workshop book, pp. 39–41 · Drawing excerpts for reference only.' : '工坊册第 39–41 页 · 装配示意图不作加工依据。'}</span>
+    <a href="#step-lift">{en ? 'See the lift' : '看工作室里怎么抬顶盖'} ↓</a>
   </div>
 </section>
 
@@ -135,5 +135,15 @@ const targets = [
     label b { display:block; width:100%; text-align:center }
     .detail { grid-template-columns:minmax(0,1fr); gap:10px }
     .drawing { height:clamp(145px,38vw,200px) }
+  }
+  section:lang(zh) :is(p,.detail figcaption) { font-size:var(--hex-body); line-height:1.95; text-wrap:balance }
+  section:lang(zh) :is(.spread figcaption,.credit) { font-size:var(--hex-note); line-height:1.8 }
+  .choice:lang(zh) {
+    font-size:clamp(13px,1vw,15px); letter-spacing:.035em; padding-inline:clamp(6px,1vw,16px); line-height:1.65 }
+  .choice:lang(zh) b { color:var(--copy); letter-spacing:.06em }
+  .choice:lang(zh) span { white-space:nowrap }
+  @media(max-width:570px) {
+    .choice:lang(zh) { row-gap:3px; padding-block:12px }
+    .credit:lang(zh) { gap:6px }
   }
 </style>

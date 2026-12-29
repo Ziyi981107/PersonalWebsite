@@ -12,44 +12,44 @@ const en = locale === 'en';
 const shots = [
   {
     id: 'hand', src: 'saw-chisel', width: 884, height: 350,
-    alt: en ? 'A hand saw follows pencil marks. A chisel clears a slot in a vice.' : '左侧沿铅笔线下手锯，右侧在台钳上用凿子清槽。',
-    title: en ? 'Start with hand tools' : '手锯开路，木凿清底',
+    alt: en ? 'A hand saw follows pencil marks. A chisel clears a slot in a vice.' : '左图的手锯沿铅笔线切入方木。右图的方木夹在台钳里，木凿正在清槽。',
+    title: en ? 'Start with hand tools' : '手锯够不到的内角',
     note: en ? 'We sawed down to the line and chiselled out the waste between the cuts. The corners showed us where the saw couldn’t reach.'
-      : '先在台钳上夹紧试件，顺线下锯。锯片够不到的内角，换木凿一点点清出来。',
+      : '顺着铅笔线锯到槽底，两道锯缝之间还夹着一块木头。把试件夹在台钳上，换木凿剔掉这块余料，内角再一点点清干净。',
   },
   {
     id: 'mark', src: 'marking', width: 448, height: 504,
-    alt: en ? 'A pencil traces a thin plywood template on the square timber.' : '一只手压住胶合板样板，另一只手沿边在方木上画线。',
-    title: en ? 'Trace the template' : '样板压稳，铅笔放样',
+    alt: en ? 'A pencil traces a thin plywood template on the square timber.' : '一只手压住薄胶合板样板，另一只手用铅笔沿边描线。',
+    title: en ? 'Trace the template' : '照样板描线',
     note: en ? 'We laser-cut the plywood templates. Once the stock was cut to length, we traced each profile onto the timber in pencil.'
-      : '激光切的是薄胶合板样板。方木定长截好，再把样板上的轮廓转画到木头上。',
+      : '我们用激光切割机把薄胶合板切成样板。方木按长度截好，压上样板，沿边把切口描下来。',
   },
   {
     id: 'saw', src: 'bandsaw', width: 448, height: 504,
-    alt: en ? 'The narrow band saw blade enters the end of a timber beside a row of offcuts.' : '带锯切进木料端头，台面一侧散落着小块余料。',
-    title: en ? 'Cut in batches' : '上带锯，成批开槽',
+    alt: en ? 'The narrow band saw blade enters the end of a timber beside a row of offcuts.' : '带锯的窄锯条切入方木端头，台面一侧排着切下来的小木块。',
+    title: en ? 'Cut in batches' : '同样的切口一起锯',
     note: en ? 'At the band saw we could repeat the same cut across a batch. We still went back in with a chisel to clean the shoulders.'
-      : '同一类切口可以在带锯上连续做。锯完还要回到工作台，拿凿子清掉榫肩边的余料。',
+      : '同一种切口攒成一批，上带锯一根接一根地切。榫肩边上剩的那一点，回到工作台再用木凿修。',
   },
   {
     id: 'refit', src: 'refit', width: 448, height: 504,
-    alt: en ? 'A team member kneels on the workshop floor and files the end of a timber.' : '组员跪在工坊地面，按住方木，重新锉修端头。',
-    title: en ? 'File it and try again' : '试拼卡住，原地返锉',
+    alt: en ? 'A team member kneels on the workshop floor and files the end of a timber.' : '组员跪在工坊地上，一手按住方木，一手锉修端头。',
+    title: en ? 'File it and try again' : '锉一点，试一次',
     note: en ? 'One hand held the piece down while the other worked the file. We checked the fit against its neighbour, then tried the assembly again.'
-      : '一只手把木料按在地上，另一只手拿锉刀修端头。修一点，拿相邻的木件来对一次，再拼回去。',
+      : '拼到一半卡住了，我们就把方木按在地上锉端头。锉够了没有？还得拿刚才跟它配对的那根来试。',
   },
   {
     id: 'lift', src: 'lift', width: 840, height: 525,
-    alt: en ? 'Several people lift a canopy section over the base during the studio assembly.' : '工作室内，几个人一起托起顶盖段，往底架上对位。',
-    title: en ? 'Many hands, one span' : '几双手一起托住顶盖',
+    alt: en ? 'Several people lift a canopy section over the base during the studio assembly.' : '工作室内，几个人把一段顶盖抬到底架上方，另有人在下方对榫。',
+    title: en ? 'Many hands, one span' : '抬顶盖的人还不能松手',
     note: en ? 'In the AA DRL studio we held a canopy section aloft while the team lined up the joints below. Each end had to meet its base at the same time.'
-      : '在 AA DRL 工作室合拢时，有人托住顶盖，有人从下面看榫口。两边都对上了，手里的重量才能交给底架。',
+      : '在 AA DRL 工作室试装，几个人一直托着顶盖，下面的人腾出手来对榫。只对上一头还放不下，得等另一头也对上。',
   },
   {
     id: 'square', src: '', width: 2160, height: 1350, alt: cover.alt,
     title: en ? 'Bedford Square, London' : '伦敦 · 贝德福德广场',
     note: en ? 'We assembled the full-scale prototype outdoors with Team 8. The drawing gives an overall height of 1,586 mm. The people passing behind the frame give a sense of its scale.'
-      : '我们和第 8 组在广场上搭起 1:1 原型。图纸标出的总高是 1,586 毫米。看一眼身后的行人，就知道它有多大了。',
+      : '我们和第 8 组在广场上搭起了这座 1:1 原型。有人从后面走过，头顶比顶盖还高出一点。',
   },
 ];
 ---
@@ -58,17 +58,17 @@ const shots = [
 
 <section class="analysis" id="step-structure" aria-labelledby="analysis-title">
   <div>
-    <span class="pw-label">{en ? '04 / Pavilion · Structural studies' : '04 / 亭架 · 结构推演'}</span>
-    <h2 id="analysis-title">{en ? 'A lighter canopy' : '把重量从顶盖上减下来'}</h2>
+    <span class="pw-label">{en ? '04 / Pavilion · Structural studies' : '04 / 亭架 · 结构模拟'}</span>
+    <h2 id="analysis-title">{en ? 'A lighter canopy' : '底架留两层，顶盖减一层'}</h2>
     <p>{en ? 'Our angled joints let the grid spread across a plane. Team 8’s joints let it fold. For Bedford Square we kept two layers at the bases and cut the canopy back to one to save timber and weight.'
-      : '第 7 组的斜角榫把网格铺成一片，第 8 组的接头让两片网格折起来。到了广场实搭，我们保留双层底架，顶盖减到单层，既省木料，也减轻上部自重。'}</p>
+      : '同一平面里的木格，用我们第 7 组的斜角榫来拼。两片木格要折出角度，就用第 8 组的接头。广场上搭的是方案 IV，底架保留双层，顶盖只铺一层，省了木料，也减轻了顶盖的自重。'}</p>
   </div>
   <div class="models">
     <figure>
       <div class="plot">
         <HexLoupe {locale} file="structure-iv" width={880} height={480}
           title={en ? 'pavilion IV' : '亭架方案 IV'}
-          alt={en ? 'Geometry from the simulation of IV, with one layer of timber over the span.' : '方案 IV 模拟图局部，两组底架之间只跨一层顶盖。'} />
+          alt={en ? 'Geometry from the simulation of IV, with one layer of timber over the span.' : '实搭方案 IV 的模拟图局部，两组底架之间的顶盖只有一层木格。'} />
       </div>
       <figcaption><b>IV</b> {en ? 'Built · Single layer overhead' : '实搭方案 · 单层顶盖'}</figcaption>
     </figure>
@@ -76,14 +76,14 @@ const shots = [
       <div class="plot">
         <HexLoupe {locale} file="structure-v" width={880} height={480}
           title={en ? 'pavilion V' : '亭架方案 V'}
-          alt={en ? 'Geometry from the later simulation of V with a second layer at the lower edges of the canopy.' : '方案 V 后续模拟局部，顶盖下部加回一层。'} />
+          alt={en ? 'Geometry from the later simulation of V with a second layer at the lower edges of the canopy.' : '方案 V 只做了模拟。顶盖下缘局部加回了第二层木格。'} />
       </div>
-      <figcaption><b>V</b> {en ? 'Later simulation · Lower edges doubled' : '后续模拟 · 顶盖下部局部双层'}</figcaption>
+      <figcaption><b>V</b> {en ? 'Later simulation · Lower edges doubled' : '后续模拟 · 下缘加一层'}</figcaption>
     </figure>
     <div class="legend">
       <span>{en ? 'These monochrome excerpts show the arrangement of the members. The simulations do not establish the load capacity of the built frame.'
-        : '黑白局部只看杆件排布。模拟结果不能用来判定实物承载力。'}</span>
-      <a href={assetPath('works/hex-i-lience/stress-studies.webp')}>{en ? 'Original stress plots and colour keys' : '查看原始应力图和彩色图例'} ↗</a>
+        : '两张模拟图只用来对照杆件的排布。模拟结果不能用来判定实搭亭架的承载力。'}</span>
+      <a href={assetPath('works/hex-i-lience/stress-studies.webp')}>{en ? 'Original stress plots and colour keys' : '看应力原图和彩色图例'} ↗</a>
     </div>
   </div>
 </section>
@@ -93,8 +93,8 @@ const shots = [
 <section class="record" aria-labelledby="record-title">
   <header>
     <div>
-      <span class="pw-label">{en ? '06 / Photographs · 01–06' : '06 / 实拍手记 · 01–06'}</span>
-      <h2 id="record-title">{en ? 'From the bench to the square' : '从工坊到伦敦广场'}</h2>
+      <span class="pw-label">{en ? '06 / Photographs · 01–06' : '06 / 制作与实搭 · 六张现场照'}</span>
+      <h2 id="record-title">{en ? 'From the bench to the square' : '从工坊到贝德福德广场'}</h2>
     </div>
     <a class="pw-label" href="#step-cuts">{en ? 'Back to the cuts' : '回看切口'} ↑</a>
   </header>
@@ -105,10 +105,12 @@ const shots = [
           width={width} height={height} alt={alt} loading="lazy" decoding="async" />
         <figcaption>
           <h3><b>0{i + 1}</b>{title}</h3>
-          <p>{note}</p>
+          <p>{!en && id === 'square' && (
+            <span class="height">实搭 IV · 图纸总高 <b>1,586 毫米</b></span>
+          )}{note}</p>
           {id === 'square' && (
             <a href={workPath(locale, 'venus')+'#step-trial'}>
-              {en ? 'What happens when a print comes loose? Revisit the Venus trials' : '换到打印台上，接不住下一层会怎样？回看《维纳斯》的试印'} ↗
+              {en ? 'What happens when a print comes loose? Revisit the Venus trials' : '看《维纳斯》试印时散开的打印丝'} ↗
             </a>
           )}
         </figcaption>
@@ -120,13 +122,13 @@ const shots = [
 <section class="concept" id="step-concept" aria-labelledby="concept-title">
   <div>
     <span class="pw-label">{en ? 'Concept study / Unbuilt' : '概念延展 / 未建造'}</span>
-    <h2 id="concept-title">{en ? 'Across the rocks' : '如果木架沿着岩岸展开'}</h2>
+    <h2 id="concept-title">{en ? 'Across the rocks' : '沿着岩岸接下去'}</h2>
     <p>{en ? 'In this rendering we repeated the timber units along a rocky shore, letting the canopy rise over the gaps between outcrops. The coast and forest studies were both speculative.'
-      : '这张渲染图把木构单元沿岩岸接续起来，让顶盖跨过岩石之间的空隙。岩岸和林地两组设想都只做到了概念阶段。'}</p>
+      : '画这张图时，我们让木格顺着海边的岩石往前接。碰到两块岩石之间的空隙，顶盖就抬高一点，从上面跨过去。岩岸和林地都只画了概念图。'}</p>
   </div>
   <figure>
     <img src={assetPath('works/hex-i-lience/coast-study.webp')} width="2000" height="1118" loading="lazy"
-      alt={en ? 'Concept rendering of a timber lattice bridging coastal rocks, viewed from behind a figure.' : '岩岸概念渲染。人物背后，成片的木构网格跨过海边岩石。'} />
+      alt={en ? 'Concept rendering of a timber lattice bridging coastal rocks, viewed from behind a figure.' : '岩岸概念图。越过前景人物的肩头，能看到连成片的木格跨过海边的岩石。'} />
     <figcaption>{en ? 'Rendering · Coastal study' : '概念渲染 · 岩岸'}</figcaption>
   </figure>
 </section>
@@ -177,5 +179,23 @@ const shots = [
     .photos :is(.mark,.saw,.refit) { display:block }
     .photos :is(.mark,.saw,.refit) h3 { margin-top:16px }
     .concept figcaption { top:6px; left:6px; font-size:11px }
+  }
+  section:lang(zh) p { font-size:var(--hex-body); line-height:1.95; max-width:37em; text-wrap:balance }
+  section:lang(zh) :is(.models figcaption,.legend,.concept figcaption) {
+    font-size:var(--hex-note); line-height:1.8; letter-spacing:.02em }
+  .models:lang(zh) b { margin-right:.4em }
+  .photos:lang(zh) { row-gap:clamp(40px,4.5vw,72px) }
+  .photos:lang(zh) h3 b { font-size:var(--hex-note); letter-spacing:.06em }
+  .photos:lang(zh) p { margin-top:10px }
+  .square:lang(zh) .height {
+    display:block; margin-block:14px; font-size:14px; letter-spacing:.035em; color:var(--muted) }
+  .square:lang(zh) .height b { white-space:nowrap; font-weight:500 }
+  .photos:lang(zh) .square a { line-height:1.9; text-wrap:pretty }
+  @media(max-width:540px) {
+    .record:lang(zh) header { gap:10px; align-items:baseline }
+    .photos:lang(zh) :is(.mark,.saw,.refit) h3 { margin-top:18px }
+  }
+  @media(max-width:370px) {
+    .models:lang(zh) b { display:block; margin-bottom:4px }
   }
 </style>

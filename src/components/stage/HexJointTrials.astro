@@ -10,34 +10,34 @@ const trials = [
     version: 'I', minutes: 15, fit: en ? 'Loose' : '偏松',
     note: en
       ? 'A shallow seat was quick to cut. We could still feel play at the top of the joint.'
-      : '第一版的槽浅，切起来快。两件合上以后，斜杆上端还能晃动。',
+      : '第一版的槽浅，切得快。两根木料合上了，手一推，斜杆上端还有些晃。',
   },
   {
     version: 'II', minutes: 20, fit: en ? 'Medium' : '适中',
     note: en
       ? 'A short tongue now projects from the foot of the slope. We had to match it to a recess in the lower timber.'
-      : '斜杆脚下多出一小截榫头。下方的木料也得跟着开槽，才能把它接住。',
+      : '我们在斜杆下端留了一小截榫头。底下那根方木得跟着开个槽，才能把榫头嵌进去。',
   },
   {
     version: 'III', minutes: 20, fit: en ? 'Medium' : '适中',
     note: en
       ? 'The tip reaches further down into the seat. We recorded the same cutting time and fit as in II.'
-      : '榫尖再往下探了一点。和第二版相比，切割用时没变，试拼时的松紧也相近。',
+      : '把榫头再留长一点，让它往槽里多进一截。切起来还是 20 分钟，试拼的手感跟第二版差不多。',
   },
   {
     version: 'IV', minutes: 30, fit: en ? 'Tight' : '紧密',
     note: en
       ? 'The cut now runs down the side of the lower timber. This joint fitted tightly and took twice as long to cut as I.'
-      : '这一次，槽口一直开到下方木料的侧面。试拼咬得紧，切割用时也到了第一版的两倍。',
+      : '这回把槽开到了方木侧面。两根料咬得最紧，切这一件却花了半小时，是第一版的两倍。',
   },
 ];
 ---
 
 <div class="trials">
-  <h3>{en ? 'The angled joint, cut four ways' : '一道斜角榫，试了四种切法'}</h3>
+  <h3>{en ? 'The angled joint, cut four ways' : '斜角榫的四种切法'}</h3>
   <p>{en
     ? 'Pick a version to compare the two mating faces. The workshop log records the cutting time and the fit we felt by hand.'
-    : '选一版，把斜杆脚下和承接它的槽口放在一起看。下方记的是每版的切割用时和手上试出来的松紧。'}</p>
+    : '选一版，看斜杆下端怎么嵌进槽里。时间只算切割，松紧按我们试拼时的手感来记。'}</p>
   <fieldset>
     <legend class="sr-only">{en ? 'Angled joint prototypes' : '切换斜角榫试件版本'}</legend>
     {trials.map(({ version, minutes, fit, note }, i) => {
@@ -47,17 +47,17 @@ const trials = [
           <label>
             <input type="radio" name="angled-joint" value={version} checked={i === 3} aria-describedby={`angle-note-${version}`} />
             <b>{version}</b>
-            <img src={src} alt={en ? 'Exploded and assembled views' : '分解与合拢图'} width="236" height="750" loading="lazy" decoding="async"/>
-            <span>{minutes} {en ? 'min' : '分钟'}</span>
+            <img src={src} alt={en ? 'Exploded and assembled views' : '斜角榫分解图和拼合图'} width="236" height="750" loading="lazy" decoding="async"/>
+            <span>{minutes} {en ? 'min' : <small>分钟</small>}</span>
             <span>{fit}</span>
           </label>
           <div class="reading">
             <div class="caption">
-              <span>{en ? 'Cut detail' : '切口放大'} / {version}</span>
+              <span>{en ? 'Cut detail' : '切口细部'} / {version}</span>
               <span>{minutes} {en ? 'min' : '分钟'} · {fit}</span>
             </div>
             <div class="pair">
-              {[en ? 'Foot' : '斜杆端头', en ? 'Seat' : '承接槽口'].map((face, j) => (
+              {[en ? 'Foot' : '斜杆下端', en ? 'Seat' : '下方槽口'].map((face, j) => (
                 <figure>
                   <div class:list={['crop', { seat: j }]}>
                     <img src={src} width="236" height="750" alt="" loading="lazy" decoding="async"/>
@@ -74,7 +74,7 @@ const trials = [
   </fieldset>
   <p class="conclusion">{en
     ? 'We kept two cuts for the next round of assemblies. Prototype I was the quickest to cut. Prototype IV gave us the tightest fit.'
-    : '下一轮组合试验，我们保留了两种做法。第一版切得最快，第四版咬得最紧。'}</p>
+    : '下一轮试拼，我们把第一版和第四版都留了下来。一个切得快，一个咬得紧。'}</p>
 </div>
 
 <style>
@@ -123,5 +123,17 @@ const trials = [
     .pair { width:min(100%,330px); margin-inline:auto }
     p { font-size:14px }
     .caption { font-size:12px }
+  }
+  .trials:lang(zh) p { max-width:43em; font-size:var(--hex-body); line-height:1.95; text-wrap:pretty }
+  .trials:lang(zh) :is(label,figure,.caption) { font-size:var(--hex-note); line-height:1.7; letter-spacing:.035em }
+  .trials:lang(zh) label span:first-of-type {
+    font-size:clamp(16px,1.4vw,21px); margin-bottom:4px; letter-spacing:0; white-space:nowrap }
+  .trials:lang(zh) small { font-size:var(--hex-note) }
+  .trials:lang(zh) .reading p { margin-top:16px }
+  .trials:lang(zh) .conclusion { margin-top:20px }
+  @media(max-width:560px) {
+    .trials:lang(zh) p { text-wrap:balance }
+    .trials:lang(zh) label b { letter-spacing:0 }
+    .trials:lang(zh) .reading { padding-bottom:16px; border-bottom:1px solid var(--line) }
   }
 </style>
