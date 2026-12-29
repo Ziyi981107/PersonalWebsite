@@ -195,7 +195,9 @@ const legs: { file: Plate; label: string; distance: number; time: string }[] = [
   .row:lang(zh) span:first-child { letter-spacing:.045em }
   .row:lang(zh) span+span { white-space:nowrap }
   .key:lang(zh) { margin-top:14px; font-size:var(--em-meta) }
-  .nodes:lang(zh) { gap:var(--gutter) }
+  /* Keep the film anchor in place while the route drawing and two posters load. */
+  .diagram:lang(zh) { --frame:1100/851 }
+  .nodes:lang(zh) { --frame:16/9; gap:var(--gutter) }
   .nodes:lang(zh) figcaption { font-size:var(--em-caption); line-height:1.85; letter-spacing:.02em; margin-top:18px }
   .nodes:lang(zh) b { letter-spacing:.055em }
   @media(max-width:680px) {
