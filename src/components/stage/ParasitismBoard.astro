@@ -7,13 +7,15 @@ interface Props { locale: Locale; drawings: Drawing[]; reel?: 'I' | 'II' }
 const { locale, drawings, reel } = Astro.props;
 const lang = locale === 'en' ? 0 : 1;
 const total = drawings.reduce((n, drawing) => n + drawing.details.length, 0);
+const study = drawings[0].name;
+const graph = study === 'gh-wrap' || study === 'gyroid';
 const photo = (name: string) => assetPath(`works/parasitism/${name}.webp`);
 let index = 0;
 ---
-<figure class="board" data-parasitism-board data-reel={reel}>
+<figure class="board" data-parasitism-board data-study={study} data-reel={reel}>
   <div class="print">
     {drawings.map(({ name, trim: [left, top, right, bottom], alt, details }) => (
-      <div class="strip">
+      <div class="strip" data-print={name}>
         <img src={photo(name)} width={right-left} height={bottom-top} alt={alt[lang]} loading="lazy" />
         {details.map(({ hit, crop = hit, label, note, shape }) => {
           const [x,y,r,b] = hit;
@@ -45,6 +47,11 @@ let index = 0;
       <button type="button" data-move="1" aria-label={lang ? '下一个图块' : 'Next detail'}>→</button>
     </div>
   </figcaption>
+  {graph && <select hidden aria-label={lang ? '按电池名称放大' : 'Inspect a component'}>
+    <option value="">{lang ? '选择电池' : 'Choose a component'}</option>
+    {drawings[0].details.map(({label}, i) =>
+      <option value={i}>{String(i+1).padStart(2,'0')} / {label[lang]}</option>)}
+  </select>}
   <div class="lens" hidden>
     <canvas aria-hidden="true"></canvas>
     <div aria-live="polite" aria-atomic="true">
@@ -67,10 +74,8 @@ let index = 0;
   .target { position:absolute; pointer-events:none; padding:0; display:none; touch-action:manipulation }
   .ready .target { display:block }
   .target::after { content:""; position:absolute; inset:0; clip-path:var(--shape,none); pointer-events:auto; cursor:zoom-in }
-  .target:focus-visible,.target.active {
-    outline:1px solid var(--red); outline-offset:1px; box-shadow:0 0 0 1px #000;
-    background:rgb(255 48 68 / 12%);
-  }
+  .target:focus-visible,.target.active { outline:1px solid var(--ink); outline-offset:1px; box-shadow:0 0 0 1px #000 }
+  .target.active::after { background:rgb(255 255 255 / 15%) }
   .target[aria-pressed=true]::after { cursor:zoom-out }
   figcaption,.originals,.paging:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap }
   figcaption { justify-content:space-between; gap:4px 16px }
@@ -78,18 +83,24 @@ let index = 0;
   .originals a { padding:9px 0 }
   .paging { gap:8px; font-variant-numeric:tabular-nums }
   .paging button { width:42px; height:42px; font-size:19px; color:var(--ink); border:1px solid var(--line) }
-  .paging button:hover { border-color:var(--red) }
+  .paging button:hover { border-color:var(--ink) }
+  .board select { width:100%; min-height:44px; color:var(--copy); background:var(--bg); padding:8px; border:1px solid var(--line); font-size:13px; margin-top:8px }
   .lens {
-    position:fixed; z-index:8; pointer-events:none; max-width:calc(100vw - 24px);
-    border:1px solid var(--red); background:#080a0c; box-shadow:0 12px 42px #000b;
+    position:fixed; z-index:8; pointer-events:none; max-width:calc(100vw - 24px); box-sizing:border-box;
+    border:1px solid var(--copy); background:#080a0c; box-shadow:0 12px 42px #000b;
     font-size:13px; line-height:1.6; color:var(--copy); text-align:left;
   }
   .lens canvas { display:block; margin-inline:auto; max-width:100%; height:auto }
+  [data-study="functional"] .lens { background:#000 }
   .lens div { border-top:1px solid var(--line); padding:10px 13px; text-wrap:pretty }
   .lens strong { display:block; color:var(--ink); font-weight:500 }
   .lens span:not(:empty) { display:block; margin-top:4px }
   [data-reel] .lens { text-align:center; background:#000 }
   [data-reel] .lens div { padding:7px 10px }
+  @media(max-height:440px) {
+    .lens { font-size:12px; line-height:1.35 }
+    .lens div { padding:5px 9px }
+  }
   @media(prefers-reduced-motion:no-preference) {
     .lens:not([hidden]) { animation:develop .22s cubic-bezier(.18,.85,.32,1.12) both }
     @keyframes develop { from { opacity:0; transform:scale(.93) } to { opacity:1; transform:scale(1) } }
