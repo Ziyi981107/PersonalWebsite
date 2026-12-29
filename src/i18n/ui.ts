@@ -4,12 +4,25 @@ export const DEFAULT_LOCALE: Locale = 'en';
 
 export const HTML_LANG: Record<Locale, string> = { en: 'en', zh: 'zh-CN' };
 
+const enNames = {
+  narrative: 'Architectural Narrative',
+  computational: 'Computational Design',
+  hardware: 'Hardware & Fabrication',
+  software: 'Software & AI',
+};
+const zhNames: typeof enNames = {
+  narrative: '建筑叙事',
+  computational: '计算设计',
+  hardware: '硬件与实体',
+  software: '软件与AI',
+};
+
 export const ui = {
   en: {
     meta: {
-      homeTitle: 'Albert — Architecture, Computation, Hardware, Software',
+      homeTitle: `Albert — ${Object.values(enNames).join(' · ')}`,
       homeDescription:
-        'Albert’s portfolio of architecture, computational design, hardware and AI software.',
+        'Six works by Albert, from architectural narrative and computational design to hardware, fabrication, software and AI.',
       worksTitle: 'Works — Albert',
       worksDescription: 'Six works, from two architectural allegories to a megastructure on the Thames.',
       aboutTitle: 'About — Albert',
@@ -24,10 +37,10 @@ export const ui = {
       skip: 'Skip to content',
     },
     disciplines: {
-      narrative: { code: 'NAR', name: 'Architectural Narrative', short: 'Narrative', blurb: 'Space first. Drawings re-grown as volume, light and sequence.' },
-      computational: { code: 'CMP', name: 'Computational Architecture', short: 'Computational', blurb: 'Rules before shapes. Solvers, generators and simulation you can audit.' },
-      hardware: { code: 'HWR', name: 'Hardware Design', short: 'Hardware', blurb: 'When the drawing has to survive tolerances, cables and gravity.' },
-      software: { code: 'SWE', name: 'Software Design', short: 'Software', blurb: 'Systems that stay legible after the demo: interfaces, pipelines, agents.' },
+      narrative: { code: 'NAR', name: enNames.narrative, short: 'Narrative', blurb: 'Space first. Drawings re-grown as volume, light and sequence.' },
+      computational: { code: 'CMP', name: enNames.computational, short: 'Computational', blurb: 'Rules before shapes. Solvers, generators and simulation you can audit.' },
+      hardware: { code: 'HWR', name: enNames.hardware, short: 'Hardware', blurb: 'When the drawing has to survive tolerances, cables and gravity.' },
+      software: { code: 'SWE', name: enNames.software, short: 'Software', blurb: 'Systems that stay legible after the demo: interfaces, pipelines, agents.' },
     },
     works: {
       eyebrow: 'INDEX',
@@ -68,22 +81,22 @@ export const ui = {
       chapters: [
         {
           no: '01',
-          title: 'Architecture',
+          title: enNames.narrative,
           body: 'It started with drawings: plan, section, axonometric. Architecture teaches you that a decision is a line, and that a line has consequences you can walk through. It also teaches you that a beautiful drawing can hide a bad building — the discipline is in the section, not the render.',
         },
         {
           no: '02',
-          title: 'Computation',
+          title: enNames.computational,
           body: 'Parametric modelling turned the drawing into a rule set. Once a plan is a function, you can search it: daylight, structure, circulation, cost. The interesting part was never the shape, it was being able to say why the shape was that shape.',
         },
         {
           no: '03',
-          title: 'Hardware',
+          title: enNames.hardware,
           body: 'Physical builds are where the tolerances argue back. Sensors drift, motors stall, a bracket needs two more millimetres. Hardware taught me to design for the failure mode, and to keep a change log that a stranger could follow.',
         },
         {
           no: '04',
-          title: 'Software & AI',
+          title: enNames.software,
           body: 'Software is the discipline where the loop closes fastest: write, run, observe, change. The current work is in systems that stay legible — interfaces for people who have to trust them, pipelines that can be audited, and AI components that know the size of their own uncertainty.',
         },
       ],
@@ -122,8 +135,8 @@ export const ui = {
   },
   zh: {
     meta: {
-      homeTitle: 'Albert — 建筑、计算、硬件与软件',
-      homeDescription: 'Albert 的个人作品集，涵盖建筑叙事、计算建筑、硬件与 AI 软件。',
+      homeTitle: `Albert — ${Object.values(zhNames).join(' · ')}`,
+      homeDescription: `Albert 的个人作品集，涵盖${Object.values(zhNames).join('、')}。`,
       worksTitle: '作品 — Albert',
       worksDescription: '从两则建筑寓言到泰晤士河畔的巨构，沿四个谱系读六件作品。',
       aboutTitle: '关于 — Albert',
@@ -138,10 +151,10 @@ export const ui = {
       skip: '跳到正文',
     },
     disciplines: {
-      narrative: { code: 'NAR', name: '建筑叙事', short: '建筑叙事', blurb: '空间优先。把图纸重新长成体量、光线与序列。' },
-      computational: { code: 'CMP', name: '计算建筑', short: '计算建筑', blurb: '规则先于形状。可核查的求解器、生成器与仿真。' },
-      hardware: { code: 'HWR', name: '硬件设计', short: '硬件设计', blurb: '当图纸必须扛住公差、线缆与重力。' },
-      software: { code: 'SWE', name: '软件设计', short: '软件设计', blurb: '演示结束之后依然可读的系统：界面、流水线、智能体。' },
+      narrative: { code: 'NAR', name: zhNames.narrative, short: zhNames.narrative, blurb: '空间优先。把图纸重新长成体量、光线与序列。' },
+      computational: { code: 'CMP', name: zhNames.computational, short: zhNames.computational, blurb: '规则先于形状。可核查的求解器、生成器与仿真。' },
+      hardware: { code: 'HWR', name: zhNames.hardware, short: zhNames.hardware, blurb: '当图纸必须扛住公差、线缆与重力。' },
+      software: { code: 'SWE', name: zhNames.software, short: zhNames.software, blurb: '演示结束之后依然可读的系统：界面、流水线、智能体。' },
     },
     works: {
       eyebrow: 'INDEX',
@@ -182,22 +195,22 @@ export const ui = {
       chapters: [
         {
           no: '01',
-          title: '建筑',
+          title: zhNames.narrative,
           body: '一切从图纸开始：平面、剖面、轴测。建筑训练告诉你，一个决定就是一条线，而一条线有它自己的后果，你可以走进去看个究竟。它同样告诉你，漂亮的图可以掩盖糟糕的房子 —— 真功夫在剖面里，不在效果图里。',
         },
         {
           no: '02',
-          title: '计算',
+          title: zhNames.computational,
           body: '参数化建模把图纸变成了规则集合。一旦平面成为函数，你就可以搜索它：采光、结构、流线、造价。有意思的从来不是形状本身，而是你能说清楚这个形状为什么是这个形状。',
         },
         {
           no: '03',
-          title: '硬件',
+          title: zhNames.hardware,
           body: '实体建造是公差开始反驳你的地方。传感器会漂，电机会堵，支架需要再留两毫米。硬件教会我为失效模式做设计，也教会我写一份陌生人能照着做的变更记录。',
         },
         {
           no: '04',
-          title: '软件与 AI',
+          title: zhNames.software,
           body: '软件是闭环最快的一门：写、跑、观察、改。现在的精力放在「依然可读」的系统上 —— 让人愿意信任的界面，可审计的流水线，以及清楚自己不确定性有多大的 AI 组件。',
         },
       ],
