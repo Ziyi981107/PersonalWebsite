@@ -43,22 +43,22 @@ const move = `void rotateMotor(float degrees) {
 const loopLines = loop.split('\n');
 const hardware = [
   ['01', en ? 'Infrared remote' : '红外遥控器', en
-    ? 'Two key codes. One changes the stored sign. The other requests a rotation.'
-    : '我只用了遥控器上的两个键。收到哪个键码，程序就走对应的那段代码。'],
+    ? 'I used two buttons. One changes the direction stored in the program. The other requests a turn of the motor.'
+    : '我只用了两个键。一个改程序记住的方向，另一个让电机转动。'],
   ['02', en ? 'IR receiver · D3' : '红外接收器 · D3', en
-    ? 'The receiver passes the key signal to pin 3. IRremote decodes it. It has no view of the robot’s heading.'
-    : '我把接收器的信号线接到 D3，用 IRremote 解出键码。这里收不到机头的朝向。'],
+    ? 'I connected the receiver’s signal lead to D3 and used IRremote to decode the buttons. The receiver can’t tell which way the robot is facing.'
+    : '我把接收器的信号线接到 D3，用 IRremote 解出键码。机头朝哪儿，接收器不知道。'],
   ['03', 'Arduino UNO R3', en
-    ? 'My sketch maps IN1–IN4 to D8–D11. I passed them to AccelStepper in the order 8, 10, 9, 11.'
-    : '接线时，IN1 到 IN4 依次接 D8 到 D11。初始化 AccelStepper 时，我把中间两项对调，传进去的顺序是 8、10、9、11。'],
+    ? 'I connected IN1–IN4 to D8–D11 in order. In the AccelStepper constructor I swapped the middle pair, passing 8, 10, 9, 11.'
+    : '接线时，IN1 到 IN4 按顺序接 D8 到 D11。初始化 AccelStepper 时，我把中间两项对调，传入的顺序是 8、10、9、11。'],
   ['04', en ? 'Motor driver · U2' : '电机驱动电路 · U2', en
-    ? 'Four control lines lead to the driver. The drawing identifies it as U2. The workshop record does not confirm a ULN2003 on the physical build.'
-    : '四路控制线都接到图里的 U2。实机用的是不是 ULN2003，光凭手头的图和照片还认不出来。'],
+    ? 'Four control lines lead to U2 in the schematic. I can’t tell from the drawings and photos whether we used a ULN2003 in the prototype.'
+    : '四路控制线都接到原理图里的 U2。实机上用的是不是 ULN2003，凭现有的图和照片还不能确定。'],
   ['05', en ? '28BYJ-48 stepper' : '28BYJ-48 步进电机', en
-    ? 'The motor turns the arm carrying the movable weight. The wire mechanism provides propulsion.'
-    : '这台电机只管带着摆臂转，挪动上面那块配重。Shot 往前走，靠的还是钢琴丝回弹。'],
+    ? 'The stepper turns the arm that carries the movable weight. The spring of the piano wire drives Shot forwards.'
+    : '步进电机带着摆臂转，挪动臂上的配重。让 Shot 往前走的还是钢琴丝的回弹。'],
   ['06', en ? 'Breadboards & power' : '面包板与供电', en
-    ? 'I wired the components on breadboards. The schematic labels 5 V and ground. The assembly drawing locates the battery below the frame.'
+    ? 'I wired the components on breadboards. The schematic marks 5 V and ground. The assembly drawing shows the battery under the frame.'
     : '我把元器件接在面包板上。原理图里标了 5 V 和地线，电池的位置要看装配图，就在机架下面。'],
 ];
 ---
@@ -67,33 +67,33 @@ const hardware = [
   <header class="heading">
     <div>
       <p class="pw-label">06 / {en ? 'Hardware & control code' : '硬件与控制代码'} · P.21</p>
-      <h2 id="control-heading">{en ? 'What one keypress sets in motion' : '哪一行代码让电机转起来？'}</h2>
+      <h2 id="control-heading">{en ? 'Which line turns the motor?' : '哪一行代码让电机转起来？'}</h2>
     </div>
-    <a class="pw-link" href="#step-remote">{en ? 'Try the two keys' : '回去试试遥控器'} ↑</a>
+    <a class="pw-link" href="#step-remote">{en ? 'Try the remote' : '回去试试遥控器'} ↑</a>
   </header>
   <p class="credit"><strong>Ziyi Jin (Albert)</strong>{en
-    ? ' / My teammates designed the mechanical body. I handled all the hardware and programming, from the Arduino and electronic components to the breadboard circuits and control code.'
-    : ' / 队友设计机械主体，全部硬件和编程由我负责。我在面包板上接好元器件，给 Arduino 写程序，让它认出红外遥控器的按键，再指挥步进电机转动摆臂。'}</p>
+    ? ' / My teammates designed the main mechanical structure. I handled all the hardware and programming. I wired the components on breadboards and programmed the Arduino to recognise the infrared signals and drive the stepper on the arm.'
+    : ' / 队友设计机械主体，我负责全部硬件和编程。我在面包板上接好元器件，给 Arduino 写程序，让它认出红外遥控器的按键，再控制步进电机转动摆臂。'}</p>
 
   <div class="spread console">
     <div class="wiring">
       <figure>
         <a data-portrait-open href={assetPath('works/shot/controller.webp')}>
           <img src={assetPath('works/shot/controller.webp')} width="896" height="306" loading="lazy" decoding="async"
-            alt={en ? 'Original Arduino UNO R3, breadboards, receiver, motor and remote diagram.' : '面包板接线草图，画出了 Arduino UNO R3、红外接收器、电机和遥控器。'} />
+            alt={en ? 'Breadboard drawing showing the Arduino UNO R3, infrared receiver, motor and remote.' : '面包板接线草图，画出了 Arduino UNO R3、红外接收器、电机和遥控器。'} />
           <span>{en ? 'Breadboard layout' : '面包板接线图'} ↗</span>
         </a>
       </figure>
       <figure>
         <a data-portrait-open href={assetPath('works/shot/circuit.webp')}>
           <img src={assetPath('works/shot/circuit.webp')} width="974" height="448" loading="lazy" decoding="async"
-            alt={en ? 'Workshop schematic with U1 infrared sensor, U4 Arduino, U2 motor driver and 28BYJ-48.' : '电路原理图，从右往左是 U1 红外接收器、U4 Arduino 主板、U2 驱动电路和 28BYJ-48 步进电机。'} />
+            alt={en ? 'Circuit diagram, from right to left, with U1 infrared receiver, U4 Arduino, U2 driver and 28BYJ-48 stepper.' : '电路原理图，从右往左是 U1 红外接收器、U4 Arduino 主板、U2 驱动电路和 28BYJ-48 步进电机。'} />
           <span>{en ? 'Schematic' : '电路原理图'} ↗</span>
         </a>
       </figure>
       <p class="fine">{en
-        ? 'The breadboard drawing shows only two motor wires. The schematic omits the U2 supply connections. Use these drawings to follow the signal. They are incomplete as wiring instructions.'
-        : '这两张图可以用来看信号怎么走，别照着直接接线。面包板图只画了两根电机引线，原理图也没画 U2 的供电。'}</p>
+        ? 'These drawings show the signal path. Don’t use them as wiring instructions. The breadboard sketch shows only two motor leads and the schematic omits the power connections to U2.'
+        : '两张图只供追踪信号，别直接照图接线。面包板图只画了两根电机引线，原理图也没画出 U2 的供电连接。'}</p>
     </div>
     <div class="logic" id="step-code" data-shot-trace>
       <div class="trace" hidden>
@@ -106,13 +106,13 @@ const hardware = [
           <span>IR</span><span>D3</span><span>UNO</span><span>D8–11</span><span>U2</span><span>28BYJ-48</span>
         </div>
         <p data-trace-result
-          data-reverse={en ? 'Direction stored. Next command' : '只改了方向，下次旋转'}
-          data-rotate={en ? 'Relative motor command' : '这次的电机指令'}>
-          {en ? 'Press either key to find its line in the code.' : '按一个键，看下面哪一行亮起来。'}
+          data-reverse={en ? 'Direction changed. Next move' : '方向已换，下次旋转'}
+          data-rotate={en ? 'Motor command' : '本次电机指令'}>
+          {en ? 'Press a button to highlight the matching line below.' : '按一个键，看下面哪一行亮起来。'}
         </p>
       </div>
       <figure>
-        <figcaption><span>01</span>{en ? 'Decode the button' : '识别按键'}<small>Arduino / C++</small></figcaption>
+        <figcaption><span>01</span>{en ? 'Decode the signal' : '识别按键'}<small>Arduino / C++</small></figcaption>
         <Code code={loop} lang="cpp" wrap transformers={[{
           line(node, number) {
             const key = keys.find(([, {statement}]) => statement === loopLines[number - 1]?.trim());
@@ -121,9 +121,9 @@ const hardware = [
         }]} />
       </figure>
       <p>{en
-        ? 'The key is still named rotate10DegreeCode, but the call is '
-        : <>旋转键的键码变量还叫 <code>rotate10DegreeCode</code>，名字里留着 10，我在程序里实际调用的却是 </>}<code>rotateMotor(30)</code>{en
-        ? '. Reverse changes the sign. Only Rotate queues a move.'
+        ? 'I left the name rotate10DegreeCode in the sketch. The call that sets the motor target is '
+        : <>旋转键的变量名 <code>rotate10DegreeCode</code> 里还留着 10。要看我给电机设了多大转角，得看实际调用的 </>}<code>rotateMotor(30)</code>{en
+        ? '. Reverse only flips the sign of direction. The next press of Rotate uses that sign.'
         : <>。「换向」只改变 <code>direction</code> 的正负号，下一次按「旋转」才用得上。</>}</p>
     </div>
   </div>
@@ -139,11 +139,11 @@ const hardware = [
       <Code code={pins} lang="cpp" wrap />
     </figure>
     <figure>
-      <figcaption><span>03</span>{en ? 'Set a relative target' : '把角度换成步数'}<small>rotateMotor</small></figcaption>
+      <figcaption><span>03</span>{en ? 'Convert degrees to steps' : '把角度换成步数'}<small>rotateMotor</small></figcaption>
       <Code code={move} lang="cpp" wrap />
       <p>{en
-        ? 'The code scales 30° by 2048 / 360 and applies the direction sign. The loop calls stepper.run() to advance the motor. Nothing here reads a measured angle back. The workshop reported only a slight effect on balance.'
-        : <>我按一圈 2048 步来算，把 30° 换成步数，再乘上 <code>direction</code>。<code>stepper.move()</code> 只设定相对位置，主循环还得反复调用 <code>stepper.run()</code>，电机才一步步转过去。摆锤到底转了多少度，程序读不到。</>}</p>
+        ? 'I used 2,048 steps per revolution in the code. I multiplied 30° by 2048 / 360 and applied the sign of direction. stepper.move() sets a relative target. Repeated calls to stepper.run() advance the motor. The program gets no reading of the actual pendulum angle.'
+        : <>我在程序里按每圈 2048 步把 30° 换成步数，再乘上 <code>direction</code>。<code>stepper.move()</code> 设定的是相对位移。主循环反复调用 <code>stepper.run()</code>，电机才一步步转过去。摆锤实际转了几度，程序读不到。</>}</p>
     </figure>
   </div>
   <p class="fine">{en

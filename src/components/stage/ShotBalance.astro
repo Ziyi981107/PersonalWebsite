@@ -9,22 +9,22 @@ const mounts = en
   ? ['Wire anchors', 'Motor mounts', 'Gear braces', 'Rack', 'Rail brace', 'End plate', 'Guide rails', 'Controller mount', 'Bumper']
   : ['钢丝固定点', '电机支座', '齿轮撑片', '齿条', '导轨撑片', '端板', '导轨', '控制板托架', '缓冲块'];
 const weights = en
-  ? ['Stepper motor', 'Pivoting weight', 'Fixed counterweight', 'Arduino UNO R3', 'Battery']
+  ? ['Stepper motor', 'Pendulum', 'Fixed counterweight', 'Arduino UNO R3', 'Battery']
   : ['步进电机', '摆锤', '固定配重', 'Arduino UNO R3', '电池'];
 const drawings = [
   {
     id: 'IIIC', name: 'iiic-exploded', parts: mounts, w: 898, h: 442,
     pins: [[286,37],[361,75],[529,104],[703,153],[841,194],[16,219],[260,276],[491,366],[671,381]],
-    title: en ? 'Make room for the controller' : '装上控制板，机身一头重了',
-    text: en ? 'We stiffened the motor and guide rails and added a cradle for the board. The extra hardware put more weight at one end. A fixed mass at the front helped balance it.'
-      : '电机和导轨都加了撑片，底下又装了个托架放控制板。几样东西挤在同一头，机身就偏重了。为了让前后平衡些，我们在机头的导轨上加了一块固定配重。',
+    title: en ? 'One end got heavier' : '装上控制板，机身一头重了',
+    text: en ? 'We braced the motor and guide rails and added a cradle for the control board. That put more weight at one end, so we fixed a counterweight to the rails at the front.'
+      : '我们给电机和导轨加了撑片，底下又装了个托架放控制板。几样东西挤在同一头，机身就偏重了。为了让前后平衡些，我们在机头的导轨上加了一块固定配重。',
   },
   {
     id: 'IV', name: 'iv-assembly', parts: weights, w: 882, h: 496,
     pins: [[550,70],[735,134],[866,260],[24,370],[141,412]],
-    title: en ? 'Give the second weight a pivot' : '第二块配重，装在摆臂上',
-    text: en ? 'The disc at the tip stayed fixed. The arm above the rack carried another mass. With the stepper at its pivot, we could change which side carried more weight by pressing a key.'
-      : '机头那块圆盘管前后平衡，仍然固定不动。另一块配重挂在齿条上方的摆臂末端。我用步进电机带着摆臂转，想试试让左边或右边重一点，能不能让机器拐弯。',
+    title: en ? 'A second weight on a pivot' : '第二块配重装在摆臂上',
+    text: en ? 'The disc at the front stayed fixed to balance the chassis end to end. The second weight sat on an arm above the rack. I used a stepper to turn the arm. Could we steer by shifting the weight to one side?'
+      : '机头那块圆盘管前后平衡，仍然固定不动。另一块配重挂在齿条上方的摆臂末端。我用步进电机带着摆臂转。让左边或右边重一点，机器能不能跟着拐弯？',
   }
 ];
 ---
@@ -33,7 +33,7 @@ const drawings = [
   <header class="heading">
     <div>
       <p class="pw-label">05 / IIIB → IIIC → IV</p>
-      <h2 id="balance-heading">{en ? 'From wire supports to a moving weight' : '机头加了配重，为什么还要摆锤？'}</h2>
+      <h2 id="balance-heading">{en ? 'Why add a pendulum as well?' : '机头加了配重，为什么还要摆锤？'}</h2>
     </div>
     <a class="pw-link" href="#step-drift">{en ? 'Revisit the ruler test' : '回看直尺旁的四张照片'} ↑</a>
   </header>
@@ -46,9 +46,9 @@ const drawings = [
         <span>IIIB · P.15 ↗</span>
       </a>
       <figcaption>
-        <h3>{en ? 'IIIB / Take the prop away' : 'IIIB / 用两个钢丝环代替后支架'}</h3>
-        <p>{en ? 'A pair of wire loops took the place of the rear prop on IIIA. Asymmetric along one axis, the loops held the chassis at an angle while still flexing against the floor.'
-          : '拆掉 IIIA 的后支架，底下换上一对钢丝环。沿着其中一条轴线看，两边并不对称。机身靠这对环斜撑着，压到地上，钢丝还能弯。'}</p>
+        <h3>{en ? 'IIIB / Two loops instead of a prop' : 'IIIB / 用两个钢丝环代替后支架'}</h3>
+        <p>{en ? 'We replaced the rear prop on IIIA with two wire loops. The loops were asymmetrical along one axis. They held the chassis at an angle and still flexed against the floor.'
+          : '我们拆掉 IIIA 的后支架，换上一对钢丝环。沿着其中一条轴线看，两边并不对称。机身靠这对环斜撑着，压到地上，钢丝还能弯。'}</p>
       </figcaption>
     </figure>
     <figure>
@@ -57,9 +57,9 @@ const drawings = [
         <img src={photo('iiib-stroke')} width="480" height="356" loading="lazy" alt={en ? 'Four side views with arrows marking friction and rail extension.' : '四张侧拍里，箭头标出了摩擦力的方向和向前滑动的导向件。'} />
       </div>
       <figcaption>
-        <h3>{en ? 'IIIB / Follow the contact points' : 'IIIB / 从侧面看钢丝怎么抓地'}</h3>
-        <p>{en ? 'Find the two loops in the base above, then follow them through the four side views. As the wire gripped, the guide slid forward. From overhead we could see the drift.'
-          : '四张侧拍里，钢丝抵住地面时，导向件往前滑。这个角度看得清它怎么往前走，至于往哪边偏，得看放了直尺的那组俯拍。'}</p>
+        <h3>{en ? 'IIIB / Where the wire grips' : 'IIIB / 从侧面看钢丝怎么抓地'}</h3>
+        <p>{en ? 'In these four side views, the wire grips the floor as the guide slides forwards. To see which way the robot drifted, look at the overhead shots with the ruler.'
+          : '四张侧拍里，钢丝抵住地面时，导向件往前滑。从侧面看得出它怎么往前走。要看它往哪边偏，还得回到直尺旁那组俯拍。'}</p>
       </figcaption>
     </figure>
   </div>
@@ -69,18 +69,18 @@ const drawings = [
       <img src={photo('iiic-flat')} width="898" height="660" loading="lazy"
         alt={en ? 'Loop pairs laid in a row and then opened into a fan.' : '几对钢丝环先排成一列，再摊成扇形。'} />
       <figcaption>
-        <h3>{en ? 'IIIC / Spread the loops flat' : 'IIIC / 摊开是一把扇子'}</h3>
-        <p>{en ? 'Lay the wire out on a table and the pattern is easy to read. The same pinched loop repeats across a fan.'
-          : '把钢丝铺在桌上就看清楚了。每个环中间都捏窄了一截，两两并排，再一对挨一对地铺成扇形。'}</p>
+        <h3>{en ? 'IIIC / A fan of loops' : 'IIIC / 摊开是一把扇子'}</h3>
+        <p>{en ? 'Laid out on the table, each loop narrows in the middle. Side by side, the pairs open out like a fan.'
+          : '把钢丝铺在桌上，每个环中间都捏窄了一截。两两并排，再一对挨一对地铺开，像把扇子。'}</p>
       </figcaption>
     </figure>
     <figure>
       <img src={photo('iiic-cage')} width="904" height="637" loading="lazy"
         alt={en ? 'Overhead view of the IIIC drive encircled by bowed wire ribs.' : '从上方看 IIIC，拱起的钢丝围住了传动机构。'} />
       <figcaption>
-        <h3>{en ? 'IIIC / Wrap them around the drive' : 'IIIC / 合起来是个钢丝笼'}</h3>
-        <p>{en ? 'Bow those loops around the drive and they form a near-spherical cage. We found the revised assembly compressed, released and travelled more smoothly.'
-          : '让一圈钢丝环向外拱，围着传动机构合起来，整个笼子接近球形。这版压下去、弹回来都顺了，机身往前走也稳了些。'}</p>
+        <h3>{en ? 'IIIC / A cage around the drive' : 'IIIC / 合起来是个钢丝笼'}</h3>
+        <p>{en ? 'Bent around the drive, the loops formed an almost spherical cage. This version compressed and sprang back more smoothly. It also travelled a little more steadily.'
+          : '让钢丝环向外拱，围着传动机构合起来，整个笼子接近球形。这版压下去、弹回来都顺了，机身往前走也稳了些。'}</p>
       </figcaption>
     </figure>
   </div>
@@ -101,7 +101,7 @@ const drawings = [
           <p>{text}</p>
         </div>
         <fieldset disabled>
-          <legend>{en ? 'Locate a part in the drawing' : '选个零件，看它装在哪儿'}</legend>
+          <legend>{en ? 'Select a part to locate it' : '选个零件，看它装在哪儿'}</legend>
           <div class:list={['parts', { mounts: id === 'IIIC' }]}>
             {parts.map((part, i) => (
               <label>
@@ -118,18 +118,18 @@ const drawings = [
   <div class="weights">
     <figure>
       <img src={photo('iiic-weight')} width="899" height="370" loading="lazy"
-        alt={en ? 'The front of IIIC at right, counterweight mounted on the end of the rails.' : 'IIIC 机身右端的导轨上装着固定配重。'} />
-      <figcaption>{en ? 'IIIC / Fixed mass at the tip' : 'IIIC / 固定在机头的配重'}</figcaption>
+        alt={en ? 'A fixed counterweight at the end of the rails on IIIC, at right.' : 'IIIC 机身右端的导轨上装着固定配重。'} />
+      <figcaption>{en ? 'IIIC / Fixed front counterweight' : 'IIIC / 固定在机头的配重'}</figcaption>
     </figure>
     <figure>
       <img src={photo('iv-weights')} width="898" height="802" loading="lazy"
-        alt={en ? 'Oblique photograph of IV showing the two circular weights on separate arms.' : '斜看 IV，两块圆形配重分别装在机头和摆臂上。'} />
-      <figcaption>{en ? 'IV / Both weights in view' : 'IV / 固定配重和摆锤'}</figcaption>
+        alt={en ? 'An angled view of IV showing the fixed disc at the front and the weight on the arm.' : '斜看 IV，两块圆形配重分别装在机头和摆臂上。'} />
+      <figcaption>{en ? 'IV / Counterweight and pendulum' : 'IV / 固定配重和摆锤'}</figcaption>
     </figure>
     <figure>
       <img src={photo('iv-motor')} width="548" height="686" loading="lazy"
         alt={en ? 'Close view of the motor, clear frame and red and black leads in IV.' : 'IV 的电机、透明支架和红黑引线特写。'} />
-      <figcaption>{en ? 'IV / Inside the frame' : 'IV / 电机和引线'}</figcaption>
+      <figcaption>{en ? 'IV / Motor and leads' : 'IV / 电机和引线'}</figcaption>
     </figure>
   </div>
 </section>

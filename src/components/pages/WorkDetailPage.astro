@@ -23,10 +23,8 @@ const workLabel = (discipline: string) => ` / ${work.data.number} · ${disciplin
 const { Content } = await render(work);
 const narrative = work.data.slug === 'parasitism' || work.data.slug === 'dark-journey';
 const venus = work.data.slug === 'venus';
-const useStageCaption = narrative || (venus && locale === 'zh');
 const emergence = work.data.slug === 'the-emergence';
 const timber = work.data.slug === 'hex-i-lience';
-const timberZh = timber && locale === 'zh';
 const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-showcase';
 ---
 
@@ -45,16 +43,16 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
     </div>
 
     <button hidden class="credits-toggle" type="button" aria-controls="work-credits" aria-expanded="false">
-      {locale === 'en' ? 'Info' : '资料'}
+      {locale === 'en' ? 'Details' : '作品资料'}
     </button>
     <div class="pw-work__meta" id="work-credits">
       <dl class="pw-kv">
-        <dt>{narrative && work.data.year === 'Archive' ? (locale === 'en' ? 'Collection' : '收录') : emergence ? (locale === 'en' ? 'Studio' : '工作室') : dict.work.year}</dt>
+        <dt>{narrative && work.data.year === 'Archive' ? (locale === 'en' ? 'Collection' : '收录') : emergence ? (locale === 'en' ? 'Source' : '图册') : dict.work.year}</dt>
         <dd class="pw-num">{workDate(work.data)}{emergence && ' · ' + work.data.stage.caption}</dd>
         <dt>{narrative ? (locale === 'en' ? 'Credit' : '署名') : dict.work.role}</dt>
         <dd>{work.data.role}</dd>
-        <dt>{emergence ? (locale === 'en' ? 'Project' : '项目') : timberZh ? '实搭' : dict.work.stage}</dt>
-        <dd class="pw-label">{emergence ? (locale === 'en' ? 'Four-person concept study' : '四人合作 · 概念设计') : timberZh ? '第 7 组与第 8 组联建' : useStageCaption ? work.data.stage.caption : work.data.stage.mode.toUpperCase()}</dd>
+        <dt>{emergence ? (locale === 'en' ? 'Project' : '项目') : timber ? (locale === 'en' ? 'Build' : '实搭') : dict.work.stage}</dt>
+        <dd class="pw-label">{emergence ? (locale === 'en' ? 'Four-person concept study' : '四人合作 · 概念设计') : timber ? (locale === 'en' ? 'Teams 7 and 8' : '第 7 组与第 8 组联建') : work.data.stage.caption}</dd>
       </dl>
       <div class="pw-tagrow pw-mt-5">
         {work.data.tags.map((tag) => (

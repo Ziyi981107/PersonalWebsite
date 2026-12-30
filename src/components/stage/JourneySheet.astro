@@ -50,10 +50,10 @@ const targets = first
   ? silhouettes.map((path, index) => ({ id: index + 1, path }))
   : key.map(([id,left,right]) => ({ id, path: `M${left} 61H${right}V174H${left}Z` }));
 const alt = first
-  ? en ? 'The original role analysis, with five TV stills, the power map and 26 numbered white silhouettes along the bottom.'
+  ? en ? 'The original relationship diagram, with five TV stills above and 26 numbered silhouettes below.'
     : '师徒关系图。五张剧照下的虚线连到佛道两家与取经人，图底排列着编号 01 至 26 的器物剪影。'
-  : en ? 'Twelve symbols and their meanings above the Tang Priest’s radar pagoda and Zhu Bajie’s orbital station.'
-    : '符号学转译图。右上角列出十二组能指与所指，下方是唐僧的机械佛塔和猪八戒的轨道空间站。';
+  : en ? 'Twelve objects and their meanings above the monk’s mechanical pagoda and Bajie’s space station.'
+    : '器物与寓意。右上角列出十二组能指与所指，下方是唐僧的机械佛塔和猪八戒的轨道空间站。';
 ---
 <figure data-sheet={sheet}>
   <div class="viewport">
@@ -74,10 +74,10 @@ const alt = first
   </div>
   <figcaption>
     <span>{first
-      ? en ? 'Select one of the 26 white silhouettes along the bottom.' : '图底有 26 件器物，点选白色剪影看细部。'
-      : en ? 'Select a white silhouette in the key at the upper right.' : '点选右上角的白色剪影，对照 12 组图例。'}</span>
+      ? en ? 'Select one of the 26 white silhouettes at the bottom to see it in detail.' : '点图下方的白色剪影，细看 26 件器物。'
+      : en ? 'Select a white silhouette in the key at the top right to see its meaning.' : '点右上角的白色剪影，查看对应的寓意。'}</span>
     <button type="button" hidden data-zoom aria-pressed="false">
-      <span>{en ? 'Enlarge symbols' : '放大剪影'}</span><span>{en ? 'Fit sheet' : '看整张图'}</span>
+      <span>{en ? 'Enlarge silhouettes' : '放大剪影'}</span><span>{en ? 'Fit sheet' : '看全图'}</span>
     </button>
     <a data-portrait-open href={photo(sheet)}>{en ? 'Original sheet ↗' : '打开原图 ↗'}</a>
   </figcaption>
@@ -92,10 +92,10 @@ const alt = first
         <div data-engraving></div>
       </div>
       <div class="controls">
-        <button type="button" data-turn="-1" aria-label={en ? 'Previous object' : '上一件'}>←</button>
-        <button type="button" data-mode="source">{en ? 'Silhouette' : '原图剪影'}</button>
-        <button type="button" data-mode="art" data-error={en ? 'Unavailable' : '精绘加载失败'}>{en ? 'AI engraving' : 'AI 精绘'}</button>
-        <button type="button" data-turn="1" aria-label={en ? 'Next object' : '下一件'}>→</button>
+        <button type="button" data-turn="-1" aria-label={en ? 'Previous object' : '上一件器物'}>←</button>
+        <button type="button" data-mode="source">{en ? 'Original' : '原图剪影'}</button>
+        <button type="button" data-mode="art" data-error={en ? 'Image unavailable' : '插图加载失败'}>{en ? 'AI illustration' : 'AI 插图'}</button>
+        <button type="button" data-turn="1" aria-label={en ? 'Next object' : '下一件器物'}>→</button>
       </div>
     </div>
   </dialog>

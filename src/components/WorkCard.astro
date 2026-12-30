@@ -16,5 +16,5 @@ const meta = disciplineMeta(locale, data.discipline);
     <h3>{data.title}</h3>
     <p>{data.summary}</p>
   </div>
-  <div class="card-end"><span>{data.synthetic ? t(locale).works.synthetic : data.stage.mode}</span><span>{workDate(data)}</span></div>
+  <div class="card-end"><span>{data.synthetic ? t(locale).works.synthetic : data.stage.caption}</span><span>{workDate(data)}</span></div>
 </a>

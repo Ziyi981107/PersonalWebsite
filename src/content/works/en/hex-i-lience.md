@@ -5,8 +5,8 @@ locale: "en"
 number: "04"
 discipline: "hardware"
 title: "HEX-I-LIENCE"
-subtitle: "Two timbers, both 600 mm long. Which one goes overhead? We had to answer that before two teams lifted the canopy in London."
-summary: "A letter on the cutting list separates two identical lengths of timber. Follow the cuts from our workbench to a full-scale frame in Bedford Square."
+subtitle: "Both pieces are 600 mm long. To tell them apart, turn them over. The extra notch underneath marks 600A for the base. The other piece, 600, goes in the canopy."
+summary: "I led fabrication for a timber pavilion we built with Team 8 in Bedford Square, London. As we lifted the middle section of the canopy, the joints at both ends had to line up at once."
 year: "2025"
 role: "Ziyi Jin (Albert) · Fabrication Lead"
 tags: ["AA DRL III", "Timber joints", "1:1 build"]
@@ -17,43 +17,45 @@ cover:
 synthetic: false
 stage:
   mode: "hardware-showcase"
-  caption: "Read the cuts"
+  caption: "Timber joints and assembly"
 aiContext:
   enabled: false
   qa:
-    - question: "Why not use the adjustable hex joint throughout?"
-      answer: "Our first angled joint took 15 minutes to cut. The adjustable one took 60, and changing direction meant pulling the key out. In the full-scale build we could set many of the angles at the saw. Team 7’s angled joints kept the grid in plane. Team 8’s joints let it fold between planes and helped brace it."
+    - question: "Why leave the adjustable hex joint out of the build?"
+      answer: "Our first angled joint took 15 minutes to cut. The hex joint took 60, and every change of direction meant pulling the key out. We could set many of the angles at the saw. Team 7’s angled joints kept the grid in one plane. Team 8’s joints let it fold between planes, with dovetails for bracing."
       step: "key"
-      link: "Take the test joint apart"
-    - question: "Both measure 600 mm. Why can’t 600 and 600A trade places?"
-      answer: "The number gives the length. Read past the forked ends and you’ll find an extra notch on the underside of 600A. It mates with another member in the base. The canopy piece, 600, has solid wood there."
+      link: "Remove the key and turn the joint"
+    - question: "What if you put a 600 in the base?"
+      answer: "The forked ends look alike. The difference is halfway along the underside. Another timber slots into the angled notch on 600A. On 600 that spot is solid wood, so the two pieces would clash."
       step: "cuts"
-      link: "Match each profile to the frame"
-    - question: "Did you build the structures on the coast or in the forest?"
-      answer: "Those are renderings of how the system might extend across a site. We built a single full-scale prototype with Team 8. You can see its two bases and three canopy sections together in Bedford Square."
+      link: "Compare the undersides"
+    - question: "Did you build on the coast or in the forest?"
+      answer: "No. We built scheme IV with Team 8 in Bedford Square, London. It has two bases and three canopy sections. Scheme V was a later simulation. The coastal and woodland studies were concept drawings."
       step: "square"
-      link: "Go to photograph 06"
+      link: "See the build in photograph 06"
 ---
 
 <section>
 
-## Who held the other end?
+## Two teams, one pavilion
 
 **AA DRL Workshop III · Resilient Connections**<br/>
 Architectural Association, London · 2025
 
-In **Team 7** we split the work between digital design and fabrication. As Fabrication Lead, I coordinated timber cutting, assembly and the crew on site. I also helped design some of the joints.
+In **Team 7** we studied timber joints, splitting the work between digital design and fabrication. As **Fabrication Lead**, I coordinated cutting, assembly and the crew on site. I also helped design some of the joints.
 
-We studied how the joints fit together in Team 7 and built the full-scale prototype with **Team 8** in Bedford Square. Our tutors were Hanjun Kim, Jose Paraje Gomez and Anna Kondrashova.
+We brought joints from both teams together in a full-scale pavilion, built with **Team 8** in Bedford Square. Our tutors were Hanjun Kim, Jose Paraje Gomez and Anna Kondrashova.
 
 </section>
 
 <section>
 
-## From the template to the floor
+## Same template, different fit
 
-The stock came in **3,600 mm** lengths, nominally **45 × 45 mm**. We measured about **44 ± 1 mm** on each side. We could repeat a pencil line with a plywood template. To check the fit, we still had to bring the pieces together.
+Our timber came in **3,600 mm** lengths with a nominal section of **45 × 45 mm**. We measured roughly **44 ± 1 mm** on each side.
 
-We sorted **15 member types** into two bases and three canopy sections. When a joint caught during the dry fit, we took a file to it on the floor. Once the two side sections were up, the middle one closed the gap.
+A plywood template gave us the same pencil line every time. The timber itself varied. When a tenon stuck, we crouched on the workshop floor and filed the spot where it caught.
+
+We sorted **15 types of member** by where they belonged, then assembled two bases and three canopy sections. Once the outer spans were in place, we had just one gap left. As we lifted the last section into it, both ends had to drop into their joints together.
 
 </section>

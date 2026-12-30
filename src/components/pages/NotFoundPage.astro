@@ -12,7 +12,7 @@ const dict = t(locale).notFound;
 
 <section class="shell missing">
   <div class="pw-col-full">
-    <p class="pw-label">ERROR {dict.code}</p>
+    <p class="pw-label">{locale === 'en' ? 'Error' : '错误'} {dict.code}</p>
     <h1 class="pw-display pw-mt-4">{dict.title}</h1>
     <p class="pw-lead pw-mt-5">{dict.body}</p>
     <p class="pw-mt-6 pw-stack">

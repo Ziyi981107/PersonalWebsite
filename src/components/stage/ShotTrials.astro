@@ -7,15 +7,15 @@ interface Props { locale: Locale }
 const en = Astro.props.locale === 'en';
 const photo = (name: string) => assetPath(`works/shot/${name}.webp`);
 const concepts = en ? [
-  'Link pairs of geared units along a shaft.',
-  'Give each gear a bent wire foot.',
-  'Bend one continuous frame around the drive.',
-  'Keep one rack to pull a single end.',
+  'Mount pairs of gears on a common shaft.',
+  'Give each gear a foot bent from wire.',
+  'Join the feet into a frame around the drive.',
+  'Keep a single rack to pull one end of the wire.',
 ] : [
   '齿轮两两一组，串在同一根轴上。',
-  '每个齿轮带动一只用钢丝弯成的脚。',
+  '每个齿轮带动一只钢丝弯成的脚。',
   '把几只脚连成框，围住传动机构。',
-  '只留一根齿条，拉钢丝的一头。',
+  '最后只留一根齿条，拉住钢丝的一头。',
 ];
 // P.09, in shape order. Keep the printed precision and distinguish missing travel from zero.
 const trials = [
@@ -32,8 +32,8 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
 <section id="step-trials" aria-labelledby="trial-heading">
   <header class="heading">
     <div>
-      <p class="pw-label">03 / {en ? 'Early prototypes' : '早期试验'}</p>
-      <h2 id="trial-heading">{en ? 'How much machine could we take away?' : '从一排齿轮试到一根齿条'}</h2>
+      <p class="pw-label">03 / {en ? 'Early experiments' : '早期试验'}</p>
+      <h2 id="trial-heading">{en ? 'From a row of gears to a single rack' : '从一排齿轮试到一根齿条'}</h2>
     </div>
     <span class="source">P.05–09</span>
   </header>
@@ -54,12 +54,12 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
     <figure>
       <PortraitImage locale={Astro.props.locale} href={photo('wire')}>
         <img src={photo('wire')} width="865" height="450" loading="lazy" decoding="async"
-        alt={en ? 'Four closed loops at left and four open forms at right. Arrows indicate how each springs back.' : '草图左边是四种闭合的钢丝环，右边是四种开口的弯法。箭头指向钢丝回弹的方向。'} />
+        alt={en ? 'Four closed loops on the left and four open bends on the right. Arrows show how the wire springs back.' : '草图左边是四种闭合的钢丝环，右边是四种开口的弯法。箭头指向钢丝回弹的方向。'} />
       </PortraitImage>
       <figcaption>
-        <h3>{en ? 'Closed loops and open bends' : '钢丝两头要不要接起来？'}</h3>
-        <p>{en ? 'A slingshot gave us the starting gesture. Bend the wire slowly to store elastic energy, then let it spring back. In each row we drew the loaded shape first, then the released one.'
-          : '我们想到了弹弓。把钢琴丝慢慢压弯，一松手，它就弹回去。左边四种弯成了环，右边四种留着开口。每行先画压紧时的样子，再画松手后往哪儿弹。'}</p>
+        <h3>{en ? 'Should the ends meet?' : '钢丝两头要不要接起来？'}</h3>
+        <p>{en ? 'We started with the action of a slingshot. Bend the wire slowly to store energy, then let go. We sketched four closed loops and four open bends, drawing each one under tension and again after release.'
+          : '我们想到了弹弓。把钢琴丝慢慢压弯，一松手，它就弹回去。左边四种弯成环，右边四种留着开口。每一行，先画压紧时的样子，再画松手后往哪儿弹。'}</p>
       </figcaption>
     </figure>
     <figure>
@@ -68,8 +68,8 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
         alt={en ? 'A hand flattens a wire cage in the upper row. Two hands bend a chain of crossed loops below.' : '上排用一只手压扁钢丝笼，下排用双手弯折一串交叉的钢丝环。'} />
       </PortraitImage>
       <figcaption>
-        <h3>{en ? 'Two fingers are enough to test a fold' : '粗的那根弹得更猛'}</h3>
-        <p>{en ? 'The red marks make it easier to follow each bend. At the same length and bend position, thicker wire took more effort to bend and sprang back harder. Would a harder snap carry the frame farther?'
+        <h3>{en ? 'Thicker wire sprang back harder' : '粗的那根弹得更猛'}</h3>
+        <p>{en ? 'The red marks show where the wire bends under our fingers. We bent two wires of equal length at the same point. The thicker one took more force and sprang back harder.'
           : '手指一捏，跟着红点就能看清钢丝在哪儿弯。两根钢琴丝一样长，弯折的位置也一样，粗的那根压起来更费劲，松手时回弹的力道也大。'}</p>
       </figcaption>
     </figure>
@@ -79,10 +79,10 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
     <header class="heading">
       <div>
         <p class="pw-label">IA / {en ? 'Single-unit test' : '单组钢丝试验'} · P.09</p>
-        <h2 id="matrix-heading">{en ? 'Two wire shapes, six releases' : '两种弯法，各弹三次'}</h2>
+        <h2 id="matrix-heading">{en ? 'Two bends, three releases each' : '两种弯法，各弹三次'}</h2>
       </div>
       <fieldset class="bar">
-        <legend>{en ? 'A–B spacing on the rig' : '选试验架上 A、B 两点的间距'}</legend>
+        <legend>{en ? 'Distance between A and B on the rig' : '选试验架上 A、B 两点的间距'}</legend>
         {trials.map(({gap}, i) => (
           <label>
             <input class="sr-only" type="radio" name="shot-gap" value={gap} checked={i === 0} />
@@ -98,9 +98,9 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
         return (
           <p data-gap={gap}>
             <strong>{gap} cm</strong>
-            <span>{en ? `Shape 01 took ${timeDiff} s less. ` : '弯法 01 比 02 少用'}
+            <span>{en ? `Shape 01 took ${timeDiff} s less than 02. ` : '弯法 01 比 02 少用'}
               {distanceDiff === null
-                ? (en ? 'Travel for Shape 02 was unreported.' : `${timeDiff} s。这次没记弯法 02 的位移。`)
+                ? (en ? 'No distance was recorded for 02.' : `${timeDiff} s。弯法 02 这次没记位移。`)
                 : (en ? `It travelled ${distanceDiff} cm farther.` : `${timeDiff} s，多走了 ${distanceDiff} cm。`)}</span>
           </p>
         );
@@ -155,10 +155,10 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
       </tbody>
     </table>
     <div class="spread findings">
-      <p>{en ? 'As we moved the marks apart, Shape 01 travelled less. Changing the floor gave us another clue. Even with a sharp impact, the base needed enough grip to hold on to that gain.'
-        : '同样是弯法 01，间距从 16 cm 拉到 24 cm，机身反倒少走了 4 mm。换了地面再试，我们才注意到底座也得抓得住地，否则往前蹿了一下，还可能滑回去。'}</p>
-      <p>{en ? 'Times follow the printed captions. The timer in the first photo pair spans a different interval. A dash means the distance was unreported. These trials give no speed rating for IV.'
-        : '第一组照片里，秒表前后两次的读数差和图注对不上。表里用的是图注时间。「—」表示没记位移，不能当成零。这六次试的是 IA，算不出 IV 的速度。'}</p>
+      <p>{en ? 'When we increased the spacing from 16 to 24 cm, Shape 01 travelled 4 mm less. Trying a different floor made us notice the grip of the base. A strong jolt forwards could be followed by a slide back.'
+        : '同样是弯法 01，A、B 间距从 16 cm 加到 24 cm，机身反倒少走了 4 mm。换块地面再试，我们才留意到底座抓不抓得住地。往前蹿了一下，还可能滑回去。'}</p>
+      <p>{en ? 'The stopwatch readings in the first pair of photos don’t agree with the printed caption. We’ve used the caption times throughout. A dash means distance wasn’t recorded. It doesn’t mean zero. These six trials were on IA and can’t tell us the speed of IV.'
+        : '第一组照片里，秒表前后两次的读数差和图注对不上。表中用时统一按原图注抄录。「—」表示没记位移，不能当成零。这六次试的都是 IA，算不出 IV 的速度。'}</p>
     </div>
   </section>
 </section>

@@ -46,11 +46,11 @@ const poster = base + '.webp';
     </video>
     {clip.cues.length > 0 && (
       <div class="transport" hidden>
-        <button type="button" class="play" data-play={en ? 'Play loop' : '循环播放'} data-pause={en ? 'Pause' : '暂停'}>
-          {en ? 'Play loop' : '循环播放'}
+        <button type="button" class="play" data-play={en ? 'Play on loop' : '循环播放'} data-pause={en ? 'Pause' : '暂停'}>
+          {en ? 'Play on loop' : '循环播放'}
         </button>
         <button type="button" value="-1" aria-label={en ? 'Previous frame' : '上一帧'}>←</button>
-        <span>{en ? `${clip.cues.length} frames` : `${clip.cues.length} 帧`}</span>
+        <span>{en ? `${clip.cues.length} frames` : `共 ${clip.cues.length} 帧`}</span>
         <button type="button" value="1" aria-label={en ? 'Next frame' : '下一帧'}>→</button>
       </div>
     )}

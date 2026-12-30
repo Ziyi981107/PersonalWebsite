@@ -12,8 +12,8 @@ interface Props {
 const { locale, plate, labels, alt } = Astro.props;
 const src = assetPath(`works/the-emergence/${plate}.webp`);
 const en = locale === 'en';
-const split = en ? 'Split' : '左右对照';
-const action = en ? 'Drag to compare' : '拖动分界线比较两图';
+const split = en ? 'Compare' : '左右对照';
+const action = en ? 'Drag the divider to compare' : '拖动分界线对照两图';
 ---
 
 <div class:list={['comparison', plate]} data-emergence-compare>

@@ -7,17 +7,17 @@ const { locale, control } = Astro.props;
 const en = locale === 'en';
 const choices = {
   twin:  en ? '8 + 4 · Twin rings' : '8 + 4 · 双环对转',
-  fixed: en ? '6 · Fixed axes' : '6 · 固定方向',
-  i:     en ? 'I · 3 centres' : 'I · 三点过原点',
-  ii:    en ? 'II · 6 centres' : 'II · 六点收放',
-  iii:   en ? 'III · Sine wave' : 'III · 正弦波',
+  fixed: en ? '6 · Fixed directions' : '6 · 固定方向',
+  i:     en ? 'I · Across the origin' : 'I · 三点过原点',
+  ii:    en ? 'II · Six centres' : 'II · 六点收放',
+  iii:   en ? 'III · Sine waves' : 'III · 双正弦波',
   iv:    en ? 'IV · Threshold 15' : 'IV · 固定阈值 15',
 };
 ---
 
 {control === 'study' ? (
   <label class="study">
-    <span>{en ? 'C++ study' : '源码版本'}</span>
+    <span>{en ? 'C++ study' : 'C++ 练习'}</span>
     <select data-study>
       {Object.entries(studies).map(([key, {file}]) => (
         <option value={key} title={file}>{choices[key as keyof typeof choices]}</option>
@@ -38,8 +38,8 @@ const choices = {
       <b class="value" data-threshold></b>
     </label>
     <button type="button" data-restore disabled
-      data-default={en ? 'Auto' : '原值'} data-revert={en ? 'Revert' : '还原'}
-      title={en ? 'Use the C++ threshold for this layer' : '恢复原程序为这一层算出的阈值'}>{en ? 'Auto' : '原值'}</button>
+      data-default={en ? 'Default' : '原值'} data-revert={en ? 'Restore' : '还原'}
+      title={en ? 'Restore this layer’s original threshold' : '还原这一层的原始阈值'}>{en ? 'Default' : '原值'}</button>
   </div>
 )}
 

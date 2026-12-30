@@ -15,51 +15,51 @@ const lang = en ? 0 : 1;
 const fieldTerms = ['F = cos(x) sin(y)', '+ cos(y) sin(z)', '+ cos(z) sin(x)'];
 
 const route = en ? [
-  ['The double wall',
-    'Two concentric walls enclose the prison like a temple precinct. She crosses the isolation strip between them alone, in full view. Four long, narrow gateways, one on each side, give the purge the form of a religious rite. By the time she reaches the domed detention tower, she is no longer a citizen.'],
-  ['Detention under four domes',
-    'Each gate leads to a square building capped by a dome. These four detention blocks are the only way in. One storey stands above ground. Three are buried. She is held here until she is taken down.'],
+  ['Two concentric walls',
+    'I drew two concentric walls around the prison and left a narrow gate on each of its four sides. She crosses the strip between the walls alone, in full view. I wanted the crossing to feel like a rite at the threshold of a temple. By the time she reaches the dome, she’s been stripped of her citizenship.'],
+  ['Detention beneath the domes',
+    'Each gate leads to a square detention block under a dome. These four blocks are the only way in. From the street you see just one storey. In section you can count three more below it. She is held here until she’s taken down to the lowest floor.'],
   ['Re-education below ground',
-    'The only entrance to the maze is on the third basement level of detention. Every mass is triangular. At each turn another sharp edge cuts off her path. The maze is an instrument of torture, designed to break her will and rebuild her beliefs. Only when the authorities declare her re-educated can she retrace her steps through detention and enter the tower.'],
-  ['The reproduction disc',
-    'Back at ground level, she steps onto the broad disc at the centre. Her body is examined here. The institution researches reproductive techniques on this floor and uses them to control whether and when she bears a child.'],
-  ['The mating cylinder',
-    'A spiral stair coils around the outside of the central cylinder. Each floor has a different theme for the men who come here to be served. For the women, the ascent leads to a compulsory ritual of insemination, staged to increase the likelihood of pregnancy.'],
+    'The only entrance to the maze is three storeys underground. I built the maze out of triangular blocks. As she rounds one corner, another sharp edge cuts across her path. The authorities use the ordeal to break her will. Once they decide she’s been re-educated, she must retrace her steps to the detention block.'],
+  ['Reproduction at ground level',
+    'Back at ground level, she steps onto the broad central disc. Examination rooms line its curved partitions. The prison studies reproductive technologies here and uses them to decide whether and when she can have a child.'],
+  ['The central cylinder',
+    'I wound the stairs around the outside of the cylinder, leaving her in full view as she climbs. Inside, each floor has a different theme for the men’s enjoyment. She is taken upstairs for a compulsory insemination ritual intended to increase the chances of pregnancy.'],
   ['Women’s quarters',
-    'A smaller disc above the cylinder carries a triangular frame. The women live in boxes set inside it. From above, the arrangement leaves no blind spot. Even in her own room she cannot step out of sight.'],
+    'The cylinder supports a second, smaller disc. I set rows of box-like rooms into a triangular frame. The gaps between the rows give the men above a clear view right down to the floor. Even in her room she can’t hide.'],
   ['The men’s observation floor',
-    'A charcoal-black dome rests directly over the second disc and the triangular frame of the women’s quarters. Its sides curve inward from a broad base to form a tapering pyramid. Inside, the men look down through a floor of one-way glass. She cannot tell if anyone is there. I borrowed that gaze from Big Brother in Orwell’s 1984.'],
+    'I covered the women’s quarters with a charcoal-black pyramid whose sides curve inwards as they rise. Beneath it, the men look down through a floor of one-way glass. When she looks up she can’t even tell if anyone is there. I had Big Brother in mind, from Orwell’s 1984.'],
   ['The parasite',
-    'Step back beyond the walls. Tendrils climb like vines, winding around the entire complex except for the four detention blocks. The threatening silhouette gives the prison away. The institution feeds on the very people it confines.'],
+    'From outside the walls you can see tendrils climbing the tower. They wrap around the whole complex except for the four domed blocks. I wanted the prison to look like a parasite living off the people it holds.'],
 ] : [
   ['两道环墙',
-    '我用两道同心环墙把监狱围成一座圣殿，四面各开一道狭长的门洞。两墙之间是肃清隔离带。她独自走过这段毫无遮蔽的路，如同经历一场宗教仪式。还没走到圆顶下，她就已被剥夺了公民身份。'],
+    '我用两道同心环墙围住监狱，四面各留一道狭长的门洞。她得独自穿过两墙之间的肃清隔离带，沿途毫无遮挡。我想让这段路像走进圣殿时的一场仪式。还没走到圆顶下，她就被剥夺了公民身份。'],
   ['圆顶下的监禁楼',
-    '四道门各通向一座方形监禁楼，上面扣着圆顶。除此之外，再没有别的入口。从街上看，楼只有一层。剖开来看，还有三层埋在地下。她先被关在这里，随后被押往最底层。'],
+    '四道门各通向一座方形的监禁楼，楼上扣着圆顶。这是仅有的四处入口。从街上看，楼只有一层。沿剖面往下数，地下还有三层。她先被关在这里，随后被押到最底层。'],
   ['地下思想改造区',
-    '迷宫的唯一入口开在监禁楼地下三层。这里的体块全是三角形。她刚绕过一道墙，又一个尖角横在眼前。这种反复的折磨，意在摧毁她的意志，重塑她的思想。狱方认定她改造合格后，她才能沿原路折回监禁楼，再进主楼。'],
+    '迷宫唯一的入口在监禁楼地下三层。我用三角形的体块排出一条曲折的路。她刚绕过一面墙，眼前又横着一个尖角。狱方想靠这样反复的折磨摧垮她的意志。等他们认定她改造合格，她还得原路折回监禁楼。'],
   ['地面的生育区',
-    '回到地面，她才踏上正中的大圆盘。检查室沿弧形隔墙排开，她在这里接受身体检查。监狱也在这一层研究生育技术，用来决定她能不能生、什么时候生。'],
+    '折回地面，她才踏上正中的大圆盘。一间间检查室沿着弧形隔墙排开，她在这里接受检查。狱方也在这一层研究生育技术，决定她能不能生，什么时候生。'],
   ['圆柱内的交配区',
-    '我把螺旋梯放在中央圆柱外侧，整段上楼的路都暴露在视线里。圆柱内每层各有主题，供男人享乐。她沿着这架楼梯上去，被迫参加一场受精仪式。狱方安排这场仪式，只为提高受孕率。'],
+    '我把螺旋梯绕在圆柱外面。她往上走，一路都有人能看见。圆柱里每层各有一个主题，供男人享乐。她被押上楼，参加狱方为提高受孕率而安排的强制受精仪式。'],
   ['女性居住区',
-    '圆柱顶上托着第二块圆盘，比地面那块小一圈。我把方盒子般的居室嵌进三角框架，成排布置。站在楼上往下看，排与排之间留出的空隙恰好消除了视线死角。她回到自己的房间，也躲不开楼上的目光。'],
+    '圆柱顶上托着第二块圆盘，比底下那块小一圈。我把一排排方盒子似的居室嵌进三角框架。排与排之间留出空隙，楼上的人一眼就能看到底。她回到自己的房间，也无处可躲。'],
   ['顶冠下的男性活动区',
-    '我把穹顶做成一座炭黑色的曲面金字塔，底宽顶窄，直接罩住居住区的圆盘和三角框架。男人能透过脚下的单向玻璃看见她。她抬起头，连楼上有没有人都不知道。我借用了奥威尔《1984》里“老大哥”的目光。'],
+    '我在居住区上方扣了一座炭黑色的金字塔，从宽阔的底边沿曲面收向塔尖。男人隔着脚下的单向玻璃看她。她抬起头，连楼上有没有人都不知道。画到这里，我想到奥威尔《1984》里的“老大哥”。'],
   ['寄生的外壳',
-    '退到墙外，才看得清这所监狱的轮廓。我让藤蔓般的触手沿塔身攀上去，缠住整座建筑，唯独把四座圆顶监禁楼留在外面。远看它像个庞大的寄生物，靠关在里面的人养活。'],
+    '站到墙外，才能看清那些藤蔓般的触手。它们沿塔身往上爬，裹住整座监狱，只把四座圆顶监禁楼留在外面。我想让人远远就能认出这个寄生物。养活它的，正是被关在里面的人。'],
 ];
 ---
 <div class="prison">
   <section class="plate">
     <header class="chapter-head">
       <div>
-        <span class="pw-label">{en ? 'I / Two histories' : 'I / 两张年表'}</span>
-        <h2>{en ? 'After the factory whistle' : '汽笛响了，谁能下工？'}</h2>
+        <span class="pw-label">{en ? 'I / Two timelines' : 'I / 两张年表'}</span>
+        <h2>{en ? 'Who clocks off at the whistle?' : '汽笛响了，谁能下工？'}</h2>
       </div>
       <p>{en
-        ? 'Start at 1760. Follow the red line of labour through the wars, then drop two rows to reproduction. One working day ends at the factory gate. The other continues at home. Below, women organise to change the terms of both.'
-        : '从 1760 年起，沿“劳动”这条红线看过两次世界大战，再往下移两行，就是“再生产”。厂里收了工，回家还有饭要做、孩子要带。下面一张年表里，女性结社、办报，争取受教育和工作的权利。'}</p>
+        ? 'Start at 1760 and follow the red line marked Labour past the two world wars. Two rows down is Reproduction. The factory shift is over, but someone still has to cook and look after the children. On the next sheet, women organise and publish newspapers to press for the right to study and work.'
+        : '从 1760 年起，沿着“劳动”这条红线往右看，经过两次世界大战，再往下移两行，就是“再生产”。工厂收了工，家里还有饭要做、孩子要带。第二张年表上，女性结社、办报，争取上学和工作的权利。'}</p>
     </header>
     <div class="register">
       <span>{en
@@ -70,8 +70,8 @@ const route = en ? [
         : <><span>1791–2014</span>玫瑰与面包 · 女性主义运动</>}</span>
     </div>
     <div class="instruction">{en
-      ? 'Hover or tap a red outline or portrait. Click to hold, tap again or press Esc to close. Use ← → to browse.'
-      : '鼠标悬停可预览，点红框或肖像固定。用左右箭头翻看，再点一次、点空白处或按 Esc 收起。'}</div>
+      ? 'Hover to preview a red outline or portrait. Select it to keep it open. Use ← → to browse and Esc to close.'
+      : '指向红框或肖像可预览，点一下固定。用 ← → 翻看，再点一次或按 Esc 收起。'}</div>
     <ParasitismBoard locale={locale} drawings={timelines} />
   </section>
 
@@ -79,15 +79,15 @@ const route = en ? [
     <header class="chapter-head">
       <div>
         <span class="pw-label">{en ? 'II / Film and television' : 'II / 影视分镜'}</span>
-        <h2>{en ? 'Who controls the cut?' : '两个镜头之间的路'}</h2>
+        <h2>{en ? 'Between two shots' : '两个镜头之间的路'}</h2>
       </div>
       <p>{en
-        ? 'I followed Winston from a private encounter to an interrogation, then Offred from her room to the Ceremony. In one story the state needs to see inside a person’s head. In the other it lays claim to her body. I drew the paths between those rooms.'
-        : '温斯顿从私会的地方到审讯室，奥芙弗雷德从自己的房间到仪式现场，各要经过几道门？一个政权要知道人在想什么，另一个要支配女性的身体。我把镜头之间省去的那段路，画成了监狱里的动线。'}</p>
+        ? 'How many doors does Winston pass on his way from a secret meeting to the interrogation room? How many does Offred pass on her way to the Ceremony? One regime wants to control what people think. The other claims women’s bodies. I drew the routes the camera skips over and used them to plan the prison.'
+        : '温斯顿从私会的地方到审讯室，奥芙弗雷德从自己的房间到仪式现场，各要经过几道门？一个政权想控制人的思想，另一个要支配女性的身体。我把镜头略过的那几段路画出来，用它们安排监狱里的动线。'}</p>
     </header>
     <div class="instruction">{en
-      ? 'Hover or tap a still to read the sequence. The numbers follow the montage on each board.'
-      : '悬停或轻点画面看分镜。两张图各按拼贴顺序编号。'}</div>
+      ? 'Hover over a still or tap it. Each board is numbered in the order of its montage.'
+      : '指向或轻点画面看分镜。每张图都按拼贴顺序从头编号。'}</div>
     <div class="reels">
       <div>
         <h3><span>I</span>{en ? '1984 · George Orwell' : '《1984》· 乔治·奥威尔'}</h3>
@@ -104,23 +104,23 @@ const route = en ? [
     <header class="chapter-head">
       <div>
         <span class="pw-label">{en ? 'III / Functional Analysis' : 'III / 功能分析'}</span>
-        <h2>{en ? 'Five acts, five endings' : '入口为什么压得这么低？'}</h2>
+        <h2>{en ? 'Why is the entrance so low?' : '入口为什么压得这么低？'}</h2>
       </div>
       <p>{en
-        ? 'Read down each column, from prologue to ending. An arrest becomes a low, oppressive entrance. Humiliation breaks the path into pieces. To supervise someone, give the observer a clear line of sight.'
-        : '我把五个区各写成一幕戏，每列从序幕排到结局。画“逮捕”时，我压低了入口。画“羞辱”时，我把路截成几段。轮到“监管”，我把视点移到楼上，再把挡住视线的隔墙一一挪开。'}</p>
+        ? 'I wrote each of the five zones as an act in a play. Read down a column from the prologue to the last scene. For “Arrest” I lowered the entrance. For “Humiliation” I broke the route into fragments. For “Supervision” I moved upstairs and took out every partition that blocked the view.'
+        : '我给五个区各写了一幕戏，按列从上往下读。“逮捕”那一格，我把入口压得很低。“羞辱”那一格，路断成了几截。画到“监管”，我换到楼上往下看，把挡住视线的隔墙一一挪开。'}</p>
     </header>
     <div class="instruction">{en
-      ? 'Hover or tap a column to follow one act. Choose its name below to return to the same sequence.'
-      : '悬停或轻点任一列，放大看这一幕。点下方的幕名，也能回看对应的功能分析。'}</div>
+      ? 'Hover over a column or tap it to enlarge an act. You can also select its title below.'
+      : '指向或轻点一列，放大看这一幕。也可以点下方的幕名。'}</div>
     <ParasitismBoard locale={locale} drawings={[functional]} />
     <div class="matrix">
       <div>
         <span class="pw-label">{en ? 'Block Analysis / A1–E5' : '体块分析 / A1–E5'}</span>
-        <h2>{en ? 'From “freedom” at B5 to rule at E5' : 'B5 的“自由”与 E5 的“统治”'}</h2>
+        <h2>{en ? '“Freedom” at B5, “Rule” at E5' : 'B5 的“自由”与 E5 的“统治”'}</h2>
         <p>{en
-          ? 'Find B5 and E5 on the bottom row. What looks like freedom from inside the room is an unobstructed view from above.'
-          : '把最下一排的两个体块放在一起看。在 B5，房间越敞，她越能随意走动。从 E5 往下看，房间越敞，她越无处可躲。'}</p>
+          ? 'Compare B5 and E5 on the bottom row. Open up the room and she has more space to move. The man upstairs gets a better view, too.'
+          : '看最下面一排。B5 里，房间敞开了，她有了走动的余地。换到 E5，从楼上往下看，她能走到的地方都一览无余。'}</p>
         <ol class="acts">
           {functional.details.map(({label, note}) => <li>
             <button type="button" data-act>
@@ -141,12 +141,12 @@ const route = en ? [
         <h2>{en ? 'The way up begins underground' : '上楼之前，先下三层'}</h2>
       </div>
       <p>{en
-        ? 'The five acts now occupy a single building. Begin at one of the four domes. Keep the central stair in sight. She has to pass beneath it before she is allowed to climb it.'
-        : '把五幕戏叠进一张剖面，最显眼的是正中那架螺旋梯。可从四座圆顶中的任何一座进去，都不能直接踏上这架楼梯。她得先从楼梯底下经过，走完地下的迷宫，再折回地面。'}</p>
+        ? 'I stacked the five acts in one section. The spiral stair catches your eye first, yet none of the four domes leads straight to it. She has to pass beneath it, through the maze and back to ground level before she can go up.'
+        : '把五幕戏叠进一张剖面，最显眼的是正中那架螺旋梯。从四座圆顶中的哪一座进去，她都得先从梯下经过，走完地下迷宫，折回地面，才能上楼。'}</p>
     </header>
     <div class="instruction">{en
-      ? 'Hover or tap a red dot for a closer look. Use the arrows to follow the route from the section to the outer shell.'
-      : '悬停或轻点红点看局部。点图下的箭头，从中央楼梯一路看到外壳。'}</div>
+      ? 'Hover over a red dot or tap it for a closer look. Use the arrows below to move from the central stair to the shell.'
+      : '指向或轻点红点看局部。点图下的箭头，从中央楼梯一路看到外壳。'}</div>
     <ParasitismBoard locale={locale} drawings={[perspective]} />
     <ParasitismAnatomy locale={locale} route={route} />
   </section>
@@ -155,33 +155,33 @@ const route = en ? [
     <header class="chapter-head skin">
       <div>
         <span class="pw-label">{en ? 'V / Envelope studies' : 'V / 表皮研究'}</span>
-        <h2>{en ? 'Where the skin takes hold' : '外壳上的孔隙'}</h2>
+        <h2>{en ? 'Gaps in the shell' : '外壳上的孔隙'}</h2>
         <p>{en
-          ? 'Look between the strands. Where they pull apart, the prison shows through. The drawings below explore two ways of making an opening, by spacing lines apart or by repeating a curved cell.'
-          : '隔着藤蔓，塔身还要露出多少？我试了两种做法。一种让缠绕的线彼此避让，在线与线之间留缝。另一种从一小片弯曲的表面开始，反复拼接，直到孔洞彼此连通。'}</p>
+          ? 'How much of the tower should show through the tangle? I tried leaving gaps between the strands. In a separate study I repeated a small patch of curved surface until its openings joined up.'
+          : '从藤蔓的缝里，还能看见多少塔身？我先试着让贴在塔身上的曲线彼此避让，在线与线之间留缝。另一次，我从一小片曲面出发，反复拼接，让孔洞连成一片。'}</p>
         <div class="instruction">{en
-          ? 'Hover or tap a component to read its inputs and outputs. Use the menu to find a node by name.'
-          : '悬停或轻点组件，查看输入和输出。图下的菜单可按名称查找组件。'}</div>
+          ? 'Hover over a component or tap it to enlarge it. You can also pick one by name below.'
+          : '指向或轻点组件看大图，也可以在图下按名称选。'}</div>
       </div>
       <figure>
         <a data-portrait-open href={photo('epidermal')}><img src={photo('epidermal')} width="2232" height="868" loading="lazy"
-          alt={en ? 'Four biological references surround a dense tangle of tubular strands.' : '中央是密密缠绕的管状表皮，四周排着四组用作参照的生物形态。'} /></a>
-        <figcaption>{en ? 'Skin / From biological references to a woven shell ↗' : '表皮研究 / 生物形态与缠绕的外壳 ↗'}</figcaption>
+          alt={en ? 'A tangle of tubular strands surrounded by four biological studies.' : '中央是管状表皮，四周是四组参照的生物形态。'} /></a>
+        <figcaption>{en ? 'Biological studies and the woven shell ↗' : '生物形态与缠绕的外壳 ↗'}</figcaption>
       </figure>
     </header>
     <div class="studies">
       <article>
-        <h3>{en ? '01 / Grasshopper · Kangaroo' : '01 / 曲线缠绕 · Kangaroo'}</h3>
+        <h3>{en ? '01 / Winding curves · Kangaroo' : '01 / 曲线缠绕 · Kangaroo'}</h3>
         <p>{en
-          ? 'OnMesh holds points against the building. SphereCollide pushes them apart. Pipe Variable thickens the resulting paths.'
-          : '先用 OnMesh 把点约束在建筑表面，再用 SphereCollide 把挤在一起的点推开。路径定下来后，沿线用 Pipe Variable 生成变径管。'}</p>
+          ? 'I used OnMesh to keep the points on the tower and SphereCollide to push them apart. Once the paths settled, Pipe Variable turned each curve into a tube of varying thickness.'
+          : '我用 OnMesh 让点贴住塔身，用 SphereCollide 让挤在一起的点分开。曲线定下来后，再用 Pipe Variable 沿线生成粗细变化的管。'}</p>
         <ParasitismBoard locale={locale} drawings={[wrap]} />
       </article>
       <article>
         <h3>{en ? '02 / Minimal surface · Gyroid' : '02 / 极小曲面 · Gyroid'}</h3>
         <p>{en
-          ? 'Inside a box, a field of numbers defines a surface. Box Array repeats the cell. Weaverbird gives the mesh thickness.'
-          : '在盒体内逐点采样，提取等值面，得到一个曲面单元。用 Box Array 把单元排成阵列，最后用 Weaverbird 给网格加厚。'}</p>
+          ? 'I sampled a field inside a box and extracted one curved cell as an isosurface. Box Array repeated the cell and Weaverbird gave the mesh thickness.'
+          : '我在盒子里逐点采样，提取等值面，得到一个曲面单元。用 Box Array 把单元排成阵列，再用 Weaverbird 给网格加厚。'}</p>
         <ParasitismBoard locale={locale} drawings={[gyroid]} />
       </article>
     </div>

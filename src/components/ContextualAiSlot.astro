@@ -6,27 +6,24 @@ const {work,locale} = Astro.props;
 const dict=t(locale).work;
 const { qa } = work.data.aiContext;
 const verifier = work.data.slug === 'the-emergence';
-const qaLabel = work.data.slug === 'venus'
-  ? (locale === 'en' ? 'Static Q&A · Curated answers' : '静态问答')
-  : (locale === 'en' ? 'Project Q&A · Curated answers' : '作品问答 · 人工精选');
+const qaLabel = locale === 'en' ? 'Selected Q&A' : '问答选录';
 const shot = work.data.slug === 'shot';
 const headings: Record<string, string> = {
-  parasitism: locale === 'en' ? 'Reading the section' : '读剖面',
-  'dark-journey': locale === 'en' ? 'Reading the city' : '再看这座城',
-  'the-emergence': locale === 'en' ? 'SYSTEM VERIFIER' : '关于路网和模型',
-  'hex-i-lience': locale === 'en' ? 'WORKSHOP SPEC' : '工坊里的三个问题',
-  shot: locale === 'en' ? 'BENCH NOTEBOOK' : '实验台纪要',
+  parasitism: locale === 'en' ? 'Inside the prison' : '剖面里的三处细节',
+  'dark-journey': locale === 'en' ? 'Power in the city' : '城里谁说了算',
+  venus: locale === 'en' ? 'Modelling and test prints' : '建模与试印',
+  'the-emergence': locale === 'en' ? 'Routes and models' : '路网与模型',
+  'hex-i-lience': locale === 'en' ? 'Joints and assembly' : '选榫与拼装',
+  shot: locale === 'en' ? 'Testing the controls' : '试跑与遥控',
 };
-const heading = work.data.slug === 'venus' && locale === 'zh'
-  ? '建模与试印'
-  : headings[work.data.slug] ?? 'BUILD & CODE LOG';
+const heading = headings[work.data.slug] ?? dict.aiTitle;
 ---
 <section class="ai-slot" data-pw-aislot data-enabled={String(work.data.aiContext.enabled)}>
   {qa?.length ? (
     <div class:list={['log', { shot, verifier }]}>
       <header>
         <h2 class="label">{heading}</h2>
-        <span class="pw-coord">{verifier && locale === 'zh' ? '设计问答 · 附图号' : qaLabel}</span>
+        <span class="pw-coord">{verifier ? (locale === 'en' ? 'Q&A · Figure references' : '问答选录 · 附图号') : qaLabel}</span>
       </header>
       {qa.map(({ question, answer, step, link }, i) => (
         <details open={i === 0}>

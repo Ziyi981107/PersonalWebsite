@@ -17,7 +17,7 @@ const plates = [
 ---
 <section id="venus-plates" aria-labelledby="plates-title">
   <p class="label">// {en ? 'Workshop drawings' : '工作坊原图'}</p>
-  <h2 id="plates-title">{en ? 'How the column grew' : '第四版的两处收腰'}</h2>
+  <h2 id="plates-title">{en ? 'Two waists in the fourth prototype' : '第四版的两处收腰'}</h2>
   <div class="plates">
     <figure>
       <h3>{en ? 'Four prototypes' : '四版原型'} <span>2D → 3D</span></h3>
@@ -35,11 +35,11 @@ const plates = [
         ))}
       </ol>
       <figcaption>{en
-        ? 'Read down from each plan. Three circles make a squat twist. In the fourth study the stack pinches twice as the lobes turn.'
-        : '上排是平面，下排是对应的叠层。第一版从三个圆起步，叠出来又矮又圆。第四版最高，四瓣绕着轴线转，柱身有两处明显的收腰。'}</figcaption>
+        ? 'Read down each column from the plan to the stack. Three circles make a short, rounded column in the first study. In the fourth, four lobes turn about the axis. The column is tallest here, with two distinct waists.'
+        : '从每列的平面图往下看，就是叠起来的样子。第一版从三个圆起步，柱子又矮又圆。第四版最高，四瓣绕着轴线转，柱身收了两次腰。'}</figcaption>
     </figure>
     <figure>
-      <h3>{en ? 'Inside Prototype IV' : '原型 IV 的四个分段'} <span>{en ? 'Wire → Solid' : '线框 → 实体'}</span></h3>
+      <h3>{en ? 'Prototype IV in four sections' : '原型 IV 的四个分段'} <span>{en ? 'Wireframe → Solid' : '线框 → 实体'}</span></h3>
       <ol class="parts">
         {plates.map(({n, wire, solid}, i) => (
           <li>
@@ -52,8 +52,8 @@ const plates = [
         ))}
       </ol>
       <figcaption>{en
-        ? 'We split the fourth prototype into four print jobs. Each wireframe sits above its solid model. Follow the openings where the thin lines meet.'
-        : '我们把第四版拆成四段，分别打印。每列是同一段。对着开口看，上排线框里挨得近的几根线，到了下排就连成了一片薄壁。'}</figcaption>
+        ? 'We split Prototype IV into four sections for printing. Each column pairs a wireframe with its solid model. Look at the openings. Where the lines run close together above, a thin wall forms below.'
+        : '我们把第四版拆成四段，分别打印。每列是同一段的线框和实体。对着开口看，上排挨得近的几根线，到了下排就连成了一片薄壁。'}</figcaption>
     </figure>
   </div>
 </section>

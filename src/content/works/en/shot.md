@@ -5,15 +5,15 @@ locale: "en"
 number: "05"
 discipline: "hardware"
 title: "Shot"
-subtitle: "A piano-wire robot"
-summary: "We set a ruler beside the robot to see how far it travelled. Four photos later, we were looking sideways. Could we use that drift to steer?"
+subtitle: "A robot that walks as bent piano wire springs back"
+summary: "We put a ruler next to Shot to measure how far it travelled. Four photos, ten seconds apart, showed the nose drifting towards the ruler. Could shifting a weight bring it back on course?"
 year: "2024"
-role: "Ziyi Jin (Albert) · Hardware & control code"
+role: "Ziyi Jin (Albert) · Hardware and programming"
 tags: ["Piano wire", "Arduino UNO R3", "Infrared", "Stepper motor"]
 plateType: "photo"
 cover:
   src: "works/shot/iv.webp"
-  alt: "Shot IV in profile. Fine loops of piano wire arch over a transparent chassis, a pivoting weight and a fixed counterweight."
+  alt: "Shot IV in profile. Piano wire wraps around a clear frame, with a fixed weight at the front and a pivoting pendulum above the rack."
 synthetic: false
 stage:
   mode: "hardware-showcase"
@@ -21,27 +21,27 @@ stage:
 aiContext:
   enabled: false
   qa:
-    - question: "If a jolt moves the body, why does the floor matter?"
-      answer: "The wire springs back and a moving part strikes the chassis. The body can lurch forward, then slip back as the mechanism resets. How much of that movement survives a full cycle depends on when the feet grip and slide. Changing the surface in the IA tests gave us the first clue."
+    - question: "Why did the floor make a difference?"
+      answer: "We tried IA on different surfaces. When the wire sprang back, a moving part struck the chassis and jolted it forwards. As the mechanism reset, the body could slip back. How far it got in one cycle depended on when the base gripped and when it slid."
       step: "matrix"
-      link: "Compare the six releases · p. 9"
-    - question: "Did Shot turn through 30°?"
-      answer: "The Arduino call rotateMotor(30) asks the stepper for a relative move of 30° in the selected direction. The workshop record gives no calibrated pendulum angle or measured change in heading. The two photographs show distinct positions without a count of the commands between them."
+      link: "Compare all six releases · p. 9"
+    - question: "Does pressing Rotate turn Shot by 30°?"
+      answer: "In rotateMotor(30), the 30° is a request to the stepper, relative to its current position. We have photos of the pendulum in two positions. We didn’t record how many times we pressed the button in between, how far the pendulum actually swung or how much Shot changed course."
       step: "remote"
-      link: "Try the two keys · p. 21"
-    - question: "Why does Reverse leave the weight still? Can the robot correct its own course?"
-      answer: "Reverse flips a sign in memory. Rotate reads that sign and sends the move. The infrared receiver listens for button presses. The controller has no heading feedback, so a person has to spot the drift and decide what to try next. This was manual, open-loop control."
+      link: "Try the simulated remote · p. 21"
+    - question: "Why does the pendulum stay still when I press Reverse?"
+      answer: "I gave the buttons separate jobs. Reverse flips the sign of direction. Press it twice and you’re back where you started. Only Rotate sends a move to the motor. Someone still has to watch which way the robot drifts."
       step: "code"
       link: "Trace Reverse in the sketch · p. 21"
 ---
 
 <section>
 
-## Could we steer back to the ruler?
+## If I could run the test again
 
-IIIB drifted towards the ruler. On IV, we could move a weight on command. We still don’t know whether a person at the controls could reliably bring the robot back on course.
+IIIB was the one that veered towards the ruler. On IV, I could move the pendulum by remote control. The two sets of photos leave one question unanswered. Could shifting the weight bring Shot back on course?
 
-For the next trial I’d keep the ruler, the moving arm and the whole robot in one overhead view. I’d log each keypress and check the path that followed.
+I’d put the camera directly overhead and keep the ruler, the pendulum and the whole robot in frame. I’d log the time of each keypress, then replay the next few seconds to see whether the gap between the nose and the ruler grew or shrank.
 
 </section>
 
@@ -49,9 +49,11 @@ For the next trial I’d keep the ruler, the moving arm and the whole robot in o
 
 ## Who built what
 
-**AA DRL Workshop I (2024)** · Architectural Association, London
+**AA DRL Workshop I** · 2024 · Architectural Association, London
 
-My teammates **An Bao**, **Aschawit Treehirunkul** and **Zhiyi Li** designed the main mechanical structure. I’m **Ziyi Jin (Albert)**. I handled all the hardware, including the Arduino, electronic components and breadboard circuits, and wrote all the control code.
+My teammates **An Bao**, **Aschawit Treehirunkul** and **Zhiyi Li** designed the main mechanical structure.
+
+I handled all the hardware and programming, from the Arduino and electronic components to the breadboard circuits and control code.
 
 Tutors · Apostolos Despotidis and Ogulcan Sulucay
 

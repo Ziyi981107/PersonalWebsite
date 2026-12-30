@@ -30,18 +30,18 @@ const parts = [
     'M182 144Q197 38 307 32Q351 -26 409 33Q517 31 530 140Q521 240 357 252Q196 238 182 144Z' },
 ];
 const wallNote = en
-  ? 'The axonometric omits the walls. The dashed rings show their approximate position.'
-  : '原轴测图省略了两道环墙，虚线只标出大致位置。';
+  ? 'The original axonometric leaves out both walls. The dashed rings mark their approximate positions.'
+  : '原轴测图没画两道环墙。虚线只标出大致位置。';
 const detailNote = en
-  ? 'The separate study on the sheet above reveals the parts hidden in the stack.'
-  : '这里用的是上方图纸里的单体图，能看清轴测图中相互遮挡的部分。';
+  ? 'This detail from the sheet above shows what the stacked volumes hide.'
+  : '这张单体图取自上方图纸，能看清原先被其他体块挡住的部分。';
 ---
-<section class="anatomy" data-anatomy aria-label={en ? 'Eight spaces' : '八处空间的分解图'}>
+<section class="anatomy" data-anatomy aria-label={en ? 'Eight spaces in an exploded view' : '八处空间的分解图'}>
   <div class="key">
-    <span class="pw-label">{en ? 'Exploded view' : '分解轴测图'}</span>
-    <span>{en ? 'Select a volume or a dashed ring. Tap the enlarged view or press Esc to return.'
-      : '点体块或虚线环墙看局部。点编号或按左右键切换，点大图或按 Esc 回到全图。'}</span>
-    <a data-portrait-open href={photo('exploded')}>{en ? 'Original ↗' : '原图 ↗'}</a>
+    <span class="pw-label">{en ? 'Exploded axonometric' : '分解轴测图'}</span>
+    <span>{en ? 'Select a volume or a dashed ring. Use the numbers or ← → to switch views. Select the enlarged view or press Esc to return.'
+      : '点体块或虚线环墙看局部。用编号或 ← → 切换，点大图或按 Esc 返回全图。'}</span>
+    <a data-portrait-open href={photo('exploded')}>{en ? 'Full drawing ↗' : '看原图 ↗'}</a>
   </div>
   <div class="explore">
     <div class="drawing">

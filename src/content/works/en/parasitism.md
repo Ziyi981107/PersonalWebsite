@@ -6,7 +6,7 @@ number: "01"
 discipline: "narrative"
 title: "PATRIASITISM"
 subtitle: "She looks up and sees a ceiling. He looks down and sees her."
-summary: "Under one of four domes, a woman is taken three storeys below ground. When she comes back up, the glass above her is somebody else’s floor."
+summary: "I gave the prison four gates. Whichever one a woman enters, she must descend three storeys into a maze and retrace her steps. When she finally gets a room of her own, the men upstairs can still watch her through the glass."
 year: "2022"
 role: "Ziyi Jin (Albert)"
 tags: ["Dystopia", "Reproductive control", "Spatial narrative"]
@@ -14,32 +14,32 @@ cover:
   src: "works/parasitism/cover.webp"
   width: 1280
   height: 720
-  alt: "A charcoal-black pyramid curves inward above the women’s quarters at the centre of two concentric walls."
+  alt: "Two concentric walls encircle a tower. Above the women’s quarters, the sides of a charcoal-black pyramid curve inwards."
 synthetic: false
 stage:
   mode: "plate-compare"
-  caption: "Solo project · A prison in section"
+  caption: "Solo project · Prison section"
 aiContext:
   qa:
-    - question: "Why can’t she enter the tower through the gates?"
-      answer: "Every gate leads to detention. To reach the tower she has to descend three storeys, pass through the maze of re-education and return under the same dome. Only on her second visit can she go up."
+    - question: "Why does she pass under the same dome twice?"
+      answer: "The first time, she’s being taken into detention. I put the only way into the re-education maze three storeys underground. Once the authorities decide she’s ready, she has to come back the way she came. Only on her second visit to the dome can she enter the main tower."
       step: "route"
-      link: "Trace eight spaces on the drawings"
+      link: "Follow the route through eight spaces"
     - question: "Why is “freedom” in quotation marks?"
-      answer: "At the foot of column B, a door seems to open. The last word in column E is “rule”. She can walk anywhere in her room, but she can never choose to disappear from view."
+      answer: "At B5 the door to her room appears to be open. Follow the same row across to E5, labelled “Rule”. She can move freely about the room, yet there’s nowhere she can step out of sight of the men above."
       step: "acts"
       link: "Compare B5 with E5"
-    - question: "Why can I see through parts of the shell?"
-      answer: "The strands vary in thickness, leaving gaps where the prison shows through. In the separate gyroid study, repeating a single curved cell creates openings that connect across the surface."
+    - question: "How did you leave gaps in the shell?"
+      answer: "I made the lines on the tower push apart, then turned them into tubes of varying thickness. The tower shows through the gaps. In a separate study I repeated a single gyroid cell to make openings that connect from one cell to the next."
       step: "skin"
-      link: "Inspect the Grasshopper components"
+      link: "See both Grasshopper studies"
 ---
 
 <section>
 
 ## A gate on every side
 
-In this imagined future, a government and its corporate partners face a labour shortage. They imprison women and schedule their work, pregnancies, deliveries and care of the next generation. Men can work outside or stay to run the prison.
+I imagined a future in which labour is scarce. The government and its corporate partners imprison women and draw up a timetable for work, pregnancy, childbirth and childcare. Men can go out to work or stay to run the prison.
 
 *This story deals with confinement, surveillance and reproductive coercion.*
 
@@ -49,8 +49,8 @@ In this imagined future, a government and its corporate partners face a labour s
 
 ## Who lives off whom?
 
-A worker clocks in each morning. Who cooked his dinner, cared for his family and raised the next shift of workers? Reading Chizuko Ueno’s *Patriarchy and Capitalism*, I tried to draw all that unpaid work in a single architectural section.
+When a factory worker clocks out, his hours are accounted for. Who makes his dinner and looks after the family? How many hours go into raising the next generation of workers?
 
-If the factory and the home shared a perimeter wall, where would I draw it?
+Reading Chizuko Ueno’s *Patriarchy and Capitalism*, I wondered how to draw that unpaid work. I put the factory and the home in a single section. Where would I draw a wall to enclose them both?
 
 </section>

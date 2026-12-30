@@ -7,7 +7,7 @@ const en = Astro.props.locale === 'en';
 const photos = [
   ['ensemble', 1805, 1264, en ? 'White prints lit red from the left and blue from the right.' : '红光从左侧、蓝光从右侧照在一组白色试件上。'],
   ['opening', 874, 850, en ? 'Looking into the hollow ribs from above.' : '从顶部开口可以看见肋条内部的空腔。'],
-  ['ribs', 874, 850, en ? 'A pair of dark slots separate red and blue strands.' : '两道狭缝把红、蓝两侧的肋条分开。'],
+  ['ribs', 874, 850, en ? 'Two narrow gaps separate the red and blue ribs.' : '两道狭缝把红、蓝两侧的肋条分开。'],
   ['reverse', 1805, 1264, en ? 'A second angle on the group, with a spiral in the foreground.' : '同一组试件的另一面，近处的肋条呈螺旋状。'],
 ] as const;
 ---
@@ -15,11 +15,11 @@ const photos = [
   <header>
     <div>
       <p class="label">// {en ? 'Light study' : '灯光试验'} &nbsp; / &nbsp; 2024</p>
-      <h2 id="finale-title">{en ? 'White PLA in red and blue' : '红蓝光下的乳白色 PLA'}</h2>
+      <h2 id="finale-title">{en ? 'Milky white PLA in red and blue light' : '红蓝光下的乳白色 PLA'}</h2>
     </div>
     <p class="caption">{en
-      ? 'Red and blue light pick out the ridges. I can see the contours from my screen again.'
-      : '灯从两边一打，肋条上的层纹就显出来了。顺着这些纹路，我又认出了当时屏幕上的那几圈线。'}</p>
+      ? 'Light from either side catches the layers on the ribs. I can trace the same loops I used to see on screen.'
+      : '两边的灯一亮，肋条上的层纹就显出来了。顺着这些纹路，我又认出了屏幕上那几圈线。'}</p>
   </header>
   <div class="prints">
     {photos.map(([name, width, height, alt]) => (

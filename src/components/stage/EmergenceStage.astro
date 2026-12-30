@@ -16,7 +16,7 @@ const { work, locale } = Astro.props;
 const en = locale === 'en';
 const { stage, cover } = work.data;
 const chapters = [
-  ['site', en ? 'Wapping' : '场地'],
+  ['site', en ? 'Site' : '场地'],
   ['form', en ? 'Massing' : '体块'],
   ['gaps', en ? 'Routes' : '流线'],
   ['audit', en ? 'C# maps' : '路网'],
@@ -33,21 +33,21 @@ const chapters = [
           <img src={assetPath(cover.src)} alt={cover.alt} width="1926" height="1283" fetchpriority="high" />
         </PortraitImage>
         <span class="pin" aria-hidden="true">THE EMERGENCE</span>
-        <figcaption>F82 &nbsp; / &nbsp; {en ? 'Looking across the Thames' : '从泰晤士河对岸看沃平'}</figcaption>
+        <figcaption>F82 &nbsp; / &nbsp; {en ? 'Wapping from across the Thames' : '从泰晤士河对岸看沃平'}</figcaption>
       </figure>
     )}
     <div class="brief">
-      <span class="pw-label">{en ? 'Wapping, London · Thesis project' : '伦敦沃平 · 毕业设计'}</span>
+      <span class="pw-label">{en ? 'Wapping, London · Thesis proposal' : '伦敦沃平 · 毕设方案'}</span>
       <h2>500 × 500 × 400 m</h2>
-      <p>{en ? 'We spent a year designing a district inside a single building. A theatre, a stadium, offices and homes would share a site half a kilometre across and rise 400 metres above the Thames.' : '泰晤士河边，我们画了一个边长约半公里的街区。摊开剖面图才看清，剧场、体育场、办公室和住宅，连同街道，都叠在一栋高 400 米的楼里。'}</p>
-      <p>{en ? 'I designed the circulation and wrote the code for the project. Where would the crowd leaving a show cross paths with someone coming home?' : '我们四个人花了一年做这份毕设。我负责流通系统和项目整体编程。画到剧场出口，既得让观众散得开，又得给住户留一条清静的路。'}</p>
+      <p>{en ? 'On the banks of the Thames we drew a district half a kilometre wide. In section, the theatre, stadium, offices, homes and even the streets are stacked inside one building, 400 metres high.' : '在泰晤士河边，我们画了一个边长约半公里的街区。摊开剖面图，剧场、体育场、办公室、住宅，连同街道，都叠在一栋高 400 米的楼里。'}</p>
+      <p>{en ? 'The four of us spent a year on this proposal. I designed the circulation and wrote the code for the project. At the theatre exit I had to give the crowd room to disperse and still leave residents a quiet way home.' : '我们四个人用了一年做这份毕设。我负责流通系统和项目整体编程。画到剧场出口，我得让散场的观众有地方走，也得给住户留一条清静的路回家。'}</p>
       <a class="screening" href="#step-film">
-        <span>{en ? 'Go to the AIGC film' : '看小组的 AIGC 短片'}</span><span>03:00 ↓</span>
+        <span>{en ? 'Watch our AI-assisted film' : '看小组的 AI 短片'}</span><span>03:00 ↓</span>
       </a>
     </div>
   </div>
 
-  <nav aria-label={en ? 'Project chapters' : '毕业设计章节'}>
+  <nav aria-label={en ? 'Project chapters' : '按章节浏览毕业设计'}>
     {chapters.map(([key, title], i) => (
       <a href={`#step-${key}`}><span>0{i+1}</span>{title}</a>
     ))}
@@ -60,27 +60,27 @@ const chapters = [
   <section class="em-chapter" id="step-print">
     <header>
       <span class="pw-label">05 / {en ? '3D printing & models' : '3D 打印与实体模型'}</span>
-      <h2>{en ? 'What a section leaves in the dark' : '把剖面模型放到灯下'}</h2>
+      <h2>{en ? 'A section model under a lamp' : '把剖面模型放到灯下'}</h2>
     </header>
     <div class="models">
       <div>
-        <h3>{en ? 'The first shadow test' : '先换视角，再换光位'}</h3>
-        <p>{en ? 'I took primary responsibility for 3D printing and helped with the modelling. In one early test we fixed a light and walked around a small model. Then we held the model still and moved the light.' : '我是组里 3D 打印的主要负责人，也参与了部分建模。早期拿小模型试光，我们先把灯固定住，绕着模型慢慢走。再站定，模型也不动，只挪那盏灯，看光能照进去多深。'}</p>
+        <h3>{en ? 'Change the view, then the light' : '先换视角，再挪灯'}</h3>
+        <p>{en ? 'I led the 3D printing and helped with the modelling. In an early test we fixed a lamp in place and walked around a small model. Then we stood still and moved just the lamp to see how far the light reached inside.' : '我主要负责组里的 3D 打印，也参与了部分建模。早期拿小模型试光，我们先固定住灯，绕着模型走。再站定，模型也不动，只挪那盏灯，看光能照进去多深。'}</p>
         <figure>
           <div class="shadows">
             <EmergenceMedia {locale} file="light-model" alt={en ? 'A small white physical model with projecting slabs, seen from above.' : '从上方看白色小模型，楼板向两侧挑出。'} />
             <EmergenceMedia {locale} file="light-view" alt={en ? 'Light falls across the opening and the stepped interior.' : '光从开口照进来，内壁逐层退台。'} />
             <EmergenceMedia {locale} file="light-edge" alt={en ? 'The right side catches light while the left side falls into shadow.' : '模型右侧迎光，左侧落在阴影里。'} />
             <EmergenceMedia {locale} file="light-centre" alt={en ? 'Light reaches the centre of the model, framed by darker edges.' : '模型中央亮了起来，四周仍暗。'} />
-            <EmergenceMedia {locale} file="light-shift" alt={en ? 'Another photograph of the same model under different shadows.' : '光源移位后，同一组楼板下的阴影也换了位置。'} />
+            <EmergenceMedia {locale} file="light-shift" alt={en ? 'After we move the lamp, the shadows under the same slabs shift.' : '挪动灯后，同一组楼板下的阴影也换了位置。'} />
           </div>
-          <figcaption>{en ? 'F10 · A single frame can read as a room from one angle and a passage from the next.' : 'F10 · 正面看，几块板围出一间房。往旁边走两步，视线从前穿到后，同一处空间又像一条走廊。'}</figcaption>
+          <figcaption>{en ? 'F10 · From the front the slabs enclose a room. A few steps to the side and you can see right through it, like a corridor.' : 'F10 · 正面看，几块板围出一间房。往旁边走两步，视线从前穿到后，同一处空间又像一条走廊。'}</figcaption>
         </figure>
       </div>
       <div>
-        <EmergenceCompare {locale} plate="lighting" labels={en ? ['Lit void', 'Lit blocks'] : ['光穿洞口', '光照体块']}
+        <EmergenceCompare {locale} plate="lighting" labels={en ? ['Lit opening', 'Lit blocks'] : ['光穿洞口', '光照体块']}
           alt={en ? 'Two photographs of the physical section model. Light shines through the deep central opening in one view and across the surrounding blocks in the other.' : '同一剖面模型的两张照片。左边，光穿过中央的深洞。右边，光落在洞口周围的体块上。'} />
-        <p class="note">{en ? 'S33 · Drag across the two photographs. First the opening catches the eye. As the block faces catch the light, the same opening recedes.' : 'S33 · 左右拖动分界线，留意中间的洞口。光从里面透出来时，第一眼就看见它。等周围的体块亮起来，同一个洞口便退到了暗处。'}</p>
+        <p class="note">{en ? 'S33 · Drag the divider. When the light comes through the opening, it draws your eye. Light the blocks around it and the opening retreats into shadow.' : 'S33 · 左右拖动分界线，留意中间的洞口。光从里面透出来时，第一眼就能看见它。等周围的体块亮起来，洞口又退回暗处。'}</p>
       </div>
     </div>
   </section>
@@ -93,7 +93,7 @@ const chapters = [
     </PortraitImage>
     <figcaption>
       <span class="pw-label">F77 / {en ? 'Interior garden' : '室内花园'}</span>
-      <span>{en ? 'Some days, a good street just lets you get home.' : '散场以后，我想给回家的人留一条这样的小路。'}</span>
+      <span>{en ? 'After the show, this is the kind of path I’d like to leave for someone walking home.' : '散场以后，我想给回家的人留一条这样的小路。'}</span>
     </figcaption>
   </figure>
   <WorkImageViewer {locale} emergence />

@@ -9,11 +9,11 @@ const { locale } = Astro.props;
 const en = locale === 'en';
 const rows = en ? ['Distance field', 'Marching Triangles', 'Contour'] : ['距离场', '三角网格求交', '等值线'];
 const iterations = [
-  [en ? 'Num = 3' : '三个点', en ? 'Three points start together.' : '三个控制点挤在原点附近，轮廓几乎是个圆。'],
-  [en ? 'Radius' : '拉开间距', en ? 'The radius separates the circles.' : '控制点离中心远了，三个圆就分开了。'],
-  [en ? 'Num = 6' : '六个点', en ? 'Six circles rotate around a common centre.' : '六个圆绕着同一个中心转。'],
-  [en ? 'Sine wave' : '改变阈值', en ? 'A changing threshold joins and separates the loops.' : '阈值按正弦规律变化，六个圆时而分开，时而相连。'],
-  [en ? 'Num = 10' : '再加四点', en ? 'Four extra points pull new lobes out of the ring.' : '在六个点外再加四个，轮廓向外多伸出四瓣。'],
+  [en ? 'Three points' : '三个点', en ? 'Three centres sit close to the origin. The outline is almost circular.' : '三个控制点挤在原点附近，轮廓几乎是个圆。'],
+  [en ? 'Spacing' : '拉开间距', en ? 'Move the centres apart and the three circles separate.' : '控制点往外移，三个圆就分开了。'],
+  [en ? 'Six points' : '六个点', en ? 'Six circles turn about a common centre.' : '六个圆绕着同一个中心转。'],
+  [en ? 'Threshold' : '改变阈值', en ? 'As a sine wave varies the threshold, the six loops join and separate.' : '阈值跟着正弦波起伏，六个圆时而分开，时而相连。'],
+  [en ? 'Four more' : '再加四点', en ? 'Four more points outside the six pull the ring out into four lobes.' : '在六个点外再加四个，轮廓就向外多伸出四瓣。'],
 ];
 ---
 <VenusWorkflow locale={locale} />
@@ -21,15 +21,15 @@ const iterations = [
 <section id="venus-matrix" aria-labelledby="matrix-title">
   <header>
     <div>
-      <h2 id="matrix-title">{en ? 'A field in five steps' : '换成三角网格再试一次'}</h2>
+      <h2 id="matrix-title">{en ? 'Trying a triangular grid' : '换成三角网格再试一次'}</h2>
       <p>{en
-        ? 'A separate reconstruction of the workshop diagrams uses triangles. Step through study 4 to see six loops join. Study 5 has ten centres, six plus four.'
-        : '这五组动画按工作坊的图解重做。点「下一帧」，看第 4 组的六个圆怎样连成一圈。第 5 组有十个点，比上面的双环少两个。'}</p>
+        ? 'These five animations recreate the workshop diagrams on a triangular grid. Use Next frame to watch the six circles join in study 4. Study 5 uses ten points, two fewer than the twin rings above.'
+        : '这五组动画照着工作坊的图解重做。点「下一帧」，看第 4 组的六个圆怎样连成一圈。第 5 组有十个点，比上面的双环少两个。'}</p>
     </div>
     <div class="transport" hidden>
-      <span class="pw-label">{en ? 'Reconstruction' : '图解演示'}</span>
+      <span class="pw-label">{en ? 'Diagram study' : '图解演示'}</span>
       <button type="button" data-play={en ? 'Play' : '播放'} data-pause={en ? 'Pause' : '暂停'}></button>
-      <button type="button" data-next>{en ? 'Step' : '下一帧'} <span aria-hidden="true">›</span></button>
+      <button type="button" data-next>{en ? 'Next frame' : '下一帧'} <span aria-hidden="true">›</span></button>
     </div>
   </header>
   <div class="matrix">
@@ -39,7 +39,7 @@ const iterations = [
     {iterations.map(([variable, description], i) => (
       <figure>
         <figcaption>
-          <span>{en ? `Iteration ${i+1}` : `第 ${i+1} 组`}</span>
+          <span>{en ? `Study ${i+1}` : `第 ${i+1} 组`}</span>
           <strong>{variable}</strong>
         </figcaption>
         <canvas role="img" aria-label={`${rows.join(' → ')}${en ? '. ' : '。'}${description}`}>{description}</canvas>

@@ -13,13 +13,13 @@ const drawing = (name: string) => assetPath(`works/hex-i-lience/drawings/${name}
 const members = [
   {
     code: '600', part: en ? 'Canopy' : '顶盖件',
-    detail: en ? 'Solid edge' : '下缘平直',
-    alt: en ? 'The 600 members light up along the single-layer canopy.' : '图中亮起的是单层顶盖上的 600，中段下缘没有开槽。',
+    detail: en ? 'No notch' : '下缘平直',
+    alt: en ? 'The highlighted 600s run across the single-layer canopy. The underside is straight at the centre.' : '亮起的是单层顶盖上的 600。看中段，下缘是平的。',
   },
   {
     code: '600A', part: en ? 'Base' : '底架件',
     detail: en ? 'Angled notch' : '下缘斜边槽',
-    alt: en ? 'The 600A members light up in both bases.' : '两组底架里的 600A 同时亮起，放大图可见中段下缘多出一道斜边槽。',
+    alt: en ? 'The highlighted 600As sit in the two bases. The enlarged profile shows an extra angled notch underneath.' : '两组底架里的 600A 同时亮起。放大图里，中段下缘多了一道斜边槽。',
   },
 ];
 ---
@@ -33,19 +33,19 @@ const members = [
       <figcaption>
         <span><b>1:1</b> {en ? 'Bedford Square · London' : '伦敦 · 贝德福德广场'}</span>
         <span class="links">
-          <a href="#step-assembly">{en ? 'Assembly drawing' : '装配图'} ↓</a>
-          <a href="#step-hand">{en ? 'Build photos' : '工坊实拍'} ↓</a>
+          <a href="#step-assembly">{en ? 'Assembly' : '看装配图'} ↓</a>
+          <a href="#step-hand">{en ? 'Build photos' : '看现场照'} ↓</a>
         </span>
       </figcaption>
     </figure>
 
     <section class="reader" id="step-cuts" aria-labelledby="cuts-heading">
       <header>
-        <h2 id="cuts-heading" class="pw-label">01 / {stage.caption}</h2>
+        <h2 id="cuts-heading" class="pw-label">01 / {en ? '600 or 600A?' : '分清 600 和 600A'}</h2>
         <span>{en ? 'Cutting list' : '加工表'} · 600 mm</span>
       </header>
       <fieldset>
-        <legend class="sr-only">{en ? 'Select a member to locate it in the frame' : '选构件编号，对照切口和安装位置'}</legend>
+        <legend class="sr-only">{en ? 'Choose a member to compare its profile and position' : '选构件编号，对照切口和安装位置'}</legend>
         {members.map(({ code, part, detail, alt }, i) => (
           <>
             <label>
@@ -70,9 +70,9 @@ const members = [
         ))}
       </fieldset>
       <p>{en
-        ? 'Switch codes and check the enlarged lower edge at the top left. Only 600A has the extra angled notch.'
-        : '切换编号，看左上角放大的切口。只有 600A 的下缘多一道斜边槽。'}</p>
-      <small>{en ? 'Drawing excerpts · For comparison only. Do not use as cutting templates.' : '下料以加工表为准，示意图不作加工依据。'}</small>
+        ? 'Switch between 600 and 600A and look at the detail at the top left. Only 600A has an angled notch underneath.'
+        : '在 600 和 600A 之间来回切换，留意左上角的放大图。两根料的下缘，只差这一道斜边槽。'}</p>
+      <small>{en ? 'Use the cutting list for fabrication. These drawings are for comparison only.' : '下料以加工表为准，示意图只供对照。'}</small>
     </section>
   </div>
   <HexJoint locale={locale} />

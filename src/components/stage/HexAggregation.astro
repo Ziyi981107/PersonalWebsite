@@ -11,43 +11,43 @@ const studies = [
   {
     width: 1144, height: 850, title: en ? 'Open ends' : '两头各留一截',
     alt: en ? 'An open run of timbers with short arms projecting at the ends.' : '一排木杆还没围合，两端各伸出一截短杆。',
-    note: en ? 'Follow the long member from one end to the other. At each end a short piece points off in a new direction.'
-      : '长杆两头各接了一截短杆。两截朝向不同，顺着它们往外接，木格就往两个方向长。',
+    note: en ? 'A short piece branches off each end of the long timber. The two ends give us different directions to build in.'
+      : '长杆两头各接一截短杆。两截朝向不同，木格可以顺着它们往两个方向接。',
   },
   {
     width: 968, height: 724, title: en ? 'Closing a loop' : '先围成一格',
     alt: en ? 'Timbers surround a single open polygon with projecting ends.' : '木杆围成一个多边形，几截杆头伸到圈外。',
-    note: en ? 'Here the path returns to its starting point. The short ends still project beyond the ring, ready to meet another unit.'
-      : '最后一根接回第一根，围成一格。圈外还露着几截杆头，下一格就从这里起。',
+    note: en ? 'The last timber meets the first. The ends sticking out of the ring give us the start of another cell.'
+      : '最后一根接回第一根，木格就合上了。圈外还露着几截杆头，下一格就从这里起。',
   },
   {
-    width: 748, height: 528, title: en ? 'Across a shared edge' : '两格共用一根杆',
+    width: 748, height: 528, title: en ? 'A shared edge' : '两格共用一根杆',
     alt: en ? 'A small cluster of adjoining timber cells.' : '几个多边形木格挨在一起，相邻两格共用一条边。',
-    note: en ? 'Look between the openings. A timber on the edge of one cell also defines the edge of the next.'
-      : '沿着第一格再围一圈。两格挨着的那条边，借用第一格的木杆就够了。',
+    note: en ? 'Trace the edge between two openings. One timber serves both cells.'
+      : '沿着第一格再围一圈。相邻的两格共用一条边，这儿就省下一根木杆。',
   },
   {
-    width: 1236, height: 865, title: en ? 'Turning the plane' : '把一格立起来',
+    width: 1236, height: 865, title: en ? 'An upright cell' : '把一格立起来',
     alt: en ? 'A raised loop stands above a spreading cluster of timbers.' : '一格木框立在平铺的木格上方。',
-    note: en ? 'One loop rises above the others. Trace its lower edge to see where the direction of the grid changes.'
+    note: en ? 'One frame stands up while the surrounding cells lie flat. The grid changes direction at the foot of that frame.'
       : '这一格往上立，旁边几格仍旧平铺。顺着立起来的木框往下找，转折就在它的底边。',
   },
   {
     width: 1308, height: 878, title: en ? 'A longer run' : '顺着一侧接长',
     alt: en ? 'Linked timber loops spread into a long, irregular strip.' : '木格连成一条长带，两侧边缘参差不齐。',
-    note: en ? 'The same short junctions now repeat along a strip. At its edge the projecting ends are still visible.'
+    note: en ? 'The cells now form a long strip. Along its edge you can still see the short ends from the first drawing.'
       : '沿一侧接下去，木格排成了长带。边上探出来的短杆，跟第一张图里两头留的那几截一样。',
   },
   {
     width: 1094, height: 925, title: en ? 'A change of level' : '两边错开高度',
     alt: en ? 'Two groups of polygonal frames joined across a change in height.' : '两片木格一高一低，在中间收窄处相接。',
-    note: en ? 'Follow the members across the narrow connection. The cells on the two sides sit at different heights.'
-      : '两片木格不在一个高度。放大中间最窄的地方，能看清哪几根杆把高低两边接到了一起。',
+    note: en ? 'The two groups sit at different heights. Zoom in on the narrow junction to see which timbers bridge the difference.'
+      : '两片木格一高一低。放大中间最窄的地方，就能看清是哪几根杆把两边接了起来。',
   },
   {
-    width: 1542, height: 1057, title: en ? 'Inside the lattice' : '一格接成一片',
+    width: 1542, height: 1057, title: en ? 'Finding the first ring' : '一格接成一片',
     alt: en ? 'An extensive branching field of open timber cells with several raised loops.' : '大片木格向几处岔开，其中几格向上立起。',
-    note: en ? 'Pick an opening near the middle and trace its outline. The ring from 5-2 is still legible inside this much larger assembly.'
+    note: en ? 'In the dense centre, it’s easier to follow the gaps. Trace the edge of one opening and you’ll find the ring from drawing 5-2.'
       : '图中央的杆件挤在一起，反倒是空出来的地方好认。沿着一个空格描一圈，就是图 5-2 里那一圈木杆。',
   },
 ];
@@ -57,11 +57,11 @@ const studies = [
   <header>
     <div>
       <span class="pw-label">{en ? '03 / Team 7 · Digital studies' : '03 / 第 7 组 · 数字模型'}</span>
-      <h2 id="studies-title">{en ? 'How does a ring become a lattice?' : '木格从哪儿往外接？'}</h2>
+      <h2 id="studies-title">{en ? 'Where does the next cell go?' : '下一格从哪儿接？'}</h2>
     </div>
     <p>{en
-      ? 'We tried combining the angled joint with the adjustable hex joint. These seven studies trace the idea from a few pieces to a lattice, before we designed the frame for Bedford Square.'
-      : '设计广场上的亭架之前，我们先在数字模型里试着把斜角榫和六角万向榫搭配起来。一圈木杆合上，外面还露着几截杆头，正好接下一格。'}</p>
+      ? 'Before designing the pavilion for Bedford Square, we tried combining angled joints with adjustable hex joints in a digital model. These seven drawings show how the ends left over from one ring could start the next.'
+      : '设计亭架前，我们在数字模型里试着把斜角榫和六角万向榫搭配起来。看这七张图，一圈木杆合上，露在外面的几截杆头正好能接下一格。'}</p>
   </header>
   <fieldset>
     <legend class="sr-only">{en ? 'Choose a digital study from series 5' : '选择第 5 系列的木格组合图'}</legend>
@@ -83,8 +83,8 @@ const studies = [
               <span class="pw-label">{en ? 'Study' : '组合图'} / {code}</span>
               <h3>{title}</h3>
               <p id={`study-${code}`}>{note}</p>
-              <small>{en ? 'Select a drawing below. Click or tap the large view to zoom in and back out.'
-                : '选下方小图换页。点大图看细部，再点一次还原。'}</small>
+              <small>{en ? 'Choose a thumbnail below. Select the large drawing to zoom in and again to zoom out.'
+                : '点下方小图换页。点大图看细部，再点一次还原。'}</small>
             </div>
           </div>
         </>

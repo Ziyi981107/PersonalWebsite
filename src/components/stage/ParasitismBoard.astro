@@ -49,9 +49,9 @@ let index = 0;
     </div>
   </figcaption>
   {(graph || ['axes', 'functional', 'perspective'].includes(study)) &&
-    <p class="pan-hint">{lang ? '左右滑动看细节，点上方链接看全图' : 'Swipe across the drawing or open the full sheet above.'} ↔</p>}
-  {graph && <select hidden aria-label={lang ? '按名称选择并放大组件' : 'Inspect a component'}>
-    <option value="">{lang ? '按名称查找组件' : 'Choose a component'}</option>
+    <p class="pan-hint">{lang ? '左右滑动看细节，点上方图名看全图。' : 'Swipe to explore, or select the title above for the full drawing.'} ↔</p>}
+  {graph && <select hidden aria-label={lang ? '按名称放大组件' : 'Enlarge a component by name'}>
+    <option value="">{lang ? '按名称选组件' : 'Choose a component'}</option>
     {drawings[0].details.map(({label}, i) =>
       <option value={i}>{String(i+1).padStart(2,'0')} / {label[lang]}</option>)}
   </select>}

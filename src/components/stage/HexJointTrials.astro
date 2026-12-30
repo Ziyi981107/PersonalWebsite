@@ -9,25 +9,25 @@ const trials = [
   {
     version: 'I', minutes: 15, fit: en ? 'Loose' : '偏松',
     note: en
-      ? 'A shallow seat was quick to cut. We could still feel play at the top of the joint.'
+      ? 'The shallow seat was quick to cut. A push at the top of the sloping timber still made it wobble.'
       : '第一版的槽浅，切得快。两根木料合上了，手一推，斜杆上端还有些晃。',
   },
   {
     version: 'II', minutes: 20, fit: en ? 'Medium' : '适中',
     note: en
-      ? 'A short tongue now projects from the foot of the slope. We had to match it to a recess in the lower timber.'
-      : '我们在斜杆下端留了一小截榫头。底下那根方木得跟着开个槽，才能把榫头嵌进去。',
+      ? 'We left a short tongue at the foot of the sloping timber and cut a matching recess in the piece below.'
+      : '我们在斜杆下端留了一小截榫头，底下的方木也得开个槽来接它。',
   },
   {
     version: 'III', minutes: 20, fit: en ? 'Medium' : '适中',
     note: en
-      ? 'The tip reaches further down into the seat. We recorded the same cutting time and fit as in II.'
-      : '把榫头再留长一点，让它往槽里多进一截。切起来还是 20 分钟，试拼的手感跟第二版差不多。',
+      ? 'We lengthened the tongue so it reached further into the seat. It still took 20 minutes to cut and felt much like II.'
+      : '榫头留长一点，就能往槽里多进一截。切起来还是 20 分钟，手感跟第二版差不多。',
   },
   {
     version: 'IV', minutes: 30, fit: en ? 'Tight' : '紧密',
     note: en
-      ? 'The cut now runs down the side of the lower timber. This joint fitted tightly and took twice as long to cut as I.'
+      ? 'This time we extended the cut down the side of the lower timber. We got the tightest fit, but at half an hour it took twice as long as the first cut.'
       : '这回把槽开到了方木侧面。两根料咬得最紧，切这一件却花了半小时，是第一版的两倍。',
   },
 ];
@@ -36,8 +36,8 @@ const trials = [
 <div class="trials">
   <h3>{en ? 'The angled joint, cut four ways' : '斜角榫的四种切法'}</h3>
   <p>{en
-    ? 'Pick a version to compare the two mating faces. The workshop log records the cutting time and the fit we felt by hand.'
-    : '选一版，看斜杆下端怎么嵌进槽里。时间只算切割，松紧按我们试拼时的手感来记。'}</p>
+    ? 'Choose a version to see how the sloping timber fits into its seat. We timed the cuts and judged the fit by hand.'
+    : '选一版，看斜杆下端怎么嵌进槽口。表里只记切割用时，松紧靠试拼时的手感判断。'}</p>
   <fieldset>
     <legend class="sr-only">{en ? 'Angled joint prototypes' : '切换斜角榫试件版本'}</legend>
     {trials.map(({ version, minutes, fit, note }, i) => {
@@ -47,13 +47,13 @@ const trials = [
           <label>
             <input type="radio" name="angled-joint" value={version} checked={i === 3} aria-describedby={`angle-note-${version}`} />
             <b>{version}</b>
-            <img src={src} alt={en ? 'Exploded and assembled views' : '斜角榫分解图和拼合图'} width="236" height="750" loading="lazy" decoding="async"/>
+            <img src={src} alt={en ? 'Angled joint, apart and assembled' : '斜角榫分解图和拼合图'} width="236" height="750" loading="lazy" decoding="async"/>
             <span>{minutes} {en ? 'min' : <small>分钟</small>}</span>
             <span>{fit}</span>
           </label>
           <div class="reading">
             <div class="caption">
-              <span>{en ? 'Cut detail' : '切口细部'} / {version}</span>
+              <span>{en ? 'Cut detail' : '切口放大'} / {version}</span>
               <span>{minutes} {en ? 'min' : '分钟'} · {fit}</span>
             </div>
             <div class="pair">
@@ -73,8 +73,8 @@ const trials = [
     })}
   </fieldset>
   <p class="conclusion">{en
-    ? 'We kept two cuts for the next round of assemblies. Prototype I was the quickest to cut. Prototype IV gave us the tightest fit.'
-    : '下一轮试拼，我们把第一版和第四版都留了下来。一个切得快，一个咬得紧。'}</p>
+    ? 'We kept I and IV for the next round of assembly tests. The first was quickest to cut and the fourth fitted best.'
+    : '下一轮试拼，我们留下了切得最快的第一版，也留下了咬得最紧的第四版。'}</p>
 </div>
 
 <style>

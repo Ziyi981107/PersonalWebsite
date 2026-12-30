@@ -9,9 +9,9 @@ import VenusFinale from './VenusFinale.astro';
 interface Props { locale: Locale }
 const en = Astro.props.locale === 'en';
 const photos = {
-  plan: [992, 992, en ? 'Loops overlapping like petals in plan.' : '程序俯视图，蓝色等值线叠成花瓣状。'],
-  stack: [1080, 1080, en ? 'The same family of contours seen obliquely above the grid.' : '同一组等值线的斜视图，各层轮廓在网格上方错开。'],
-  trial: [5376, 3024, en ? 'Loose threads hanging off two failed cone prints.' : '两个没印成的锥形试件，外壁挂着散开的细丝。'],
+  plan: [992, 992, en ? 'Overlapping blue contours look like petals from above.' : '从上方看，蓝色等值线叠成花瓣状。'],
+  stack: [1080, 1080, en ? 'An oblique view separates the layers of the same contours above the grid.' : '斜着看同一组等值线，各层轮廓在网格上方错开。'],
+  trial: [5376, 3024, en ? 'Loose strands hang from the walls of two failed cone prints.' : '两个没印成的锥形试件，外壁挂着散开的细丝。'],
   studies: [6000, 4000, en ? 'Five milky white PLA studies with open ends.' : '五个乳白色 PLA 试件，顶端都留有开口。'],
   layers: [2920, 3285, en ? 'A seam crosses the twisting ribs of the printed sculpture.' : '一道水平拼缝横穿柱身上扭转的肋条。'],
   aperture: [4700, 4000, en ? 'Warm light shows the ridges inside a hollow print.' : '暖光从试件顶部的开口透进来，照出内壁的层纹。'],
@@ -21,38 +21,38 @@ const photos = {
 const steps = [
   {
     key: 'stack', images: ['plan', 'stack'],
-    title: en ? 'Turn the drawing' : '同一段录屏，两个角度',
+    title: en ? 'Two views from one recording' : '同一段录屏，两个角度',
     text: en
-      ? 'Two frames from my C++ recording, less than two seconds apart. From above, the loops cross. Tilt the view and you can follow each one up the column.'
-      : '这两帧截自我在 2024 年录的 C++ 程序演示，前后不到两秒。俯视时，蓝线交叠在一起。视角一放低，就能分清哪一圈在上，哪一圈在下。',
+      ? 'I captured these frames less than two seconds apart in a 2024 recording of my C++ program. From above the blue lines overlap. As the view tilts, you can tell which loop sits above the next.'
+      : '这两帧截自我 2024 年录的 C++ 程序演示，相隔不到两秒。俯视时，蓝线叠在一起。视角一放低，就能分清哪一圈在上，哪一圈在下。',
   },
   {
     key: 'trial', images: ['trial'],
-    title: en ? 'The print came loose' : '没印成的两件',
+    title: en ? 'Two failed cones' : '没印成的两个锥体',
     text: en
-      ? 'We tried different speeds and supports on the Ultimaker. On these two tests, strands that should have followed a continuous wall ended up hanging in the air.'
-      : '我们在 Ultimaker 上试了不同的打印速度和支撑。取下这两个锥形试件时，本该连成外壁的料丝一根根悬在外面。',
+      ? 'We tried different print speeds and supports on the Ultimaker. On both cones, strands that should have formed the wall hung loose instead.'
+      : '我们在 Ultimaker 上试了不同的打印速度和支撑方式。取下这两个锥体时，本该连成外壁的料丝一根根垂在外面。',
   },
   {
     key: 'material', images: ['studies'],
-    title: en ? 'Which layer comes next?' : '下一层还能接上吗？',
+    title: en ? 'Could the next layer bridge the gap?' : '下一层还能接上吗？',
     text: en
-      ? 'We chose milky white PLA. Its adhesion was weaker in our trials, but after a local failure the next few layers could sometimes carry the form past the gap.'
-      : '选料时，我们特意去看外壁断开的地方。这批试件里，乳白色 PLA 黏得不算牢。可有些地方空了一小截，往上再印几层，外壁又连上了。我们最后选了它。',
+      ? 'We looked closely at the breaks in each wall. The milky white PLA didn’t stick as well in these tests, but in places the wall closed up again a few layers above a gap. That’s why we chose it.'
+      : '挑材料时，我们专看外壁断开的地方。这批试件里，乳白色 PLA 黏得不算牢。可有些地方空了一小截，往上再印几层，外壁又连上了。我们最后选了它。',
   },
   {
     key: 'print', images: ['layers', 'aperture'],
-    title: en ? 'Four sections, one column' : '腰间那道横缝',
+    title: en ? 'A seam across the ribs' : '横过肋条的那道缝',
     text: en
-      ? 'We chose the fourth digital prototype and printed the sculpture in four sections. Look for the horizontal seam across the ribs. In the light study, the same ridges become visible inside the opening.'
-      : '我们选了第四版数字原型，分四段印。顺着肋条往上看，横着穿过去的那道缝就是两段的接头。另一张是透光试件，开口里能看清内壁一层层的纹路。',
+      ? 'We chose the fourth digital prototype and printed it in four sections. The horizontal seam marks the join between two of them. Light passing through the other test piece picks out the layers inside the opening.'
+      : '我们选了第四版数字原型，分四段打印。顺着肋条往上看，横过来的那道缝就是两段的接头。另一件试件透着光，从开口能看清内壁一层层的纹路。',
   },
   {
     key: 'kuka', images: ['kuka'],
-    title: en ? 'A parallel test with KUKA' : '让喷头顺着曲面走',
+    title: en ? 'Tilting the nozzle with KUKA' : '让喷头顺着曲面走',
     text: en
-      ? 'Could the nozzle follow an overhang by tilting with it? Vaibhavi Patil explored non-planar deposition on this curved test piece. We printed the full Venus on the Ultimaker.'
-      : '遇到悬挑，能不能把喷头也斜过来？Vaibhavi Patil 用 KUKA 机械臂在这块曲面试件上另做了一组非平面打印试验。《维纳斯》的四段，我们都用 Ultimaker 打印。',
+      ? 'Could a nozzle tilt to follow an overhang? Vaibhavi Patil tried non-planar printing with a KUKA arm on this separate test piece. We printed all four sections of Venus on the Ultimaker.'
+      : '遇到悬挑的曲面，能不能把喷头也斜过来？Vaibhavi Patil 另用 KUKA 机械臂，在这件试件上探索非平面打印。《维纳斯》的四段，我们都用 Ultimaker 打印。',
   },
 ] as const;
 ---
@@ -63,7 +63,7 @@ const steps = [
   <header>
     <div>
       <p class="label">// AA DRL &nbsp; / &nbsp; 2024</p>
-      <h2 id="gallery-title">{en ? 'From contours to a print' : '录屏与试印记录'}</h2>
+      <h2 id="gallery-title">{en ? 'Screen recording and print trials' : '录屏与试印记录'}</h2>
     </div>
     <a class="pw-link pw-label" href="#lab">{en ? 'Back to the lab' : '回到叠层实验室'} ↑</a>
   </header>

@@ -11,38 +11,38 @@ const en = locale === 'en';
 const sockets = [
   { width: 307, height: 508, caption: en ? 'End slots' : '两端开槽',
     alt: en ? 'Two views of the slotted timber, before the central cut.' : '母件的两个视图。两端已开槽，中段还没下锯。' },
-  { width: 310, height: 516, caption: en ? 'Cross cut' : '中段横切',
+  { width: 310, height: 516, caption: en ? 'Crosscut' : '中段横切',
     alt: en ? 'Projection lines mark a second cut across the middle of the timber.' : '投影线标出母件中段横向切口的位置。' },
-  { width: 308, height: 513, caption: en ? 'Split body' : '母件分缝',
+  { width: 308, height: 513, caption: en ? 'Split socket' : '母件分缝',
     alt: en ? 'The joint line runs through the socket and steps around its dovetail.' : '两半母件的接缝穿过榫孔，在燕尾处转折。' },
 ];
 const steps = en ? [
-  ['Locked', 'The six faces of the key hold the two members at 120°.'],
-  ['Withdraw', 'Pull the key clear of both sockets. The members stay put.'],
-  ['Turn', 'With the key out, turn one member through 60° to the next face.'],
-  ['Relock', 'Align the sockets and seat the key. The joint now holds at 60°.'],
+  ['Locked', 'The key sits flush against all six faces of the socket. The timbers meet at 120°.'],
+  ['Withdraw', 'Keep both timbers still and pull the key all the way out of both sockets.'],
+  ['Turn', 'With the key out, turn the upper timber 60° to the next face.'],
+  ['Refit', 'Align the sockets and slide the key back in. The timbers now meet at 60°.'],
 ] : [
-  ['锁定', '六角芯的六个面贴住孔壁，夹角固定在 120°。'],
-  ['退芯', '两根方木先别动，把六角芯从上下两个榫孔里完全拔出。'],
-  ['换向', '芯拔出来后，把上面那根方木转过 60°，对准下一个面。'],
-  ['插回', '上下两孔对齐，插回六角芯。这时两根方木的夹角是 60°。'],
+  ['锁定', '六角芯的六个面贴住孔壁，两根方木的夹角固定在 120°。'],
+  ['退芯', '两根方木先别动。把六角芯从上下两个榫孔里完全拔出。'],
+  ['换向', '等芯退出两个孔，再把上面的方木转过 60°，对准下一个面。'],
+  ['插回', '对齐上下两孔，插回六角芯。两根方木现在夹成 60°。'],
 ];
 ---
 
 <section id="step-joints" aria-labelledby="joint-title">
   <header>
     <span class="pw-label">02 / {en ? 'Team 7 · Test joints' : '第 7 组 · 木榫试件'}</span>
-    <h2 id="joint-title">{en ? 'When do we commit to an angle?' : '角度能留到试拼时再定吗？'}</h2>
+    <h2 id="joint-title">{en ? 'Could we set the angle during assembly?' : '角度能留到试拼时再定吗？'}</h2>
   </header>
 
   <HexJointTrials locale={locale} />
 
   <div class="study-grid">
     <div class="tests">
-      <h3>{en ? 'A socket that comes apart' : '六角孔里，锯片进不去'}</h3>
+      <h3>{en ? 'Where the saw couldn’t reach' : '六角孔里，锯片进不去'}</h3>
       <p>{en
-        ? 'For the adjustable joint we split the body so we could reach the inside faces with a saw. Dovetails brought the halves back together. We sanded the six faces of the key to fit the opening.'
-        : '做六角万向榫时，我们把母件分成两半，露出榫孔的内壁。这样锯片才够得着。切完用燕尾把两半扣回去，再上砂机一面一面磨六角芯，磨到正好能插进去。'}</p>
+        ? 'We split the socket in two so the saw could reach its inside faces. Dovetails joined the halves again. We sanded the hexagonal key one face at a time until it slipped into the opening.'
+        : '要锯出六角孔，得先让锯片够得着孔壁。我们把母件分成两半，切完再用燕尾扣回去。六角芯则拿到砂机上，一面一面磨，磨到正好能插进去。'}</p>
       <div class="sockets">
         {sockets.map(({ width, height, caption, alt }, i) => (
           <figure>
@@ -58,12 +58,12 @@ const steps = en ? [
 
     <div class="demo" id="step-key" data-hex-joint data-pose="0">
       <div class="caption pw-label">
-        <span>{en ? 'Test 05 / Removable key' : '试件 05 / 六角万向榫'}</span>
+        <span>{en ? 'Test 05 / Hex joint' : '试件 05 / 六角万向榫'}</span>
         <span>{en ? 'Schematic' : '换向示意'}</span>
       </div>
       <svg viewBox="0 0 520 322" role="img" aria-label={en
-        ? 'The bright key lifts out of the socket before the upper timber changes direction and the key is reinserted.'
-        : '白色六角芯先沿虚线拔出，上方的木料才能转动。转过 60° 后再插回木芯。'}>
+        ? 'The white key lifts clear of both sockets. The upper timber turns 60° before the key slides back in.'
+        : '白色六角芯沿虚线完全退出两个榫孔，上方的方木转过 60°，再插回六角芯。'}>
         <defs>
           <pattern id="end-grain" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
             <path d="M0 0V5" stroke="#bcbcbc" stroke-width="1.4" opacity=".55"/>
@@ -124,24 +124,24 @@ const steps = en ? [
           ))}
         </div>
         <input type="range" min="0" max="3" step="1" value="0"
-          aria-label={en ? 'Drag through the four steps' : '拖动滑块，逐步拆装六角榫'} />
+          aria-label={en ? 'Drag through the four steps' : '拖动滑块，分四步拆装六角榫'} />
       </div>
       <ol aria-live="polite">
         {steps.map(([label, text]) => <li><b>{label}</b> · {text}</li>)}
       </ol>
       <p class="footnote">{en
-        ? '60° and 120° illustrate the turn. Our first hex joint trial recorded 120°. This was a bench test, separate from the pavilion.'
-        : '六角万向榫是研究试件，实搭没用它。初测只记录了 120°，图里转到 60° 是为了演示换向。'}</p>
+        ? 'This was a test joint. We didn’t use it in the pavilion. Our first trial recorded only 120°. The 60° position illustrates how the joint changes direction.'
+        : '六角万向榫只做了试件，实搭没用。初测只记录了 120°。图中 60° 的位置用来演示换向。'}</p>
     </div>
   </div>
 
   <details>
-    <summary>{en ? 'Five test pieces at the bench · 15 min vs 60 min' : '五件木榫实拍 · 斜角榫和六角榫各切了多久？'}</summary>
+    <summary>{en ? 'Five test joints · Cutting times for 04 and 05' : '五件木榫实拍 · 04 和 05 各切了多久？'}</summary>
     <div class="samples">
       <figure class="specimen">
         <PortraitImage {locale} href={assetPath('works/hex-i-lience/specimens.webp')}>
           <img src={assetPath('works/hex-i-lience/specimens.webp')} width="896" height="380" loading="lazy"
-          alt={en ? 'Five wooden test joints. Below, the removable hexagonal key beside the slotted body, together and in pieces.'
+          alt={en ? 'Five test joints above. Below, the hexagonal socket, the key and the two halves of the socket body.'
             : '上排是五件木榫。下排能看到六角榫孔、拔出的六角芯和分开的两半母件。'} />
         </PortraitImage>
         <figcaption>
@@ -152,12 +152,12 @@ const steps = en ? [
       </figure>
       <div>
         <div class="times">
-          <div><span>04 / {en ? 'Angled' : '斜角榫初版'}</span><b>15 <small>{en ? 'min' : '分钟'}</small></b></div>
-          <div><span>05 / {en ? 'Adjustable' : '六角万向榫初版'}</span><b>60 <small>{en ? 'min' : '分钟'}</small></b></div>
+          <div><span>04 / {en ? 'Angled joint' : '斜角榫初版'}</span><b>15 <small>{en ? 'min' : '分钟'}</small></b></div>
+          <div><span>05 / {en ? 'Hex joint' : '六角万向榫初版'}</span><b>60 <small>{en ? 'min' : '分钟'}</small></b></div>
         </div>
         <p>{en
-          ? 'Cutting time for one first attempt at each joint. The angled one felt loose. The hex joint took four times as long and fitted snugly. We could still change its angle by taking it apart.'
-          : '第一次各切一件，斜角榫一刻钟就锯完了，合上还有点松。六角万向榫整整切了一小时，插上芯就咬紧了。要换方向，得拆开重装。'}</p>
+          ? 'We timed our first attempt at each joint. The angled joint took a quarter of an hour and still had a little play. The hex joint took an hour and held snugly as soon as the key was in. To change the angle, we had to take it apart.'
+          : '第一次各切一件，斜角榫一刻钟就锯完了，合上还有点松。六角万向榫切了整整一小时，插上芯就咬紧了。要换方向，得先拔芯。'}</p>
       </div>
     </div>
   </details>

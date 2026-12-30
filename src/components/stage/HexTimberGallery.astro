@@ -14,43 +14,43 @@ const shots = [
   {
     id: 'hand', src: 'saw-chisel', width: 884, height: 350,
     alt: en ? 'A hand saw follows pencil marks. A chisel clears a slot in a vice.' : '左图的手锯沿铅笔线切入方木。右图的方木夹在台钳里，木凿正在清槽。',
-    title: en ? 'Start with hand tools' : '手锯够不到的内角',
-    note: en ? 'We sawed down to the line and chiselled out the waste between the cuts. The corners showed us where the saw couldn’t reach.'
-      : '顺着铅笔线锯到槽底，两道锯缝之间还夹着一块木头。把试件夹在台钳上，换木凿剔掉这块余料，内角再一点点清干净。',
+    title: en ? 'Where the handsaw stopped' : '手锯够不到的内角',
+    note: en ? 'We sawed down to the pencilled line. A sliver of timber remained between the cuts. With the piece clamped in a vice, we chiselled out the waste and cleaned the inside corners.'
+      : '沿铅笔线锯到槽底，两道锯缝之间还夹着一块木头。把方木夹在台钳里，换木凿剔掉余料，内角再一点点清干净。',
   },
   {
     id: 'mark', src: 'marking', width: 448, height: 504,
     alt: en ? 'A pencil traces a thin plywood template on the square timber.' : '一只手压住薄胶合板样板，另一只手用铅笔沿边描线。',
     title: en ? 'Trace the template' : '照样板描线',
     note: en ? 'We laser-cut the plywood templates. Once the stock was cut to length, we traced each profile onto the timber in pencil.'
-      : '我们用激光切割机把薄胶合板切成样板。方木按长度截好，压上样板，沿边把切口描下来。',
+      : '我们用激光切割机把薄胶合板切成样板。方木截到要用的长度，再压上样板，沿边描出切口。',
   },
   {
     id: 'saw', src: 'bandsaw', width: 448, height: 504,
     alt: en ? 'The narrow band saw blade enters the end of a timber beside a row of offcuts.' : '带锯的窄锯条切入方木端头，台面一侧排着切下来的小木块。',
-    title: en ? 'Cut in batches' : '同样的切口一起锯',
-    note: en ? 'At the band saw we could repeat the same cut across a batch. We still went back in with a chisel to clean the shoulders.'
-      : '同一种切口攒成一批，上带锯一根接一根地切。榫肩边上剩的那一点，回到工作台再用木凿修。',
+    title: en ? 'Batch cutting' : '同样的切口一起锯',
+    note: en ? 'We made the same cut on one timber after another at the band saw, then went back to the bench with a chisel to clean up the shoulders.'
+      : '同样的切口攒成一批，拿到带锯上一根接一根地切。榫肩边上剩的那一点，回到工作台再用木凿修。',
   },
   {
     id: 'refit', src: 'refit', width: 448, height: 504,
     alt: en ? 'A team member kneels on the workshop floor and files the end of a timber.' : '组员跪在工坊地上，一手按住方木，一手锉修端头。',
     title: en ? 'File it and try again' : '锉一点，试一次',
-    note: en ? 'One hand held the piece down while the other worked the file. We checked the fit against its neighbour, then tried the assembly again.'
-      : '拼到一半卡住了，我们就把方木按在地上锉端头。锉够了没有？还得拿刚才跟它配对的那根来试。',
+    note: en ? 'When a joint stuck halfway in, we held the timber against the floor and filed the end. To tell whether we’d taken off enough, we tried it against the same piece again.'
+      : '拼到一半卡住了，我们就把方木按在地上锉端头。锉掉这点够不够，还得拿刚才跟它配对的那根来试。',
   },
   {
     id: 'lift', src: 'lift', width: 840, height: 525,
     alt: en ? 'Several people lift a canopy section over the base during the studio assembly.' : '工作室内，几个人把一段顶盖抬到底架上方，另有人在下方对榫。',
-    title: en ? 'Many hands, one span' : '抬顶盖的人还不能松手',
-    note: en ? 'In the AA DRL studio we held a canopy section aloft while the team lined up the joints below. Each end had to meet its base at the same time.'
-      : '在 AA DRL 工作室试装，几个人一直托着顶盖，下面的人腾出手来对榫。只对上一头还放不下，得等另一头也对上。',
+    title: en ? 'Hold it there' : '抬顶盖的人还不能松手',
+    note: en ? 'In the AA DRL studio, some of us held the canopy up while the others lined up the joints below. We couldn’t let go until both ends were in place.'
+      : '在 AA DRL 工作室试装时，几个人一直托着顶盖，下面的人腾出手来对榫。只合上一头还放不下，得等另一头也对上。',
   },
   {
     id: 'square', src: '', width: 2160, height: 1350, alt: cover.alt,
     title: en ? 'Bedford Square, London' : '伦敦 · 贝德福德广场',
-    note: en ? 'We assembled the full-scale prototype outdoors with Team 8. The drawing gives an overall height of 1,586 mm. The people passing behind the frame give a sense of its scale.'
-      : '我们和第 8 组在广场上搭起了这座 1:1 原型。有人从后面走过，头顶比顶盖还高出一点。',
+    note: en ? 'We built scheme IV at full scale with Team 8. The drawing gives an overall height of 1,586 mm. Look at the people walking behind the pavilion. Their heads are just above the canopy.'
+      : '我们和第 8 组在广场上搭起了这座 1:1 原型。看亭架后面走过的人，头顶比顶盖还高一点。',
   },
 ];
 ---
@@ -60,9 +60,9 @@ const shots = [
 <section class="analysis" id="step-structure" aria-labelledby="analysis-title">
   <div>
     <span class="pw-label">{en ? '04 / Pavilion · Structural studies' : '04 / 亭架 · 结构模拟'}</span>
-    <h2 id="analysis-title">{en ? 'A lighter canopy' : '底架留两层，顶盖减一层'}</h2>
-    <p>{en ? 'Our angled joints let the grid spread across a plane. Team 8’s joints let it fold. For Bedford Square we kept two layers at the bases and cut the canopy back to one to save timber and weight.'
-      : '同一平面里的木格，用我们第 7 组的斜角榫来拼。两片木格要折出角度，就用第 8 组的接头。广场上搭的是方案 IV，底架保留双层，顶盖只铺一层，省了木料，也减轻了顶盖的自重。'}</p>
+    <h2 id="analysis-title">{en ? 'Two layers at the base, one overhead' : '底架留两层，顶盖减一层'}</h2>
+    <p>{en ? 'We used Team 7’s angled joints to keep the grid in one plane and Team 8’s joints where it folded. For scheme IV, the one we built in Bedford Square, we kept both layers in the bases. A single layer overhead used less timber and made the canopy lighter.'
+      : '木格在一个平面上铺开，用我们第 7 组的斜角榫。两片木格要折出角度，就用第 8 组的接头。广场上搭的是方案 IV。底架保留双层，顶盖只铺一层，省了木料，抬起来也轻些。'}</p>
   </div>
   <div class="models">
     <figure>
@@ -71,7 +71,7 @@ const shots = [
           title={en ? 'pavilion IV' : '亭架方案 IV'}
           alt={en ? 'Geometry from the simulation of IV, with one layer of timber over the span.' : '实搭方案 IV 的模拟图局部，两组底架之间的顶盖只有一层木格。'} />
       </div>
-      <figcaption><b>IV</b> {en ? 'Built · Single layer overhead' : '实搭方案 · 单层顶盖'}</figcaption>
+      <figcaption><b>IV</b> {en ? 'Built scheme · Single-layer canopy' : '实搭方案 · 单层顶盖'}</figcaption>
     </figure>
     <figure>
       <div class="plot">
@@ -79,12 +79,12 @@ const shots = [
           title={en ? 'pavilion V' : '亭架方案 V'}
           alt={en ? 'Geometry from the later simulation of V with a second layer at the lower edges of the canopy.' : '方案 V 只做了模拟。顶盖下缘局部加回了第二层木格。'} />
       </div>
-      <figcaption><b>V</b> {en ? 'Later simulation · Lower edges doubled' : '后续模拟 · 下缘加一层'}</figcaption>
+      <figcaption><b>V</b> {en ? 'Later simulation · Extra layer along lower edges' : '后续模拟 · 下缘局部加一层'}</figcaption>
     </figure>
     <div class="legend">
-      <span>{en ? 'These stress plots show the arrangement of the timber members. The simulations do not establish the load capacity of the built frame.'
-        : '两张模拟图只用来对照杆件的排布。模拟结果不能用来判定实搭亭架的承载力。'}</span>
-      <a data-portrait-open href={assetPath('works/hex-i-lience/stress-studies.webp')}>{en ? 'Original stress plots and colour keys' : '看应力原图和彩色图例'} ↗</a>
+      <span>{en ? 'Compare the timber layouts in the two simulations. These stress plots can’t tell us how much load the pavilion we built can carry.'
+        : '两张模拟图只供对照杆件排布。实搭亭架能承受多大荷载，不能靠这两张图判断。'}</span>
+      <a data-portrait-open href={assetPath('works/hex-i-lience/stress-studies.webp')}>{en ? 'Original stress plots and colour keys' : '看应力图原图与图例'} ↗</a>
     </div>
   </div>
 </section>
@@ -94,7 +94,7 @@ const shots = [
 <section class="record" aria-labelledby="record-title">
   <header>
     <div>
-      <span class="pw-label">{en ? '06 / Photographs · 01–06' : '06 / 制作与实搭 · 六张现场照'}</span>
+      <span class="pw-label">{en ? '06 / Six photographs' : '06 / 制作与实搭 · 六张现场照'}</span>
       <h2 id="record-title">{en ? 'From the bench to the square' : '从工坊到贝德福德广场'}</h2>
     </div>
     <a class="pw-label" href="#step-cuts">{en ? 'Back to the cuts' : '回看切口'} ↑</a>
@@ -113,7 +113,7 @@ const shots = [
           )}{note}</p>
           {id === 'square' && (
             <a href={workPath(locale, 'venus')+'#step-trial'}>
-              {en ? 'What happens when a print comes loose? Revisit the Venus trials' : '看《维纳斯》试印时散开的打印丝'} ↗
+              {en ? 'See the loose strands on the Venus test prints' : '看《维纳斯》试印时散开的料丝'} ↗
             </a>
           )}
         </figcaption>
@@ -124,17 +124,17 @@ const shots = [
 
 <section class="concept" id="step-concept" aria-labelledby="concept-title">
   <div>
-    <span class="pw-label">{en ? 'Concept study / Unbuilt' : '概念延展 / 未建造'}</span>
+    <span class="pw-label">{en ? 'Concept study / Unbuilt' : '概念方案 / 未建造'}</span>
     <h2 id="concept-title">{en ? 'Across the rocks' : '沿着岩岸接下去'}</h2>
-    <p>{en ? 'In this rendering we repeated the timber units along a rocky shore, letting the canopy rise over the gaps between outcrops. The coast and forest studies were both speculative.'
-      : '画这张图时，我们让木格顺着海边的岩石往前接。碰到两块岩石之间的空隙，顶盖就抬高一点，从上面跨过去。岩岸和林地都只画了概念图。'}</p>
+    <p>{en ? 'In this rendering the timber grid follows the rocky shore. Where the rocks part, the canopy lifts to span the gap. The coastal and woodland schemes stayed on paper.'
+      : '这张图里，木格顺着岩岸往前接。碰到两块岩石之间的空隙，顶盖就抬高一点，从上面跨过去。岩岸和林地都只画了概念图。'}</p>
   </div>
   <figure>
     <PortraitImage {locale} href={assetPath('works/hex-i-lience/coast-study.webp')}>
       <img src={assetPath('works/hex-i-lience/coast-study.webp')} width="2000" height="1118" loading="lazy"
       alt={en ? 'Concept rendering of a timber lattice bridging coastal rocks, viewed from behind a figure.' : '岩岸概念图。越过前景人物的肩头，能看到连成片的木格跨过海边的岩石。'} />
     </PortraitImage>
-    <figcaption>{en ? 'Rendering · Coastal study' : '概念渲染 · 岩岸'}</figcaption>
+    <figcaption>{en ? 'Coastal study · Rendering' : '岩岸方案 · 概念图'}</figcaption>
   </figure>
 </section>
 

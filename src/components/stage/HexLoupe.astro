@@ -17,10 +17,10 @@ const src = assetPath(`works/hex-i-lience/drawings/${file}.webp`);
 <div data-hex-loupe>
   <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async"/>
   <button type="button" hidden aria-pressed="false"
-    aria-label={locale === 'en' ? `Magnify ${title}` : `放大图纸 · ${title}`}>
+    aria-label={locale === 'en' ? `Enlarge ${title}` : `放大图纸 · ${title}`}>
     <span aria-hidden="true"></span>
   </button>
-  <noscript><a href={src} aria-label={locale === 'en' ? `Open ${title}` : `打开原图 · ${title}`}>↗</a></noscript>
+  <noscript><a href={src} aria-label={locale === 'en' ? `Open the original drawing · ${title}` : `看原图 · ${title}`}>↗</a></noscript>
 </div>
 
 <script>

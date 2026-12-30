@@ -5,59 +5,59 @@ locale: "en"
 number: "06"
 discipline: "software"
 title: "THE EMERGENCE"
-subtitle: "How far should a city street follow you home?"
-summary: "Four of us spent a year fitting a district into one building in London. I designed its circulation, wrote the code and led 3D printing. Follow the routes from the Thames to a front door."
+subtitle: "Where do theatregoers and residents part ways?"
+summary: "Four of us spent a year designing a megastructure in Wapping, London. One route runs 1,880 m without leaving the building. I designed the circulation, wrote the project’s code and led the 3D printing."
 year: "2025"
-role: "Ziyi Jin (Albert) · Circulation & code"
+role: "Ziyi Jin (Albert) · Circulation and programming"
 tags: ["C#", "AIGC", "3D printing"]
 plateType: "photo"
 cover:
   src: "works/the-emergence/thames.webp"
-  alt: "The proposed megabuilding on the left and the Shard on the right, seen across the Thames at sunset."
+  alt: "A composite view across the Thames at sunset, with our proposed megastructure on the left and the Shard on the right."
 synthetic: false
 stage:
   mode: "plate-compare"
   caption: "AA DRL Studio 2 · Phase I Book"
   videoUrl: "works/the-emergence/emergence.mp4"
-  compareLabels: ["Solid", "Voids"]
+  compareLabels: ["Blocks", "Gaps"]
 aiContext:
   enabled: false
   qa:
-    - question: "Why not make every route as short as possible?"
-      answer: "Picture the quickest way to the theatre running past your front door. We kept public destinations on loops and homes at the ends of branches. On F53 we also tested how much room to leave between blocks. A narrow gap can discourage through traffic. It can’t promise a quiet walk."
+    - question: "Why put homes at the ends of branches?"
+      answer: "If a branch rejoined the loop at the other end, the audience leaving the theatre could take a shortcut past someone’s front door. I connected public destinations on loops and gave residents a turn off the main route. Narrowing the path alone would do little to keep people from cutting through."
       step: "gaps"
       link: "Compare the four gap studies · F53"
-    - question: "How did a building block become part of the network?"
-      answer: "I started with each block’s centre and whether the space was public or private. The program used selected public points as hubs. It connected the hubs, added the smaller branches and adjusted the lines to fit the gaps. That last pass mattered. Two points can be close together with a whole room between them."
+    - question: "Why start with the centre of each block?"
+      answer: "First I needed to know which spaces belonged together. I marked each centre as public or private, chose hubs from the public points, linked them and added branches. To find the actual route, I had to put those lines back into the model and adjust them to the gaps between blocks."
       step: "routes"
       link: "Step through the route studies · S42–46"
-    - question: "Can two routes be compared in metres alone?"
-      answer: "Our 89 m office walk took an estimated 64 seconds, almost exactly the same time as a 342 m mechanical segment. The mode of travel changes the comparison. The four examples come from a design exercise, so they cannot predict a real commute."
+    - question: "Why do 89 m and 342 m take almost the same time?"
+      answer: "The 89 m section through the offices is on foot. We allowed about 64 seconds for that walk and 65 seconds for the 342 m ride. All four times are design estimates. They can’t tell us how long someone’s commute would actually take."
       step: "transfer"
-      link: "Compare the four segments · F70"
-    - question: "How can red mean opposite things on two maps?"
-      answer: "F71 counts steps from one starting point. Red marks the hardest places to reach. F73 measures the strength of connections along each route. Its red lines are the best connected. A deeply tucked-away public entrance or a well-connected residential shortcut would send me back to the drawing."
+      link: "Compare four estimated times · F70"
+    - question: "Does a red line mean the route needs work?"
+      answer: "That depends on the map. On the step-depth map I’d look for a theatre entrance that stayed red from several starting points. Where would the audience have to go the long way round? On the connectivity map, red outside a front door would worry me. It could be a shortcut for passers-by."
       step: "audit"
-      link: "Switch the C# maps · F71 / F73"
-    - question: "What did the white model and AIGC each contribute?"
-      answer: "Look at the bridges as they cross the stepped wall on F74. The white model sets out where the paths run. Light and planting in the AI study help us judge their apparent scale. Details shift between views, so I return to the model for geometry and to the network for reachability."
+      link: "Compare depth and connectivity · F71 / F73"
+    - question: "Can you measure the width of a bridge in the AI image?"
+      answer: "I wouldn’t trust the measurement. Trees and lights give the bridge a sense of scale, but details along the edge don’t match the white model. I check dimensions and position in the digital model. To see where I can go once I’ve crossed, I look at the route map."
       step: "model"
-      link: "Look across the bridges · F74"
+      link: "Compare the bridge model and AI image · F74"
 ---
 
 <section>
 
-## My part in the team
+## Whose door would the shortcut pass?
 
-At **AA DRL Studio 2**, the four of us divided the work into massing design, circulation, façade and structure. I was responsible for **circulation and programming across the project**, including the C# checks for step depth and connectivity. I led 3D printing and contributed to parts of the modelling.
+At **AA DRL Studio 2** the four of us divided the design work into massing, circulation, façade and structure. I was responsible for **circulation and programming across the project**. I wrote the C# calculations for step depth and connectivity, led the **3D printing** and contributed to parts of the modelling.
 
-The most useful test for me was changing the starting point. A pocket of the network might stay hard to reach from several directions. Before I added another link, I needed to know whose door it led to.
+Sometimes I left every line alone, moved the starting point and ran the calculation again. If a place was still hard to reach from several directions, I was tempted to add a shortcut. Before I drew it, I went back to the plan to see whose front door it would pass.
 
 </section>
 
 <section>
 
-## Project credits
+## Team and tutors
 
 **An Bao, Jiajia Deng, Ziyi Jin (Albert) and Ziqian Ni**
 
@@ -65,6 +65,6 @@ Architectural Association, London · Design Research Laboratory · Schumacher St
 
 Studio Master **Patrik Schumacher** · Studio Tutors **José Pareja Gómez** and **Ashwin Shah**. Special thanks to **AKT II**.
 
-**2025** dates the Phase I book. F numbers refer to its PDF pages. S numbers refer to the final presentation. The model studies, London composites and AIGC film are part of our team’s thesis.
+The model studies, London composites and AI-generated film were part of our team’s thesis. F numbers refer to PDF pages in the **2025 Phase I book**. S numbers refer to slides in the final presentation.
 
 </section>

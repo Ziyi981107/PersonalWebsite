@@ -8,27 +8,27 @@ const photo = (name: string) => assetPath(`works/shot/${name}.webp`);
 const builds = [
   {
     id: 'IA', page: '08', height: 464,
-    title: en ? 'A short, sharp impact' : '让活动件撞机架',
+    title: en ? 'A jolt to the frame' : '让活动件撞机架',
     text: en
-      ? 'The pinion draws the rack along two rails. One wire anchor rides with it. The other stays on the frame. When the wire springs back, the moving part strikes a stop and jolts the body forward.'
-      : '小齿轮带着齿条沿两根导轨滑动。钢丝一头跟着齿条走，另一头固定在机架上。一松开，钢丝就把活动件拉回来，往限位块上一撞，机身跟着往前蹿一下。',
+      ? 'A small gear pulls the rack along two rails. One end of the wire moves with the rack and the other stays fixed to the frame. As the wire springs back, the moving part hits a stop and jolts the body forwards.'
+      : '小齿轮带着齿条沿两根导轨滑动。钢丝一头跟着齿条走，另一头固定在机架上。一松开，钢丝把活动件拉回来，往限位块上一撞，机身就往前蹿一下。',
     parts: en ? ['Rack and pinion', 'Moving anchor', 'Fixed anchor', 'Guide rail']
       : ['齿轮和齿条', '齿条上的固定点', '机架上的固定点', '导轨'],
     // Point on the drawing, then end of the leader, in source pixels.
     marks: [[300,246,218,99],[135,281,58,190],[467,228,550,200],[165,362,321,400]],
-    strip: en ? 'Follow the two anchors as the wire closes.'
-      : '两处固定点靠近，钢丝框跟着收拢。',
+    strip: en ? 'As the two anchors come together, the wire frame closes.'
+      : '两处固定点相互靠近，钢丝框跟着收拢。',
   },
   {
     id: 'IB', page: '10', height: 518,
-    title: en ? 'A pair of feet on the floor' : '让钢丝脚直接蹬地',
+    title: en ? 'Wire feet on the floor' : '让钢丝脚直接蹬地',
     text: en
-      ? 'Could the wire push directly against the floor? A crank pin and connecting rod drive a guided slider. The side arms swing the bent wire feet back and forth. Their contact depends on how accurately the linkage fits.'
-      : '曲柄一转，偏心销就通过连杆推拉滑块。两边的支臂跟着摆，钢丝脚蹬着地，靠摩擦力带动机身。脚能不能踩实，得看连杆和导向件装得准不准。',
+      ? 'On IB, a crank pin and connecting rod drive a slider. Arms on either side swing the wire feet against the floor. Friction moves the robot along. How well the feet grip depends on how precisely the rod and guide fit.'
+      : 'IB 的曲柄一转，偏心销就通过连杆推拉滑块。两边的支臂跟着摆，钢丝脚蹬着地，靠摩擦力带动机身。脚能不能踩实，得看连杆和导向件装得准不准。',
     parts: en ? ['Crank pin', 'Connecting rod', 'Slider guide', 'Leg arm']
       : ['曲柄偏心销', '连杆', '滑块导轨', '支臂'],
     marks: [[171,319,56,212],[263,251,150,112],[428,171,542,97],[389,307,502,392]],
-    strip: en ? 'Assembly above, hand-driven feet below.'
+    strip: en ? 'The assembled robot above, the wire feet moved by hand below.'
       : '上排看整机，下排用手带动两侧的钢丝脚。',
   },
 ];
@@ -37,11 +37,11 @@ const builds = [
 <section class="gallery" id="step-mechanisms" aria-labelledby="gallery-title">
   <header class="heading">
     <div>
-      <p class="pw-label">04 / {en ? 'Parallel builds' : '两台原型机'} · IA + IB</p>
-      <h2 id="gallery-title">{en ? 'Hit the frame or push the floor?' : '撞机架，还是蹬地？'}</h2>
+      <p class="pw-label">04 / {en ? 'Two prototypes' : '两台原型机'} · IA + IB</p>
+      <h2 id="gallery-title">{en ? 'Hit the frame or push off the floor?' : '撞机架，还是蹬地？'}</h2>
     </div>
     <fieldset class="bar">
-      <legend class="sr-only">{en ? 'Compare mechanisms' : '切换机构图和实物照片'}</legend>
+      <legend class="sr-only">{en ? 'Switch between drawings and photographs' : '切换机构图和实物照片'}</legend>
       <label><input type="radio" name="shot-view" value="drawing" class="sr-only" checked />
         {en ? 'Drawings' : '机构图'}</label>
       <label><input type="radio" name="shot-view" value="physical" class="sr-only" />
@@ -78,10 +78,10 @@ const builds = [
           {id === 'IA' ? <div class="frames">{[0, 50, 100].map((position, i) => (
             <img loading="lazy" decoding="async" src={photo('ia-stroke')} width="2160" height="413"
               style={`object-position:${position}% center`}
-              alt={en ? `IA hand test, frame ${i + 1} of 3.` : `用手收拢 IA 的钢丝框，三张连拍中的第 ${i + 1} 张。`} />
+              alt={en ? `IA wire frame being pressed together by hand, photo ${i + 1} of 3.` : `用手收拢 IA 的钢丝框，三张连拍中的第 ${i + 1} 张。`} />
           ))}</div> : (
             <img loading="lazy" decoding="async" src={photo('ib-stroke')} width="888" height="448"
-              alt={en ? 'IB and its wire feet in two rows of three views.' : '上排三张是 IB 整机，下排三张是钢丝脚摆动的过程。'} />
+              alt={en ? 'Three views of IB above, with three stages of the wire feet swinging below.' : '上排三张是 IB 整机，下排三张是钢丝脚摆动的过程。'} />
           )}
           <figcaption>{id === 'IA' && <b>{en ? 'Hand test' : '手动测试'}</b>}{strip}</figcaption>
         </figure>
@@ -98,9 +98,9 @@ const builds = [
           alt={en ? 'IIIA, inclined rack and wire frame above the floor.' : '原型 IIIA 的钢丝框和倾斜的齿条。'} /><span>IIIA</span></div>
       </div>
       <figcaption>
-        <h3><b>II</b>{en ? 'The teeth still caught' : '能走直线了，齿轮还会卡'}</h3>
-        <p>{en ? 'We kept the rack from IA, shrank the drive and turned the gear train into a different plane. II went straight in the workshop test, though the teeth still snagged.'
-          : 'II 沿用了 IA 的齿条。我们把传动机构做小，又把整组齿轮换了个面装。试跑能走直线了，齿轮啮合时还是会卡住。'}</p>
+        <h3><b>II</b>{en ? 'A straight run with a snag' : '能走直线了，齿轮还会卡'}</h3>
+        <p>{en ? 'We kept the rack from IA, made the drive smaller and turned the gear train onto a different plane. II ran straight in the workshop, though the teeth still caught.'
+          : 'II 沿用了 IA 的齿条。我们缩小了传动机构，把整组齿轮换了个面装。工坊里试跑时，它能走直线了，齿轮咬合时还是会卡。'}</p>
       </figcaption>
     </figure>
     <figure>
@@ -109,9 +109,9 @@ const builds = [
           alt={en ? 'Side view of the rear support at left, the rack tilted towards the low end at right.' : '从侧面看 IIIA，左边的后支架抬起机身，齿条向右下方倾斜。'} />
       </div>
       <figcaption>
-        <h3><b>IIIA</b>{en ? 'Lift one end' : '把后端垫高，走得更远了'}</h3>
-        <p>{en ? 'The rear prop tipped the chassis. It moved towards the other end and travelled farther than II in our trials. We traced that change to wire friction and the guide sliding forward. Steering was still an open question.'
-          : '后面加个支架，机身一斜，机器就往另一头走了，跑得也比 II 远。我们当时的判断是，钢丝抓住了地面，导向件也跟着往前滑。可怎么控制它往哪儿走，还是没弄清。'}</p>
+        <h3><b>IIIA</b>{en ? 'Raising the rear' : '把后端垫高，走得更远了'}</h3>
+        <p>{en ? 'A prop raised the rear of the chassis. IIIA moved towards the low end and went farther than II in our trials. We thought the wire gripped the floor while the guide slid forwards. We still couldn’t choose which way it went.'
+          : '后面垫个支架，机身一斜，机器就朝低的一头走，跑得也比 II 远。我们当时猜，是钢丝抓住了地面，导向件趁势往前滑。可要它往哪儿走，还由不得我们。'}</p>
       </figcaption>
     </figure>
   </div>

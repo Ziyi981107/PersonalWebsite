@@ -9,7 +9,7 @@ const en = Astro.props.locale === 'en';
     <div class="paper" tabindex="0"></div>
     <form method="dialog">
       <p></p>
-      <button type="button" aria-pressed="false" data-fit={en ? 'Fit' : '查看全图'}>100%</button>
+      <button type="button" aria-pressed="false" data-fit={en ? 'Fit to screen' : '查看全图'}>100%</button>
       <button autofocus>{en ? 'Close' : '关闭'} ×</button>
     </form>
   </div>

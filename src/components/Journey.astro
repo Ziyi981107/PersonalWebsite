@@ -1,12 +1,12 @@
 ---
-import type { Locale } from '../i18n/ui';
+import { t, type Locale } from '../i18n/ui';
 import { disciplineMeta, workDate, type WorkEntry } from '../lib/works';
 import { workPath } from '../i18n/routes';
 import ProjectStudy from './ProjectStudy.astro';
 
 interface Props { locale: Locale; works: WorkEntry[] }
 const {locale, works} = Astro.props;
-const en = locale === 'en';
+const dict = t(locale).works;
 ---
 <div class="journey">
   <svg class="thread" fill="none" aria-hidden="true">
@@ -23,8 +23,8 @@ const en = locale === 'en';
             <p class="chapter-label"><b>{data.number}</b> {disciplineMeta(locale,data.discipline).name}</p>
             <h3>{data.title}</h3>
             <p class="synopsis">{data.summary}</p>
-            <p class="chapter-meta">{workDate(data)} &nbsp;/&nbsp; {data.synthetic ? (en ? 'Sample' : '样板') : data.stage.mode}</p>
-            <span class="explore">{en?'Open project':'查看项目'} <span>↗</span></span>
+            <p class="chapter-meta">{workDate(data)} &nbsp;/&nbsp; {data.synthetic ? dict.synthetic : data.stage.caption}</p>
+            <span class="explore">{dict.open} <span>↗</span></span>
           </div>
         </a>
       </li>
