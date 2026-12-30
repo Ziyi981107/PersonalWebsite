@@ -154,6 +154,10 @@ export class VenusStack {
     return Array.from({ length: n }, (_, i) => this.layer(i + 1));
   }
 
+  hasEdit(n: number) {
+    return this.edits.has(`${this.study}.${n}`);
+  }
+
   edit(n: number, level?: number) {
     const key = `${this.study}.${n}`;
     if (level === undefined) this.edits.delete(key);

@@ -62,7 +62,7 @@ const detailNote = en
         <>
           <img class="cutout" src={photo('part-'+name)} width={width} height={height} alt="" loading="lazy" />
           <button class="hit" type="button" style={{left:`${x/6.6}%`,top:`${y/10.014}%`}}
-            data-part={i} aria-label={route[i][0]} aria-controls={`volume-${i}`}></button>
+            data-part={i} aria-label={route[i][0]} aria-controls={`volume-${i}`}><span aria-hidden="true">0{i+1}</span></button>
         </>
       ))}
       <button type="button" class="overview" aria-label={en ? 'Return to the exploded view' : '返回分解轴测全图'}>
@@ -116,12 +116,16 @@ const detailNote = en
   .ready:not(.inspecting) .drawing { grid-column:1 / -1 }
   .ready:not(.inspecting) .reader { display:none }
   .ready:not(.inspecting) :is(.hit,.regions) { display:block }
-  /* Keep touch and keyboard targets on the print without printing a legend over it. */
+  /* Keep the touch area larger than the printed key. */
   .hit {
     position:absolute; transform:translate(-50%,-50%); width:clamp(30px,10%,44px);
     aspect-ratio:1; border-radius:50%; cursor:zoom-in; touch-action:manipulation;
   }
   .hit:focus-visible { outline:2px solid #c33029; outline-offset:0; box-shadow:0 0 0 4px #fff }
+  .hit span { display:grid; place-items:center; width:21px; aspect-ratio:1; margin:auto;
+    border-radius:50%; background:var(--bg); color:var(--ink); font:500 11px/1 "IBM Plex Mono",monospace;
+    outline:1px solid #fff; pointer-events:none }
+  .hit:is(:hover,:focus-visible) span { background:var(--trace); color:var(--bg) }
   .inspecting .drawing { width:min(100%,580px); height:clamp(350px,62svh,600px) }
   .inspecting .print { display:none }
   .inspecting .overview { display:flex; align-items:flex-start; justify-content:flex-end; cursor:zoom-out; color:#222 }

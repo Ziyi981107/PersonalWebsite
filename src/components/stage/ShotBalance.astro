@@ -87,14 +87,17 @@ const drawings = [
 
   {drawings.map(({id, name, title, text, w, h, pins, parts}) => (
     <section class="assembly" data-shot-assembly>
-      <div class="drawing">
-        <img src={photo(name)} width={w} height={h} loading="lazy"
-          alt={en ? `${id} assembly with numbered component leaders.` : `${id} 装配图，图中编号对应零件名称。`} />
-        {pins.map(([x,y],i) => (
-          <label class="pin" for={`part-${id}-${i}`} aria-hidden="true" title={parts[i]}
-            style={`left:clamp(16px,${x/w*100}%,100% - 16px);top:${y/h*100}%`}>{i+1}</label>
-        ))}
-      </div>
+      <figure>
+        <div class="drawing">
+          <img src={photo(name)} width={w} height={h} loading="lazy"
+            alt={en ? `${id} assembly with numbered component leaders.` : `${id} 装配图，图中编号对应零件名称。`} />
+          {pins.map(([x,y],i) => (
+            <label class="pin" for={`part-${id}-${i}`} aria-hidden="true" title={parts[i]}
+              style={`left:clamp(10px,${x/w*100}%,100% - 10px);top:${y/h*100}%`}>{i+1}</label>
+          ))}
+        </div>
+        <figcaption class="located-name" hidden></figcaption>
+      </figure>
       <div class="legend">
         <div>
           <p class="pw-label">{id} / {id === 'IIIC' ? 'P.18' : 'P.20'}</p>
@@ -106,7 +109,7 @@ const drawings = [
           <div class:list={['parts', { mounts: id === 'IIIC' }]}>
             {parts.map((part, i) => (
               <label>
-                <input type="radio" class="sr-only" id={`part-${id}-${i}`} name={`shot-part-${id}`} value={i} />
+                <input type="radio" class="sr-only" id={`part-${id}-${i}`} name={`shot-part-${id}`} value={i} checked={i === 0} />
                 <b>{i+1}</b>{part}
               </label>
             ))}
@@ -137,14 +140,30 @@ const drawings = [
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-shot-assembly]').forEach(assembly => {
-    const pins = assembly.querySelectorAll<HTMLElement>('.pin');
+    const pins = Array.from(assembly.querySelectorAll<HTMLLabelElement>('.pin'));
+    const name = assembly.querySelector<HTMLElement>('.located-name')!;
     const parts = assembly.querySelector('fieldset')!;
     function locate() {
       const selected = parts.querySelector<HTMLInputElement>('input:checked');
-      pins.forEach((pin, i) => pin.classList.toggle('located', selected?.value === String(i)));
+      if (!selected) return;
+      const index = Number(selected.value);
+      pins.forEach((pin, i) => pin.classList.toggle('located', i === index));
+      name.textContent = `${String(index + 1).padStart(2,'0')} / ${pins[index].title}`;
     }
     parts.disabled = false;
+    name.hidden = false;
     parts.addEventListener('change', locate);
+    // A label's default action also focuses the off-screen radio. Activate
+    // it once without moving focus, resolving overlapping hit areas by distance.
+    pins.forEach(pin => pin.addEventListener('click', event => {
+      event.preventDefault();
+      const distance = (label: HTMLLabelElement) => {
+        const r = label.getBoundingClientRect();
+        return Math.hypot(event.clientX - r.x - r.width / 2, event.clientY - r.y - r.height / 2);
+      };
+      const nearest = event.detail ? pins.reduce((a,b) => distance(a) <= distance(b) ? a : b) : pin;
+      if (nearest.control instanceof HTMLInputElement && !nearest.control.checked) nearest.control.click();
+    }));
     locate();
   });
 </script>
@@ -163,6 +182,8 @@ const drawings = [
   .cage img { aspect-ratio:1.4; object-fit:contain }
   .assembly { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); align-items:center; gap:var(--gutter) }
   .drawing { position:relative }
+  .assembly .located-name { padding-block:10px; min-height:44px; color:var(--ink); border-bottom:1px solid var(--edge);
+    font-size:13px; line-height:24px; font-variant-numeric:tabular-nums }
   .pin { position:absolute; transform:translate(-50%,-50%); display:grid; place-items:center;
     width:clamp(16px,1.85vw,29px); aspect-ratio:1; border-radius:50%; background:var(--ink);
     color:#050505; font-size:clamp(11px,1.25vw,19px); font-weight:600; line-height:1 }
@@ -179,8 +200,10 @@ const drawings = [
     padding:6px; border-top:1px solid var(--line); line-height:1.4 }
   b { font-weight:500 }
   fieldset:enabled label { cursor:pointer }
-  fieldset:enabled label:hover { background:#191919 }
-  .parts label:has(:checked) { background:var(--accent); color:#090909 }
+  @media(hover:hover) {
+    fieldset:enabled .parts label:not(:has(:checked)):hover { background:var(--hover); color:var(--ink) }
+  }
+  .parts label:has(:checked) { background:var(--ink); color:var(--bg) }
   label:has(:focus-visible) { outline:2px solid var(--ink); outline-offset:2px }
   .weights { display:grid; grid-template-columns:2.43fr 1.12fr .8fr; gap:16px }
   .weights figcaption { color:var(--copy) }
@@ -206,10 +229,11 @@ const drawings = [
     .weights { grid-template-columns:1.12fr .8fr }
     .weights figure:first-child { grid-column:1/-1 }
     .weights figcaption,label { font-size:12px }
+    .pin.located { width:20px; font-size:13px; outline-offset:1px; box-shadow:0 0 0 2px #000 }
   }
 
   .balance:lang(zh) h3 { margin-block:10px }
-  .balance:lang(zh) :is(legend,label,.weights figcaption) { font-size:var(--shot-small); letter-spacing:.02em; line-height:1.75 }
+  .balance:lang(zh) :is(legend,.parts label,.weights figcaption) { font-size:var(--shot-small); letter-spacing:.02em; line-height:1.75 }
   .parts:lang(zh) b { color:var(--muted); font-variant-numeric:tabular-nums }
   .parts:lang(zh) label:has(:checked) b { color:inherit }
   .legend:lang(zh) fieldset { min-width:0 }

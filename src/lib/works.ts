@@ -37,7 +37,20 @@ export function disciplineMeta(locale: Locale, discipline: Discipline) {
   return ui[locale].disciplines[discipline];
 }
 
-/** Stage mode → the meta label shown on cards and detail pages. */
+/** Describe the interaction on each card without changing project metadata. */
+export function workAction(data: WorkEntry['data'], locale: Locale) {
+  const actions: Record<string, [string, string]> = {
+    parasitism: ['Unpack the volumes', '拆看体块'],
+    'dark-journey': ['Inspect the silhouettes', '查看剪影'],
+    venus: ['Trace a contour', '追踪等值线'],
+    'hex-i-lience': ['Turn the timber joint', '拆装木榫'],
+    shot: ['Try the remote', '试控摆锤'],
+    'the-emergence': ['Compare routes', '对照路线'],
+  };
+  return actions[data.slug]?.[locale === 'en' ? 0 : 1] ?? stageLabel(data.stage.mode, locale);
+}
+
+/** Stage mode → the fallback label on cards and the label on detail pages. */
 export function stageLabel(mode: StageMode, locale: Locale): string {
   const labels = {
     'immersive-3d': ['3D viewer', '三维视图'],

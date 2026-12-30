@@ -111,7 +111,7 @@ const legs: { file: Plate; label: string; distance: number; time: string }[] = [
             <input class="sr-only" type="radio" name="leg" id={`leg-${file}`} value={file} checked={i===1} />
             <label class="row" for={`leg-${file}`}><span>{label}</span><span>{distance} m</span><span>{time}</span></label>
             <div class="diagram">
-              <EmergenceMedia {locale} {file} alt={en ? `${distance} m segment of the ${label.toLowerCase()} network picked out in the building.` : `路网中高亮的是${label}路段，长 ${distance} 米。`} />
+              <EmergenceMedia {locale} {file} defer={i !== 1} alt={en ? `${distance} m segment of the ${label.toLowerCase()} network picked out in the building.` : `路网中高亮的是${label}路段，长 ${distance} 米。`} />
             </div>
           </div>
         ))}

@@ -32,7 +32,7 @@
 .pw-palette__close kbd {font-size:12px;border-color:var(--edge)}
 .pw-palette__close span {display:none;font-size:22px}
 .pw-palette__input input::placeholder {color:var(--muted)}
-.pw-palette .pw-palette__list {min-height:0;height:min(55svh,460px);max-height:none;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
+.pw-palette .pw-palette__list {min-height:0;max-height:min(55svh,460px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--edge) transparent}
 .pw-palette__group,.pw-palette__empty,.pw-palette__foot {padding:12px 20px;color:var(--muted)}
 .pw-palette__foot {display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);flex:none}
 .pw-palette__group {font-size:11px;letter-spacing:.1em;padding-block:16px 6px}
@@ -41,6 +41,8 @@
 .pw-palette__item[aria-selected=true] {background:var(--hover);color:var(--ink);box-shadow:inset 2px 0 currentColor}
 .pw-palette__item[aria-selected=true] span:first-child {opacity:1}
 .pw-palette__item span:last-child {margin-left:auto;white-space:nowrap}
+.pw-palette__item small {display:block;margin-top:3px;font-size:12px;color:var(--muted)}
+.pw-palette__item mark {color:var(--ink);background:transparent;text-decoration:underline;text-underline-offset:3px}
 .pw-palette__foot [role=status] {font-variant-numeric:tabular-nums}
 @media(pointer:coarse),(max-width:600px) {
   .pw-palette {--gap:max(10px,env(safe-area-inset-top));font-size:14px}
@@ -58,11 +60,10 @@ mark {background:var(--accent);color:var(--bg)}
 .pw-kv {display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:14px}
 .pw-kv dt {color:var(--muted)}
 .pw-kv dd {text-align:right}
-.pw-tagrow,.pw-work__nav,.pw-stack {display:flex;flex-wrap:wrap;gap:10px}
+.pw-tagrow,.pw-stack {display:flex;flex-wrap:wrap;gap:10px}
 .pw-tag {padding:5px 10px;border:1px solid var(--line);color:var(--copy);border-radius:3px}
 .pw-mt-4,.pw-mt-5,.pw-mt-6 {margin-top:20px}
 .pw-mt-8 {margin-top:44px}
-.pw-work__nav {justify-content:space-between}
 .pw-lead {color:var(--copy);max-width:62ch;font-size:clamp(16px,1.4vw,21px);line-height:1.7}
 .pw-num,.pw-step[aria-current=true] .pw-label,.pw-palette__prompt,.pw-work__title>.pw-label {color:var(--accent)}
 .pw-stage {align-items:start}

@@ -18,9 +18,13 @@ const src = assetPath(`works/hex-i-lience/drawings/${file}.webp`);
   <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async"/>
   <button type="button" hidden aria-pressed="false"
     aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Escape"
-    title={locale === 'en' ? 'Zoom · Drag or use arrow keys to pan · Esc to fit' : '点按放大，拖动或按方向键平移，Esc 还原'}
+    title={locale === 'en' ? 'Move, drag or use arrows to pan · Click or Esc to fit' : '移动、拖动或按方向键平移，点按或 Esc 还原'}
     aria-label={locale === 'en' ? `Magnify ${title}` : `放大图纸 · ${title}`}>
     <span aria-hidden="true"></span>
+    <small aria-hidden="true">
+      <i>{locale === 'en' ? 'Move or drag · Click to fit' : '移动或拖动平移 · 点按还原'}</i>
+      <i>{locale === 'en' ? 'Drag to pan · Tap − to fit' : '拖动平移 · 点 − 还原'}</i>
+    </small>
   </button>
   <noscript><a href={src} aria-label={locale === 'en' ? `Open ${title}` : `打开原图 · ${title}`}>↗</a></noscript>
 </div>
@@ -36,14 +40,28 @@ const src = assetPath(`works/hex-i-lience/drawings/${file}.webp`);
     image.style.setProperty('--scale', String(scale));
     const active = () => button.getAttribute('aria-pressed') === 'true';
 
-    function focusAt(left: number, top: number) {
+    // object-fit:contain leaves letterboxing. Only the actual print beyond
+    // the viewport is pannable, never the magnified margins.
+    function geometry() {
+      const box = button.getBoundingClientRect();
+      const w = image.naturalWidth || image.width, h = image.naturalHeight || image.height;
+      const fit = Math.min(box.width / w, box.height / h);
+      const width = w * fit, height = h * fit;
+      return { box, width, height, dx:Math.max(0, width * scale - box.width), dy:Math.max(0, height * scale - box.height) };
+    }
+    function focusAt(left: number, top: number, {box, dx, dy} = geometry()) {
+      if (!box.width || !box.height) return;
       x = Math.min(100, Math.max(0, left));
       y = Math.min(100, Math.max(0, top));
-      image.style.transformOrigin = `${x}% ${y}%`;
+      const ox = 50 + (x - 50) * dx / ((scale - 1) * box.width);
+      const oy = 50 + (y - 50) * dy / ((scale - 1) * box.height);
+      image.style.transformOrigin = `${ox}% ${oy}%`;
     }
     function atPointer(event: MouseEvent) {
-      const bounds = button.getBoundingClientRect();
-      focusAt((event.clientX - bounds.left) * 100 / bounds.width, (event.clientY - bounds.top) * 100 / bounds.height);
+      const rect = geometry();
+      const { box, width, height } = rect;
+      focusAt(50 + (event.clientX - box.left - box.width / 2) * 100 / width,
+        50 + (event.clientY - box.top - box.height / 2) * 100 / height, rect);
     }
     function reset() {
       pan = null;
@@ -60,22 +78,43 @@ const src = assetPath(`works/hex-i-lience/drawings/${file}.webp`);
     button.addEventListener('pointerdown', event => {
       if (!event.isPrimary || event.button !== 0) return;
       dragged = false;
-      if (!active() || event.pointerType === 'mouse') return;
+      if (!active()) return;
       pan = { id:event.pointerId,left:event.clientX,top:event.clientY,x,y };
       button.setPointerCapture(event.pointerId);
     });
     button.addEventListener('pointermove', (event) => {
       if (!active()) return;
-      if (event.pointerType === 'mouse') return atPointer(event);
-      if (pan?.id !== event.pointerId) return;
+      if (pan?.id !== event.pointerId) {
+        if (!pan && event.pointerType === 'mouse' && !event.buttons) atPointer(event);
+        return;
+      }
       const dx = event.clientX - pan.left, dy = event.clientY - pan.top;
       if (!dragged && Math.hypot(dx,dy) < 5) return;
       dragged = true;
       // Translate the enlarged sheet with the finger, clamping to the print.
-      focusAt(pan.x - 100 * dx / (button.clientWidth * (scale - 1)),
-        pan.y - 100 * dy / (button.clientHeight * (scale - 1)));
+      const rect = geometry();
+      focusAt(rect.dx ? pan.x - 100 * dx / rect.dx : 50, rect.dy ? pan.y - 100 * dy / rect.dy : 50, rect);
     });
+    // A tap immediately after a fast pan may end without a synthetic click.
+    // Only consume a stationary single touch on the enlarged sheet.
+    let tap: Touch | undefined;
+    button.addEventListener('touchstart', event => {
+      tap = active() && event.touches.length === 1 ? event.touches[0] : undefined;
+    }, { passive:true });
+    button.addEventListener('touchend', event => {
+      const start = tap;
+      tap = undefined;
+      if (!start || !active() || dragged || event.touches.length || !event.cancelable) return;
+      const end = event.changedTouches[0];
+      if (start.identifier !== end.identifier || Math.hypot(end.clientX - start.clientX, end.clientY - start.clientY) >= 5) return;
+      event.preventDefault();
+      reset();
+    }, { passive:false });
     button.addEventListener('lostpointercapture', () => { pan = null; });
+    button.addEventListener('pointercancel', () => { tap = undefined; pan = null; dragged = false; });
+    const refit = () => { if (active()) focusAt(x, y); };
+    new ResizeObserver(refit).observe(button);
+    image.addEventListener('load', refit);
     button.addEventListener('blur', reset);
     button.addEventListener('keydown', (event) => {
       if (!active() || event.altKey || event.metaKey || event.ctrlKey) return;
@@ -103,7 +142,18 @@ const src = assetPath(`works/hex-i-lience/drawings/${file}.webp`);
     color:var(--ink); background:#050505e0; width:30px; height:30px; border:1px solid #777;
     border-radius:var(--key-radius); font-size:18px; box-shadow:0 2px 8px #0007 }
   button span::after { content:'+' }
-  button[aria-pressed=true] { cursor:zoom-out; touch-action:pinch-zoom; user-select:none }
+  button[aria-pressed=true] { cursor:grab; touch-action:pinch-zoom; user-select:none }
+  button[aria-pressed=true]:active { cursor:grabbing }
+  button small { display:none; position:absolute; left:6px; bottom:6px; max-width:calc(100% - 50px);
+    background:#050505e6; color:var(--ink); border-radius:var(--key-radius); text-align:left;
+    padding:5px 7px; font-size:11px; line-height:1.4; pointer-events:none }
+  button[aria-pressed=true] small { display:block }
+  small i { font-style:normal }
+  small i:last-child { display:none }
+  @media (pointer:coarse),(hover:none) {
+    small i:first-child { display:none }
+    small i:last-child { display:inline }
+  }
   button[aria-pressed=true] span { background:var(--ink); color:var(--bg) }
   button[aria-pressed=true] span::after { content:'−' }
   [data-hex-loupe]:has([aria-pressed=true]) img { transform:scale(var(--scale)) }

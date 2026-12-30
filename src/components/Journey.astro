@@ -1,6 +1,6 @@
 ---
 import type { Locale } from '../i18n/ui';
-import { disciplineMeta, stageLabel, workDate, type WorkEntry } from '../lib/works';
+import { disciplineMeta, workAction, workDate, type WorkEntry } from '../lib/works';
 import { workPath } from '../i18n/routes';
 import ProjectStudy from './ProjectStudy.astro';
 
@@ -23,7 +23,7 @@ const en = locale === 'en';
             <p class="chapter-label"><b>{data.number}</b> {disciplineMeta(locale,data.discipline).name}</p>
             <h3>{data.title}</h3>
             <p class="synopsis">{data.summary}</p>
-            <p class="chapter-meta">{workDate(data)} &nbsp;/&nbsp; {data.synthetic ? (en ? 'Sample' : '样板') : stageLabel(data.stage.mode, locale)}</p>
+            <p class="chapter-meta">{workDate(data)} &nbsp;/&nbsp; {data.synthetic ? (en ? 'Sample' : '样板') : workAction(data, locale)}</p>
             <span class="explore">{en?'Open project':'查看项目'} <span>↗</span></span>
           </div>
         </a>

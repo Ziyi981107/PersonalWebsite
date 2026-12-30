@@ -72,7 +72,7 @@ const readings = [
                     checked={i===0} aria-describedby={`note-${file}`} />
                   <label for={file}>{name}</label>
                   <figure>
-                    <EmergenceMedia {locale} {file} alt={`${detail} ${alt}`} />
+                    <EmergenceMedia {locale} {file} alt={`${detail} ${alt}`} defer={ref !== 'F71' || i !== 0} />
                     <figcaption id={`note-${file}`}>{detail}</figcaption>
                   </figure>
                 </div>
@@ -101,7 +101,7 @@ const readings = [
 
 <style>
   .reader { display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,1fr); grid-template-rows:auto 1fr;
-    background:var(--panel); border:1px solid var(--line); --inset:clamp(22px,3vw,48px) }
+    --inset:clamp(22px,3vw,48px) }
   .F71,.F73 { display:contents }
   /* Both interpretations size the same cells. Switching metrics or origins
      leaves the drawing, its selectors and the following chapter in place. */
@@ -122,10 +122,10 @@ const readings = [
   .reader>fieldset,.interpretation { grid-column:2; min-width:0; margin-inline:var(--inset) }
   .reader>fieldset { display:flex; padding-top:var(--inset); grid-row:1 }
   label { flex:1; position:relative; cursor:pointer; font-size:14px; color:var(--copy); padding:12px 0;
-    text-align:center; border:1px solid #3b4246 }
+    text-align:center; border:1px solid var(--control) }
   label span { font-size:12px; margin-right:6px }
   label+label { margin-left:-1px }
-  label:hover,label:has(:checked),input:checked+label { color:var(--ink); background:#1c1e20 }
+  label:hover,label:has(:checked),input:checked+label { color:var(--ink); background:var(--hover) }
   label:has(:checked),input:checked+label { border-color:var(--ink); z-index:1 }
   label:has(:focus-visible),input:focus-visible+label { outline:2px solid var(--ink); outline-offset:3px }
   .interpretation { grid-row:2; padding:24px 0 var(--inset); align-self:start }

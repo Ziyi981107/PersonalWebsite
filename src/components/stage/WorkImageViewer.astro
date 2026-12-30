@@ -6,12 +6,15 @@ const en = Astro.props.locale === 'en';
 
 <dialog class="pw-popover" aria-label={en ? 'Image viewer' : '查看大图'} data-work-viewer data-emergence-zoom={Astro.props.emergence}>
   <div class="viewer">
-    <div class="paper" tabindex="0" role="region" aria-label={en ? 'Enter to zoom, arrow keys to pan' : '回车缩放，方向键平移'}></div>
+    <div class="paper" tabindex="0" role="region" aria-label={en ? 'Image' : '大图'}></div>
     <form method="dialog">
-      <p role="status" data-error={en ? 'Image unavailable' : '图片加载失败'}></p>
-      <a target="_blank" rel="noopener">{en ? 'Original ↗' : '原图 ↗'}</a>
-      <button type="button" aria-pressed="false" data-fit={en ? 'Fit' : '全图'}>100%</button>
-      <button autofocus>{en ? 'Close' : '关闭'} ×</button>
+      <div class="notes">
+        <p role="status" data-error={en ? 'Image unavailable' : '图片加载失败'}></p>
+        <small id="viewer-hint">{en ? 'Click or Enter to zoom · Drag or use arrows to pan · Esc to close' : '点击或回车缩放 · 拖动或方向键平移 · Esc 关闭'}</small>
+      </div>
+      <a target="_blank" rel="noopener">{en ? 'Original size ↗' : '原始尺寸 ↗'}</a>
+      <button type="button" disabled data-fit={en ? 'Fit' : '全图'}>100%</button>
+      <button>{en ? 'Close' : '关闭'} ×</button>
     </form>
   </div>
 </dialog>
@@ -19,21 +22,41 @@ const en = Astro.props.locale === 'en';
 <script>
   const dialog = document.querySelector<HTMLDialogElement>('[data-work-viewer]');
   if (dialog?.showModal) {
-    const portrait = matchMedia('(orientation:portrait) and (max-width:960px)');
+    const touch = matchMedia('(pointer:coarse), (orientation:portrait) and (max-width:960px)');
     const paper = dialog.querySelector<HTMLElement>('.paper')!;
     const zoom = dialog.querySelector<HTMLButtonElement>('button[type=button]')!;
     const caption = dialog.querySelector('p')!;
     const original = dialog.querySelector('a')!;
     let opener: HTMLAnchorElement | undefined;
     let drag: { id:number; x:number; y:number; left:number; top:number } | undefined;
-    let panned = false;
+    let panned = false, touchInput = false;
+    let zoomWidth = 0, zoomLabel = '100%';
     const setSize = (full: boolean, x = .5, y = .5) => {
+      full = full && !zoom.disabled;
       paper.classList.toggle('full', full);
-      zoom.setAttribute('aria-pressed', String(full));
-      zoom.textContent = full ? zoom.dataset.fit! : '100%';
+      paper.style.setProperty('--zoom-width', `${zoomWidth}px`);
+      zoom.textContent = full ? zoom.dataset.fit! : zoomLabel;
       paper.scrollLeft = paper.scrollWidth * x - paper.clientWidth / 2;
       paper.scrollTop = paper.scrollHeight * y - paper.clientHeight / 2;
     };
+    function measure() {
+      const image = paper.querySelector('img');
+      if (!dialog?.open || !image?.naturalWidth || !paper.offsetHeight) return;
+      const { naturalWidth:w, naturalHeight:h } = image;
+      const fit = Math.min(paper.offsetWidth / w, paper.offsetHeight / h);
+      const factor = touch.matches ? Math.min(1, fit * 2.5) : 1;
+      zoomWidth = w * factor;
+      zoomLabel = factor < 1 ? '2.5×' : '100%';
+      zoom.disabled = fit * 1.05 >= 1;
+      paper.toggleAttribute('data-zoomable', !zoom.disabled);
+      if (zoom.disabled || touch.matches) paper.removeAttribute('aria-describedby');
+      else paper.setAttribute('aria-describedby', 'viewer-hint');
+      const x = (paper.scrollLeft + paper.clientWidth / 2) / paper.scrollWidth;
+      const y = (paper.scrollTop + paper.clientHeight / 2) / paper.scrollHeight;
+      setSize(paper.classList.contains('full'), x, y);
+    }
+    new ResizeObserver(measure).observe(paper, { box:'border-box' });
+    touch.addEventListener('change', measure);
     zoom.addEventListener('click', () => setSize(!paper.classList.contains('full')));
     paper.addEventListener('keydown', event => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
@@ -42,6 +65,7 @@ const en = Astro.props.locale === 'en';
     });
     paper.addEventListener('pointerdown', event => {
       panned = false;
+      touchInput = event.pointerType === 'touch';
       if (event.button !== 0 || event.pointerType !== 'mouse' || !paper.classList.contains('full') ||
           !(event.target instanceof HTMLImageElement)) return;
       drag = { id:event.pointerId,x:event.clientX,y:event.clientY,left:paper.scrollLeft,top:paper.scrollTop };
@@ -58,7 +82,7 @@ const en = Astro.props.locale === 'en';
       paper.addEventListener(event, () => { drag = undefined; });
     }
     paper.addEventListener('click', event => {
-      if (panned || zoom.disabled || !(event.target instanceof HTMLImageElement)) return;
+      if (touch.matches || touchInput || panned || zoom.disabled || !(event.target instanceof HTMLImageElement)) return;
       if (paper.classList.contains('full')) return setSize(false);
       const image = event.target;
       if (!image.naturalWidth) return;
@@ -77,7 +101,7 @@ const en = Astro.props.locale === 'en';
       const controls = dialog.querySelector('form')!;
       let tap: Touch | undefined;
       controls.addEventListener('touchstart', event => {
-        tap = moving && portrait.matches && event.touches.length === 1 ? event.touches[0] : undefined;
+        tap = moving && touch.matches && event.touches.length === 1 ? event.touches[0] : undefined;
       }, { passive:true });
       controls.addEventListener('touchend', event => {
         const start = tap;
@@ -103,20 +127,25 @@ const en = Astro.props.locale === 'en';
     });
     document.querySelectorAll<HTMLAnchorElement>('.pw-work a:is([data-enlarge],[data-portrait-open])').forEach(link => {
       link.setAttribute('aria-haspopup', 'dialog');
+      const photo = link.closest('.pw-photo')?.querySelector('img');
+      if (photo?.alt) link.setAttribute('aria-label', link.getAttribute('aria-label') + ' · ' + photo.alt);
       link.addEventListener('click', event => {
-        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+            !link.matches('[data-enlarge],[data-portrait-open]')) return;
         event.preventDefault();
         opener = link;
         const image = new Image();
-        const source = link.querySelector('img') ?? link.closest('.pw-photo')?.querySelector('img');
+        const source = link.querySelector('img') ?? photo;
         image.alt = source?.alt || link.textContent?.trim() || link.getAttribute('aria-label') || '';
         image.draggable = false;
         zoom.disabled = true;
+        paper.removeAttribute('data-zoomable');
+        paper.removeAttribute('aria-describedby');
         paper.setAttribute('aria-busy','true');
         image.addEventListener('load', () => {
           if (!paper.contains(image)) return;
           paper.removeAttribute('aria-busy');
-          zoom.disabled = false;
+          measure();
         });
         image.addEventListener('error', () => {
           if (!paper.contains(image)) return;
@@ -129,6 +158,7 @@ const en = Astro.props.locale === 'en';
         original.href = link.href;
         dialog.showModal();
         setSize(false);
+        paper.focus({ preventScroll:true });
       });
     });
   }
@@ -137,31 +167,41 @@ const en = Astro.props.locale === 'en';
 <style>
   dialog { width:96%; max-width:none; max-height:none; margin:auto }
   .viewer { height:92dvh; display:grid; grid-template-rows:minmax(0,1fr) auto; background:#000 }
-  .paper { min-width:0; min-height:0; display:flex; overflow:auto; overscroll-behavior:contain; user-select:none; cursor:zoom-in }
+  .paper { min-width:0; min-height:0; display:flex; overflow:auto; overscroll-behavior:contain; user-select:none }
+  .paper[data-zoomable] { cursor:zoom-in }
   .paper[aria-busy] { cursor:progress }
   .paper.full { cursor:grab }
   .paper.full:active { cursor:grabbing }
   .paper:focus-visible { outline-offset:-4px }
   .paper :global(img) { width:100%; height:100%; object-fit:contain; margin:auto }
-  .paper.full :global(img) { flex:none; max-width:none; width:auto; height:auto }
+  .paper.full :global(img) { flex:none; max-width:none; width:var(--zoom-width); height:auto }
   form { display:flex; align-items:center; font-size:13px; background:var(--panel); border-top:1px solid var(--edge); padding:10px 14px; gap:12px }
-  p { flex:1; min-width:0; color:var(--copy); line-height:1.6; max-height:15dvh; overflow:auto; overscroll-behavior:contain }
+  .notes { flex:1; min-width:0; color:var(--copy); line-height:1.6; max-height:15dvh; overflow:auto; overscroll-behavior:contain }
+  small { display:block; color:var(--muted); font-size:12px; margin-top:4px }
+  .paper:not([data-zoomable]) + form small { display:none }
   form a { display:inline-flex; align-items:center; min-height:44px; color:var(--copy); white-space:nowrap }
-  form button { border:1px solid #555; padding:8px 10px; min-height:44px; min-width:76px }
-  button:hover { background:var(--hover) }
-  button:disabled { opacity:.5 }
+  form button { border:1px solid var(--control); padding:8px 10px; min-height:44px; min-width:72px }
+  button:enabled:hover { background:var(--hover) }
+  button:disabled { display:none }
   @media(max-width:640px) {
     form { flex-wrap:wrap; justify-content:end; font-size:12px }
-    p { min-width:100% }
+    .notes { min-width:100% }
   }
   form:lang(zh) { padding:14px 18px; font-size:var(--em-caption,14px) }
   form:lang(zh) p { margin:0; max-inline-size:none; font-size:inherit; line-height:1.8 }
   @media (orientation:portrait) and (max-width:960px) {
     dialog.pw-popover { width:100%; height:100dvh; border:0; border-radius:0 }
     .viewer { height:100% }
-    .paper.full { cursor:zoom-out }
     form,form:lang(zh) { flex-wrap:wrap; padding:10px 16px max(12px,env(safe-area-inset-bottom)); gap:8px; justify-content:end; font-size:13px }
-    form p { flex-basis:100%; max-height:14dvh; overflow:auto; text-wrap:pretty }
+    form .notes { flex-basis:100%; max-height:14dvh; text-wrap:pretty }
     form a { margin-right:auto }
+  }
+  @media(pointer:coarse),(orientation:portrait) and (max-width:960px) {
+    small { display:none }
+    .paper[data-zoomable] { cursor:default }
+  }
+  @media(max-width:359px) {
+    form,form:lang(zh) { padding-inline:10px; gap:6px }
+    form button { min-width:64px }
   }
 </style>

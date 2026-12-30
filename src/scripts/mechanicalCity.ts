@@ -1,4 +1,4 @@
-import { reduceMotion, scene } from './motion';
+import { onModalChange, reduceMotion, scene } from './motion';
 import { prepareCrowd } from './cityCrowd';
 
 // All emitters and moving highlights follow the same 1024 × 724 projection.
@@ -204,11 +204,6 @@ export function animateCity(stage: HTMLElement) {
   };
 
   const wake = scene(canvas, dt => {
-    if (reduceMotion()) {
-      ctx.resetTransform();
-      ctx.clearRect(0,0,canvas.width,canvas.height);
-      return false;
-    }
     if (!image.complete || !image.naturalWidth) return false;
     const width = Math.min(1536, Math.round(canvas.clientWidth * devicePixelRatio));
     if (canvas.width !== width) {
@@ -234,8 +229,8 @@ export function animateCity(stage: HTMLElement) {
   });
   image.addEventListener('load', wake);
   function update(on: boolean) {
-    paused = !on;
-    button.setAttribute('aria-pressed', String(on));
+    paused = !on || reduceMotion();
+    button.dataset.running = String(!paused);
     button.textContent = paused ? button.dataset.play! : pause;
     wake();
   }
@@ -246,4 +241,18 @@ export function animateCity(stage: HTMLElement) {
     update(false);
   });
   update(true);
+  let resume = false;
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => {
+    resume = false;
+    update(false);
+  });
+  onModalChange(covered => {
+    if (covered) {
+      resume = !paused;
+      update(false);
+    } else if (resume) {
+      resume = false;
+      update(true);
+    }
+  });
 }

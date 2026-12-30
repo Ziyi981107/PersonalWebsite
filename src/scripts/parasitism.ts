@@ -1,4 +1,4 @@
-import { placeAnnotation } from './annotation';
+import { annotation, watchAnnotation } from './annotation';
 
 /** One unscaled canvas crop per open lens. Drawing from the displayed WebP
  * avoids downloading a second copy or encoding hundreds of tiny frames. */
@@ -18,6 +18,8 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
   for (const board of boards) {
     const targets = Array.from(board.querySelectorAll<HTMLButtonElement>('.target'));
     const lens = board.querySelector<HTMLElement>('.lens')!;
+    const dock = annotation(lens);
+    const content = lens.querySelector<HTMLElement>('.pw-annotation-body')!;
     const canvas = lens.querySelector('canvas')!;
     const ctx = canvas.getContext('2d');
     if (!ctx) continue;
@@ -32,12 +34,10 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
     let openScrollX = 0;
     let tabStop = targets[0];
     let origin: HTMLElement | null = null;
+    let dockAt: HTMLElement | null = null;
 
-    function place() {
-      if (origin && !lens.hidden) {
-        const fromTools = origin === picker || origin.hasAttribute('data-move');
-        placeAnnotation(lens, origin, board, fromTools ? tools : undefined);
-      }
+    function place(reuse = false) {
+      if (dockAt && !lens.hidden && !dock(dockAt, board, tools, reuse)) dismiss();
     }
 
     function clear() {
@@ -45,8 +45,10 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
       active?.setAttribute('aria-pressed', 'false');
       origin?.removeAttribute('data-reading');
       origin = null;
+      dockAt = null;
       active = null;
       lens.hidden = true;
+      lens.removeAttribute('data-pinned');
       exit.disabled = true;
       index.textContent = '–';
       if (picker) picker.value = '';
@@ -65,6 +67,11 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
       origin?.removeAttribute('data-reading');
       origin = anchor;
       origin.setAttribute('data-reading', '');
+      // Paging changes the focus return point, but keeps the original
+      // dock. Only picking a new hotspot should move a pinned card.
+      const paging = anchor === picker || anchor.hasAttribute('data-move');
+      const reuse = pinned && pin && paging && !lens.hidden;
+      if (!reuse) dockAt = paging ? tools : anchor;
       active = button;
       pinned = pin;
       exit.disabled = !pin;
@@ -102,8 +109,10 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
       lens.querySelector('strong')!.textContent = button.getAttribute('aria-label');
       lens.querySelector('span')!.textContent = button.dataset.note ?? '';
 
+      lens.toggleAttribute('data-pinned', pin);
       lens.hidden = false;
-      place();
+      content.scrollTop = 0;
+      place(reuse);
     }
 
     const next = (from: HTMLButtonElement | null, delta: number) => {
@@ -116,7 +125,9 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
       });
     }
     print.addEventListener('scroll', () => {
-      if (current === board && print.scrollLeft !== openScrollX) dismiss();
+      if (current !== board || print.scrollLeft === openScrollX) return;
+      if (!pinned || Math.abs(print.scrollLeft - openScrollX) > 36) dismiss();
+      else place();
     });
     // A board is one Tab stop, including when the lens was closed with Esc.
     const targetOf = (event: Event) => (event.target as Element).closest<HTMLButtonElement>('.target');
@@ -155,13 +166,19 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
       event.preventDefault();
       to.focus();
     });
-    exit.addEventListener('click', () => {
-      const from = origin;
-      from?.focus({preventScroll:true});
+    const closeAndReturn = () => {
+      origin?.focus({preventScroll:true});
       dismiss();
+    };
+    exit.addEventListener('click', closeAndReturn);
+    lens.querySelector('[data-card-close]')!.addEventListener('click', closeAndReturn);
+    lens.addEventListener('keydown', event => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      closeAndReturn();
     });
     board.addEventListener('focusout', event => {
-      if (current === board && !board.contains(event.relatedTarget as Node | null)
+      if (current === board && (!pinned || event.relatedTarget) && !board.contains(event.relatedTarget as Node | null)
         && !acts.includes(event.relatedTarget as HTMLButtonElement)) dismiss();
     });
     if (picker) {
@@ -181,8 +198,8 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
       act.addEventListener('focus', () => {
         if (act.matches(':focus-visible')) show(targets[i], false, act);
       });
-      act.addEventListener('blur', () => {
-        if (origin === act) dismiss();
+      act.addEventListener('blur', event => {
+        if (origin === act && (!pinned || (event.relatedTarget && !board.contains(event.relatedTarget as Node)))) dismiss();
       });
       act.addEventListener('click', () => {
         if (pinned && origin === act) dismiss();
@@ -194,6 +211,7 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
   }
 
   document.addEventListener('pointerdown', event => {
+    if ((event.target as Element).closest('.lens[data-pinned]')) return;
     const button = (event.target as Element).closest('.target, [data-move], [data-act], [data-dismiss], [data-parasitism-board] select');
     if (!button || (!current?.contains(button) && !button.hasAttribute('data-act'))) dismiss();
   });
@@ -203,22 +221,14 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
       dismiss();
     }
   });
-  window.addEventListener('resize', dismiss);
-  window.addEventListener('scroll', () => {
-    // A queued scroll event can arrive after a pointer or key opened a
-    // lens at the new position. Its anchor has not moved since opening.
-    if (!current || window.scrollY === openScrollY) return;
-    const focus = document.activeElement;
-    if (focus?.matches('[data-reading]:focus-visible')) {
-      const box = focus.getBoundingClientRect();
-      if (box.bottom > 0 && box.top < innerHeight) {
-        openScrollY = window.scrollY;
-        position();
-        return;
-      }
-    }
-    dismiss();
-  }, { passive: true });
+  watchAnnotation(() => {
+    if (!current) return;
+    const anchor = document.querySelector<HTMLElement>('[data-reading]');
+    const box = anchor?.getBoundingClientRect();
+    if (!box || box.bottom <= 0 || box.top >= innerHeight ||
+        (!anchor?.matches(':focus-visible') && Math.abs(scrollY - openScrollY) > 36)) return dismiss();
+    position();
+  });
 }
 
 /** Only explicit activation opens a volume. A pointer passing over the

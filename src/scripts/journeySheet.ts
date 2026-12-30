@@ -15,11 +15,32 @@ export function bindSheet(sheet: HTMLElement) {
   const art = dialog.querySelector<HTMLButtonElement>('[data-mode="art"]')!;
   const artLabel = art.textContent;
   const picker = sheet.querySelector<HTMLSelectElement>('[data-object-picker]')!;
+  const view = sheet.querySelector<HTMLButtonElement>('[data-object-view]')!;
   const position = dialog.querySelector<HTMLElement>('[data-position]')!;
   const specimen = dialog.querySelector<HTMLElement>('.specimen')!;
   let current = 0;
-  let showWhenReady = false;
-  let opener: SVGAElement | HTMLSelectElement | null = null;
+  let showWhenReady = true;
+  let opener: SVGAElement | HTMLButtonElement | null = null;
+
+  function locate() {
+    if (!viewport.classList.contains('enlarged')) return;
+    const frame = viewport.getBoundingClientRect();
+    const hit = links[current].getBoundingClientRect();
+    if (hit.left < frame.left || hit.right > frame.left + viewport.clientWidth)
+      viewport.scrollLeft += hit.left + hit.width/2 - frame.left - viewport.clientWidth/2;
+    if (hit.top < frame.top || hit.bottom > frame.top + viewport.clientHeight)
+      viewport.scrollTop += hit.top + hit.height/2 - frame.top - viewport.clientHeight/2;
+  }
+  function select(index: number) {
+    current = (index + links.length) % links.length;
+    picker.value = String(current);
+    view.disabled = false;
+    links.forEach((link,i) => {
+      link.tabIndex = current === i ? 0 : -1;
+      link.toggleAttribute('data-selected', current === i);
+    });
+    locate();
+  }
 
   zoom.hidden = false;
   zoom.addEventListener('click', () => {
@@ -29,6 +50,7 @@ export function bindSheet(sheet: HTMLElement) {
     const first = sheet.dataset.sheet === 'analysis';
     viewport.scrollLeft = enlarged && !first ? image.width * .54 : 0;
     viewport.scrollTop = enlarged && first ? image.height * .605 : 0;
+    if (!view.disabled) locate();
   });
 
   function reveal(show: boolean) {
@@ -54,34 +76,37 @@ export function bindSheet(sheet: HTMLElement) {
   }
 
   function inspect(index: number) {
-    current = (index + links.length) % links.length;
+    select(index);
     const link = links[current];
     position.textContent = String(current + 1).padStart(2, '0');
     title.textContent = link.getAttribute('aria-label');
-    links.forEach(l => l.toggleAttribute('data-selected', l === link));
     drawSource();
     reveal(false);
-    if (!dialog.open) showWhenReady = true;
     // Keep keyboard focus in the dialog when an arrow is pressed from
     // this button. Native disabled would drop it while the next file loads.
     art.setAttribute('aria-disabled', 'true');
-    art.textContent = artLabel;
+    art.setAttribute('data-loading', '');
+    art.setAttribute('aria-busy', 'true');
+    art.textContent = art.dataset.loadingLabel!;
 
     // A late load (or failure) must never replace a newer selection.
     const detail = new Image();
     detail.alt = '';
     detail.draggable = false;
     engraving.replaceChildren(detail);
-    detail.onload = () => {
+    function loaded(ok: boolean) {
       if (!detail.isConnected) return;
+      art.removeAttribute('data-loading');
+      art.removeAttribute('aria-busy');
+      art.textContent = ok ? artLabel : art.dataset.error!;
+      if (!ok) return;
       art.removeAttribute('aria-disabled');
       requestAnimationFrame(() => {
         if (showWhenReady && dialog.open && detail.isConnected) reveal(true);
       });
-    };
-    detail.onerror = () => {
-      if (detail.isConnected) art.textContent = art.dataset.error!;
-    };
+    }
+    detail.onload = () => loaded(true);
+    detail.onerror = () => loaded(false);
     detail.src = link.href.baseVal;
     if (!dialog.open) dialog.showModal();
   }
@@ -89,11 +114,18 @@ export function bindSheet(sheet: HTMLElement) {
   image.addEventListener('load', () => {
     if (dialog.open) drawSource();
   });
-  picker.hidden = false;
+  picker.parentElement!.hidden = false;
   picker.addEventListener('change', () => {
-    if (picker.value === '') return;
-    opener = picker;
-    inspect(Number(picker.value));
+    if (picker.value !== '') return select(Number(picker.value));
+    view.disabled = true;
+    links.forEach((link,i) => {
+      link.tabIndex = i === 0 ? 0 : -1;
+      link.removeAttribute('data-selected');
+    });
+  });
+  view.addEventListener('click', () => {
+    opener = view;
+    inspect(current);
   });
   links.forEach((link, index) => {
     link.setAttribute('aria-haspopup', 'dialog');
@@ -107,8 +139,8 @@ export function bindSheet(sheet: HTMLElement) {
       else if (event.key === 'ArrowLeft') i = (index + links.length - 1) % links.length;
       else return;
       event.preventDefault();
-      links.forEach((other,n) => { other.tabIndex = i === n ? 0 : -1; });
-      links[i].focus();
+      select(i);
+      links[i].focus({ preventScroll:viewport.classList.contains('enlarged') });
     });
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -158,8 +190,7 @@ export function bindSheet(sheet: HTMLElement) {
   dialog.addEventListener('close', () => {
     if (dialog.open) return;
     engraving.replaceChildren();
-    picker.value = '';
-    opener?.focus({ preventScroll:true });
+    if (opener) (opener === view ? view : links[current]).focus({ preventScroll:true });
     opener = null;
   });
 }

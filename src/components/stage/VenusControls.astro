@@ -2,9 +2,12 @@
 import type { Locale } from '../../i18n/ui';
 import { limit, studies } from '../../lib/venus';
 
-interface Props { locale: Locale; control: 'study' | 'layer' | 'threshold' }
-const { locale, control } = Astro.props;
+interface Props { locale: Locale; control: 'study' | 'layer' | 'threshold'; scope?: 'lab' | 'trace' }
+const { locale, control, scope = 'lab' } = Astro.props;
 const en = locale === 'en';
+const id = `${scope}-${control}`;
+const precision = en ? 'Auto uses full C++ precision. Manual values use up to two decimals.'
+  : '原值按程序精度计算。手动输入最多保留两位小数。';
 const choices = {
   twin:  en ? '8 + 4 · Twin rings' : '8 + 4 · 双环对转',
   fixed: en ? '6 · Fixed axes' : '6 · 固定方向',
@@ -26,56 +29,64 @@ const choices = {
   </label>
 ) : control === 'layer' ? (
   <div class="track">
-    <label><span>{en ? 'Layer' : '层号'}</span>
-      <input data-layer type="range" min="1" max={limit} step="1" value="37" />
-    </label>
+    <label for={id}>{en ? 'Layer' : '层号'}</label>
+    <input id={id} data-layer type="range" min="1" max={limit} step="1" value="37" />
     <span class="value">
-      <input data-edit="layer" type="number" inputmode="numeric" min="1" max={limit} step="1" value="37"
+      <input data-edit="layer" type="number" inputmode="numeric" min="1" max={limit} step="1" value="37" required
+        aria-describedby={id + '-error'}
         aria-label={en ? 'Enter layer number' : '输入层号'} /> / {limit}
     </span>
+    <span class="error" role="alert" id={id + '-error'}>{en ? 'Enter a whole layer number from 1 to 80.' : '层号请输入 1 到 80 的整数。'}</span>
   </div>
 ) : (
-  <div class="threshold">
-    <div class="track">
-      <label><span>{en ? 'Threshold' : '阈值'}</span>
-        <input data-level type="range" min="4" max="20" step="0.01" value="8" />
-      </label>
-      <input data-edit="level" type="number" inputmode="decimal" min="4" max="20" step="0.01" value="8.00"
-        aria-label={en ? 'Enter threshold' : '输入阈值'} />
-    </div>
+  <div class="track threshold">
+    <label for={id} title={precision}>{en ? 'Threshold' : '阈值'}
+      <small id={id + '-mode'} data-precision data-auto={en ? 'Auto' : '原值'} data-manual={en ? 'Manual' : '手动'}></small>
+    </label>
+    <input id={id} data-level type="range" min="4" max="20" step="0.01" value="8" aria-describedby={id + '-help'} />
+    <span class="value">
+      <span class="sign" aria-hidden="true">≈</span>
+      <input data-edit="level" type="number" inputmode="decimal" min="4" max="20" step="0.01" value="8.00" required
+        aria-describedby={`${id}-mode ${id}-help ${id}-error`} aria-label={en ? 'Enter threshold' : '输入阈值'} />
+    </span>
     <button type="button" data-restore disabled
-      data-default={en ? 'Auto' : '原值'} data-revert={en ? 'Revert' : '还原'}
-      title={en ? 'Use the C++ threshold for this layer' : '恢复原程序为这一层算出的阈值'}>{en ? 'Auto' : '原值'}</button>
+      title={en ? 'Use the C++ threshold for this layer' : '恢复原程序为这一层算出的阈值'}>{en ? 'Revert' : '还原'}</button>
+    <span class="sr-only" id={id + '-help'}>{precision}</span>
+    <span class="error" role="alert" id={id + '-error'}>{en ? 'Enter 4–20 with up to two decimal places.' : '阈值请输入 4 到 20，最多两位小数。'}</span>
   </div>
 )}
 
 <style>
-  label,.threshold,.track { display:flex; align-items:center; gap:10px; min-width:0; color:var(--copy); font-size:13px }
+  .study,.track { display:flex; align-items:center; gap:10px; min-width:0; color:var(--copy); font-size:13px }
   .study { gap:12px; flex-wrap:wrap }
   .study span { color:var(--muted); text-transform:uppercase; font-size:11px; letter-spacing:.06em }
-  select { appearance:none; padding:9px 28px 9px 11px; border:1px solid #505050; color:#fafafa; min-height:40px;
+  select { appearance:none; padding:9px 28px 9px 11px; border:1px solid var(--control); color:var(--ink); min-height:40px;
     background:linear-gradient(45deg, transparent 50%,#eee 50%) right 14px center / 5px 5px no-repeat,
-      linear-gradient(-45deg, transparent 50%,#eee 50%) right 9px center / 5px 5px no-repeat,#141414; cursor:pointer }
+      linear-gradient(-45deg, transparent 50%,#eee 50%) right 9px center / 5px 5px no-repeat,var(--raised); cursor:pointer }
   select:hover { border-color:#ddd }
-  .track,.track label { flex:1 }
-  .track label span { min-width:9ch }
+  .track { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:0 8px }
+  .threshold { grid-template-columns:auto minmax(0,1fr) auto auto }
+  .track label { min-width:9ch; line-height:1.4 }
+  .track small { display:block; font-size:11px; color:var(--muted) }
+  .error { display:none; grid-column:1/-1; color:var(--ink); font-size:12px; line-height:1.5; padding-block:4px }
+  .track:has([aria-invalid=true]) .error { display:block }
+  .threshold:not(:has(button:disabled)) .sign { visibility:hidden }
   .value { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums }
-  input[type=range] { flex:1; min-width:20px; width:0; height:44px; margin:0 }
+  input[type=range] { min-width:0; width:100%; height:44px; margin:0 }
   input[type=number] {
     width:calc(5ch + 14px); height:40px; font-variant-numeric:tabular-nums; text-align:center;
-    background:#050505; border:1px solid var(--edge); border-radius:var(--key-radius);
+    background:var(--bg); border:1px solid var(--control); border-radius:var(--key-radius);
     color:var(--ink); appearance:textfield;
   }
   input[data-edit=layer] { width:44px }
   input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button { appearance:none }
   input[type=number]:hover { border-color:var(--muted) }
   input[type=number]:focus-visible { outline-offset:1px }
-  input[type=number]:invalid { border-style:dashed; border-color:var(--ink) }
-  .threshold { gap:8px }
-  button { color:#fff; padding:6px 5px; border:1px solid #757575; font-size:12px; min-width:8ch; min-height:40px }
+  input[aria-invalid=true] { border-style:dashed; border-color:var(--ink) }
+  button { color:var(--ink); padding:6px 5px; border:1px solid var(--control); font-size:12px; min-width:8ch; min-height:40px }
   button:disabled { color:#aaa; border-color:transparent }
   button:enabled:hover { border-color:white }
-  .track:lang(zh) label span { min-width:2.25em }
+  .track:lang(zh) label { min-width:2.25em }
   @media(pointer:coarse),(max-width:767px) {
     input[type=number],select { font-size:16px; height:44px }
     button { min-height:44px }
@@ -83,9 +94,16 @@ const choices = {
   @media(max-width:640px) {
     .study span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
     .study { gap:0 }
-    label,.threshold,.track { font-size:12px; gap:7px }
-    .track label span { min-width:auto }
+    .study,.track { font-size:12px; column-gap:7px }
+    .track label { min-width:auto }
     select { padding-inline:7px 24px; max-width:100% }
     .threshold button { min-width:7ch }
+  }
+  @media(max-width:480px) {
+    .track { grid-template-columns:minmax(0,1fr) auto }
+    .threshold { grid-template-columns:minmax(0,1fr) auto auto }
+    .track label { font-size:13px }
+    .track small { display:inline; margin-left:.5em }
+    input[type=range] { grid-area:2/1/3/-1 }
   }
 </style>

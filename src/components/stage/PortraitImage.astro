@@ -12,14 +12,16 @@ const { locale, href } = Astro.props;
   </a>
 </div>
 <style>
-  .pw-photo { display:contents }
-  a { display:none }
+  .pw-photo { position:relative; min-width:0 }
+  a { display:grid; position:absolute; top:6px; right:6px; z-index:1; width:44px; height:44px;
+    place-items:center; cursor:zoom-in; color:var(--ink); outline-offset:-3px }
+  svg { box-sizing:content-box; padding:7px; background:#050505e0; border:1px solid var(--control); border-radius:var(--key-radius) }
+  a:is(:focus-visible,:hover) svg { background:var(--ink); color:var(--bg) }
   @media (orientation:portrait) and (max-width:960px) {
     .pw-photo { display:block; position:relative; background:black; min-width:0 }
     a {
-      display:flex; position:absolute; inset:0; z-index:1; align-items:end; justify-content:end;
-      cursor:zoom-in; color:white; outline-offset:-3px;
+      display:flex; inset:0; width:auto; height:auto; align-items:end; justify-content:end;
     }
-    svg { box-sizing:content-box; padding:12px; background:#000a }
+    svg { padding:12px; background:#000a; border:0; border-radius:0 }
   }
 </style>

@@ -1,6 +1,14 @@
 import { clamp, reduceMotion } from './motion';
 
 const flow = document.querySelector<HTMLElement>('.journey')!;
+const disciplines = document.querySelector<HTMLElement>('.discipline-index');
+if (disciplines) {
+  const overflow = () => disciplines.toggleAttribute('data-more',
+    disciplines.scrollWidth > disciplines.scrollLeft + disciplines.clientWidth + 1);
+  disciplines.addEventListener('scroll', overflow, { passive:true });
+  new ResizeObserver(overflow).observe(disciplines);
+  document.fonts.ready.then(overflow);
+}
 const chapters = Array.from(flow.querySelectorAll<HTMLElement>('.chapter'));
 const guide = flow.querySelector<SVGPathElement>('.guide-path')!;
 const path = flow.querySelector<SVGPathElement>('.progress-path')!;

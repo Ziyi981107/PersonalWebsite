@@ -14,10 +14,27 @@
   overscroll-behavior:contain;
 }
 .pw-work :where(.pw-popover) {overflow:clip}
+.pw-work .pw-annotation {
+  position:fixed; z-index:8; pointer-events:none; background:var(--raised);
+  text-align:left; box-sizing:border-box;
+}
+.pw-work .pw-annotation[data-pinned] { pointer-events:auto }
+.pw-annotation-body { height:100%; overflow:auto; overscroll-behavior:contain; touch-action:pan-y pinch-zoom }
+.pw-annotation-body:focus-visible { outline-offset:-3px }
+.pw-work .pw-annotation [data-card-close] {
+  display:none; position:absolute; inset:4px 4px auto auto; z-index:1;
+  width:40px; height:40px; border:1px solid var(--control); color:var(--ink); background:var(--raised);
+  font:400 20px/1 "IBM Plex Mono",monospace; border-radius:var(--key-radius);
+}
+.pw-work .pw-annotation[data-pinned] [data-card-close] { display:block }
+.pw-work .pw-annotation [data-card-close]:is(:hover,:focus-visible) { background:var(--ink); color:var(--bg); outline-offset:-3px }
+@media (pointer:coarse) {
+  .pw-work .pw-annotation [data-card-close] { width:44px; height:44px }
+}
 dialog.pw-popover::backdrop {background:#000d}
 @media (prefers-reduced-motion:no-preference) {
   @keyframes pw-appear {from {opacity:0} to {opacity:1}}
-  :is(.pw-palette,dialog.pw-popover)[open],.pw-work .pw-popover:not(dialog,[hidden]) {
+  :is(.pw-palette,dialog.pw-popover)[open] {
     animation:pw-appear .14s var(--ease);
   }
 }
@@ -58,7 +75,7 @@ dialog.pw-popover::backdrop {background:#000d}
 }
 @media (forced-colors:none) {
   .pw-work input.pw-range {
-    --rail:linear-gradient(to right,var(--ink) var(--fill),#535c60 var(--fill));
+    --rail:linear-gradient(to right,var(--ink) var(--fill),var(--control) var(--fill));
     appearance:none;background:transparent;
   }
   .pw-range::-webkit-slider-runnable-track {height:3px;background:var(--rail)}

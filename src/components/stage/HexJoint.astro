@@ -247,7 +247,7 @@ const steps = en ? [
   .demo:is([data-pose="2"],[data-pose="3"]) .wide { display:none }
   .demo:is([data-pose="2"],[data-pose="3"]) .narrow { display:block }
   [data-ready] .controls { display:block }
-  button { flex:1; text-align:left; border:1px solid #393939; border-radius:3px; padding:8px 10px; font-size:13px }
+  button { flex:1; text-align:left; border:1px solid var(--control); padding:8px 10px; font-size:13px }
   button span { display:block; color:var(--muted); font-size:11px; margin-bottom:3px }
   button:hover,button[aria-pressed=true] { background:var(--hover); border-color:var(--accent) }
   button[aria-current=step] { box-shadow:inset 0 -2px var(--ink) }
@@ -269,7 +269,7 @@ const steps = en ? [
   @media(max-width:540px) {
     .sockets figcaption,.source { font-size:11px }
     .steps { gap:4px }
-    button { text-align:center; padding:7px 1px; font-size:clamp(10px,2.8vw,13px) }
+    button { text-align:center; padding:7px 1px; font-size:clamp(12px,2.8vw,13px) }
     .caption { font-size:11px }
     p { font-size:14px }
   }
@@ -288,6 +288,11 @@ const steps = en ? [
   @media(max-width:540px) {
     .demo:lang(zh) .steps { gap:6px }
     .demo:lang(zh) :is(li,.footnote) { text-wrap:balance }
+  }
+  @media(max-width:440px) {
+    .steps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px }
+    .steps button { font-size:13px }
+    .steps button span { display:inline; margin-right:8px }
   }
   @media(max-width:370px) {
     .sockets:lang(zh) figcaption { letter-spacing:0 }

@@ -159,7 +159,7 @@ const shots = [
   .photos :is(.hand,.lift,.square) { grid-column:1/-1; display:grid;
     grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); align-items:center; gap:4vw }
   .photos .square { grid-template-columns:minmax(0,1fr) minmax(0,1.65fr) }
-  .square img { grid-column:2; grid-row:1 }
+  .square :global(.pw-photo) { grid-column:2; grid-row:1 }
   img { width:100%; height:auto }
   .photos img { border:1px solid var(--line) }
   h3 { display:flex; align-items:baseline; gap:12px; font-size:clamp(18px,1.65vw,26px); line-height:1.35; letter-spacing:-.04em }

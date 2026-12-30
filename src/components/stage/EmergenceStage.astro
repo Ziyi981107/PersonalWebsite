@@ -100,34 +100,61 @@ const chapters = [
 </div>
 
 <script>
+  import { onModalChange, reduceMotion } from '../../scripts/motion';
+
   document.querySelectorAll<HTMLElement>('.emergence-stage').forEach(stage => {
-    const links = Array.from(stage.querySelectorAll<HTMLAnchorElement>('nav a'));
+    const chapters = stage.querySelector('nav')!;
+    const links = Array.from(chapters.querySelectorAll('a'));
     const sections = links.map(link => document.getElementById(link.hash.slice(1))!);
     let active = -1;
     const markChapter = () => {
       const line = Math.min(innerHeight * .32, 260);
       const next = sections.filter(section => section.getBoundingClientRect().top <= line).length - 1;
-      if (next === active) return;
-      links[active]?.removeAttribute('aria-current');
-      links[next]?.setAttribute('aria-current', 'location');
-      active = next;
+      if (next !== active) {
+        links[active]?.removeAttribute('aria-current');
+        links[next]?.setAttribute('aria-current', 'location');
+        active = next;
+        revealChapter();
+      }
+    };
+    const revealChapter = () => {
+      if (!links[active] || chapters.scrollWidth <= chapters.clientWidth || chapters.querySelector(':focus-visible')) return;
+      const bar = chapters.getBoundingClientRect(), item = links[active].getBoundingClientRect();
+      chapters.scrollLeft += Math.min(0,item.left-bar.left) + Math.max(0,item.right-bar.right);
     };
     document.addEventListener('scroll', markChapter, {passive:true});
-    window.addEventListener('resize', markChapter);
+    window.addEventListener('resize', () => { markChapter(); revealChapter(); });
     markChapter();
 
     const videos = stage.querySelectorAll('video');
     const pauseOthers = (active?: HTMLVideoElement) => {
       videos.forEach(video => { if (video !== active && !video.paused) video.pause(); });
     };
-    videos.forEach(video => video.addEventListener('play', () => pauseOthers(video)));
+    let interrupted: HTMLVideoElement | undefined;
+    videos.forEach(video => video.addEventListener('play', () => {
+      if (video.paused) return;
+      if (document.querySelector('dialog[open]')) return video.pause();
+      pauseOthers(video);
+    }));
+    onModalChange(covered => {
+      if (covered) {
+        interrupted = Array.from(videos).find(video => !video.paused && video.loop && video.muted && !reduceMotion());
+        pauseOthers();
+        return;
+      }
+      const clip = interrupted;
+      interrupted = undefined;
+      if (!clip || document.hidden || reduceMotion() || getComputedStyle(clip).visibility !== 'visible') return;
+      const rect = clip.getBoundingClientRect();
+      if (rect.bottom > 0 && rect.top < innerHeight && rect.width) clip.play().catch(() => {});
+    });
     stage.addEventListener('change', () => {
       videos.forEach(video => {
         if (!video.paused && (!video.getClientRects().length || getComputedStyle(video).visibility === 'hidden')) video.pause();
       });
     });
     document.addEventListener('visibilitychange', () => {
-      if (document.hidden) pauseOthers();
+      if (document.hidden) { interrupted = undefined; pauseOthers(); }
     });
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
@@ -142,7 +169,7 @@ const chapters = [
 
 <style>
   .emergence-stage { --space:clamp(72px,8vw,120px); --gap:clamp(44px,5vw,80px);
-    --gutter:clamp(32px,4.2vw,68px); --edge:#383b3c }
+    --gutter:clamp(32px,4.2vw,68px) }
   .emergence-stage :global([id^=step-]) { scroll-margin-top:4vh }
   .emergence-stage :global(.em-chapter) { margin-top:var(--space) }
   .emergence-stage :global(.em-chapter>header) { border-top:1px solid var(--edge); padding-top:24px;
@@ -277,5 +304,10 @@ const chapters = [
     .emergence-stage nav a { font-size:clamp(11px,3.1vw,14px); min-height:46px }
     .models .shadows { grid-template-columns:repeat(2,minmax(0,1fr)) }
     .models .shadows :global(a:first-child) { grid-area:1/1/2/-1 }
+  }
+  @media(max-width:420px) {
+    .emergence-stage nav { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:max(76px,24%);
+      overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-width:thin; scrollbar-color:var(--muted) transparent }
+    .emergence-stage nav a { font-size:12px }
   }
 </style>

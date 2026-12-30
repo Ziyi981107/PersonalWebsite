@@ -1,4 +1,4 @@
-import { placeAnnotation } from './annotation';
+import { annotation, watchAnnotation } from './annotation';
 
 // Inactive cards stay in the grid for sizing. Inert also removes their controls
 // from keyboard navigation and their duplicate text from the accessibility tree.
@@ -55,55 +55,73 @@ function initPlates(cast: HTMLElement, translation: HTMLElement) {
 
 function initLenses() {
   let current: HTMLElement | null = null;
+  let card: HTMLElement | null = null;
   let pinned = false;
   let openedAt = 0;
+  const frames = Array.from(document.querySelectorAll<HTMLElement>('[data-lens]'));
+  const cards = frames.map(frame => document.getElementById(frame.getAttribute('aria-controls')!)!);
+  const docks = cards.map(annotation);
   const hide = () => {
     current?.removeAttribute('data-open');
     current?.setAttribute('aria-expanded', 'false');
+    if (card) {
+      card.hidden = true;
+      card.removeAttribute('data-pinned');
+    }
+    card = null;
     current = null;
     pinned = false;
   };
   function position() {
     if (!current) return;
-    const card = current.querySelector<HTMLElement>('.bubble')!;
     const box = current.getBoundingClientRect();
-    if (box.bottom <= 0 || box.top >= innerHeight) return hide();
-    placeAnnotation(card,current,current.parentElement!);
+    if (box.bottom <= 0 || box.top >= innerHeight ||
+        (!current.matches(':focus-visible') && Math.abs(scrollY - openedAt) > 36)) return hide();
+    if (!docks[frames.indexOf(current)](current,current.parentElement!)) hide();
   }
-  function show(target: HTMLElement, pin = false) {
+  function show(i: number, pin = false) {
+    const target = frames[i];
     if (current !== target) hide();
     current = target;
+    card = cards[i];
     pinned = pin;
     openedAt = scrollY;
+    card.hidden = false;
+    card.toggleAttribute('data-pinned', pin);
+    card.querySelector('.pw-annotation-body')!.scrollTop = 0;
+    current.setAttribute('data-open', '');
+    current.setAttribute('aria-expanded', 'true');
     position();
-    current?.setAttribute('data-open', '');
-    current?.setAttribute('aria-expanded', 'true');
   }
 
-  const frames = Array.from(document.querySelectorAll<HTMLElement>('[data-lens]'));
+  function closeAndReturn() {
+    current?.focus({ preventScroll:true });
+    hide();
+  }
   frames.forEach((target,i) => {
     target.hidden = false;
     target.setAttribute('aria-expanded', 'false');
     target.addEventListener('pointerenter', e => {
-      if (!pinned && e.pointerType === 'mouse') show(target);
+      if (!pinned && e.pointerType === 'mouse') show(i);
     });
     target.addEventListener('pointerleave', e => {
       if (!pinned && e.pointerType === 'mouse' && current === target && !target.matches(':focus-visible')) hide();
     });
     target.addEventListener('focus', () => {
-      if (target.matches(':focus-visible')) {
+      if (current !== target && target.matches(':focus-visible')) {
         target.scrollIntoView({ block:'nearest', behavior:'instant' });
-        show(target);
+        show(i);
       }
     });
-    target.addEventListener('blur', () => {
-      if (current === target) hide();
+    cards[i].querySelector('[data-card-close]')!.addEventListener('click', closeAndReturn);
+    target.addEventListener('blur', event => {
+      if (current === target && !pinned && !cards[i].contains(event.relatedTarget as Node | null)) hide();
     });
     target.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
       if (current === target && pinned) hide();
-      else show(target, true);
+      else show(i, true);
     });
     target.addEventListener('keydown', event => {
       if (event.ctrlKey || event.altKey || event.metaKey) return;
@@ -114,17 +132,18 @@ function initLenses() {
     });
   });
   document.addEventListener('pointerdown', e => {
-    if (current && !current.contains(e.target as Node)) hide();
+    if (current && !current.contains(e.target as Node) && !card?.contains(e.target as Node)) hide();
+  });
+  document.addEventListener('focusin', event => {
+    if (current && event.target !== current && !card?.contains(event.target as Node)) hide();
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') hide();
+    if (current && e.key === 'Escape' && !document.querySelector('dialog[open]')) {
+      e.preventDefault();
+      closeAndReturn();
+    }
   });
-  window.addEventListener('resize', position);
-  window.addEventListener('scroll', () => {
-    if (!current || scrollY === openedAt) return;
-    if (current.matches(':focus-visible')) position();
-    else hide();
-  }, { passive:true });
+  watchAnnotation(position);
 }
 
 const cast = document.querySelector<HTMLElement>('[data-cast]');

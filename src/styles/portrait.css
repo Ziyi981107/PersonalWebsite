@@ -21,6 +21,7 @@
     scroll-snap-align:start; white-space:nowrap;
   }
   .discipline-index a:focus-visible { outline-offset:-2px }
+  .discipline-index[data-more]:not(:focus-within) { mask-image:linear-gradient(to right,#000 88%,transparent) }
 
   /* The cover crosses the exhibition thread. Keep the marker alongside the label. */
   .archive:has(.journey) :is(.archive-heading,.note) {
@@ -30,6 +31,9 @@
   .journey ol { gap:34px }
   .journey .chapter { scroll-margin-top:12px }
   .journey .chapter a { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 12px; padding:0 }
+  .journey .chapter a:focus-visible { outline:none }
+  .journey .chapter a:focus-visible .study { outline:2px solid var(--ink); outline-offset:-3px }
+  .journey .chapter a:focus-visible h3 { text-decoration:underline; text-underline-offset:4px }
   .journey .chapter .story { display:contents }
   .journey .chapter a .study {
     grid-area:2/1/3/-1; margin:10px var(--bleed) 16px; width:auto; max-width:none; align-self:auto;
@@ -50,7 +54,7 @@
   .top :is(a,button) { display:inline-flex; align-items:center; min-height:44px }
   .top :is(a,button):focus-visible { outline-offset:1px }
   .top .tools :is(a,button) { min-width:36px }
-  .top .tools { gap:5px }
+  .top .tools { gap:6px }
   .identity { padding:clamp(18px,3svh,32px) 0 0; row-gap:12px }
   .identity h1 { font-size:min(22vw,128px); letter-spacing:-.06em }
   .statement h2 { font-size:clamp(16px,4.8vw,25px); letter-spacing:-.035em; text-wrap:balance }
@@ -84,15 +88,15 @@
 
 @media (orientation:portrait) and (max-width:389px) {
   .top nav { gap:8px }
-  .top .tools { margin-left:6px; padding-left:5px; gap:4px }
+  .top .tools { margin-left:6px; padding-left:5px; gap:6px }
   .story .explore { font-size:0 }
   .story .explore span { font-size:16px }
 }
 
 @media (orientation:portrait) and (max-width:359px) {
-  .top .brand,.top nav a { min-width:30px }
-  .top .tools { padding-left:0; margin-left:4px }
-  .top .tools :is(a,button) { min-width:32px }
+  .top nav { gap:6px; font-size:12px }
+  .top .brand,.top nav a { min-width:32px }
+  .top .tools { padding-left:0 }
 }
 
 @media (orientation:portrait) and (min-width:390px) and (max-width:767px) {

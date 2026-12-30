@@ -15,6 +15,7 @@
   --muted:#9aa3a8;
   --line:#242a2e;
   --edge:#3d454a;
+  --control:#687278;
   --raised:#111518;
   --corner:8px;
   --key-radius:4px;
@@ -99,7 +100,8 @@ footer a:hover,.pw-work__title a:hover,.contact a:hover,.missing a:hover {text-d
 .card-copy h3:lang(zh),.story h3:lang(zh),.about h1:lang(zh),.archive-heading :is(h1,h2):lang(zh) {letter-spacing:.015em}
 .card-copy p:lang(zh),.synopsis:lang(zh),.about .pw-prose:lang(zh) {text-wrap:pretty;line-break:strict}
 .card-end {justify-content:space-between;color:var(--muted);border-top:1px solid var(--line)}
-.visual,.pw-stage__frame {background:radial-gradient(circle,var(--line) .8px,transparent 1px) 0 0 / 18px 18px,var(--bg);border-block:1px solid var(--line)}
+.visual,.pw-stage__frame {background:radial-gradient(circle,var(--line) .8px,transparent 1px) 0 0 / 18px 18px,var(--bg)}
+.pw-stage__frame {border-block:1px solid var(--line)}
 .visual svg {width:100%;height:clamp(185px,18vw,270px);transition:transform .5s}
 .card:hover svg {transform:scale(1.055)}
 .card-copy {padding:22px;flex:1}
@@ -180,7 +182,7 @@ html:has(#intro[open]) {overflow:hidden}
   .top nav {gap:9px}
   .brand {min-width:26px}
   .top nav a {min-width:26px}
-  .top .tools [data-portal] {gap:2px}
+  .top .tools [data-portal] {gap:0}
 }
 @media(max-width:420px) {
   .hud {font-size:12px}

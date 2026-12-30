@@ -100,6 +100,27 @@ test('threshold edits stay on one layer and one study through seeks, switches, r
   assert.equal(stack.layer(2).level, 15);
 });
 
+test('a manual threshold remains distinguishable even when equal to the displayed or exact default', () => {
+  const stack = new VenusStack();
+  const original = stack.layer(37);
+  assert.equal(original.level.toFixed(2), '5.88');
+  assert.equal(stack.hasEdit(37), false);
+  stack.edit(37, 5.88);
+  assert.notEqual(stack.layer(37).level, original.level);
+  assert.equal(stack.hasEdit(37), true);
+  stack.select('iv');
+  assert.equal(stack.hasEdit(37), false);
+  stack.edit(37, 15);
+  assert.equal(stack.hasEdit(37), true);
+  stack.reset();
+  assert.equal(stack.hasEdit(37), false);
+  stack.select('twin');
+  assert.equal(stack.hasEdit(37), true);
+  stack.edit(37);
+  assert.equal(stack.hasEdit(37), false);
+  assert.equal(stack.layer(37).level, original.level);
+});
+
 test('the picked segment maps to the same six-column row in the through-layer export', () => {
   const stack = new VenusStack();
   const [a, b, c] = stack.through(3);
