@@ -123,12 +123,8 @@ const mass: Study[] = [
   .pair .cut { padding-top:46px }
   .pair .note,figcaption { font-size:14px; line-height:1.7; margin:16px 0 0 }
   details { margin-top:32px; border-block:1px solid var(--line) }
-  summary { display:flex; justify-content:space-between; align-items:center; padding:18px 0; gap:18px;
-    color:var(--copy); font-size:14px; cursor:pointer; list-style:none }
-  summary::-webkit-details-marker { display:none }
+  summary { padding:18px 0; color:var(--copy); font-size:14px }
   summary:hover { color:white }
-  summary::after { content:'+'; font-size:20px }
-  details[open] summary::after { content:'−' }
   .systems { grid-template-columns:1.78fr 1fr; padding:8px 0 24px }
   @media(max-width:960px) {
     .site,.pair { grid-template-columns:minmax(0,1fr) }
@@ -143,6 +139,7 @@ const mass: Study[] = [
   }
   dl:lang(zh),summary:lang(zh) { font-size:var(--em-caption); letter-spacing:.03em; line-height:1.8 }
   dt:lang(zh) { letter-spacing:.1em }
+  dd:lang(zh) { text-wrap:balance }
   .pair:lang(zh) p { margin-bottom:22px }
   .pair:lang(zh) .note,figcaption:lang(zh) { margin:18px 0 0; font-size:var(--em-caption);
     line-height:1.85; letter-spacing:.02em; text-wrap:pretty }

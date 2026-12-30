@@ -45,15 +45,14 @@ const heading = headings[work.data.slug] ?? dict.aiTitle;
   .log header,.log summary { display:flex; align-items:baseline; gap:16px }
   .log header { flex-wrap:wrap; gap:6px 20px; justify-content:space-between; margin-bottom:18px }
   .log details { border-top:1px solid var(--line) }
-  .log summary { cursor:pointer; padding:18px 0; list-style:none; line-height:1.6 }
-  .log summary::-webkit-details-marker { display:none }
+  .log summary { padding:18px 0; line-height:1.6; color:var(--copy); justify-content:flex-start }
+  .log summary:is(:hover,:focus-visible),.log [open] summary { color:var(--ink) }
   .log.shot { --lab-accent:var(--accent) }
-  .log summary span,.log a,.log summary::after { font-size:13px; color:var(--lab-accent,var(--ink)) }
-  .log summary::after { content:'+'; margin-left:auto }
+  .log summary span,.log a { font-size:13px; color:var(--lab-accent,var(--ink)) }
   .verifier :is(h2,summary span,a),.verifier summary::after { color:var(--amber) }
-  .log [open] summary::after { content:'−' }
   .log p,.log a { margin:0 0 16px 32px; display:block; max-width:78ch; overflow-wrap:anywhere }
-  .log a:hover { text-decoration:underline }
+  .log a { display:flex; align-items:center; width:fit-content; min-height:44px; margin-block:-6px 10px }
+  .log a:hover { text-decoration:underline; text-underline-offset:4px }
   .verifier:lang(zh) h2 { font-size:var(--em-body); letter-spacing:.06em }
   .verifier:lang(zh) summary { font-size:var(--em-body); line-height:1.75; letter-spacing:.025em;
     padding-block:1.25em; text-wrap:balance }

@@ -50,7 +50,7 @@ const readings = [
     <span class="pw-label">04 / {en ? 'Network analysis in C#' : 'C# 路网分析'}</span>
     <h2 id="audit-heading">{en ? 'Two maps, two meanings of red' : '同一张路网，两种红线'}</h2>
   </header>
-  <div class="reader">
+  <div class="reader pw-panel">
     <fieldset>
       <legend class="sr-only">{en ? 'Choose step depth or connectivity' : '选择步深或连通性分析'}</legend>
       {readings.map(({ref, label}, i) => (
@@ -72,7 +72,7 @@ const readings = [
                     checked={i===0} aria-describedby={`note-${file}`} />
                   <label for={file}>{name}</label>
                   <figure>
-                    <EmergenceMedia {locale} {file} alt={`${detail} ${alt}`} />
+                    <EmergenceMedia {locale} {file} alt={`${detail} ${alt}`} defer={ref !== 'F71' || i !== 0} />
                     <figcaption id={`note-${file}`}>{detail}</figcaption>
                   </figure>
                 </div>
@@ -101,11 +101,13 @@ const readings = [
 
 <style>
   .reader { display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,1fr); grid-template-rows:auto 1fr;
-    background:var(--panel); border:1px solid var(--line); --inset:clamp(22px,3vw,48px) }
+    --inset:clamp(22px,3vw,48px) }
   .F71,.F73 { display:contents }
-  .reader:has([value="F71"]:checked) .F73,.reader:has([value="F73"]:checked) .F71 { display:none }
+  /* Both interpretations size the same cells. Switching metrics or origins
+     leaves the drawing, its selectors and the following chapter in place. */
+  .reader:has([value="F71"]:checked) .F73,.reader:has([value="F73"]:checked) .F71 { visibility:hidden }
   .maps { grid-area:1/1/3/2; min-width:0; background:#000; border-right:1px solid var(--line);
-    padding:20px; display:grid; align-items:center }
+    padding:20px; display:grid; align-items:start; align-content:center; border-radius:var(--corner) 0 0 var(--corner) }
   .maps legend,figcaption { font-size:12px; color:var(--copy); line-height:1.7; text-align:center }
   .maps legend { margin:auto; padding-bottom:12px }
   .variants { display:grid; grid-auto-columns:1fr }
@@ -113,20 +115,25 @@ const readings = [
   .variants label { grid-row:1; font-size:13px }
   .F71 .variants { grid-template-columns:repeat(5,minmax(0,1fr)) }
   .F73 .variants { grid-template-columns:repeat(3,minmax(0,1fr)) }
-  figure { display:none; grid-area:2/1/3/-1 }
-  input:checked~figure { display:block }
+  figure { grid-area:2/1/3/-1; min-width:0 }
+  input:not(:checked)~figure { visibility:hidden }
   figure :global(img) { height:clamp(360px,32vw,510px); object-fit:contain }
   .variant:not(:first-child) :global(img) { filter:brightness(1.65) }
   .reader>fieldset,.interpretation { grid-column:2; min-width:0; margin-inline:var(--inset) }
-  .reader>fieldset { display:flex; padding-top:var(--inset) }
+  .reader>fieldset { display:flex; padding-top:var(--inset); grid-row:1 }
   label { flex:1; position:relative; cursor:pointer; font-size:14px; color:var(--copy); padding:12px 0;
-    text-align:center; border:1px solid #3b4246 }
+    text-align:center; border:1px solid var(--control) }
   label span { font-size:12px; margin-right:6px }
   label+label { margin-left:-1px }
-  label:hover,label:has(:checked),input:checked+label { color:var(--ink); background:#1c1e20 }
+  label:hover,label:has(:checked),input:checked+label { color:var(--ink); background:var(--hover) }
   label:has(:checked),input:checked+label { border-color:var(--ink); z-index:1 }
   label:has(:focus-visible),input:focus-visible+label { outline:2px solid var(--ink); outline-offset:3px }
-  .interpretation { padding:24px 0 var(--inset); align-self:center }
+  .interpretation { grid-row:2; padding:24px 0 var(--inset); align-self:start }
+  .maps fieldset { min-width:0; margin:0 }
+  .maps label { min-height:44px; display:grid; place-items:center }
+  .variants label:is(:hover,:focus-visible) { color:var(--ink) }
+  .variant input:focus-visible+label { outline-offset:-4px; outline-color:currentColor }
+  .variant input:checked+label,.reader>fieldset label:has(:checked) { background:var(--ink); color:var(--bg) }
   .scale { margin:18px 0 24px }
   .scale div { font-size:11px; color:var(--muted) }
   ol { display:grid; grid-template-columns:repeat(3,1fr); gap:10px 14px; margin-top:10px; font-size:13px }
@@ -144,9 +151,9 @@ const readings = [
     .reader { grid-template-columns:1fr; --inset:20px }
     .reader>fieldset,.interpretation,.maps { grid-column:1 }
     .reader>fieldset { padding-block:14px }
-    .maps { grid-row:2; border:0; padding:14px }
+    .maps { grid-row:2; border:0; padding:14px; border-radius:0 }
     figure :global(img) { height:clamp(240px,76vw,430px) }
-    .interpretation { padding-top:16px }
+    .interpretation { grid-row:3; padding-top:16px }
     .scale { margin:12px 0 }
     p { font-size:14px }
     ol { font-size:clamp(10px,2.9vw,13px); gap:6px }
@@ -174,7 +181,7 @@ const readings = [
     .F73:lang(zh) ol { grid-template-columns:repeat(2,minmax(0,1fr)) }
   }
   @media (orientation:portrait) and (max-width:760px) {
-    .reader { margin-inline:var(--bleed); --inset:var(--pad) }
+    .reader { margin-inline:var(--bleed); --inset:var(--pad); border-inline:0; border-radius:0 }
     .reader .maps { padding:6px 0 }
     .interpretation { padding-top:16px }
   }

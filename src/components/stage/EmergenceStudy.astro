@@ -16,7 +16,7 @@ const { locale, name, legend, items, ratio } = Astro.props;
           checked={i === 0} aria-describedby={`caption-${file}`} />
         <label for={`${name}-${file}`}>{title}</label>
         <figure>
-          <EmergenceMedia {locale} {file} {alt} />
+          <EmergenceMedia {locale} {file} {alt} defer={i !== 0} />
           <figcaption id={`caption-${file}`}><span>{ref}</span>{note}</figcaption>
         </figure>
       </div>
@@ -31,10 +31,10 @@ const { locale, name, legend, items, ratio } = Astro.props;
   label { grid-row:1; padding:8px 4px; min-height:46px; display:grid; place-items:center;
     color:var(--copy); cursor:pointer; font-size:14px; border-bottom:2px solid var(--line); text-align:center }
   label:hover { color:white; background:var(--hover) }
-  input:checked+label { border-color:var(--ink); color:white; background:#17191a }
+  input:checked+label { border-color:var(--ink); color:white; background:var(--hover) }
   input:focus-visible+label { outline:2px solid white; outline-offset:-4px }
-  figure { display:none; grid-area:2/1/3/-1; min-width:0 }
-  input:checked~figure { display:block }
+  figure { grid-area:2/1/3/-1; min-width:0 }
+  input:not(:checked)~figure { visibility:hidden }
   figcaption { display:flex; gap:16px; font-size:14px; line-height:1.7; text-wrap:pretty;
     color:var(--copy); padding-top:16px }
   figcaption span { color:var(--ink); font-size:12px; padding-top:2px; white-space:nowrap }

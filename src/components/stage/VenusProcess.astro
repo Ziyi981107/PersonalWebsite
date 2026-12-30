@@ -26,10 +26,11 @@ const iterations = [
         ? 'These five animations recreate the workshop diagrams on a triangular grid. Use Next frame to watch the six circles join in study 4. Study 5 uses ten points, two fewer than the twin rings above.'
         : '这五组动画照着工作坊的图解重做。点「下一帧」，看第 4 组的六个圆怎样连成一圈。第 5 组有十个点，比上面的双环少两个。'}</p>
     </div>
-    <div class="transport" hidden>
+    <div class="transport" hidden role="group" aria-label={en ? 'Diagram playback' : '图解播放控制'}>
       <span class="pw-label">{en ? 'Diagram study' : '图解演示'}</span>
+      <button type="button" data-prev aria-label={en ? 'Previous frame' : '上一帧'}>‹</button>
       <button type="button" data-play={en ? 'Play' : '播放'} data-pause={en ? 'Pause' : '暂停'}></button>
-      <button type="button" data-next>{en ? 'Next frame' : '下一帧'} <span aria-hidden="true">›</span></button>
+      <button type="button" data-next aria-label={en ? 'Next frame' : '下一帧'}>›</button>
     </div>
   </header>
   <div class="matrix">
@@ -62,9 +63,10 @@ const iterations = [
   header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; margin-bottom:18px }
   h2 { font-size:clamp(23px,2.2vw,34px); line-height:1.25; letter-spacing:-.045em }
   p { font-size:14px; color:var(--copy); margin-top:8px; line-height:1.7; max-width:76ch }
-  .transport:not([hidden]) { display:flex; align-items:center; gap:8px }
+  .transport:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:6px }
   .pw-label { color:var(--muted); margin-right:6px; font-size:11px }
-  button { font-size:13px; padding:9px 13px; border:1px solid var(--line); color:var(--copy); border-radius:3px }
+  button { font-size:22px; min-width:44px; min-height:44px; line-height:1; padding:8px; border:1px solid var(--edge); color:var(--copy) }
+  [data-play] { font-size:13px; min-width:80px }
   button:hover { color:white; border-color:currentColor }
   .matrix { display:grid; grid-template-columns:clamp(154px,13vw,190px) repeat(5,minmax(0,1fr));
     background:#050505; border:1px solid var(--line); padding-block:16px 10px }
@@ -83,6 +85,9 @@ const iterations = [
     strong { font-size:12px }
     canvas { width:100%; height:auto; aspect-ratio:3 }
     p { font-size:13px }
+  }
+  @media(max-width:385px) {
+    .transport .pw-label { flex-basis:100% }
   }
   @media(prefers-reduced-motion:reduce) {
     [data-play] { display:none }

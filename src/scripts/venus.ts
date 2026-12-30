@@ -1,7 +1,8 @@
-import { clamp, fit, reduceMotion, scene } from './motion';
+import { clamp, fit, onModalChange, reduceMotion, scene } from './motion';
 import { closest, contoursText, limit, VenusStack, type Layer, type Study } from '../lib/venus';
 import { drawField, drawStack, fieldView } from './venusDraw';
 import { tracePanel } from './venusTrace';
+import { syncRange } from './instruments';
 
 function mount(root: HTMLElement, trace: HTMLElement) {
   const canvas = root.querySelector('canvas')!;
@@ -16,14 +17,17 @@ function mount(root: HTMLElement, trace: HTMLElement) {
   const studyInputs = controls<HTMLSelectElement>('[data-study]');
   const layerInputs = controls<HTMLInputElement>('[data-layer]');
   const thresholds = controls<HTMLInputElement>('[data-level]');
+  const fields = controls<HTMLInputElement>('[data-edit]');
   const restores = controls<HTMLButtonElement>('[data-restore]');
   const adds = controls<HTMLButtonElement>('[data-add]');
   const grow = root.querySelector<HTMLButtonElement>('[data-grow]')!;
   const playLabel = grow.textContent!;
   const label = canvas.getAttribute('aria-label')!;
-  const panel = tracePanel(trace);
+  const panel = tracePanel(trace, confirmEdits);
   const stack = new VenusStack();
-  const readouts = ['count','threshold','segments','index','z'].map(key => controls(`[data-${key}]`));
+  const precision = controls('[data-precision]');
+  const outputs = trace.querySelectorAll<HTMLElement>('[data-copy],[data-export]');
+  const readouts = ['count','segments','index','z'].map(key => controls(`[data-${key}]`));
   let depth = layerInputs[0].valueAsNumber;
   let study: Study = 'twin', operation = 1;
   let yaw = -.56, pitch = .39;
@@ -36,19 +40,33 @@ function mount(root: HTMLElement, trace: HTMLElement) {
   function play(on: boolean) {
     playing = on && !reduceMotion() && depth < limit;
     grow.textContent = playing ? grow.dataset.pause! : playLabel;
-    elapsed = 0;
+    grow.dataset.running = String(playing);
+    if (!playing) elapsed = 0;
+  }
+
+  function editorValue(input: HTMLInputElement) {
+    return input.dataset.edit === 'layer' ? String(depth) : current.level.toFixed(2);
   }
 
   function reflect() {
-    const values = [String(depth).padStart(2, '0'), current.level.toFixed(2), current.segments.length, index + 1, current.z];
-    readouts.forEach((nodes, i) => nodes.forEach(el => { el.textContent = String(values[i]); }));
-    studyInputs.forEach(input => { input.value = study; });
-    layerInputs.forEach(input => { input.valueAsNumber = depth; });
-    thresholds.forEach(input => { input.value = current.level.toFixed(2); });
-    restores.forEach(button => {
-      button.disabled = current.level === current.threshold;
-      button.textContent = button.disabled ? button.dataset.default! : button.dataset.revert!;
+    const values = [String(depth).padStart(2, '0'), current.segments.length, index + 1, current.z];
+    readouts.forEach((nodes, i) => nodes.forEach(el => {
+      const value = String(values[i]);
+      if (el.textContent !== value) el.textContent = value;
+    }));
+    const level = current.level.toFixed(2), manual = stack.hasEdit(depth);
+    studyInputs.forEach(input => { if (input.value !== study) input.value = study; });
+    layerInputs.forEach(input => { if (input.valueAsNumber !== depth) input.valueAsNumber = depth; syncRange(input); });
+    thresholds.forEach(input => { if (input.valueAsNumber !== Number(level)) input.value = level; syncRange(input); });
+    fields.forEach(input => {
+      const value = editorValue(input);
+      if (!input.hasAttribute('data-draft') && input.value !== value) input.value = value;
     });
+    precision.forEach(el => {
+      const value = manual ? el.dataset.manual! : el.dataset.auto!;
+      if (el.textContent !== value) el.textContent = value;
+    });
+    restores.forEach(button => { button.disabled = !manual; });
     adds.forEach(button => { button.disabled = depth >= limit; });
     grow.disabled = depth >= limit;
     panel.update(current, index, before, operation);
@@ -108,13 +126,14 @@ function mount(root: HTMLElement, trace: HTMLElement) {
     wake();
   }
 
-  function selectSegment(i: number) {
+  function selectSegment(i: number, announce = true) {
     play(false);
     index = clamp(i, 0, current.segments.length - 1);
     const s = current.segments[index];
     target = { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
     if (operation === 0) operation = 1;
     reflect();
+    if (announce) panel.announce();
     wake();
   }
 
@@ -138,12 +157,113 @@ function mount(root: HTMLElement, trace: HTMLElement) {
     stack.select(study);
     pauseAt(depth);
   }));
-  layerInputs.forEach(input => input.addEventListener('input', () => pauseAt(input.valueAsNumber)));
-  thresholds.forEach(input => input.addEventListener('input', () => {
-    stack.edit(depth, input.valueAsNumber);
+  // A drag may deliver many pointer samples per paint. Discrete operations
+  // must always see the last sample, including a release before the next frame.
+  let frame = 0, pending: (() => void) | undefined;
+  function flush() {
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    const apply = pending;
+    pending = undefined;
+    apply?.();
+  }
+  function bindRange(input: HTMLInputElement, apply: (n: number) => void) {
+    input.addEventListener('input', () => {
+      const n = input.valueAsNumber;
+      pending = () => apply(n);
+      if (!input.matches(':active')) flush();
+      else if (!frame) frame = requestAnimationFrame(flush);
+    });
+    input.addEventListener('change', flush);
+    input.addEventListener('blur', flush);
+  }
+  for (const area of [root, trace]) {
+    area.addEventListener('click', flush, true);
+    area.addEventListener('keydown', flush, true);
+  }
+
+  // A draft belongs to the parameter, not to one of its two editors.
+  // Never let a blur, a selection change or a late clipboard result hide it.
+  function clearDraft(kind?: string) {
+    for (const field of fields) {
+      if (kind && field.dataset.edit !== kind) continue;
+      field.removeAttribute('data-draft');
+      field.removeAttribute('aria-invalid');
+    }
+    const invalid = fields.some(field => field.hasAttribute('aria-invalid'));
+    outputs.forEach(button => button.setAttribute('aria-disabled', String(invalid)));
+  }
+  function commit(input: HTMLInputElement) {
+    const kind = input.dataset.edit;
+    if (!input.validity.valid || !Number.isFinite(input.valueAsNumber) ||
+        (kind === 'level' && !/^\d+(?:\.\d{1,2})?$/.test(input.value))) {
+      for (const field of fields) {
+        if (field.dataset.edit !== kind) continue;
+        if (field !== input) field.value = input.value;
+        field.setAttribute('data-draft', '');
+        field.setAttribute('aria-invalid', 'true');
+      }
+      outputs.forEach(button => button.setAttribute('aria-disabled', 'true'));
+      panel.clearFeedback();
+      return false;
+    }
+    clearDraft(kind);
+    if (kind === 'level') stack.edit(depth, input.valueAsNumber);
+    pauseAt(kind === 'level' ? depth : input.valueAsNumber);
+    return true;
+  }
+  function confirmEdits() {
+    flush();
+    for (const field of fields) {
+      if (!field.hasAttribute('data-draft') || commit(field)) continue;
+      trace.querySelector<HTMLInputElement>(`[data-edit="${field.dataset.edit}"]`)!.focus();
+      return false;
+    }
+    return true;
+  }
+  layerInputs.forEach(input => bindRange(input, n => { clearDraft('layer'); pauseAt(n); }));
+  thresholds.forEach(input => bindRange(input, n => {
+    clearDraft('level');
+    stack.edit(depth, n);
     pauseAt(depth);
   }));
+  fields.forEach(input => {
+    input.addEventListener('focus', () => {
+      play(false);
+      input.select();
+      input.addEventListener('mouseup', event => event.preventDefault(), { once:true });
+    });
+    input.addEventListener('input', () => {
+      panel.clearFeedback();
+      input.setAttribute('data-draft', '');
+      for (const field of fields) {
+        if (field !== input && field.dataset.edit === input.dataset.edit) field.removeAttribute('data-draft');
+      }
+    });
+    input.addEventListener('keydown', event => {
+      if (event.isComposing) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        clearDraft(input.dataset.edit);
+        reflect();
+        input.select();
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (!input.hasAttribute('data-draft') || commit(input)) input.blur();
+      }
+    });
+    // Some native number controls commit on change, others only on blur.
+    // Focus alone must leave an automatically calculated threshold intact.
+    function settle() {
+      if (input.hasAttribute('data-draft') || input.value !== editorValue(input)) commit(input);
+    }
+    input.addEventListener('change', settle);
+    input.addEventListener('blur', () => {
+      if (!input.hasAttribute('aria-invalid')) settle();
+    });
+  });
   restores.forEach(button => button.addEventListener('click', () => {
+    clearDraft('level');
     stack.edit(depth);
     pauseAt(depth);
   }));
@@ -153,18 +273,21 @@ function mount(root: HTMLElement, trace: HTMLElement) {
     wake();
   });
   root.querySelector('[data-reset]')!.addEventListener('click', () => {
+    clearDraft();
     stack.reset();
     yaw = -.56;
     pitch = .39;
     target = { x: 25, y: 14 };
-    pauseAt(1);
+    pauseAt(37);
   });
 
   panel.stages.forEach((button, i) => button.addEventListener('click', () => inspect(i)));
-  panel.slider.addEventListener('input', () => selectSegment(panel.slider.valueAsNumber - 1));
+  bindRange(panel.slider, n => selectSegment(n - 1, false));
+  panel.slider.addEventListener('change', panel.announce);
   panel.prev.addEventListener('click', () => selectSegment(index - 1));
   panel.next.addEventListener('click', () => selectSegment(index + 1));
   trace.querySelector('[data-export]')!.addEventListener('click', () => {
+    if (!confirmEdits()) return;
     inspect(3);
     const file = new Blob([contoursText(layers)], { type: 'text/plain;charset=utf-8' });
     const link = document.createElement('a');
@@ -212,7 +335,7 @@ function mount(root: HTMLElement, trace: HTMLElement) {
   canvas.addEventListener('pointermove', e => {
     if (drag?.id !== e.pointerId) return;
     yaw += (e.clientX - drag.x) * .012;
-    pitch = clamp(pitch + (e.clientY - drag.y) * .008, .1, 1.25);
+    if (e.pointerType !== 'touch') pitch = clamp(pitch + (e.clientY - drag.y) * .008, .1, 1.25);
     drag.x = e.clientX;
     drag.y = e.clientY;
     dirty = true;
@@ -223,7 +346,8 @@ function mount(root: HTMLElement, trace: HTMLElement) {
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
     const source = event.target;
-    if (!(source instanceof HTMLElement) || source instanceof HTMLSelectElement || source.isContentEditable) return;
+    if (!(source instanceof HTMLElement) || source instanceof HTMLSelectElement ||
+        source.matches('input[type=number]') || source.isContentEditable) return;
     if (source !== document.body && !root.contains(source) && !trace.contains(source)) return;
     const view = trace.contains(source) ? plot : canvas;
     const rect = view.getBoundingClientRect();
@@ -248,8 +372,25 @@ function mount(root: HTMLElement, trace: HTMLElement) {
   window.addEventListener('hashchange', () => navigate(location.hash));
   document.querySelectorAll<HTMLAnchorElement>('a[href="#step-field"],a[href="#step-row"],a[href="#source-title"]')
     .forEach(link => link.addEventListener('click', () => navigate(link.hash)));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) play(false); });
-  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => play(false));
+  let interrupted = false;
+  function stop() {
+    interrupted = false;
+    play(false);
+  }
+  onModalChange(covered => {
+    if (covered) {
+      interrupted = playing;
+      const progress = elapsed;
+      play(false);
+      elapsed = progress;
+    } else if (interrupted) {
+      interrupted = false;
+      play(true);
+      wake();
+    }
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', stop);
   seek(depth);
   root.dataset.ready = '';
   trace.dataset.ready = '';

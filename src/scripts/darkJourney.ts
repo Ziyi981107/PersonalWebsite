@@ -1,4 +1,4 @@
-import { clamp } from './motion';
+import { annotation, watchAnnotation } from './annotation';
 
 // Inactive cards stay in the grid for sizing. Inert also removes their controls
 // from keyboard navigation and their duplicate text from the accessibility tree.
@@ -55,70 +55,95 @@ function initPlates(cast: HTMLElement, translation: HTMLElement) {
 
 function initLenses() {
   let current: HTMLElement | null = null;
+  let card: HTMLElement | null = null;
+  let pinned = false;
+  let openedAt = 0;
+  const frames = Array.from(document.querySelectorAll<HTMLElement>('[data-lens]'));
+  const cards = frames.map(frame => document.getElementById(frame.getAttribute('aria-controls')!)!);
+  const docks = cards.map(annotation);
   const hide = () => {
     current?.removeAttribute('data-open');
     current?.setAttribute('aria-expanded', 'false');
+    if (card) {
+      card.hidden = true;
+      card.removeAttribute('data-pinned');
+    }
+    card = null;
     current = null;
+    pinned = false;
   };
   function position() {
     if (!current) return;
-    const card = current.querySelector<HTMLElement>('.bubble')!;
     const box = current.getBoundingClientRect();
-    const w = card.offsetWidth, h = card.offsetHeight, gap = 12;
-    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
-    if (box.bottom <= 0 || box.top >= vh) return hide();
-
-    // Prefer a free side, then the larger vertical opening on narrow screens.
-    const right = box.right + gap, left = box.left - gap - w;
-    let x = (box.left + box.right - w) / 2;
-    let y = (box.top + box.bottom - h) / 2;
-    if (right + w <= vw - gap) x = right;
-    else if (left >= gap) x = left;
-    else y = box.top > vh - box.bottom ? box.top - h - gap : box.bottom + gap;
-    card.style.left = clamp(x, gap, vw - w - gap) + 'px';
-    card.style.top = clamp(y, gap, vh - h - gap) + 'px';
+    if (box.bottom <= 0 || box.top >= innerHeight ||
+        (!current.matches(':focus-visible') && Math.abs(scrollY - openedAt) > 36)) return hide();
+    if (!docks[frames.indexOf(current)](current,current.parentElement!)) hide();
   }
-  function show(target: HTMLElement) {
+  function show(i: number, pin = false) {
+    const target = frames[i];
     if (current !== target) hide();
     current = target;
+    card = cards[i];
+    pinned = pin;
+    openedAt = scrollY;
+    card.hidden = false;
+    card.toggleAttribute('data-pinned', pin);
+    card.querySelector('.pw-annotation-body')!.scrollTop = 0;
+    current.setAttribute('data-open', '');
+    current.setAttribute('aria-expanded', 'true');
     position();
-    current?.setAttribute('data-open', '');
-    current?.setAttribute('aria-expanded', 'true');
   }
 
-  document.querySelectorAll<HTMLElement>('[data-lens]').forEach(target => {
+  function closeAndReturn() {
+    current?.focus({ preventScroll:true });
+    hide();
+  }
+  frames.forEach((target,i) => {
     target.hidden = false;
     target.setAttribute('aria-expanded', 'false');
     target.addEventListener('pointerenter', e => {
-      if (e.pointerType === 'mouse') show(target);
+      if (!pinned && e.pointerType === 'mouse') show(i);
     });
     target.addEventListener('pointerleave', e => {
-      if (e.pointerType === 'mouse' && current === target) hide();
+      if (!pinned && e.pointerType === 'mouse' && current === target && !target.matches(':focus-visible')) hide();
     });
     target.addEventListener('focus', () => {
-      if (target.matches(':focus-visible')) {
+      if (current !== target && target.matches(':focus-visible')) {
         target.scrollIntoView({ block:'nearest', behavior:'instant' });
-        show(target);
+        show(i);
       }
     });
-    target.addEventListener('blur', () => {
-      if (current === target) hide();
+    cards[i].querySelector('[data-card-close]')!.addEventListener('click', closeAndReturn);
+    target.addEventListener('blur', event => {
+      if (current === target && !pinned && !cards[i].contains(event.relatedTarget as Node | null)) hide();
     });
     target.addEventListener('click', e => {
       if (e.ctrlKey || e.metaKey || e.shiftKey) return;
       e.preventDefault();
-      if (current === target) hide();
-      else show(target);
+      if (current === target && pinned) hide();
+      else show(i, true);
+    });
+    target.addEventListener('keydown', event => {
+      if (event.ctrlKey || event.altKey || event.metaKey) return;
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      const index = (i + (event.key === 'ArrowRight' ? 1 : -1) + frames.length) % frames.length;
+      frames[index].focus();
     });
   });
   document.addEventListener('pointerdown', e => {
-    if (current && !current.contains(e.target as Node)) hide();
+    if (current && !current.contains(e.target as Node) && !card?.contains(e.target as Node)) hide();
+  });
+  document.addEventListener('focusin', event => {
+    if (current && event.target !== current && !card?.contains(event.target as Node)) hide();
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') hide();
+    if (current && e.key === 'Escape' && !document.querySelector('dialog[open]')) {
+      e.preventDefault();
+      closeAndReturn();
+    }
   });
-  window.addEventListener('resize', position);
-  window.addEventListener('scroll', position, { passive:true });
+  watchAnnotation(position);
 }
 
 const cast = document.querySelector<HTMLElement>('[data-cast]');

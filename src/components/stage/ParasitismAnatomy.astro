@@ -62,7 +62,7 @@ const detailNote = en
         <>
           <img class="cutout" src={photo('part-'+name)} width={width} height={height} alt="" loading="lazy" />
           <button class="hit" type="button" style={{left:`${x/6.6}%`,top:`${y/10.014}%`}}
-            data-part={i} aria-label={route[i][0]} aria-controls={`volume-${i}`}></button>
+            data-part={i} aria-label={route[i][0]} aria-controls={`volume-${i}`}><span aria-hidden="true">0{i+1}</span></button>
         </>
       ))}
       <button type="button" class="overview" aria-label={en ? 'Return to the exploded view' : '返回分解轴测全图'}>
@@ -70,7 +70,7 @@ const detailNote = en
       </button>
     </div>
     <div class="reader">
-      <div class="stories" aria-live="polite" aria-atomic="true">
+      <div class="stories pw-panel" aria-live="polite" aria-atomic="true">
         {route.map(([title, body], i) => <article id={`volume-${i}`}>
           <h3><span>0{i+1}</span>{title}</h3>
           <p>{body}</p>
@@ -101,7 +101,7 @@ const detailNote = en
   .anatomy { margin-top:var(--space) }
   .key { display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 24px; color:var(--muted); font-size:13px; line-height:1.6; margin-bottom:20px }
   .key .pw-label,.key a { color:var(--ink) }
-  .key a { margin-left:auto; white-space:nowrap }
+  .key a { margin-left:auto; white-space:nowrap; line-height:44px }
   .explore { position:relative; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:center; gap:var(--gutter) }
   .drawing {
     position:relative; width:min(100%,max(340px,49svh),540px); justify-self:center;
@@ -116,16 +116,21 @@ const detailNote = en
   .ready:not(.inspecting) .drawing { grid-column:1 / -1 }
   .ready:not(.inspecting) .reader { display:none }
   .ready:not(.inspecting) :is(.hit,.regions) { display:block }
-  /* Keep touch and keyboard targets on the print without printing a legend over it. */
+  /* Keep the touch area larger than the printed key. */
   .hit {
     position:absolute; transform:translate(-50%,-50%); width:clamp(30px,10%,44px);
     aspect-ratio:1; border-radius:50%; cursor:zoom-in; touch-action:manipulation;
   }
   .hit:focus-visible { outline:2px solid #c33029; outline-offset:0; box-shadow:0 0 0 4px #fff }
+  .hit span { display:grid; place-items:center; width:21px; aspect-ratio:1; margin:auto;
+    border-radius:50%; background:var(--bg); color:var(--ink); font:500 11px/1 "IBM Plex Mono",monospace;
+    outline:1px solid #fff; pointer-events:none }
+  .hit:is(:hover,:focus-visible) span { background:var(--trace); color:var(--bg) }
   .inspecting .drawing { width:min(100%,580px); height:clamp(350px,62svh,600px) }
   .inspecting .print { display:none }
   .inspecting .overview { display:flex; align-items:flex-start; justify-content:flex-end; cursor:zoom-out; color:#222 }
-  .overview span { width:44px; line-height:44px; font-size:24px }
+  .overview span { width:44px; line-height:44px; font-size:24px; background:#ffffffec; border:1px solid #aaa; border-radius:var(--key-radius) }
+  .overview:hover span { color:var(--ink); background:var(--bg) }
   .overview:focus-visible { outline-color:var(--trace) }
   .cutout {
     position:absolute; inset:0; margin:auto; width:auto; height:auto; max-width:88%; max-height:86%;
@@ -135,7 +140,7 @@ const detailNote = en
   .inspecting .leader { display:block }
   .leader { overflow:visible; pointer-events:none; fill:none; stroke:var(--trace); stroke-width:1.25; z-index:1 }
   .leader circle { fill:var(--trace) }
-  .stories { border:1px solid var(--line); background:var(--panel); padding:clamp(16px,2vw,30px) }
+  .stories { padding:clamp(16px,2vw,30px); border-color:var(--edge) }
   .ready .stories { display:grid }
   .ready .stories article { grid-area:1/1; visibility:hidden }
   .ready .stories .selected { visibility:visible }
@@ -146,11 +151,13 @@ const detailNote = en
   .ready .route { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:20px; column-gap:18px }
   .route button { width:100%; min-height:54px; display:flex; align-items:baseline; gap:12px; text-align:left; padding:14px 6px; font-size:14px; line-height:1.55; color:var(--copy); border-top:1px solid var(--line) }
   .route button span:first-child { font-size:12px; color:var(--muted) }
+  .route button:hover { color:var(--ink); background:var(--hover) }
+  .route button:focus-visible { outline-offset:-3px }
   .route button[aria-pressed=true] { color:var(--ink); border-color:var(--trace); background:var(--panel) }
   .route button[aria-pressed=true] span:first-child { color:var(--trace) }
   @media(prefers-reduced-motion:no-preference) {
-    .cutout.selected { animation:lift .2s ease-out }
-    @keyframes lift { from { opacity:.35; transform:scale(.94) } }
+    .cutout.selected { animation:lift .16s var(--ease) }
+    @keyframes lift { from { opacity:.45 } }
   }
   @media(max-width:820px),(max-height:550px) {
     .inspecting .reader { display:flex; flex-direction:column-reverse; gap:12px }
@@ -169,5 +176,9 @@ const detailNote = en
     .key { gap:6px 14px }
     .key .pw-label { order:-2 }
     .key a { order:-1 }
+  }
+  @media(max-width:390px) {
+    .ready .route { margin-inline:var(--bleed,0) }
+    .hit { width:36px }
   }
 </style>

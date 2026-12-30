@@ -29,7 +29,7 @@ const stage = work.data.stage;
     <div class="toolbar">
       <h2 class="pw-label">{en ? 'Browser demonstration' : '叠层实验室 · 网页演示'}</h2>
       <div class="study-select" data-controls><VenusControls locale={locale} control="study" /></div>
-      <div class="views" data-controls role="group" aria-label={en ? 'View' : '视角'}>
+      <div class="views" data-controls data-choices="joined" role="group" aria-label={en ? 'View' : '视角'}>
         <button type="button" data-view="3d" aria-pressed="true">3D<span>{en ? ' Stack' : ' 叠层'}</span></button>
         <button type="button" data-view="2d" aria-pressed="false">2D<span>{en ? ' Plan' : ' 俯视'}</span></button>
       </div>
@@ -51,8 +51,11 @@ const stage = work.data.stage;
         <span class="field">#<span data-index></span></span>
       </div>
       <span class="hint" id="view-hint" data-controls>
-        <span class="orbit">{en ? 'Drag or use the arrow keys to rotate' : '拖动画面或按方向键旋转'}</span>
-        <span class="field">{en ? 'Pick a line, then select XYZ or press w' : '点选线段，再点「坐标」或按 w'}</span>
+        <span class="orbit">
+          <span class="desktop">{en ? 'Drag or use the arrow keys to rotate' : '拖动画面或按方向键旋转'}</span>
+          <span class="touch">{en ? 'Drag left or right to rotate' : '左右拖动旋转视角'}</span>
+        </span>
+        <span class="field">{en ? 'Pick a line, then select XYZ' : '点选线段，再点「坐标」'}<span class="desktop">{en ? ' or press w' : '或按 w'}</span></span>
       </span>
     </div>
 
@@ -60,7 +63,7 @@ const stage = work.data.stage;
       <div class="controls">
         <button type="button" data-add aria-keyshortcuts="+"><strong>+</strong> {en ? 'Add layer' : '加一层'}</button>
         <button type="button" data-grow data-pause={en ? 'Pause' : '暂停'}>{en ? 'Auto stack' : '自动叠层'}</button>
-        <button type="button" data-reset title={en ? 'Clear edits to this study and return to layer 1' : '清除本组调整，回到第 1 层'}>{en ? 'Reset' : '重置'}</button>
+        <button type="button" data-reset title={en ? 'Clear edits for this study and return to layer 37' : '清除当前版本的所有调整，回到第 37 层'}>{en ? 'Reset' : '重置'}</button>
         <a href="#step-row" aria-keyshortcuts="W"
           aria-label={en ? 'XYZ · Preview a segment and download the coordinates' : '坐标 · 预览线段端点，下载各层坐标'}><kbd>w</kbd> {en ? 'XYZ' : '坐标'}</a>
       </div>
@@ -83,13 +86,14 @@ const stage = work.data.stage;
 
 <style>
   .lab { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2.12fr); background:#000;
-    border:1px solid var(--line); scroll-margin:4vh }
+    border:1px solid var(--edge); border-radius:var(--corner); overflow:clip; scroll-margin:4vh }
   .physical { position:relative; display:flex; align-items:end; min-width:0 }
+  .physical :global(.pw-photo) { position:absolute; inset:0 }
   .physical img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:12px 6px 100px; filter:grayscale(1) }
   figcaption { width:100%; position:relative; padding:16px 18px; display:flex; flex-wrap:wrap; gap:4px 20px; color:var(--muted); font-size:12px }
   figcaption span { width:100% }
   figcaption .pw-label { color:var(--ink) }
-  figcaption a { color:var(--copy); width:fit-content; text-underline-offset:4px; padding-block:4px }
+  figcaption a { display:inline-flex; align-items:center; min-height:44px; color:var(--copy); width:fit-content; text-underline-offset:4px }
   figcaption a:hover { text-decoration:underline; color:white }
   .instrument { font-size:13px; border-left:1px solid var(--line); background:#0c0c0c; scroll-margin:3vh }
   .instrument:not([data-ready]) [data-controls],.instrument[data-ready] .fallback,
@@ -106,7 +110,7 @@ const stage = work.data.stage;
   .views button[aria-pressed=true] { color:white; background:#272727; border-color:#868686; position:relative }
   button:enabled:hover,.controls a:hover { color:white; border-color:#ccc }
   button:disabled { opacity:.42 }
-  .views button { min-width:44px }
+  .views button { min-width:44px; min-height:44px }
   .views button+button { margin-left:-1px }
   .viewport { position:relative; height:clamp(320px,100svh - 538px,540px); background:radial-gradient(ellipse,#171717,transparent 70%),#050505;
     border-block:1px solid var(--line); overflow:hidden }
@@ -130,6 +134,13 @@ const stage = work.data.stage;
   .controls { gap:9px }
   .controls>* { flex:1; height:44px; font-size:14px; white-space:nowrap; justify-content:center; gap:8px }
   .controls button[data-add] { flex:1.25; background:#eee; color:#080808; border-color:transparent; font-weight:600 }
+  .controls [data-grow][data-running=true] { color:var(--ink); background:var(--hover); border-color:var(--muted) }
+  .touch { display:none }
+  @media(hover:none),(pointer:coarse),(max-width:545px) {
+    .desktop,.controls kbd { display:none }
+    .touch { display:inline }
+    [data-view="3d"] canvas { touch-action:pan-y pinch-zoom }
+  }
   [data-add]:enabled:hover { background:#fff }
   strong { font-size:20px; line-height:1; vertical-align:-1px }
   .instruction { color:var(--muted); font-size:12px; line-height:1.6; margin-top:4px }
@@ -140,11 +151,11 @@ const stage = work.data.stage;
   }
   @media(prefers-reduced-motion:reduce) {
     [data-grow] { display:none }
-    .reduced { display:inline }
+    .reduced { display:inline-block }
   }
   @media(max-width:1140px) {
     .controls>* { padding-inline:6px; font-size:13px }
-    .parameters { grid-template-columns:minmax(0,1fr); gap:0 }
+    .parameters { grid-template-columns:minmax(0,1fr); gap:6px }
     h2 { font-size:10px; gap:6px; max-width:19ch }
     .views button { padding-inline:8px }
     .physical img { padding-bottom:124px }
@@ -153,10 +164,11 @@ const stage = work.data.stage;
     .views span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
     .viewport { height:clamp(290px,39svh,390px) }
   }
-  @media(max-width:765px) {
+  @media(max-width:767px) {
     .lab { grid-template-columns:minmax(0,1fr) }
     .physical { height:clamp(142px,19svh,192px); align-items:center }
-    .physical img { padding:4px; width:48% }
+    .physical :global(.pw-photo) { width:48% }
+    .physical img { padding:4px; width:100% }
     figcaption { width:52%; margin-left:auto; padding:12px }
     .instrument { border-left:0; border-top:1px solid var(--line) }
     .viewport { height:clamp(290px,39svh,400px) }
@@ -184,17 +196,21 @@ const stage = work.data.stage;
     figcaption { font-size:11px; padding:8px; gap:2px }
     figcaption .pw-label { font-size:11px }
     .controls>* { font-size:11px }
+    .toolbar:lang(en) :is(.study-select,.views),.toolbar:lang(en) :global(select) { width:100% }
+    .toolbar:lang(en) .views button { flex:1 }
+    .toolbar:lang(en) .views span { position:static; clip-path:none; width:auto; height:auto; overflow:visible }
   }
   @media (orientation:portrait) and (max-width:960px) {
-    .lab { margin-inline:var(--bleed); border-inline:0; grid-template-columns:minmax(0,1fr) }
+    .lab { margin-inline:var(--bleed); border-inline:0; border-radius:0; grid-template-columns:minmax(0,1fr) }
     .physical { display:block; height:auto }
+    .physical :global(.pw-photo) { position:relative; width:100% }
     .physical img { position:static; width:100%; height:clamp(300px,51svh,660px); padding:0; object-fit:contain }
     .physical figcaption { padding:8px var(--pad) 0; margin:0; width:100%; gap:0 12px; justify-content:space-between; border-top:1px solid var(--line) }
     .physical figcaption span { width:auto }
-    .physical figcaption a { min-height:44px; display:inline-flex; align-items:center }
     .instrument { border:0; border-top:1px solid var(--line) }
     .toolbar,.console { padding-inline:var(--pad) }
-    .viewport { height:clamp(320px,48svh,540px) }
+    .viewport { height:clamp(286px,43svh,500px) }
+    [data-view="3d"] canvas { touch-action:pan-y pinch-zoom }
   }
   @media (orientation:portrait) and (max-width:600px) {
     .physical figcaption { display:grid; grid-template-columns:1fr auto; align-items:center }

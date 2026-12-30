@@ -1,4 +1,4 @@
-import { fit, reduceMotion, scene } from '../../scripts/motion';
+import { fit, onModalChange, reduceMotion, scene } from '../../scripts/motion';
 
 const cells = 64;
 const stride = cells + 1;
@@ -115,6 +115,7 @@ function renderer(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, iter
 export function mountMatrix(root: HTMLElement) {
   if (typeof Path2D === 'undefined' || !root.querySelector('canvas')?.getContext('2d')) return;
   const play = root.querySelector<HTMLButtonElement>('[data-play]')!;
+  const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
   const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
   const controls = root.querySelector<HTMLElement>('.transport')!;
   const media = matchMedia('(prefers-reduced-motion: reduce)');
@@ -140,12 +141,24 @@ export function mountMatrix(root: HTMLElement) {
     offset = phase() + advance;
     start = performance.now();
     running = on && !reduceMotion();
+    play.dataset.running = String(running);
     play.textContent = running ? play.dataset.pause! : play.dataset.play!;
     wakes.forEach(wake => wake?.());
   }
   play.addEventListener('click', () => transport(!running));
+  prev.addEventListener('click', () => transport(false, -.35));
   next.addEventListener('click', () => transport(false, .35));
-  media.addEventListener('change', () => transport(false));
+  let resume = false;
+  media.addEventListener('change', () => { resume = false; transport(false); });
+  onModalChange(covered => {
+    if (covered) {
+      resume = running;
+      transport(false);
+    } else if (resume) {
+      resume = false;
+      transport(true);
+    }
+  });
   transport(running);
   controls.hidden = false;
   root.dataset.ready = '';

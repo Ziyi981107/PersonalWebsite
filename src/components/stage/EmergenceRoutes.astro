@@ -42,7 +42,7 @@ const routes: Study[] = [
   {
     file: 'zones', title: en ? 'Zones' : '分区', ref: 'S44',
     alt: en ? 'Colour-coded office, residential, commercial and garden districts with the main circulation overlaid.' : '主路叠在分色的办公区、住宅区、商业区和绿地上。',
-    note: en ? 'I joined public hubs into loops. In this study, at most three routes met at each hub. Offices lined the loops. Residents would turn off onto a branch to reach their homes.' : '这一轮，我把公共枢纽连成环，每个枢纽最多接三条路。办公室沿环路布置，住宅则从支路进入。'
+    note: en ? 'I joined public hubs into loops. In this study, at most three routes met at each hub. Offices lined the loops. Residents would turn off onto a branch to reach their homes.' : '这一轮，我把公共枢纽连成环，每个枢纽最多接三条路。办公室沿环路布置，住户则从支路回家。'
   },
   {
     file: 'interchange', title: en ? 'Transfer' : '换乘', ref: 'S45',
@@ -111,7 +111,7 @@ const legs: { file: Plate; label: string; distance: number; time: string }[] = [
             <input class="sr-only" type="radio" name="leg" id={`leg-${file}`} value={file} checked={i===1} />
             <label class="row" for={`leg-${file}`}><span>{label}</span><span>{distance} {en ? 'm' : '米'}</span><span>{time}</span></label>
             <div class="diagram">
-              <EmergenceMedia {locale} {file} alt={en ? `Highlighted section, ${distance} m (${label.toLowerCase()}).` : `路网中标亮的是${label}路段，长 ${distance} 米。`} />
+              <EmergenceMedia {locale} {file} defer={i !== 1} alt={en ? `Highlighted section, ${distance} m (${label.toLowerCase()}).` : `路网中标亮的是${label}路段，长 ${distance} 米。`} />
             </div>
           </div>
         ))}
@@ -195,9 +195,7 @@ const legs: { file: Plate; label: string; distance: number; time: string }[] = [
   .row:lang(zh) span:first-child { letter-spacing:.045em }
   .row:lang(zh) span+span { white-space:nowrap }
   .key:lang(zh) { margin-top:14px; font-size:var(--em-meta) }
-  /* Keep the film anchor in place while the route drawing and two posters load. */
-  .diagram:lang(zh) { --frame:1100/851 }
-  .nodes:lang(zh) { --frame:16/9; gap:var(--gutter) }
+  .nodes:lang(zh) { gap:var(--gutter) }
   .nodes:lang(zh) figcaption { font-size:var(--em-caption); line-height:1.85; letter-spacing:.02em; margin-top:18px }
   .nodes:lang(zh) b { letter-spacing:.055em }
   @media(max-width:680px) {

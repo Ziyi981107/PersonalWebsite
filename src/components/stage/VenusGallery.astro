@@ -96,7 +96,8 @@ const steps = [
   figure { scroll-margin:5vh }
   .photos { display:flex; background:#000; overflow:hidden; border:1px solid var(--line) }
   img { width:100%; aspect-ratio:16/9; object-fit:cover }
-  .pair img { width:50%; aspect-ratio:5/4; object-fit:contain }
+  .photos :global(.pw-photo) { flex:1 }
+  .pair img { aspect-ratio:5/4; object-fit:contain }
   .pair :global(.pw-photo + .pw-photo) img { border-left:1px solid var(--line) }
   .print img { aspect-ratio:1.1; object-fit:cover }
   .kuka { display:grid; grid-template-columns:1.3fr 1fr; gap:4vw; align-items:center }

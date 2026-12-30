@@ -29,8 +29,13 @@ const poses = [
       <h1>{data.title}</h1>
       <p class="subtitle">{data.subtitle}</p>
       <p class="opening">{data.summary}</p>
-      <p class="byline">{data.role}</p>
-      <p class="course">{data.stage.caption} &nbsp;/&nbsp; {data.year}</p>
+      <button hidden class="credits-toggle" type="button" aria-controls="work-credits" aria-expanded="false">
+        {en ? 'Info' : '资料'}
+      </button>
+      <div class="credits" id="work-credits">
+        <p class="byline">{data.role}</p>
+        <p class="course">{data.stage.caption} &nbsp;/&nbsp; {data.year}</p>
+      </div>
     </div>
     <figure class="specimen">
       {data.cover && <PortraitImage {locale} href={assetPath(data.cover.src)}>
@@ -81,7 +86,7 @@ const poses = [
         </div>
         <span class="screen-label instrument" aria-live="polite" data-time>0 s</span>
       </div>
-      <div class="instrument controls timeline" role="group" aria-label={en ? 'Browse the trial photos by time' : '按时间看试跑照片'}>
+      <div class="instrument controls timeline" data-choices role="group" aria-label={en ? 'Browse the trial photos by time' : '按时间看试跑照片'}>
         {times.map(time => <button type="button" data-time-key={time} aria-pressed={time === 0}>{time} s</button>)}
         <button type="button" data-time-key="overlay" aria-pressed="false">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" aria-hidden="true">
@@ -120,21 +125,27 @@ const poses = [
         </div>
       </div>
       <div class="instrument controls remote" role="group" aria-label={en ? 'Simulated infrared remote' : '模拟红外遥控器'}>
-        <button type="button" data-action="reverse">
+        <button type="button" data-action="reverse" aria-controls="remote-result step-code">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <path d="M2 6H16L12 2M16 12H2L6 16"/>
           </svg>{en ? 'Reverse' : '换向'}
         </button>
-        <button type="button" data-action="rotate">
+        <button type="button" data-action="rotate" aria-controls="remote-result step-code">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
             <path d="M14.8 6a6.5 6.5 0 1 0 .1 6M15 1V6H10"/>
           </svg>{en ? 'Rotate' : '旋转'}
         </button>
       </div>
-      <div class="instrument readout" role="status" aria-atomic="true">
+      <div class="instrument readout" id="remote-result">
         <span>{en ? 'Next move' : '下次旋转'} <b data-direction data-cw={en ? '↻ CW' : '↻ 顺时针'} data-ccw={en ? '↺ CCW' : '↺ 逆时针'}></b></span>
         <span>{en ? 'Last command' : '上次旋转指令'} <b data-command>—</b></span>
         <span class="sr-only" data-photo></span>
+        <span class="signal">
+          <span>#<b data-sequence>00</b> · <span data-key-code>IR</span></span>
+          <span data-source-line>L—</span>
+          <code data-statement>Arduino · loop()</code><span data-sign>direction +</span>
+        </span>
+        <span class="sr-only" role="status" data-feedback></span>
       </div>
       <p class="note">{en
         ? 'Reverse changes the direction of the next move. Rotate tells the stepper to turn 30°. The two photos alternate for comparison. We have no measurements of how far the pendulum swung or how much Shot changed course.'
@@ -198,6 +209,14 @@ const poses = [
     // Both stations operate the same two-key remote. A reversal never issues a move.
     const trace = document.querySelector<HTMLElement>('[data-shot-trace]')!;
     const result = trace.querySelector<HTMLElement>('[data-trace-result]')!;
+    const code = lab.querySelector<HTMLElement>('[data-key-code]')!;
+    const line = lab.querySelector<HTMLElement>('[data-statement]')!;
+    const count = trace.querySelector<HTMLElement>('[data-count]')!;
+    const sequence = lab.querySelector<HTMLElement>('[data-sequence]')!;
+    const source = lab.querySelector<HTMLElement>('[data-source-line]')!;
+    const sign = lab.querySelector<HTMLElement>('[data-sign]')!;
+    const signal = lab.querySelector<HTMLElement>('.signal')!;
+    let presses = 0;
     for (const panel of [lab, trace]) {
       panel.querySelectorAll<HTMLButtonElement>('button[data-action]').forEach(button => {
         button.addEventListener('click', () => {
@@ -211,8 +230,18 @@ const poses = [
             index = 1 - index;
             showPhoto();
           }
-          trace.dataset.key = action;
+          lab.dataset.key = trace.dataset.key = action;
+          const key = trace.querySelector<HTMLButtonElement>(`[data-action="${action}"]`)!;
+          code.textContent = key.querySelector('code')!.textContent;
+          line.textContent = key.dataset.statement!;
+          count.textContent = sequence.textContent = String(++presses).padStart(2,'0');
+          source.textContent = 'L' + trace.querySelector<HTMLElement>(`[data-branch="${action}"]`)!.dataset.line;
+          sign.textContent = clockwise ? 'direction +' : 'direction −';
           result.textContent = `${result.dataset[action]} ${clockwise ? '+30°' : '−30°'}`;
+          panel.querySelector('[data-feedback]')!.textContent = `#${presses} · ${result.textContent} · ${source.textContent}`;
+          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            signal.animate([{ backgroundColor:'var(--edge)' }, { backgroundColor:'var(--panel)' }], 180);
+          }
         });
       });
     }
@@ -224,11 +253,13 @@ const poses = [
 </script>
 
 <style>
-  .shot-bench { --edge:#383838; --secondary:#b2b2b2 }
+  .shot-bench { --secondary:var(--copy) }
+  .credits-toggle { display:none }
   .intake { display:grid; grid-template-columns:42% 58%; align-items:center; gap:0; padding-block:28px }
   .intro { padding-right:3vw }
   .breadcrumb,.course,.byline { font-size:13px; line-height:1.65 }
-  .breadcrumb { color:var(--secondary); display:flex; gap:14px; font-size:12px }
+  .breadcrumb { color:var(--secondary); display:flex; align-items:center; gap:14px; font-size:12px }
+  .breadcrumb a { display:inline-flex; align-items:center; min-height:44px }
   .breadcrumb a,b,.result .pw-label { color:var(--accent); font-weight:500 }
   .breadcrumb a:hover { text-decoration:underline }
   h1 { font-size:clamp(72px,7.4vw,114px); font-weight:500; line-height:1.12;
@@ -238,7 +269,7 @@ const poses = [
   .opening { margin:20px 0 28px; font-size:clamp(16px,1.25vw,20px); line-height:1.7; max-width:44ch;
     text-wrap:pretty; color:var(--copy) }
   .course { color:var(--secondary) }
-  .specimen { position:relative; background:#090909 }
+  .specimen { position:relative; background:var(--bg) }
   .specimen img { width:100%; object-fit:contain; height:auto; max-height:550px }
   .specimen::before,.specimen::after { content:""; position:absolute; width:14px; height:14px; opacity:.8 }
   .specimen::before { top:14px; left:14px; border-top:1px solid; border-left:1px solid }
@@ -254,7 +285,7 @@ const poses = [
   .station header { display:grid; grid-template-columns:1fr auto; align-items:baseline; color:var(--secondary); font-size:12px }
   h2 { grid-column:1/-1; color:var(--ink); font-size:clamp(23px,2.1vw,34px); font-weight:500;
     letter-spacing:-.045em; margin:8px 0 20px; line-height:1.32 }
-  .monitor { display:grid; position:relative; border:1px solid var(--edge); background:black; overflow:hidden }
+  .monitor { display:grid; position:relative; border:1px solid var(--edge); background:black; overflow:hidden; border-radius:var(--corner) }
   .film,.poses { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); position:relative }
   .monitor figure { position:relative; overflow:hidden; aspect-ratio:416/304; margin:auto; width:100% }
   .poses figure { aspect-ratio:448/332 }
@@ -279,21 +310,29 @@ const poses = [
   .film.compare figure:first-child { position:absolute; inset:0; z-index:1; opacity:.58; mix-blend-mode:lighten }
   .controls { display:flex; gap:6px; margin:16px 0 }
   button { display:flex; align-items:center; justify-content:center; gap:10px; flex:1; min-height:48px;
-    font-size:14px; font-weight:500; border:1px solid #484848; background:#121212 }
+    font-size:14px; font-weight:500; border:1px solid var(--control); background:var(--raised) }
   .remote button,.timeline button:last-child { text-transform:uppercase }
   .timeline button:last-child { flex:1.6 }
   button:hover { color:var(--accent); border-color:var(--accent) }
-  button[aria-pressed=true],[data-action=rotate] { background:var(--accent); border-color:var(--accent); color:#090909 }
-  [data-action=rotate]:hover,button[aria-pressed=true]:hover { background:#ccc; color:#090909 }
-  .readout { display:flex; justify-content:space-between; gap:4px; color:var(--secondary);
+  [data-key=rotate] [data-action=rotate],[data-key=reverse] [data-action=reverse] { box-shadow:inset 0 -2px var(--ink) }
+  button[aria-pressed=true],.remote button:active {
+    background:var(--accent); border-color:var(--accent); color:var(--bg) }
+  button[aria-pressed=true]:hover { background:#ccc; color:#090909 }
+  .readout { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px; color:var(--secondary);
     font-size:13px; line-height:1.6 }
-  .readout b { font-weight:500 }
+  .readout b { font-weight:500; font-variant-numeric:tabular-nums }
+  .signal { display:grid; grid-template-columns:1fr auto; gap:3px 6px; align-items:center; flex:1 0 100%;
+    background:var(--panel); border-left:2px solid var(--edge); padding:9px; margin-top:6px;
+    font-size:clamp(11px,1vw,13px); font-variant-numeric:tabular-nums; letter-spacing:0 }
+  .signal code { font-family:inherit; color:var(--ink) }
+  .signal > :nth-child(even) { text-align:right }
+  [data-key] .signal { border-color:var(--ink) }
   .note,.result p:last-child { font-size:15px; line-height:1.75; color:var(--copy); text-wrap:pretty }
   .note { margin-top:12px }
-  .trace-link { display:block; width:fit-content; color:var(--accent); margin-top:10px; border-bottom:1px solid #676767 }
+  .trace-link { display:flex; align-items:center; min-height:44px; width:fit-content; color:var(--accent); margin-top:6px; border-bottom:1px solid var(--control) }
   .trace-link:hover { border-color:currentColor }
   .result { display:flex; align-items:baseline; gap:3vw; border-left:2px solid var(--accent);
-    padding:20px 2vw; background:#141414 }
+    padding:20px 2vw; background:var(--raised) }
   .result .pw-label { flex:none }
   @media (max-width:1120px) {
     .jump { display:grid; grid-template-columns:repeat(3,1fr); gap:0 8px }
@@ -369,10 +408,15 @@ const poses = [
     .opening:lang(zh) { font-size:15px; letter-spacing:.01em }
   }
   @media (orientation:portrait) and (max-width:960px) {
-    .intake { grid-template-columns:minmax(0,1fr); gap:0; padding:4px 0 14px }
+    .intake { position:relative; grid-template-columns:minmax(0,1fr); gap:0; padding:4px 0 14px }
+    .credits-toggle:not([hidden]) { position:absolute; inset:48px 0 auto auto; display:flex;
+      min-height:44px; padding-inline:10px; font-size:13px }
+    .credits-toggle::after { content:'+' }
+    .credits-toggle[aria-expanded=true]::after { content:'−' }
+    .credits-toggle:not([hidden])[aria-expanded=false] + .credits { display:none }
+    .credits { background:var(--panel); padding:12px; border-radius:var(--corner); border:1px solid var(--edge) }
     .intro { display:contents }
     .breadcrumb { min-height:44px; gap:8px; font-size:11px }
-    .breadcrumb a { display:inline-flex; align-items:center; min-height:44px }
     .intro h1 { font-size:clamp(40px,11.5vw,72px); margin:0 0 4px; line-height:1 }
     .intro .subtitle { margin:0 0 14px; font-size:clamp(16px,4.4vw,21px) }
     .specimen { grid-row:4; margin-inline:var(--bleed) }
@@ -383,7 +427,7 @@ const poses = [
     .jump a { min-height:44px; padding-block:8px }
   }
   @media (orientation:portrait) and (max-width:760px) {
-    .station .monitor { margin-inline:var(--bleed); border-inline:0 }
+    .station .monitor { margin-inline:var(--bleed); border-inline:0; border-radius:0 }
     .experiments { gap:32px; padding-block:26px }
   }
 </style>
@@ -405,7 +449,7 @@ const poses = [
   .shot-archive .source { color:var(--muted) }
   .shot-archive .bar { display:flex; gap:4px; min-width:0 }
   .shot-archive .bar label { display:grid; place-items:center; cursor:pointer; color:var(--copy);
-    padding:0 clamp(12px,1.5vw,24px); font-size:14px; min-height:44px; border:1px solid #484848 }
+    padding:0 clamp(12px,1.5vw,24px); font-size:14px; min-height:44px; border:1px solid var(--control); border-radius:var(--key-radius) }
   .shot-archive .bar label:hover,.shot-archive .bar label:has(:checked) { color:var(--ink); border-color:var(--accent) }
   .shot-archive .bar label:has(:checked) { background:var(--accent); color:#090909 }
   .shot-archive .bar label:has(:focus-visible) { outline:2px solid var(--accent); outline-offset:3px }

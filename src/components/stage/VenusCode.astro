@@ -95,13 +95,13 @@ for (int i = 0; i < all_line_num; i++) {
     ? 'Choose Crossings and pick a spot on the outline. You’ll see the two ends of that segment in one grid cell and the matching row in contours.txt below.'
     : '选「求交点」，在轮廓上点一下。方格里会标出线段的两个端点，下面那行坐标也跟着换。'}</p>
 
-  <div class="bench">
+  <div class="bench pw-panel">
     <div class="params" data-live>
       <VenusControls locale={locale} control="study" />
-      <VenusControls locale={locale} control="layer" />
-      <VenusControls locale={locale} control="threshold" />
+      <VenusControls locale={locale} control="layer" scope="trace" />
+      <VenusControls locale={locale} control="threshold" scope="trace" />
     </div>
-    <div class="steps" role="group" aria-label={en ? 'Steps in the C++ code' : '分步看 C++ 源码'} data-live>
+    <div class="steps" data-choices role="group" aria-label={en ? 'Steps in the C++ code' : '分步看 C++ 源码'} data-live>
       {steps.map((step, index) => (
         <button type="button" data-operation={index} aria-pressed={index === 1} aria-controls={`operation-${index}`}>
           <span aria-hidden="true">0{index + 1}</span>{step}
@@ -112,7 +112,7 @@ for (int i = 0; i < all_line_num; i++) {
       <div class="plot" data-live>
         <canvas tabindex="0" role="img" aria-describedby="pick-hint"
           aria-label={en ? 'Selected contour segment. Press the left or right arrow to move along the list.' : '等值线上选中的线段。按左右方向键切换线段。'}></canvas>
-        <span class="pick" id="pick-hint">{en ? 'Pick a line or use ← →' : '点选线段，或用 ← → 逐段看'}</span>
+        <span class="pick" id="pick-hint">{en ? 'Pick a line' : '点选线段'}<span class="desktop">{en ? ' or use ← →' : '，或用 ← → 逐段看'}</span></span>
         <div class="picker">
           <button type="button" data-prev-segment aria-label={en ? 'Previous segment' : '上一段'}>←</button>
           <label>
@@ -121,6 +121,11 @@ for (int i = 0; i < all_line_num; i++) {
           </label>
           <button type="button" data-next-segment aria-label={en ? 'Next segment' : '下一段'}>→</button>
         </div>
+        <a class="preview" href="#step-row">
+          <span>{en ? 'Row' : '行号'} <b data-preview-row></b> ↓</span>
+          <span data-preview-start></span><span data-preview-end></span>
+        </a>
+        <span class="sr-only" role="status" data-selection></span>
       </div>
       <div class="source">
         <div class="file"><span data-file>{studies.twin.file}</span><span data-lines data-live></span></div>
@@ -175,11 +180,11 @@ for (int i = 0; i < all_line_num; i++) {
           <h3>{en ? 'One row per segment' : '一段线写一行'}</h3>
           <pre><code>{write}</code></pre>
           {en ? (
-            <p>Each row gives the start (●) and end (○) coordinates in XYZ order, to four decimal places. Press w to preview a row. The download includes your edits and every layer from the first to the one selected.</p>
+            <p>Each row gives the start (●) and end (○) coordinates in XYZ order, to four decimal places. <span class="desktop">Press w to preview a row. </span>The download includes your edits and every layer from the first to the one selected.</p>
           ) : (
             <>
               <p>我按存入的顺序写出每段线的坐标。前三列是起点（●）的 XYZ，后三列是终点（○）的 XYZ，都保留四位小数。</p>
-              <p data-live>在演示里按 <kbd>w</kbd> 预览坐标。点「下载各层坐标」可以保存第 1 层到当前层的全部线段，改过的轮廓也在里面。</p>
+              <p data-live><span class="desktop">在演示里按 <kbd>w</kbd> 预览坐标。</span>点「下载各层坐标」可以保存第 1 层到当前层的全部线段，改过的轮廓也在里面。</p>
             </>
           )}
         </div>
@@ -190,7 +195,11 @@ for (int i = 0; i < all_line_num; i++) {
         <span>contours.txt · {en ? 'Row' : '行号'} <b data-row></b> / <span data-total></span></span>
         <code data-coordinates><span data-xyz0></span><span data-xyz1></span></code>
       </div>
-      <button type="button" data-export data-live>{en ? 'Download coordinates .txt' : '下载各层坐标 .txt'} ↓</button>
+      <div class="export" data-live>
+        <button type="button" data-copy aria-live="polite" data-copied={en ? 'Copied' : '已复制'}
+          data-manual={en ? 'Copy manually' : '请手动复制'}>{en ? 'Copy row' : '复制本行'}</button>
+        <button type="button" data-export aria-label={en ? 'Download coordinates .txt' : '下载各层坐标 .txt'}>{en ? 'Download .txt' : '下载各层坐标 .txt'} ↓</button>
+      </div>
       <p class="still">{en ? 'Each line contains the start and end XYZ coordinates, to four decimal places.' : '一行六列，先写起点的 XYZ，再写终点的 XYZ，保留四位小数。'}</p>
     </div>
   </div>
@@ -215,28 +224,37 @@ for (int i = 0; i < all_line_num; i++) {
   p:not(.pw-label) { font-size:14px; line-height:1.7; color:var(--copy); max-width:88ch; text-wrap:pretty }
   .lead { margin-bottom:22px }
   .boundary { margin-top:14px }
-  .bench { background:#0b0b0b; border:1px solid var(--line) }
+  .bench { overflow:clip }
   .params { padding:12px 18px; gap:clamp(18px,3vw,48px); display:grid; grid-template-columns:auto 1fr 1.18fr }
   .steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-block:1px solid var(--line) }
-  button { min-height:42px; padding:8px 14px; border:1px solid #555; font-size:13px; color:var(--copy) }
+  button { min-height:44px; padding:8px 14px; border:1px solid var(--control); font-size:13px; color:var(--copy) }
   button:hover:enabled { color:white; border-color:white }
   button:disabled { opacity:.45 }
-  .steps button { border:0; min-height:48px; font-size:14px; padding:9px 4px }
+  .steps button { border:0; border-radius:0; min-height:48px; font-size:14px; padding:9px 4px }
   .steps button+button { border-left:1px solid var(--line) }
   .steps button span { font-size:11px; margin-right:12px; opacity:.76 }
-  .steps button:hover { background:#222 }
+  .steps button:hover { background:var(--hover) }
   .steps button[aria-pressed=true] { background:#eee; color:black; font-weight:500 }
   .split { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) }
   .plot { display:grid; grid-template-rows:1fr auto auto; background:#050505; border-right:1px solid var(--line); min-width:0 }
   canvas { align-self:center; width:100%; height:clamp(320px,29vw,424px); cursor:crosshair; touch-action:pan-y }
   canvas:focus-visible,.steps button:focus-visible { outline-offset:-4px; outline-color:#888 }
   .pick { display:block; margin:4px auto 15px; color:var(--muted); font-size:12px }
+  .preview { display:none }
+  @media(pointer:coarse),(hover:none),(max-width:545px) {
+    .desktop { display:none }
+  }
   .picker { padding:9px 16px; border-top:1px solid var(--line) }
-  .picker button { font-size:18px; line-height:1 }
+  .picker button { font-size:18px; line-height:1; min-width:44px }
   .picker label { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; flex:1; gap:0 14px; color:var(--copy); font-size:12px }
   input { height:34px; flex:1; min-width:90px; width:100%; accent-color:white; cursor:pointer }
-  .file { color:var(--muted); font-size:12px; margin-bottom:14px }
+  .file { color:var(--muted); font-size:12px; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--line); gap:6px; flex-wrap:wrap }
+  .file span:last-child { color:var(--copy); font-variant-numeric:tabular-nums }
   .source { padding:clamp(16px,1.8vw,28px); min-width:0 }
+  /* Reserve the tallest operation. Switching steps must not move the plot or export. */
+  section[data-ready] .source { display:grid; grid-template-columns:minmax(0,1fr); align-content:start }
+  section[data-ready] [data-panel] { grid-area:2/1 }
+  [data-panel][inert] { visibility:hidden }
   h3 { font-size:clamp(18px,1.65vw,24px); letter-spacing:-.03em; margin-bottom:14px; line-height:1.3 }
   pre { background:#050505; padding:12px; font-size:clamp(12px,.94vw,14px); line-height:1.6; border-left:2px solid #888;
     overflow-wrap:anywhere; white-space:pre-wrap; margin-bottom:14px; color:#dedede; tab-size:2 }
@@ -249,6 +267,15 @@ for (int i = 0; i < all_line_num; i++) {
   .source button { margin-top:14px }
   .output { border-top:1px solid var(--line); padding:16px 22px; flex-wrap:wrap; scroll-margin-top:clamp(120px,100svh - 190px,740px) }
   .output>div { min-width:0; display:grid; gap:6px; font-size:12px; color:var(--muted) }
+  .output .export { grid-template-columns:minmax(14ch,auto) auto; gap:8px }
+  @media(min-width:641px) {
+    .output:lang(zh) .export { grid-template-columns:minmax(8.5em,auto) auto }
+    /* Reserve the fallback label before a clipboard permission failure. */
+    [data-copy]::before { content:attr(data-manual); display:block; height:0; visibility:hidden }
+  }
+  .export button[aria-disabled=true] { opacity:.6; cursor:help }
+  .output [data-export] { background:var(--ink); color:var(--bg); font-weight:500; border-color:transparent }
+  .output [data-export]:hover { color:var(--bg); background:#fff }
   b { color:white; font-weight:500 }
   .output code { font-size:clamp(13px,1.08vw,16px); color:white; line-height:1.7 }
   .output code span { white-space:pre }
@@ -264,6 +291,10 @@ for (int i = 0; i < all_line_num; i++) {
   }
   @media(max-width:810px) {
     .split { grid-template-columns:minmax(0,1fr) }
+    .preview { display:grid; padding:8px 12px; min-height:72px; line-height:1.55; font-size:12px;
+      font-variant-numeric:tabular-nums; color:var(--copy); background:var(--raised); border-top:1px solid var(--edge) }
+    .preview:focus-visible { outline-offset:-3px }
+    .preview span:first-child { color:var(--ink) }
     .plot { border:0; border-bottom:1px solid var(--line) }
     canvas { height:clamp(260px,38svh,375px) }
     .picker { padding:8px 12px }
@@ -272,8 +303,10 @@ for (int i = 0; i < all_line_num; i++) {
     .output { padding:16px; gap:12px }
     .cell { gap:4vw }
   }
+  @media(max-width:767px) {
+    .params { grid-template-columns:minmax(0,1fr); padding:12px; gap:6px }
+  }
   @media(max-width:640px) {
-    .params { grid-template-columns:minmax(0,1fr); padding:12px; gap:2px }
     header,.pw-label { font-size:11px }
     p:not(.pw-label) { font-size:13px }
     .steps button { font-size:12px; letter-spacing:-.03em }
@@ -283,7 +316,9 @@ for (int i = 0; i < all_line_num; i++) {
     .picker { gap:10px }
     .picker label { flex-direction:column }
     input { flex:auto; min-width:30px; width:100%; height:26px }
-    .output button { width:100% }
+    .output .export { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); width:100% }
+    .output button { width:100%; padding-inline:4px; font-size:12px }
+    .output { scroll-margin-top:18svh }
     .output code span { display:block }
     .output code span+span::before { margin-left:0 }
   }

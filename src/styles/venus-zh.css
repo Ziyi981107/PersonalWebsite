@@ -26,7 +26,7 @@ article.pw-work.venus:lang(zh) {
   .toolbar button,.study,.track { font-size:14px }
   .study span { text-transform:none }
   .study select { max-width:100%; letter-spacing:.015em }
-  .track>span:first-child { min-width:2.25em; letter-spacing:.04em }
+  .track label { letter-spacing:.04em }
   .threshold button { min-width:3.75em; font-size:13px }
   .controls>* { font-size:14px; letter-spacing:.03em }
   .instruction { font-size:13px; line-height:1.7; margin-top:5px }
@@ -114,7 +114,6 @@ article.pw-work.venus:lang(zh) {
   }
   @media(max-width:359px) {
     .toolbar { gap:6px }
-    .study select { font-size:12px }
     .pw-kv { column-gap:8px }
   }
 }
