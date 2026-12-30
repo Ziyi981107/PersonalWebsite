@@ -47,7 +47,7 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
     </button>
     <div class="pw-work__meta" id="work-credits">
       <dl class="pw-kv">
-        <dt>{narrative && work.data.year === 'Archive' ? (locale === 'en' ? 'Collection' : '收录') : emergence ? (locale === 'en' ? 'Source' : '图册') : dict.work.year}</dt>
+        <dt>{locale === 'en' && narrative && work.data.year === 'Archive' ? 'Collection' : emergence ? (locale === 'en' ? 'Source' : '出处') : dict.work.year}</dt>
         <dd class="pw-num">{workDate(work.data)}{emergence && ' · ' + work.data.stage.caption}</dd>
         <dt>{narrative ? (locale === 'en' ? 'Credit' : '署名') : dict.work.role}</dt>
         <dd>{work.data.role}</dd>
@@ -85,12 +85,16 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
   <nav class="pw-grid pw-mt-8" aria-label={dict.nav.works}>
     <div class="pw-col-full pw-work__nav">
       {prev ? (
-        <a class="pw-link pw-label" href={workPath(locale, prev.data.slug)}>← {dict.work.prev} · {prev.data.title}</a>
+        <a class="pw-link pw-label" href={workPath(locale, prev.data.slug)}>{locale === 'zh'
+          ? <><span>← {dict.work.prev}</span><span>{prev.data.title}</span></>
+          : `← ${dict.work.prev} · ${prev.data.title}`}</a>
       ) : (
         <span />
       )}
       {next ? (
-        <a class="pw-link pw-label" href={workPath(locale, next.data.slug)}>{dict.work.next} · {next.data.title} →</a>
+        <a class="pw-link pw-label" href={workPath(locale, next.data.slug)}>{locale === 'zh'
+          ? <><span>{dict.work.next} →</span><span>{next.data.title}</span></>
+          : `${dict.work.next} · ${next.data.title} →`}</a>
       ) : (
         <span />
       )}
@@ -137,14 +141,13 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
     .emergence .pw-kv dd { text-align:left }
   }
   .emergence:lang(zh) {
-    --em-body:clamp(15px,1.15vw,17px);
-    --em-caption:clamp(14px,1.02vw,15px);
+    --em-body:var(--zh-body);
+    --em-caption:var(--zh-note);
     --em-meta:clamp(12px,.93vw,14px);
     --em-subtitle:clamp(19px,1.65vw,26px);
-    font-family:"IBM Plex Mono","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",sans-serif;
-    line-break:strict;
   }
   .emergence:lang(zh) .pw-work__head { margin-bottom:clamp(24px,2.4vw,40px) }
+  .emergence:lang(zh) .pw-display { letter-spacing:0; line-height:1.18 }
   .emergence:lang(zh) .pw-lead { font-size:clamp(16px,1.36vw,21px); letter-spacing:.045em; line-height:1.7 }
   .emergence:lang(zh) .pw-kv { line-height:1.75; font-variant-numeric:tabular-nums }
   .emergence:lang(zh) .pw-kv dt { letter-spacing:.08em }
@@ -154,7 +157,9 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
     line-height:1.45; margin-bottom:1em }
   .emergence:lang(zh) .pw-prose :global(p:last-child) { margin-bottom:0 }
   .emergence:lang(zh) .pw-prose :global(section:last-child strong) { white-space:nowrap }
-  .emergence:lang(zh) .pw-work__nav a { display:flex; align-items:center; min-height:44px }
+  @media (min-width:961px) and (max-width:1100px) {
+    .emergence:lang(zh) .pw-display { font-size:4.9vw }
+  }
   @media(max-width:960px) {
     .emergence:lang(zh) .pw-work__head { gap:16px }
     .emergence:lang(zh) .pw-kv { gap:4px 18px }
@@ -210,11 +215,8 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
 
   /* Keep the drawing numbers in Plex, with local Chinese faces for the text. */
   .journey-zh {
-    --journey-copy:clamp(.9375rem,.875rem + .16vw,1.0625rem);
-    --journey-note:clamp(.875rem,.8125rem + .13vw,.9375rem);
-    font-family:"IBM Plex Mono","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;
-    font-variant-numeric:tabular-nums;
-    line-break:strict;
+    --journey-copy:var(--zh-body);
+    --journey-note:var(--zh-note);
     letter-spacing:.025em;
   }
   .journey-zh .pw-display {
@@ -225,18 +227,17 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
   .journey-zh .pw-kv { line-height:1.65 }
   .journey-zh .pw-kv dd { letter-spacing:.02em }
   .journey-zh .pw-prose {
-    font-size:var(--journey-copy); line-height:1.95; overflow-wrap:break-word; text-wrap:balance;
+    font-size:var(--journey-copy); line-height:1.95; overflow-wrap:break-word; text-wrap:pretty;
   }
   .journey-zh .pw-prose :global(h2) {
     font-size:clamp(1.3125rem,1.9vw,1.8125rem); line-height:1.45; letter-spacing:.035em;
     margin-bottom:16px; text-wrap:balance;
   }
   .journey-zh .pw-prose :global(p) { max-width:36em; margin-bottom:.75em }
-  .journey-zh .pw-prose :global(strong) { display:block }
   .journey-zh :global(.ai-slot .log h2) { font-size:1.125rem; letter-spacing:.055em }
   .journey-zh :global(.ai-slot .log summary) { font-size:var(--journey-copy); line-height:1.75 }
   .journey-zh :global(.ai-slot .log p) {
-    font-size:var(--journey-note); max-width:40em; line-height:1.95; overflow-wrap:break-word; text-wrap:balance;
+    font-size:var(--journey-note); max-width:40em; line-height:1.95; overflow-wrap:break-word; text-wrap:pretty;
   }
   @media (min-width:961px) {
     .journey-zh .pw-prose { grid-template-columns:repeat(2,minmax(0,1fr)) }
@@ -251,26 +252,24 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
   .timber:lang(zh) {
     --hex-title:clamp(23px,2.55vw,39px);
     --hex-sub:clamp(19px,1.65vw,25px);
-    --hex-body:clamp(15px,1.14vw,17px);
+    --hex-body:var(--zh-body);
     --hex-note:clamp(12px,.92vw,14px);
-    font-family:"IBM Plex Mono","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
-    font-variant-numeric:tabular-nums;
-    line-break:strict;
   }
+  .timber:lang(zh) .pw-display { letter-spacing:0; line-height:1.2 }
   .timber:lang(zh) :global(.pw-label) { letter-spacing:.055em; line-height:1.65 }
   .timber:lang(zh) :global(h2:not(.pw-label,.label)) {
     font-size:var(--hex-title); line-height:1.42; font-weight:500; letter-spacing:.025em; text-wrap:balance }
   .timber:lang(zh) :global(h3) {
     font-size:var(--hex-sub); font-weight:500; letter-spacing:.025em; line-height:1.5; text-wrap:balance }
   .timber:lang(zh) .pw-lead {
-    max-width:32em; line-height:1.9; font-size:clamp(16px,1.26vw,19px); letter-spacing:.02em; text-wrap:balance }
+    max-width:30em; line-height:1.8; font-size:clamp(16px,1.26vw,19px); letter-spacing:.02em; text-wrap:pretty }
   .timber:lang(zh) .pw-kv { gap:12px 18px; line-height:1.7 }
   .timber:lang(zh) .pw-kv .pw-label { font-size:inherit; text-transform:none; letter-spacing:0 }
   .timber:lang(zh) .pw-tag { font-size:12px; padding:3px 10px }
   .timber:lang(zh) .pw-prose {
     font-size:var(--hex-body); line-height:2; letter-spacing:.02em; gap:clamp(36px,6vw,92px); overflow-wrap:normal }
   .timber:lang(zh) .pw-prose :global(h2) { font-size:clamp(20px,1.9vw,29px); margin-bottom:1em }
-  .timber:lang(zh) .pw-prose :global(p) { max-width:37em; text-wrap:balance }
+  .timber:lang(zh) .pw-prose :global(p) { max-width:37em; text-wrap:pretty }
   .timber:lang(zh) .pw-prose :global(p:not(:last-child)) { margin-bottom:1.1em }
   .timber:lang(zh) .pw-prose :global(.tutors) {
     color:var(--muted); font-size:var(--hex-note); padding:1em 0 0 3em; text-indent:-3em; border-top:1px solid var(--line) }
@@ -309,6 +308,8 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
       letter-spacing:0; text-wrap:pretty;
     }
     article.pw-work:lang(zh) .pw-work__title .pw-lead { line-height:1.65; letter-spacing:.02em }
+    /* These two short captions should split into clauses on a narrow phone. */
+    article.pw-work:lang(zh):is(.venus,.timber) .pw-work__title .pw-lead { text-wrap:balance }
     article.pw-work .pw-work__meta { grid-column:1/-1; padding-block:12px 0 }
     article.pw-work .pw-work__meta .pw-kv { display:grid; grid-template-columns:auto minmax(0,1fr); gap:6px 14px; font-size:13px }
     .pw-work .pw-work__meta .pw-kv dt { position:static; clip-path:none }

@@ -1,10 +1,8 @@
 /* Only the Chinese work route imports this sheet. Keep every rule inside Venus. */
 article.pw-work.venus:lang(zh) {
-  --reading:clamp(15px,1.12vw,17px);
+  --reading:var(--zh-body);
   --note:clamp(14px,1.04vw,16px);
   --mono:"IBM Plex Mono",Consolas,monospace;
-  font-family:"IBM Plex Mono","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
-  line-break:strict;
   padding-top:clamp(22px,2.35vw,40px);
 
   :is(h1,h2,h3) { font-weight:500; letter-spacing:.02em; line-height:1.38; text-wrap:balance }
@@ -15,7 +13,7 @@ article.pw-work.venus:lang(zh) {
   }
   .pw-work__head { margin-bottom:clamp(18px,1.9vw,30px) }
   .pw-display { font-size:clamp(38px,4.5vw,68px); line-height:1.2; letter-spacing:0; word-spacing:.06em }
-  .pw-lead { max-width:26em; font-size:clamp(16px,1.2vw,19px); line-height:1.85; text-wrap:balance }
+  .pw-lead { max-width:28em; font-size:clamp(16px,1.2vw,19px); line-height:1.8; letter-spacing:.02em; text-wrap:pretty }
   .pw-kv { gap:8px 16px }
   .pw-kv dd { font-size:inherit; font-weight:400; letter-spacing:.01em }
   .pw-tag { letter-spacing:.01em }

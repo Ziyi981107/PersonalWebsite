@@ -37,7 +37,7 @@ if (distance < radius) {
 }`],
   ['MAD.cpp · L60–67', en ? 'Why the twist disappears' : '为什么看不出扭转？',
     en ? 'On a 50³ grid I reduced the radius from 10 to 5 and added a twist from layer to layer. I was measuring distance to the axis, though. Rotating a circular section about that axis changes nothing.'
-      : '我在 50³ 的点阵里把半径从 10 收到 5，又逐层加了转角。可我算的始终是点到轴的距离。圆截面绕着自己的轴转，怎么转都看不出区别。',
+      : '我在 50³ 的点阵里把半径从 10 收到 5，逐层加了转角。可圆截面绕自身轴线旋转时，采样点到轴线的距离不变，算出的轮廓自然也看不出扭转。',
     `float current_radius = radius_base
   - (radius_base - radius_top) * (z / 49.0);
 float angle = twist_angle * (z / 49.0) * M_PI / 180.0;
@@ -46,7 +46,7 @@ float y_rot = x * sin(angle) + y * cos(angle);
 float distance = sqrt(x_rot * x_rot + y_rot * y_rot);`],
   ['game.cpp · L117–125', en ? 'After 30 points' : '拿到 30 分以后',
     en ? 'At 30 points the food disappears and a pursuer appears at random. You have twelve seconds to keep out of reach.'
-      : '拿到 30 分，食物就清空了。对手随机出现在场上，接下来得躲它 12 秒。',
+      : '拿到 30 分，食物就清空了。对手随机出现在场上，接下来要避开它 12\u00a0秒。',
     `if (!bossActive && score >= 30) {
   foodPoints.clear();
   bossActive = true;
@@ -59,7 +59,7 @@ float distance = sqrt(x_rot * x_rot + y_rot * y_rot);`],
 <details>
   <summary>200linescode / {en ? 'Five other sketches' : '另外五份练习'}</summary>
   <p>{en ? 'Three circle studies, a volume sampler and a chase game prototype came out of the same set of exercises. We used none of them to print Venus.'
-    : '同一批练习里，还有三份画圆的程序、一次体采样和一个追逐小游戏的原型。这五份都没用来打印《维纳斯》。'}</p>
+    : '同一批练习还有三份画圆的程序、一次体采样和一个追逐游戏的原型，都没用来打印 Venus。'}</p>
   <div class="excerpts">
     {studies.map(([source, title, note, code]) => (
       <figure>

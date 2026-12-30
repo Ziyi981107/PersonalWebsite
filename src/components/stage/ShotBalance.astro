@@ -24,7 +24,7 @@ const drawings = [
     pins: [[550,70],[735,134],[866,260],[24,370],[141,412]],
     title: en ? 'A second weight on a pivot' : '第二块配重装在摆臂上',
     text: en ? 'The disc at the front stayed fixed to balance the chassis end to end. The second weight sat on an arm above the rack. I used a stepper to turn the arm. Could we steer by shifting the weight to one side?'
-      : '机头那块圆盘管前后平衡，仍然固定不动。另一块配重挂在齿条上方的摆臂末端。我用步进电机带着摆臂转。让左边或右边重一点，机器能不能跟着拐弯？',
+      : '机头的圆盘固定不动，用来平衡前后重量。另一块配重挂在齿条上方的摆臂末端，我用步进电机带动摆臂，想试试改变左右两侧的重量分布能否让机器转弯。',
   }
 ];
 ---
@@ -59,7 +59,7 @@ const drawings = [
       <figcaption>
         <h3>{en ? 'IIIB / Where the wire grips' : 'IIIB / 从侧面看钢丝怎么抓地'}</h3>
         <p>{en ? 'In these four side views, the wire grips the floor as the guide slides forwards. To see which way the robot drifted, look at the overhead shots with the ruler.'
-          : '四张侧拍里，钢丝抵住地面时，导向件往前滑。从侧面看得出它怎么往前走。要看它往哪边偏，还得回到直尺旁那组俯拍。'}</p>
+          : '四张侧拍记录了钢丝抵住地面、导向件向前滑动的过程。要判断机身往哪边偏，还得对照直尺旁的那组俯拍。'}</p>
       </figcaption>
     </figure>
   </div>

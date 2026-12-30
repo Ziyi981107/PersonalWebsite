@@ -1,0 +1,97 @@
+/* Scope at the document, not on individual controls. The EN header also has a
+   lang="zh" link. Keep the portal room on its original, independent type stack. */
+html[lang^="zh"] {
+  :is(.pw-skip,.top,main,footer,.pw-palette) {
+    font-family:"IBM Plex Mono","PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC",sans-serif;
+    font-variant-numeric:tabular-nums;
+    line-break:strict;
+    --zh-body:clamp(15px,1.14vw,17px);
+    --zh-note:clamp(14px,1.02vw,15px);
+  }
+
+  .top nav,.tools [data-portal],footer a,.view-work,.index-link { letter-spacing:.045em; line-height:1.6 }
+  .top nav a,footer a { white-space:nowrap }
+  .pw-palette { line-height:1.65; letter-spacing:.02em }
+  .pw-palette__item { column-gap:12px }
+  .pw-palette__item .pw-coord { text-align:right; letter-spacing:0 }
+  .pw-palette__group { letter-spacing:.09em }
+  .pw-palette__empty { font-size:14px; letter-spacing:.02em; text-wrap:pretty }
+
+  /* Keep the Latin signature, measure Chinese copy in em rather than Plex ch. */
+  .identity h1 { letter-spacing:0 }
+  .statement { max-width:24em }
+  .statement h2 { font-weight:500; letter-spacing:.025em; line-height:1.42; text-wrap:pretty }
+  .statement p { max-width:23em; font-size:var(--zh-body); line-height:1.9; letter-spacing:.015em }
+  .discipline-index a { letter-spacing:.015em }
+  .archive-heading :is(h1,h2),.about h1,.missing h1 {
+    font-size:clamp(36px,4vw,64px); letter-spacing:.035em; line-height:1.3; font-weight:500;
+  }
+  .story h3,.card-copy h3,.contact :is(.pw-h2,.pw-h3) {
+    font-weight:500; letter-spacing:.025em; line-height:1.35; text-wrap:pretty;
+  }
+  .book-title { text-spacing-trim:space-all; text-indent:-.47em }
+  .zh-ending { white-space:nowrap }
+  .archive .note,.story .synopsis,.card-copy p {
+    font-size:var(--zh-body); line-height:1.9; letter-spacing:.015em; text-wrap:pretty;
+  }
+  .archive .note { max-width:38em }
+  .story .synopsis { max-width:25em }
+  .card-copy p { max-width:36em }
+  .card-end,.chapter-meta { line-height:1.7; letter-spacing:.025em; text-transform:none }
+  .chapter-meta { word-break:keep-all; text-wrap:balance }
+  .card-end span:last-child { flex:none }
+
+  :is(.about,.contact,.missing) .pw-lead {
+    max-width:34em; font-size:clamp(16px,1.34vw,20px); line-height:1.85; letter-spacing:.02em; text-wrap:pretty;
+  }
+  .chapters .pw-label { font-size:clamp(16px,1.28vw,20px); letter-spacing:.045em; line-height:1.8 }
+  .chapters .pw-prose,.contact .pw-prose {
+    max-width:39em; font-size:var(--zh-body); line-height:1.95; letter-spacing:.02em;
+    overflow-wrap:break-word; text-wrap:pretty;
+  }
+  .contact .pw-h3 { font-size:clamp(18px,1.55vw,24px) }
+  .contact .pw-prose li { margin-bottom:.6em }
+
+  .pw-work .pw-kv { line-height:1.75 }
+  .pw-work .pw-kv dt { white-space:nowrap }
+  .pw-work .pw-kv dd { word-break:keep-all; text-wrap:pretty }
+  .pw-work .pw-work__nav a {
+    display:flex; align-items:center; gap:1em; min-height:44px; line-height:1.7; letter-spacing:.025em;
+    text-transform:none; white-space:nowrap; font-size:var(--zh-note);
+  }
+  .pw-work__nav a span:first-child { color:var(--muted); font-size:.92em }
+  .pw-work .log summary { text-wrap:balance }
+  .pw-work .log :is(p,a) { overflow-wrap:break-word; text-wrap:pretty }
+  .pw-work .log a { line-height:1.75 }
+
+  @media (max-width:960px) and (orientation:portrait) {
+    .story .synopsis { max-width:36em; line-height:1.85 }
+    .statement p { line-height:1.8 }
+    .top nav a,footer a { display:inline-flex; align-items:center; min-height:44px }
+  }
+  @media (max-width:767px) {
+    .archive-heading :is(h1,h2),.about h1,.missing h1 { font-size:clamp(28px,7.5vw,38px) }
+    .archive .note,.card-copy p { line-height:1.85 }
+    .chapters .pw-prose,.contact .pw-prose { line-height:1.85 }
+    .pw-work .pw-work__nav a { font-size:13px; flex-direction:column; align-items:start; gap:2px }
+    .pw-work .pw-work__nav a:last-child { align-items:end }
+  }
+  @media (max-width:767px) and (orientation:portrait) {
+    .statement { max-width:100% }
+    .statement h2 { font-size:clamp(18px,5vw,25px) }
+    .statement p { max-width:27em; font-size:14px }
+    .story h3 { font-size:clamp(23px,6vw,32px) }
+    .card-end { font-size:12px }
+    .pw-palette__item { column-gap:9px }
+    .pw-palette__input { column-gap:10px }
+    .pw-palette__foot { padding:10px 14px }
+    footer { padding-block:12px }
+  }
+  @media (max-width:389px) {
+    footer { flex-wrap:wrap; justify-content:space-between; row-gap:4px }
+    footer > span { flex-basis:100%; padding-top:6px }
+  }
+  @media (max-width:359px) and (orientation:portrait) {
+    .statement h2 br { display:initial }
+  }
+}

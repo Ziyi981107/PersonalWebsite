@@ -11,7 +11,7 @@ const cast = [
   ['tang', 440, 512, en ? 'Tang Priest' : '唐僧', en ? 'He depends on Wukong for his life. He’s also the one who knows the spell.' : '念咒的是他，得靠悟空保命的也是他。'],
   ['wukong', 576, 368, en ? 'Sun Wukong' : '孙悟空', en ? 'His machine spreads to either side. He defies his master and keeps both companions in line.' : '机身向两侧伸展。他敢违抗师父，也要管住两个师弟。'],
   ['zhu', 464, 348, en ? 'Zhu Bajie' : '猪八戒', en ? 'The more he tries to hold, the tighter the ring around his neck looks.' : '他想装下的东西越多，颈上那道环就显得越紧。'],
-  ['sha', 432, 364, en ? 'Sha Wujing' : '沙悟净', en ? 'Taoism punishes him in the diagram. On the road, he looks after the horse.' : '图上，他受了道家的惩罚。上路后，白龙马归他照料。'],
+  ['sha', 432, 364, en ? 'Sha Wujing' : '沙悟净', en ? 'Taoism punishes him in the diagram. On the road, he looks after the horse.' : '图中他受到道教的惩罚，西行路上则由他照料白龙马。'],
   ['horse', 544, 360, en ? 'White Dragon Horse' : '白龙马', en ? 'He carries the monk west and sometimes digs in his heels against Wukong.' : '它驮着师父往西走，也会跟悟空较劲。'],
 ] as const;
 const names = [...cast.map(row => row[3]), en ? 'Buddhism' : '佛教', en ? 'Taoism' : '道教'];
@@ -39,10 +39,10 @@ const atlas = en ? [
 ];
 // Character, object, callout centre on the 2000 × 1414 translation plate, reading.
 const parts = [
-  [0, 1, 417, 869, en ? 'The horn tower sits on machine 16. The monk speaks once and the whole city hears him.' : '喇叭塔架在 16 号机身上。唐僧念一遍，全城都听得见。'],
+  [0, 1, 417, 869, en ? 'The horn tower sits on machine 16. The monk speaks once and the whole city hears him.' : '喇叭塔架在 16 号机体上，唐僧念一遍咒，全城都听得见。'],
   [0, 26, 869, 722, en ? 'The signal station issues the order. Horn tower 01 broadcasts it.' : '信号站发令，由 01 号喇叭塔传出去。'],
-  [0, 24, 814, 1243, en ? 'Buddhism and Taoism underpin the journey. I drew them as the platform beneath the pagoda.' : '取经靠佛、道两家撑着。图里，托住佛塔的是这座方台。'],
-  [0, 16, 607, 1053, en ? 'The signal station and the horns share one machine. The key calls it “Madness”.' : '信号站和喇叭塔共用一副机身。图例里，它对应的词是「疯狂」。'],
+  [0, 24, 814, 1243, en ? 'Buddhism and Taoism underpin the journey. I drew them as the platform beneath the pagoda.' : '佛教与道教共同支撑着取经之行，图里托住佛塔的正是这座方台。'],
+  [0, 16, 607, 1053, en ? 'The signal station and the horns share one machine. The key calls it “Madness”.' : '信号站和喇叭塔合在同一座机体里，图例给它的注解是「疯狂」。'],
   [0, 15, 785, 782, en ? 'The Buddha sits at the centre, surrounded by the machinery that issues and relays commands.' : '信号站和喇叭塔围着一尊佛像，塔心留给了信仰。'],
   [0, 19, 615, 1179, en ? 'The dish faces outwards, letting whoever gives the orders watch the city.' : '雷达朝塔外张开，发令的人借它看向全城。'],
   [2, 7, 1591, 1095, en ? 'Blown up to the size of an orbit, the necklace holds the chambers together and confines their occupant.' : '项链放大成了轨道环。它把各个舱室扣在一起，也把舱里的人箍住了。'],
@@ -80,10 +80,10 @@ const machineIds = [0, 2] as const;
   <div class="pair">
     <p>{en
       ? 'Follow the dashed lines from the five TV stills to the pilgrims below. In my reading, Buddhism offers salvation and Taoism speaks for nature. These two powers keep each other in check. Together they set the Eighty-One Ordeals for the three disciples and the White Dragon Horse who escort the monk west.'
-      : '沿着五张剧照下的虚线，能找到图里的取经人。在我看来，佛家讲救度，道家讲自然。两家彼此牵制，又一道设下八十一难，要三个徒弟和白龙马护着唐僧往西走。'}</p>
+      : '沿着五张剧照下的虚线，能找到图里的取经人。在我的图里，佛教讲救度，道教讲自然。两者互相牵制，又共同设下八十一难，让三个徒弟和白龙马护送唐僧西行。'}</p>
     <p>{en
       ? 'Imprisonment, exile, the tightening band and the promise of a reward all help secure obedience. I drew a box marked “utility” around the four escorts. Then I had to draw arrows going the other way. Wukong defies his master, and the horse resists Wukong.'
-      : '监禁、流放、紧箍，还有事成后的奖赏，都能让人听话。图上标着「utility」的框把四个护送者圈在一起，仿佛他们就是一件趁手的工具。再看反过来的箭头，悟空会违抗唐僧，白龙马也会抵抗悟空。'}</p>
+      : '从监禁、流放、紧箍到事成后的奖赏，都是使人服从的手段。我用标着「utility」的框圈住四个护送者，把他们归作可供驱使的工具。图上却还有反向的箭头，悟空会违抗唐僧，白龙马也会抵抗悟空。'}</p>
   </div>
   <div class="relationships">
     <a data-portrait-open href={photo('power')}>
@@ -137,7 +137,7 @@ const machineIds = [0, 2] as const;
   <h2>{en ? 'A spell and a ring' : '一声咒，一道环'}</h2>
   <p>{en
     ? 'Each of the twelve columns at the top right pairs an object with a word. Follow the numbers down to the two machines, or work backwards. Trace the orbit of the space station to 07 and you’re looking at Bajie’s necklace.'
-    : '右上角的图例分十二列，每列一件器物配一个词。顺着编号往下看，能认出两台机器各用了哪些零件。倒着读也有意思。沿着空间站的轨道找到 07 号，原来是八戒颈上那串项链。'}</p>
+    : '右上角的图例分十二列，每列一件器物配一个词。顺着编号往下看，能认出两台机器各用了哪些零件。反过来，沿着空间站的轨道查到 07 号，才发现那是八戒颈上的项链。'}</p>
   <JourneySheet sheet="translation" {en} {atlas} />
   <div class="pair inspector">
     <div data-detail hidden aria-hidden="true">
@@ -234,7 +234,7 @@ const machineIds = [0, 2] as const;
     </div>
     <p>{en
       ? 'I used arrows to draw the path of an order. Later, in computational design, I learnt to write rules a machine could follow. Now that I build AI products, I keep thinking about one fine line on the first sheet. It points from the White Dragon Horse back to Wukong. The label reads “resists”. Even the horse that carries the monk can dig in its heels.'
-      : '画这座城时，我用箭头记下谁能命令谁。后来做计算设计，我学着把规则写成机器能执行的指令。现在做 AI 产品，我常想起第一张图上那根细线。它从白龙马指回悟空，旁边写着「抵抗」。一路驮着师父走的那匹马，也有不肯走的时候。'}</p>
+      : '画这座城时，我用箭头记下谁能命令谁。后来做计算设计，我学着把规则写成机器能执行的指令。如今做 AI 产品，我常想起第一张图上那根从白龙马指回悟空的细线，旁边写着「抵抗」。一路驮着师父走的那匹马，也有不肯走的时候。'}</p>
   </div>
 </section>
 
@@ -331,7 +331,7 @@ const machineIds = [0, 2] as const;
   .plate:lang(zh) :is(h2,h3) { font-weight:500; letter-spacing:.045em }
   .plate:lang(zh) h2 { font-size:clamp(1.5rem,2.5vw,2.375rem); line-height:1.38; margin:12px 0 22px }
   .plate:lang(zh) h3 { font-size:clamp(1.1875rem,1.7vw,1.5625rem); line-height:1.55 }
-  .plate:lang(zh) p { font-size:var(--journey-copy); line-height:1.95; max-width:38em; text-wrap:balance }
+  .plate:lang(zh) p { font-size:var(--journey-copy); line-height:1.95; max-width:38em; text-wrap:pretty }
   .plate:lang(zh) > p { margin-bottom:28px }
   .plate:lang(zh) .pair p { margin-bottom:0 }
   .plate:lang(zh) :is(.relationships,.ordeal) { margin-top:clamp(28px,2.5vw,40px) }
@@ -353,14 +353,14 @@ const machineIds = [0, 2] as const;
   .focus:lang(zh) { font-size:var(--journey-note); line-height:1.85 }
   .focus:lang(zh) li { font-size:.875rem; padding-block:6px; letter-spacing:.02em }
   [data-pilgrim]:lang(zh) strong { font-size:1.125rem; letter-spacing:.05em }
-  [data-pilgrim]:lang(zh) > div + div { margin-top:6px; text-wrap:balance }
+  [data-pilgrim]:lang(zh) > div + div { margin-top:6px; text-wrap:pretty }
   [data-part]:lang(zh) span { font-size:.8125rem; letter-spacing:.06em }
   [data-reading]:lang(zh) b { font-size:1rem; line-height:1.65; letter-spacing:.035em }
   .plate:lang(zh) [data-reading] p { font-size:var(--journey-note); line-height:1.85 }
 
   .map .bubble:lang(zh) {
     width:min(24rem,100% - 24px); font-size:var(--journey-note); line-height:1.8;
-    letter-spacing:.025em; text-wrap:balance;
+    letter-spacing:.025em; text-wrap:pretty;
   }
   .map .bubble:lang(zh) b { font-size:1.125rem; letter-spacing:.06em; line-height:1.5; margin-bottom:7px }
   .coda:lang(zh) h3 { max-width:21em; margin-bottom:0 }

@@ -1,6 +1,7 @@
 ---
 import { t, type Locale } from '../../i18n/ui';
 import { localePath } from '../../i18n/routes';
+import ZhSummary from '../ZhSummary.astro';
 
 interface Props {
   locale: Locale;
@@ -13,7 +14,7 @@ const dict = t(locale).about;
 <section class="shell about">
   <p class="label">// {dict.eyebrow}</p>
   <h1>{dict.title}</h1>
-  <p class="pw-lead">{dict.lead}</p>
+  <p class="pw-lead">{locale === 'zh' ? <ZhSummary text={dict.lead} /> : dict.lead}</p>
   <div class="chapters">
     <div class="pw-prose-col pw-stack pw-stack--lg">
       {dict.chapters.map((chapter) => (

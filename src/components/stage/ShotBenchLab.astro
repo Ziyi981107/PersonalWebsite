@@ -90,10 +90,10 @@ const poses = [
           {en ? 'Overlay' : '首尾叠加'}
         </button>
       </div>
-      <p class="readout"><b>{en ? 'Fixed ruler' : '直尺固定'}</b><span>{en ? '4 photos / 30 s' : '30 秒内拍了 4 张'}</span></p>
+      <p class="readout"><b>{en ? 'Fixed ruler' : '直尺固定'}</b><span>{en ? '4 photos / 30 s' : '30\u00a0秒内拍了 4 张'}</span></p>
       <p class="note">{en
         ? 'We took a photo every ten seconds. Choose Overlay to see how much the gap between the nose and the ruler narrowed in half a minute. Underneath, the two wire loops supporting IIIB are asymmetrical.'
-        : '我们每隔十秒拍一张。选「首尾叠加」，看机头和尺边之间那道缝，半分钟里窄了多少。再从底下看，撑着 IIIB 的那对钢丝环并不对称。'}
+        : '我们每隔十秒拍一张，选「首尾叠加」就能看出半分钟里机头与尺边的间隙缩小了多少。从下方看，支撑 IIIB 的那对钢丝环并不对称。'}
         <a class="trace-link" href="#step-balance">{en ? 'See the wire supports' : '看机身底下的钢丝环'} ↓</a>
       </p>
     </section>
@@ -133,12 +133,12 @@ const poses = [
       </div>
       <div class="instrument readout" role="status" aria-atomic="true">
         <span>{en ? 'Next move' : '下次旋转'} <b data-direction data-cw={en ? '↻ CW' : '↻ 顺时针'} data-ccw={en ? '↺ CCW' : '↺ 逆时针'}></b></span>
-        <span>{en ? 'Last command' : '上次转动指令'} <b data-command>—</b></span>
+        <span>{en ? 'Last command' : '上次旋转指令'} <b data-command>—</b></span>
         <span class="sr-only" data-photo></span>
       </div>
       <p class="note">{en
         ? 'Reverse changes the direction of the next move. Rotate tells the stepper to turn 30°. The two photos alternate for comparison. We have no measurements of how far the pendulum swung or how much Shot changed course.'
-        : '按「换向」只改下次转动的方向。按「旋转」，程序才发出让步进电机转 30° 的指令。两张实拍交替显示，只供对照。摆锤实际转了几度、机头偏了几度，记录里都没写。'}
+        : '按「换向」只改变下次旋转的方向，按「旋转」才向步进电机发出 30° 的指令。两张实拍交替显示，仅供对照。摆锤的实际转角和机头的偏角均无实测记录。'}
         <a class="trace-link instrument" href="#step-code">{en ? 'Follow both buttons in the code' : '看两个键分别执行哪行代码'} ↓</a>
       </p>
     </section>
@@ -148,7 +148,7 @@ const poses = [
     <p class="pw-label">{en ? 'Workshop notes' : '试验记录'}</p>
     <p>{en
       ? 'The pendulum shifted the balance only slightly in our tests. The Arduino could read the buttons, but it had no way to tell which way Shot was facing. We had to watch and press the buttons ourselves. With this open-loop control, Shot couldn’t correct its course or navigate on its own.'
-      : '试下来，摆锤只让机身的平衡稍有变化。Arduino 能读出我按了哪个键，却不知道机头朝哪儿。我们得守在旁边，自己看、自己按。这套开环控制没法自动纠偏，也不能自主导航。'}</p>
+      : '试跑中，摆锤只让机身的平衡略有变化。Arduino 能读出按键，却没有机头朝向的反馈，转向仍靠人观察和操作。这套开环控制无法自动纠偏或自主导航。'}</p>
   </aside>
 </section>
 
@@ -340,9 +340,10 @@ const poses = [
     button,.jump a { transition:none }
   }
 
-  .subtitle:lang(zh) { font-size:clamp(20px,1.75vw,28px); line-height:1.5; letter-spacing:.06em; font-weight:500 }
-  .opening:lang(zh) { max-width:25em; font-size:clamp(16px,1.24vw,20px); line-height:1.94;
-    letter-spacing:.025em; text-wrap:balance }
+  .intro:lang(zh) h1 { letter-spacing:0; margin-left:0 }
+  .subtitle:lang(zh) { font-size:clamp(20px,1.75vw,28px); line-height:1.5; letter-spacing:.035em; font-weight:500 }
+  .opening:lang(zh) { max-width:25em; font-size:clamp(16px,1.24vw,20px); line-height:1.9;
+    letter-spacing:.025em; text-wrap:pretty }
   .byline:lang(zh),.course:lang(zh) { line-height:1.85; letter-spacing:.02em }
   .jump:lang(zh) a { letter-spacing:.04em; white-space:nowrap }
   .station:lang(zh) { display:flex; flex-direction:column; min-width:0 }
@@ -352,10 +353,10 @@ const poses = [
   .remote:lang(zh) button { letter-spacing:.08em }
   .readout:lang(zh) { flex-wrap:wrap; line-height:1.8; font-variant-numeric:tabular-nums }
   .note:lang(zh),.result:lang(zh) p:last-child { font-size:var(--shot-body); line-height:1.95; letter-spacing:.025em }
-  .note:lang(zh) { display:flex; flex-direction:column; flex:1; gap:12px; margin-top:14px }
+  .note:lang(zh) { text-wrap:pretty; display:flex; flex-direction:column; flex:1; gap:12px; margin-top:14px }
   .trace-link:lang(zh) { margin-top:auto; font-size:var(--shot-small) }
   .result:lang(zh) { padding-block:clamp(18px,2vw,28px) }
-  .result:lang(zh) p:last-child { max-width:54em; text-wrap:balance }
+  .result:lang(zh) p:last-child { max-width:54em; text-wrap:pretty }
   @media(max-width:760px) {
     .opening:lang(zh) { max-width:30em; margin-block:16px 20px; line-height:1.85 }
     .jump:lang(zh) a { font-size:clamp(12px,3.5vw,14px); padding-block:13px }
@@ -419,11 +420,9 @@ const poses = [
 
   /* Keep the Chinese reading rhythm local to Shot, including its Markdown and Q&A. */
   .pw-work.shot:lang(zh) {
-    --shot-body:clamp(15px,1.1vw,17px);
+    --shot-body:var(--zh-body);
     --shot-small:clamp(13px,1vw,15px);
     --copy:#c4c4c4; --muted:#aaa; --line:#303030;
-    font-family:"IBM Plex Mono","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;
-    line-break:strict;
   }
   .shot-archive:lang(zh) { --space:clamp(48px,5.25vw,84px); --gutter:clamp(24px,3vw,46px) }
   .shot-archive:lang(zh) .heading { gap:10px 24px; margin-bottom:clamp(24px,2.4vw,38px) }
@@ -432,7 +431,7 @@ const poses = [
   .shot-archive:lang(zh) :is(h2,h3),.pw-work.shot:lang(zh) .pw-prose h2 {
     line-height:1.48; letter-spacing:.025em; font-weight:500; text-wrap:balance }
   .shot-archive:lang(zh) p:not(.pw-label),.pw-work.shot:lang(zh) .pw-prose p,.pw-work.shot:lang(zh) .log p {
-    font-size:var(--shot-body); line-height:1.95; letter-spacing:.025em; text-wrap:balance }
+    font-size:var(--shot-body); line-height:1.95; letter-spacing:.025em; text-wrap:pretty }
   .shot-archive:lang(zh) .pw-label { letter-spacing:.075em }
   .shot-archive:lang(zh) figcaption { margin-top:18px }
   .shot-archive:lang(zh) figcaption p { margin-top:10px }

@@ -13,8 +13,8 @@ const gaps = en ? [
   'More room by shops and public spaces, less by homes.',
   'Wider gaps make it easier to cut through the housing.'
 ] : [
-  '公共区留得太宽，体块散成几组。', '间距一律相同，店门口和家门口一样宽。',
-  '店前和公共区放宽，家门口收窄。', '多数间隙放宽，行人容易从住宅区抄近道。'
+  '公共区留得太宽，体块散成几组。', '统一间距，商铺与住宅前的道路等宽。',
+  '商铺前和公共区放宽，住宅支路收窄。', '多数间隙放宽，行人容易从住宅区抄近道。'
 ];
 const adjustment: Study[] = [
   {
@@ -37,12 +37,12 @@ const routes: Study[] = [
   {
     file: 'trials', title: en ? 'Trials' : '试线', ref: 'S42',
     alt: en ? 'Eight stages of a three-dimensional circulation study, from scattered points to overlaid routes.' : '八帧动图，从散点到几层路网逐一叠合。',
-    note: en ? 'I tried joining the points with straight lines. Each link was short, but soon the lines crossed everywhere. I tried a grid in the busiest areas, with branches for the last stretch home.' : '起初我用直线连点。单看一条，确实近，线一多却处处交叉。我又在人多的地方试了网格，快到住宅时，再分出树枝状的支路。'
+    note: en ? 'I tried joining the points with straight lines. Each link was short, but soon the lines crossed everywhere. I tried a grid in the busiest areas, with branches for the last stretch home.' : '起初我用直线连点，单看一条确实近，线一多却处处交叉。于是我在人流密集处试用网格，接近住宅时再分出树枝状的支路。'
   },
   {
     file: 'zones', title: en ? 'Zones' : '分区', ref: 'S44',
     alt: en ? 'Colour-coded office, residential, commercial and garden districts with the main circulation overlaid.' : '主路叠在分色的办公区、住宅区、商业区和绿地上。',
-    note: en ? 'I joined public hubs into loops. In this study, at most three routes met at each hub. Offices lined the loops. Residents would turn off onto a branch to reach their homes.' : '这一轮，我把公共节点串成环，每个枢纽最多接三条路。办公室沿环路布置，回家的人要从环路拐进支路。'
+    note: en ? 'I joined public hubs into loops. In this study, at most three routes met at each hub. Offices lined the loops. Residents would turn off onto a branch to reach their homes.' : '这一轮，我把公共枢纽连成环，每个枢纽最多接三条路。办公室沿环路布置，住宅则从支路进入。'
   },
   {
     file: 'interchange', title: en ? 'Transfer' : '换乘', ref: 'S45',
@@ -52,7 +52,7 @@ const routes: Study[] = [
   {
     file: 'distances', title: en ? 'Length' : '路程', ref: 'S46',
     alt: en ? 'A route threaded through the void in a wireframe view of the building.' : '线框模型中，一条路线穿过楼内的空腔。',
-    note: en ? 'Counting changes of level, the highlighted route covers 1,082 m inside the building. The six other routes in our presentation ranged from 1,115 to 1,880 m.' : '算上楼层之间的高差，图里这条路长 1,082 米。答辩时我们还列了六条楼内路线，最短 1,115 米，最长 1,880 米。'
+    note: en ? 'Counting changes of level, the highlighted route covers 1,082 m inside the building. The six other routes in our presentation ranged from 1,115 to 1,880 m.' : '算上楼层之间的高差，图中这条路长 1,082\u00a0米。答辩时另列了六条楼内路线，最短 1,115\u00a0米，最长 1,880\u00a0米。'
   }
 ];
 const legs: { file: Plate; label: string; distance: number; time: string }[] = [
@@ -71,7 +71,7 @@ const legs: { file: Plate; label: string; distance: number; time: string }[] = [
   <div class="test">
     <div>
       <h3>{en ? 'Four ways to space the same blocks' : '同一组体块，四种留缝方案'}</h3>
-      <p>{en ? 'We chose C. A theatre needs room for the audience to spill out. If the street leading home is just as wide, it can become the quickest way through for everyone else.' : '我们选了 C。剧场门口得容得下散场的观众。拐进住宅区的路要是也这么宽，从别人家门口穿过去，可能比走大路还顺。'}</p>
+      <p>{en ? 'We chose C. A theatre needs room for the audience to spill out. If the street leading home is just as wide, it can become the quickest way through for everyone else.' : '我们选了 C，给剧场出口留足疏散的空间。通往住宅区的路要是也一样宽，过路人反倒更容易从这里穿行。'}</p>
       <div class="trials" aria-label={en ? 'F53 · Four gap studies. We chose C.' : 'F53 · 四种体块间距对比，选用方案 C'} role="group">
         {gaps.map((text,i) => (
           <figure class:list={{ chosen:i === 2 }}>
@@ -90,8 +90,8 @@ const legs: { file: Plate; label: string; distance: number; time: string }[] = [
   <div id="step-routes" class="routes">
     <div>
       <h3>{en ? 'A room between two points' : '两点之间，可能隔着一间房'}</h3>
-      <p>{en ? 'My program read the centre and use of each block, picked out public hubs, linked them in loops and added branches. Back in the model some lines went straight through rooms. I had to redraw those lengths in the gaps between blocks.' : '我写的程序先读入每个体块的中心点和用途，挑出公共节点，连成环，再从环上分出支路。把线放回模型，有的竟从房间里穿了过去。我得找回体块之间的空隙，一段段调线。'}</p>
-      <p>{en ? 'We tried a light rail loop inside the building. In the model there wasn’t enough clearance between blocks. We also explored cable cars. We kept the loop, with lifts and pods for the longer stretches and walking routes at either end.' : '起初我们想在楼里铺一圈轻轨。把轨道放进模型一试，体块之间的净空不够。我们也试过缆车。最后留下了环线的走法，长距离靠电梯和交通舱，两头步行。'}</p>
+      <p>{en ? 'My program read the centre and use of each block, picked out public hubs, linked them in loops and added branches. Back in the model some lines went straight through rooms. I had to redraw those lengths in the gaps between blocks.' : '我写的程序先读入每个体块的中心点和用途，选出公共枢纽连成环，再从环上分出支路。把线放回模型，有些直接穿过了房间，我得沿着体块之间的空隙逐段调整。'}</p>
+      <p>{en ? 'We tried a light rail loop inside the building. In the model there wasn’t enough clearance between blocks. We also explored cable cars. We kept the loop, with lifts and pods for the longer stretches and walking routes at either end.' : '起初我们想在楼里铺一圈轻轨，把轨道放进模型才发现体块间的净空不够。试过缆车后，我们最终保留了环线的走法，长距离靠电梯和交通舱，两头步行。'}</p>
       <span class="source">F46–66 · S41–46</span>
     </div>
     <EmergenceStudy {locale} name="network" legend={en ? 'Circulation animations' : '逐帧查看路网推演'} items={routes} ratio="1.5" />
@@ -102,14 +102,14 @@ const legs: { file: Plate; label: string; distance: number; time: string }[] = [
       <div class="route-table">
         <div class="explain">
           <span class="source">F70 / S45</span>
-          <h3>{en ? 'When 219 m takes longer than 342 m' : '219 米比 342 米更费时'}</h3>
-          <p>{en ? 'We estimated 65 seconds to travel 342 m by mechanical transport. The shorter walk through the residential area, just 219 m, would take 2 minutes 36 seconds. Select a row to find that stretch on the map.' : '按我们的估算，搭乘机械交通走完 342 米要 65 秒。住宅区那段步行只有 219 米，却要 2 分 36 秒。点表里的一行，就能在图上找到这段路。'}</p>
+          <h3>{en ? 'When 219 m takes longer than 342 m' : '219\u00a0米比 342\u00a0米更费时'}</h3>
+          <p>{en ? 'We estimated 65 seconds to travel 342 m by mechanical transport. The shorter walk through the residential area, just 219 m, would take 2 minutes 36 seconds. Select a row to find that stretch on the map.' : '按我们的估算，搭乘机械交通走完 342\u00a0米需要 65\u00a0秒，住宅区的步行路段只有 219\u00a0米，却要 2\u00a0分 36\u00a0秒。选中表中任一行，就能在图上找到对应路段。'}</p>
         </div>
         <div class="row key"><span>{en ? 'Route' : '路段'}</span><span>{en ? 'Length' : '距离'}</span><span>{en ? 'Min / sec' : '分 / 秒'}</span></div>
         {legs.map(({file, label, distance, time}, i) => (
           <div class="leg">
             <input class="sr-only" type="radio" name="leg" id={`leg-${file}`} value={file} checked={i===1} />
-            <label class="row" for={`leg-${file}`}><span>{label}</span><span>{distance} m</span><span>{time}</span></label>
+            <label class="row" for={`leg-${file}`}><span>{label}</span><span>{distance} {en ? 'm' : '米'}</span><span>{time}</span></label>
             <div class="diagram">
               <EmergenceMedia {locale} {file} alt={en ? `Highlighted section, ${distance} m (${label.toLowerCase()}).` : `路网中标亮的是${label}路段，长 ${distance} 米。`} />
             </div>
@@ -126,7 +126,7 @@ const legs: { file: Plate; label: string; distance: number; time: string }[] = [
     </figure>
     <figure>
       <EmergenceMedia {locale} file="bridge" alt={en ? 'A bridge isolated from the network, crossing the gap between two clusters.' : '从路网中单独标出一座桥，横跨两组体块之间的空腔。'} />
-      <figcaption><b>{en ? 'S51 / Bridge' : 'S51 / 连桥'}</b>{en ? 'The bridge saves a long walk around the edge of the void. From it you can also see the route below.' : '原本要沿着空腔的边缘绕一大圈。架一座桥，两边就能直接走通，站在桥上还能看见下层的路。'}</figcaption>
+      <figcaption><b>{en ? 'S51 / Bridge' : 'S51 / 连桥'}</b>{en ? 'The bridge saves a long walk around the edge of the void. From it you can also see the route below.' : '连桥横跨空腔，省去了沿边缘绕行的一大段路，站在桥上还能看见下层的路。'}</figcaption>
     </figure>
   </div>
 </section>

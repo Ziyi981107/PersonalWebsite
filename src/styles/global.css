@@ -3,6 +3,7 @@
 @import "@fontsource/ibm-plex-mono/latin-500.css";
 @import "@fontsource/ibm-plex-mono/latin-600.css";
 @import "./components.css";
+@import "./zh.css";
 
 :root {
   color-scheme:dark;
@@ -52,8 +53,6 @@ footer>span {margin-right:auto}
 .statement {align-self:end;max-width:38ch;padding-bottom:.8vw}
 .statement h2 {font-size:clamp(23px,2.4vw,39px);line-height:1.25;letter-spacing:-.055em}
 .statement p {margin-top:22px;font-size:clamp(14px,1.06vw,17px);line-height:1.8;color:var(--muted);text-wrap:pretty}
-:lang(zh) .statement h2 {letter-spacing:.015em}
-:lang(zh) .statement p {line-height:2;max-width:23em}
 .view-work {display:inline-flex;align-items:center;gap:28px;justify-self:start;padding:10px 0;border-bottom:1px solid var(--muted);font-size:15px}
 .view-work:hover {border-color:currentColor}
 .view-work svg {transition:transform .2s}

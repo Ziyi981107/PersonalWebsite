@@ -58,8 +58,8 @@ const notes = en ? {
   fixed: '我固定了六个方向，只改半径。拖动层号，六个点沿各自的直线来回走，花瓣始终上下对齐。',
   i: '这次半径可以取负值。看第 25 层前后，三个点穿过原点，到了另一侧。',
   ii: '六个点边转边收拢，再向外散开。半径在 0 到 30 之间变化。',
-  iii: '我用两道正弦波，一道控制六个点离中心多远，另一道让阈值在 10 到 20 之间变化。',
-  iv: '相位计数从 62.5 开始。六个点一边转，一边收放。每按一次 +，原程序都会把阈值设回 15。',
+  iii: '我用两道正弦波，一道控制六个点的轨道半径，另一道让阈值在 10 到 20 之间起伏。',
+  iv: '相位计数从 62.5 开始，六个点边旋转边收放。每按一次 +，原程序都会把阈值设回 15。',
 };
 const edge = `double percent = ofMap(effecValue, ptv[i], ptv[next], 0, 1);
 newPt_Bool[i] = false;
@@ -198,8 +198,8 @@ for (int i = 0; i < all_line_num; i++) {
     <p class="boundary">This browser version recreates six C++ studies and adds 80-layer playback and per-layer editing. The download contains model coordinates only. I prepared the G-code separately. We chose the fourth prototype for printing, though the workshop notes don’t say whether it came from <code>Prototype iv.cpp</code>.</p>
   ) : (
     <div class="boundary">
-      <p><strong>网页演示</strong> 这六个例子重现了我当时用 C++ 画等值线的过程。80 层回放和逐层调阈值是网页里加的功能。下载的文件只有模型坐标，打印用的 G-code 是我另做的。</p>
-      <p><strong>实际打印</strong> 我们选了第四版原型。它用的是 <code>Prototype iv.cpp</code> 吗？工作坊记录没写，单凭文件名还不能确定。</p>
+      <p><strong>网页演示</strong> 这六组练习重现了我用 C++ 画等值线的过程，80 层回放和逐层调阈值是网页新增的功能。下载的文件只含模型坐标，打印用的 G-code 由我另行准备。</p>
+      <p><strong>实际打印</strong> 我们选了第四版原型，但工作坊记录没有注明它是否出自 <code>Prototype iv.cpp</code>，单凭文件名无法确认。</p>
     </div>
   )}
 </section>

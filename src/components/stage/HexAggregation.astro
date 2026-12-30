@@ -84,7 +84,7 @@ const studies = [
               <h3>{title}</h3>
               <p id={`study-${code}`}>{note}</p>
               <small>{en ? 'Choose a thumbnail below. Select the large drawing to zoom in and again to zoom out.'
-                : '点下方小图换页。点大图看细部，再点一次还原。'}</small>
+                : '点小图换页，点大图放大或还原。'}</small>
             </div>
           </div>
         </>
@@ -127,14 +127,14 @@ const studies = [
     .note .pw-label { font-size:11px; letter-spacing:.03em }
     h3 { font-size:18px }
   }
-  section:lang(zh) p { max-width:38em; font-size:var(--hex-body); line-height:1.95; text-wrap:balance }
+  section:lang(zh) p { max-width:38em; font-size:var(--hex-body); line-height:1.95; text-wrap:pretty }
   section:lang(zh) :is(.pw-label,small) { font-size:var(--hex-note); line-height:1.8 }
   .note:lang(zh) { max-width:28em }
   .note:lang(zh) p { margin-top:12px }
   section:lang(zh) label { letter-spacing:.045em }
   @media(max-width:820px) {
     .note:lang(zh) { max-width:none; padding:0 5% 20px }
-    .note:lang(zh) small { margin-top:16px; padding-top:12px; text-wrap:balance }
+    .note:lang(zh) small { margin-top:16px; padding-top:12px; text-wrap:pretty }
   }
   @media (orientation:portrait) and (max-width:820px) {
     section { margin-block:32px; padding-top:22px }

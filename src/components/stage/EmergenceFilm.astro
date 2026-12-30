@@ -12,7 +12,7 @@ const scenes = [
   { at: 70.6, time: '01:10', file: 'platform', name: en ? 'Offices' : '办公平台' },
   { at: 83, time: '01:23', file: 'home', name: en ? 'Home' : '家中' },
   { at: 136, time: '02:16', file: 'stadium', name: en ? 'Stadium' : '体育场' },
-  { at: 170.3, time: '02:50', file: 'crossing', name: en ? 'Corridor' : '擦肩而过' }
+  { at: 170.3, time: '02:50', file: 'crossing', name: en ? 'Corridor' : '办公走廊' }
 ];
 const image = (name: string) => assetPath(`works/the-emergence/${name}.webp`);
 ---
@@ -28,7 +28,7 @@ const image = (name: string) => assetPath(`works/the-emergence/${name}.webp`);
       <a href={assetPath(src)}>{en ? 'Open video' : '打开原片'} ↗</a>
     </div>
     <video width="1280" height="720" controls playsinline preload="none" {...{loading: 'lazy'}} poster={image('platform')}
-      aria-label={en ? 'THE EMERGENCE, a team film combining the digital model and AI-generated scenes' : '《THE EMERGENCE》小组短片，穿插数字白模和 AI 生成画面'}
+      aria-label={en ? 'THE EMERGENCE, a team film combining the digital model and AI-generated scenes' : 'THE EMERGENCE 小组短片，穿插数字白模和 AI 生成画面'}
       aria-describedby="film-synopsis" src={assetPath(src)}>
       <track kind="captions" src={assetPath(`works/the-emergence/film-${locale}.vtt`)}
         srclang={locale} label={en ? 'English' : '中文'} />
@@ -47,8 +47,8 @@ const image = (name: string) => assetPath(`works/the-emergence/${name}.webp`);
   <div class="film-notes">
     <div>
       <h3>{en ? '02:50 · They pass in the corridor' : '02:50，他们在走廊擦肩而过'}</h3>
-      <p id="film-synopsis">{en ? 'A rider checks a phone by the roadside. A resident in a white shirt leaves home. We cut between the digital model and AI-generated scenes. Along the way you can see openings above the hall, office platforms curving around a void and a running track inside the building.' : '骑手在街边低头看手机，穿白衬衫的住户从家里出门。我们把数字白模和 AI 生成的镜头交替剪在一起。跟着两人走，能看见大厅上方的开口、绕着洞口转弯的办公平台，还有楼里的一圈跑道。'}</p>
-      <p>{en ? 'We scripted the moment they pass each other in the office corridor. The route map lets me see where their paths might cross. On a day when the resident would rather walk alone, could he take a different route?' : '两人在办公区的走廊擦肩而过，这一幕是我们写进剧本的。从路网图上，我能找出他们可能在哪儿相遇。可要是住户今天只想独自走一段，他还有别的路可选吗？'}</p>
+      <p id="film-synopsis">{en ? 'A rider checks a phone by the roadside. A resident in a white shirt leaves home. We cut between the digital model and AI-generated scenes. Along the way you can see openings above the hall, office platforms curving around a void and a running track inside the building.' : '骑手在街边低头看手机，穿白衬衫的住户从家里出门。我们交替剪入数字白模与 AI 生成的画面，沿着两人的路线，依次展现大厅上方的开口、绕洞口转弯的办公平台和楼里的环形跑道。'}</p>
+      <p>{en ? 'We scripted the moment they pass each other in the office corridor. The route map lets me see where their paths might cross. On a day when the resident would rather walk alone, could he take a different route?' : '走廊里的相遇是我们写进剧本的情节。路网图能帮我找出两条路线可能交会的地方，却也留下一个问题。如果住户今天想独自走一段，他还有别的路可选吗？'}</p>
       <div class="links">
         <a href="#step-gaps">↑ {en ? 'Compare the four gaps' : '回看四种留缝方案'}</a>
         <a href="#step-audit">↑ {en ? 'See the network maps' : '查看路网分析'}</a>

@@ -1,6 +1,7 @@
 ---
 import Journey from './Journey.astro';
 import WorkCard from './WorkCard.astro';
+import ZhSummary from './ZhSummary.astro';
 import { getWorks } from '../lib/works';
 import { t, type Locale } from '../i18n/ui';
 import { localePath } from '../i18n/routes';
@@ -16,10 +17,10 @@ const Heading = preview?'h2':'h1';
     <div class="archive-heading">
       <div>
         <p class="label">// {en?'Portfolio':'作品集'} &nbsp; [0{works.length}]</p>
-        <Heading>{preview?(en?'Selected work':'作品选'):dict.title}</Heading>
+        <Heading>{preview?(en?'Selected work':'六件作品'):dict.title}</Heading>
       </div>
     </div>
-    <p class="note">{dict.lead}</p>
+    <p class="note">{en ? dict.lead : <ZhSummary text={dict.lead} />}</p>
     {preview ? <Journey works={works} locale={locale} /> : <div class="cards">{works.map(work=><WorkCard work={work} locale={locale}/>)}</div>}
     {preview && <a class="index-link" href={localePath(locale,'/works/')}>{en?'Works index':'作品索引'} →</a>}
   </div>

@@ -41,8 +41,6 @@
   .story .synopsis { grid-row:4; max-width:60ch; line-height:1.6 }
   .story .chapter-meta { display:none }
   .story .explore { grid-area:1/2; font-size:12px; border:0; padding:0; align-self:center }
-  .story h3:lang(zh) { letter-spacing:0; line-height:1.3 }
-  .synopsis:lang(zh) { line-height:1.75; text-wrap:pretty }
 }
 
 @media (orientation:portrait) and (max-width:767px) {
@@ -54,9 +52,7 @@
   .identity h1 { font-size:min(22vw,128px); letter-spacing:-.06em }
   .statement h2 { font-size:clamp(16px,4.8vw,25px); letter-spacing:-.035em; text-wrap:balance }
   .statement h2 br { display:none }
-  .statement:lang(zh) h2 { font-size:clamp(18px,5.1vw,26px) }
-  .statement p,.statement:lang(zh) p { margin-top:9px; max-width:42ch; font-size:14px; line-height:1.55 }
-  .statement:lang(zh) p { max-width:27em; line-height:1.7 }
+  .statement p { margin-top:9px; max-width:42ch; font-size:14px; line-height:1.55 }
   .view-work { font-size:13px }
   .view-work svg { width:14px }
   .cards { gap:32px; margin:24px var(--bleed) 0 }
@@ -66,7 +62,6 @@
   .card-copy { padding:14px var(--pad) 4px }
   .card-copy h3 { margin-bottom:6px; font-size:22px }
   .card-copy p,.archive .note { line-height:1.6 }
-  .card-copy h3:lang(zh) { letter-spacing:0 }
   .card-end { border:0; font-size:11px }
   .archive { padding-top:20px }
   .archive-heading :is(h1,h2) { margin:6px 0 }

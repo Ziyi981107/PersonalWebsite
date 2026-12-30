@@ -1,0 +1,12 @@
+---
+interface Props { text: string }
+const { text } = Astro.props;
+
+// Keep a few whole words on the last line of short Chinese introductions.
+// Segment only at build time. Leave longer tokens free to wrap as usual.
+const words = new Intl.Segmenter('zh', { granularity: 'word' }).segment(text);
+const tail = [...words].findLast(({ index, isWordLike }) =>
+  isWordLike && text.length - index >= 5 && text.length - index <= 7
+);
+---
+{tail ? <>{text.slice(0, tail.index)}<span class="zh-ending">{text.slice(tail.index)}</span></> : text}

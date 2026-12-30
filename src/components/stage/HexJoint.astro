@@ -23,7 +23,7 @@ const steps = en ? [
   ['Refit', 'Align the sockets and slide the key back in. The timbers now meet at 60°.'],
 ] : [
   ['锁定', '六角芯的六个面贴住孔壁，两根方木的夹角固定在 120°。'],
-  ['退芯', '两根方木先别动。把六角芯从上下两个榫孔里完全拔出。'],
+  ['退芯', '保持两根方木不动，将六角芯从上下两个榫孔里完全拔出。'],
   ['换向', '等芯退出两个孔，再把上面的方木转过 60°，对准下一个面。'],
   ['插回', '对齐上下两孔，插回六角芯。两根方木现在夹成 60°。'],
 ];
@@ -42,7 +42,7 @@ const steps = en ? [
       <h3>{en ? 'Where the saw couldn’t reach' : '六角孔里，锯片进不去'}</h3>
       <p>{en
         ? 'We split the socket in two so the saw could reach its inside faces. Dovetails joined the halves again. We sanded the hexagonal key one face at a time until it slipped into the opening.'
-        : '要锯出六角孔，得先让锯片够得着孔壁。我们把母件分成两半，切完再用燕尾扣回去。六角芯则拿到砂机上，一面一面磨，磨到正好能插进去。'}</p>
+        : '为了让锯片够到孔壁，我们把母件分成两半，切出六角孔，再用燕尾扣回去。六角芯则在砂机上逐面打磨，直到正好能插进孔里。'}</p>
       <div class="sockets">
         {sockets.map(({ width, height, caption, alt }, i) => (
           <figure>
@@ -53,7 +53,7 @@ const steps = en ? [
           </figure>
         ))}
       </div>
-      <p class="source">{en ? 'Socket studies · Workshop book, pp. 8–9 · Select a detail to magnify.' : '母件开槽图 · 工坊册第 8–9 页 · 点图放大'}</p>
+      <p class="source">{en ? 'Socket studies · Workshop book, pp. 8–9 · Select a detail to magnify.' : '母件开槽图 · 工作坊手册第 8–9 页 · 点图放大'}</p>
     </div>
 
     <div class="demo" id="step-key" data-hex-joint data-pose="0">
@@ -131,7 +131,7 @@ const steps = en ? [
       </ol>
       <p class="footnote">{en
         ? 'This was a test joint. We didn’t use it in the pavilion. Our first trial recorded only 120°. The 60° position illustrates how the joint changes direction.'
-        : '六角万向榫只做了试件，实搭没用。初测只记录了 120°。图中 60° 的位置用来演示换向。'}</p>
+        : '六角万向榫只做了试件，未用于实搭。初测只记录了 120°，图中的 60° 仅用于演示退芯换向。'}</p>
     </div>
   </div>
 
@@ -157,7 +157,7 @@ const steps = en ? [
         </div>
         <p>{en
           ? 'We timed our first attempt at each joint. The angled joint took a quarter of an hour and still had a little play. The hex joint took an hour and held snugly as soon as the key was in. To change the angle, we had to take it apart.'
-          : '第一次各切一件，斜角榫一刻钟就锯完了，合上还有点松。六角万向榫切了整整一小时，插上芯就咬紧了。要换方向，得先拔芯。'}</p>
+          : '初次试切，斜角榫用时 15\u00a0分钟，合上后略松。六角万向榫用了 60\u00a0分钟，插入六角芯就能咬紧，但每次换向都得先拔芯。'}</p>
       </div>
     </div>
   </details>
@@ -264,7 +264,8 @@ const steps = en ? [
     p { font-size:14px }
   }
   section:lang(zh) :is(p,summary) {
-    font-size:var(--hex-body); line-height:1.95; letter-spacing:.015em; text-wrap:balance }
+    font-size:var(--hex-body); line-height:1.95; letter-spacing:.015em; text-wrap:pretty }
+  section:lang(zh) summary { text-wrap:balance }
   section:lang(zh) :is(.source,.sockets figcaption,.caption,.footnote,.times span) {
     font-size:var(--hex-note); line-height:1.8; letter-spacing:.025em }
   section:lang(zh) .sockets { margin-block:28px 18px }
@@ -278,7 +279,6 @@ const steps = en ? [
   section:lang(zh) .times b { margin-top:6px; letter-spacing:0 }
   @media(max-width:540px) {
     .demo:lang(zh) .steps { gap:6px }
-    .demo:lang(zh) :is(li,.footnote) { text-wrap:balance }
   }
   @media(max-width:370px) {
     .demo:lang(zh)[data-ready] ol { min-height:5.7em }

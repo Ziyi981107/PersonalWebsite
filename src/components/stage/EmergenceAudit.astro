@@ -10,12 +10,12 @@ const variants: Record<string, {file: Plate; name: string; detail: string}[]> = 
     { file: 'step-depth', name: 'F71', detail: en ? 'F71 · Starting point in the Phase I book.' : 'F71 · 阶段册里选用的起点。' },
     ...(['origin-1', 'origin-2', 'origin-3', 'origin-4'] as const).map((file, i) => ({
       file, name: '0' + (i + 1),
-      detail: en ? `S47 · Starting point ${i+1} from our final presentation.` : `S47 · 最终答辩 · 起点 ${i+1}`,
+      detail: en ? `S47 · Starting point ${i+1} from our final presentation.` : `S47 · 最终答辩选用的起点 ${i+1}。`,
     })),
   ],
   F73: [
     { file: 'connectivity', name: 'F73', detail: en ? 'F73 · Connectivity in the Phase I book.' : 'F73 · 阶段册里的连通性图。' },
-    { file: 'links', name: en ? 'All' : '全部', detail: en ? 'S48 · All routes from the final presentation.' : 'S48 · 最终答辩 · 显示全部路线。' },
+    { file: 'links', name: en ? 'All' : '全部', detail: en ? 'S48 · All routes from the final presentation.' : 'S48 · 最终答辩展示的全部路线。' },
     { file: 'strong', name: '> 0.68', detail: en ? 'S48 · Only links with a connectivity score above 0.68.' : 'S48 · 只显示连通性大于 0.68 的路段。' },
   ],
 };
@@ -28,8 +28,8 @@ const readings = [
     red: en ? 'Red takes the most steps' : '走到红色路段，经过的连接最多',
     scale: en ? 'Links from the start' : '步深 · 从起点经过的连接数',
     bands: ['0–2','3–5','6–10','11–13','14–18','19–20'],
-    reading: en ? 'I counted one step for each link crossed. Getting to a red segment takes 19 to 20 steps. Change the starting point and look for branches that stay red. Many of them lead to areas we planned as private.' : '每经过一个连接，程序就记一步。图上红色的路段，要经过 19 到 20 个连接才能到。换了几个起点再算，我发现一直标红的支路里，有不少通向我们原先划出的私密区。',
-    check: en ? 'I’d be happy to find a front door tucked away there. If the theatre entrance showed up in the same place, I’d go back and look for the detour.' : '住户的门藏在路网深处，我愿意保留。要是剧场入口也在这里，我就得回头查查，观众在哪儿绕了远。'
+    reading: en ? 'I counted one step for each link crossed. Getting to a red segment takes 19 to 20 steps. Change the starting point and look for branches that stay red. Many of them lead to areas we planned as private.' : '每经过一个连接，程序就记一步。从起点到红色路段要经过 19 到 20 个连接。换了几个起点再算，我发现始终标红的支路中，有不少通向我们原先划出的私密区。',
+    check: en ? 'I’d be happy to find a front door tucked away there. If the theatre entrance showed up in the same place, I’d go back and look for the detour.' : '住宅入口藏在路网深处，我愿意保留这样的安排。如果剧场入口也在深处，我就要回头查观众在哪里绕了远。'
   },
   {
     ref: 'F73',
@@ -39,8 +39,8 @@ const readings = [
     red: en ? 'Red marks the strongest connections' : '红色路段的连通性最强',
     scale: en ? 'Connectivity score' : '连通性 · 分值区间',
     bands: ['0.24–0.33','0.33–0.51','0.51–0.68','0.68–0.85','0.86–1.03','1.03–1.12'],
-    reading: en ? 'Here I looked at how well each segment connects with the streets around it. Red marks scores from 1.03 to 1.12. Many of those lines run through the areas we set aside for public use.' : '这张图看的是每段路跟周围路网的联系。红色这一档的分值在 1.03 到 1.12 之间。沿红线走，常常会经过我们原先划出的公共区。',
-    check: en ? 'An atrium is a good place for paths to meet. A red line along someone’s doorstep makes me wonder who might cut through.' : '中庭正好让几股人流汇合。可要是红线贴着住宅门口走，我就担心有人从这里抄近道。'
+    reading: en ? 'Here I looked at how well each segment connects with the streets around it. Red marks scores from 1.03 to 1.12. Many of those lines run through the areas we set aside for public use.' : '这张图衡量每段路与周围路网的联系。连通性得分在 1.03 到 1.12 之间的路段标成红色，其中不少经过我们原先划出的公共区。',
+    check: en ? 'An atrium is a good place for paths to meet. A red line along someone’s doorstep makes me wonder who might cut through.' : '中庭适合几股人流汇合，但如果红线紧贴住宅区，就得留意是否会引来过路的人。'
   }
 ];
 ---
@@ -95,7 +95,7 @@ const readings = [
     ))}
   </div>
   <p class="scope">
-    {en ? 'I wrote these C# checks to compare the network with our zoning plan. Switching starts or filtering links shows results we calculated during the project. The diagrams can’t tell me which way a person would turn at a junction.' : '我用 C# 算出这两组图，核对路网和分区。切换起点或筛选路段，看到的都是当时算好的结果。人到了岔路口究竟往哪边走，图上读不出来。'}
+    {en ? 'I wrote these C# checks to compare the network with our zoning plan. Switching starts or filtering links shows results we calculated during the project. The diagrams can’t tell me which way a person would turn at a junction.' : '我用 C# 计算步深和连通性，核对路网与分区。切换起点或筛选路段，看到的都是当时算出的结果，无法据此预测行人在岔路口会往哪边走。'}
   </p>
 </section>
 

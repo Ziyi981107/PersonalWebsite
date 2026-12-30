@@ -15,7 +15,7 @@ const stage = work.data.stage;
   <figure class="physical">
     <PortraitImage {locale} href={assetPath('works/venus/venus.webp')}>
       <img src={assetPath('works/venus/venus.webp')} width="2450" height="3850" fetchpriority="high"
-      alt={en ? 'Venus, a slender column assembled from four twisting sections of milky white PLA.' : '《维纳斯》实物，四段乳白色 PLA 构件拼成一根细长的螺旋柱。'} />
+      alt={en ? 'Venus, a slender column assembled from four twisting sections of milky white PLA.' : 'Venus 实物，四段乳白色 PLA 构件拼成一根细长的螺旋柱。'} />
     </PortraitImage>
     <figcaption>
       <span class="pw-label">{en ? 'Prototype IV · Photo' : '原型 IV · 实拍'}</span>
@@ -69,7 +69,7 @@ const stage = work.data.stage;
         <VenusControls locale={locale} control="threshold" />
       </div>
       <p class="instruction">
-        {en ? 'The threshold changes only this layer. Press + to add another.' : '调阈值只改这一层。按 + 再加一层。'}
+        {en ? 'The threshold changes only this layer. Press + to add another.' : '调阈值只影响当前层，按 + 再加一层。'}
         <span class="reduced">{en ? 'Auto stack is off.' : '自动叠层已关闭。'}</span>
       </p>
     </div>

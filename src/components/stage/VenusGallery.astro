@@ -24,7 +24,7 @@ const steps = [
     title: en ? 'Two views from one recording' : '同一段录屏，两个角度',
     text: en
       ? 'I captured these frames less than two seconds apart in a 2024 recording of my C++ program. From above the blue lines overlap. As the view tilts, you can tell which loop sits above the next.'
-      : '这两帧截自我 2024 年录的 C++ 程序演示，相隔不到两秒。俯视时，蓝线叠在一起。视角一放低，就能分清哪一圈在上，哪一圈在下。',
+      : '这两帧截自我 2024 年的 C++ 程序录屏，相隔不到两秒。俯视时，蓝线叠成一朵花，放低视角才看得清每一层的高低。',
   },
   {
     key: 'trial', images: ['trial'],
@@ -38,7 +38,7 @@ const steps = [
     title: en ? 'Could the next layer bridge the gap?' : '下一层还能接上吗？',
     text: en
       ? 'We looked closely at the breaks in each wall. The milky white PLA didn’t stick as well in these tests, but in places the wall closed up again a few layers above a gap. That’s why we chose it.'
-      : '挑材料时，我们专看外壁断开的地方。这批试件里，乳白色 PLA 黏得不算牢。可有些地方空了一小截，往上再印几层，外壁又连上了。我们最后选了它。',
+      : '选材时，我们特意去看外壁的断口。这批乳白色 PLA 试件的层间黏附力偏弱，但在一些较小的缺口上方，再印几层，外壁又连了起来。这是我们最终选用它的原因。',
   },
   {
     key: 'print', images: ['layers', 'aperture'],
@@ -52,7 +52,7 @@ const steps = [
     title: en ? 'Tilting the nozzle with KUKA' : '让喷头顺着曲面走',
     text: en
       ? 'Could a nozzle tilt to follow an overhang? Vaibhavi Patil tried non-planar printing with a KUKA arm on this separate test piece. We printed all four sections of Venus on the Ultimaker.'
-      : '遇到悬挑的曲面，能不能把喷头也斜过来？Vaibhavi Patil 另用 KUKA 机械臂，在这件试件上探索非平面打印。《维纳斯》的四段，我们都用 Ultimaker 打印。',
+      : '为了让喷头顺着悬挑的曲面走，Vaibhavi Patil 用 KUKA 机械臂另做了非平面打印试验。Venus 的四段都用 Ultimaker 打印。',
   },
 ] as const;
 ---

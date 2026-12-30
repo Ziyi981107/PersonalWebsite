@@ -38,9 +38,9 @@ const chapters = [
     )}
     <div class="brief">
       <span class="pw-label">{en ? 'Wapping, London · Thesis proposal' : '伦敦沃平 · 毕设方案'}</span>
-      <h2>500 × 500 × 400 m</h2>
-      <p>{en ? 'On the banks of the Thames we drew a district half a kilometre wide. In section, the theatre, stadium, offices, homes and even the streets are stacked inside one building, 400 metres high.' : '在泰晤士河边，我们画了一个边长约半公里的街区。摊开剖面图，剧场、体育场、办公室、住宅，连同街道，都叠在一栋高 400 米的楼里。'}</p>
-      <p>{en ? 'The four of us spent a year on this proposal. I designed the circulation and wrote the code for the project. At the theatre exit I had to give the crowd room to disperse and still leave residents a quiet way home.' : '我们四个人用了一年做这份毕设。我负责流通系统和项目整体编程。画到剧场出口，我得让散场的观众有地方走，也得给住户留一条清静的路回家。'}</p>
+      <h2>500 × 500 × 400 {en ? 'm' : '米'}</h2>
+      <p>{en ? 'On the banks of the Thames we drew a district half a kilometre wide. In section, the theatre, stadium, offices, homes and even the streets are stacked inside one building, 400 metres high.' : '在泰晤士河畔，我们画了一个边长约半公里的街区。摊开剖面图，剧场、体育场、办公室和住宅，连同街道，都叠在一栋高 400\u00a0米的楼里。'}</p>
+      <p>{en ? 'The four of us spent a year on this proposal. I designed the circulation and wrote the code for the project. At the theatre exit I had to give the crowd room to disperse and still leave residents a quiet way home.' : '我们四人用一年时间完成这份毕业设计，我负责流通系统和项目整体编程。画到剧场出口时，我既要为观众留出疏散的空间，又得让附近的住户能避开这股人流。'}</p>
       <a class="screening" href="#step-film">
         <span>{en ? 'Watch our AI-assisted film' : '看小组的 AI 短片'}</span><span>03:00 ↓</span>
       </a>
@@ -65,7 +65,7 @@ const chapters = [
     <div class="models">
       <div>
         <h3>{en ? 'Change the view, then the light' : '先换视角，再挪灯'}</h3>
-        <p>{en ? 'I led the 3D printing and helped with the modelling. In an early test we fixed a lamp in place and walked around a small model. Then we stood still and moved just the lamp to see how far the light reached inside.' : '我主要负责组里的 3D 打印，也参与了部分建模。早期拿小模型试光，我们先固定住灯，绕着模型走。再站定，模型也不动，只挪那盏灯，看光能照进去多深。'}</p>
+        <p>{en ? 'I led the 3D printing and helped with the modelling. In an early test we fixed a lamp in place and walked around a small model. Then we stood still and moved just the lamp to see how far the light reached inside.' : '我主要负责组里的 3D 打印，也参与了部分建模。早期用小模型试光，我们先固定住灯，绕着模型走，再选定一个视角，只移动光源，看光能照进去多深。'}</p>
         <figure>
           <div class="shadows">
             <EmergenceMedia {locale} file="light-model" alt={en ? 'A small white physical model with projecting slabs, seen from above.' : '从上方看白色小模型，楼板向两侧挑出。'} />
@@ -231,9 +231,9 @@ const chapters = [
     font-size:var(--em-subtitle); line-height:1.5; letter-spacing:.035em
   }
   .emergence-stage:lang(zh) :global(:where(p)) {
-    font-size:var(--em-body); line-height:1.95; letter-spacing:.02em; max-inline-size:38em
+    font-size:var(--em-body); line-height:1.95; letter-spacing:.02em; max-inline-size:38em; text-wrap:pretty
   }
-  .brief:lang(zh) h2 { font-size:clamp(27px,2.7vw,41px); letter-spacing:-.035em; margin:12px 0 24px }
+  .brief:lang(zh) h2 { font-size:clamp(27px,2.7vw,41px); letter-spacing:0; margin:12px 0 24px }
   .brief:lang(zh) p { font-size:var(--em-body); line-height:1.9 }
   .brief:lang(zh) p+p { margin-top:1em }
   .screening:lang(zh),nav:lang(zh) a { font-size:var(--em-caption); letter-spacing:.06em }

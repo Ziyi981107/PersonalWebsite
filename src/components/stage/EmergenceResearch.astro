@@ -21,24 +21,24 @@ const site: Study[] = [
   {
     file: 'river-side', title: en ? 'River' : '水岸', ref: 'S37',
     alt: en ? 'The two riverside entrances at the pier and the end of the bridge.' : '临河一侧标出了码头和桥头两处入口。',
-    note: en ? 'On the Thames side you could arrive by boat at the pier or walk across the bridge from the opposite bank, straight onto a street inside the building.' : '临河还有两处入口。坐船来，在码头上岸。从对岸步行过桥，桥头就接着楼里的街。'
+    note: en ? 'On the Thames side you could arrive by boat at the pier or walk across the bridge from the opposite bank, straight onto a street inside the building.' : '临河的两处入口，一处接着码头，方便乘船上岸，另一处从桥头把步行过河的人引入楼里的街道。'
   },
   {
     file: 'approach', title: en ? 'Skyline' : '远眺', ref: 'S84 · 85 · 90',
     alt: en ? 'Three silent film excerpts place the proposed megastructure in London’s skyline.' : '三段无声合成画面，巨构出现在伦敦的天际线上。',
-    note: en ? 'We set the proposal into footage of London. These three four-second shots from the presentation look towards the site from Waterloo Bridge, Tower Bridge and Canary Wharf Pier.' : '我们把巨构合成到伦敦实景里。先从滑铁卢桥和塔桥望过去，再从金丝雀码头回望。这里截取了答辩影片中的三个镜头，每段四秒。'
+    note: en ? 'We set the proposal into footage of London. These three four-second shots from the presentation look towards the site from Waterloo Bridge, Tower Bridge and Canary Wharf Pier.' : '我们把巨构合成到伦敦实景里，分别从滑铁卢桥、塔桥和金丝雀码头远眺。这里截取了答辩影片中的三个镜头，每段四秒。'
   },
 ];
 const mass: Study[] = [
   {
     file: 'ground', title: en ? 'Plan' : '布点', ref: 'S23',
     alt: en ? 'Regular and scattered points meet along the main roads in plan.' : '主路两侧分布着整齐的点阵和疏密不一的散点。',
-    note: en ? 'We followed the main streets at ground level. Regularly spaced points suited the repeating office bays. Public rooms varied in size, so we scattered the points more freely there.' : '我们顺着地面几条主街的走向布点。办公区的开间可以重复，点就排得规整些。公共空间有大有小，点也跟着散开。'
+    note: en ? 'We followed the main streets at ground level. Regularly spaced points suited the repeating office bays. Public rooms varied in size, so we scattered the points more freely there.' : '我们沿地面几条主街的走向布点。办公区的开间可以重复，点就排得规整些，公共空间大小不一，点的疏密也随之变化。'
   },
   {
     file: 'lift', title: en ? 'Cells' : '划分', ref: 'S24–25',
     alt: en ? 'A flat set of points extends upwards into three-dimensional Voronoi cells.' : '点阵从平面向上延伸，形成三维 Voronoi 单元。',
-    note: en ? 'Each point takes the space nearest to it. Closer points make smaller cells. As the uses changed from floor to floor, we adjusted the spacing.' : '离哪个点最近，空间就划给哪个点。点越密，单元越小。到了不同楼层，我们按用途重新调整点距。'
+    note: en ? 'Each point takes the space nearest to it. Closer points make smaller cells. As the uses changed from floor to floor, we adjusted the spacing.' : '每一处空间都划给离它最近的点，点越密，单元越小。每层楼的用途有所不同，我们也逐层调整点距。'
   },
   {
     file: 'carve', title: en ? 'Cuts' : '开洞', ref: 'S26',
@@ -48,7 +48,7 @@ const mass: Study[] = [
   {
     file: 'volume', title: en ? 'Uses' : '用途', ref: 'S26–27',
     alt: en ? 'A white mass with deep, irregular openings cut into its sides and top.' : '白色体块的顶部和侧面留出大小不一的深洞。',
-    note: en ? 'A flat can fit in a small cell. A stadium needs a long, clear span. We kept the larger voids for the stadium, the theatre and gardens high above the street.' : '一户住宅可以放进一个小单元。体育场得跨过整片场地，中间不能断。几处大空腔，我们留给了体育场、剧场和空中花园。'
+    note: en ? 'A flat can fit in a small cell. A stadium needs a long, clear span. We kept the larger voids for the stadium, the theatre and gardens high above the street.' : '一户住宅只需一个小单元，体育场却要无柱跨过整片场地。我们把几处大空腔留给了体育场、剧场和空中花园。'
   }
 ];
 ---
@@ -62,7 +62,7 @@ const mass: Study[] = [
     <EmergenceStudy {locale} name="site" legend={en ? 'Study the site' : '切换沃平场地研究图'} items={site} ratio="3/2" />
     <div class="reading">
       <h3>{en ? 'Between the City and Canary Wharf' : '金融城与金丝雀码头之间'}</h3>
-      <p>{en ? 'On our population map of London, Wapping stood out as a quieter stretch of the river between two financial districts. We wanted to extend its streets into the building. Would someone going up a level still recognise the street they’d just left?' : '看伦敦的人口分布图时，我们注意到了沃平。两边都是繁忙的金融区，河湾里这一片人却少。我们想把街道接进楼里。上了一层楼，行人还能认出刚才那条街吗？'}</p>
+      <p>{en ? 'On our population map of London, Wapping stood out as a quieter stretch of the river between two financial districts. We wanted to extend its streets into the building. Would someone going up a level still recognise the street they’d just left?' : '伦敦的人口分布图上，沃平夹在两片繁忙的金融区之间，河湾里的人口却相对稀疏。我们想在这里把街道接进楼里。上了一层楼，行人还能认出刚才那条街吗？'}</p>
       <p>{en ? 'What does transparency mean to someone walking through a building? We traced the paths on our drawings and asked ourselves three questions.' : '讨论建筑的「透明性」时，我们试着沿图上的路走一遍，问自己三个问题。'}</p>
       <dl>
         <dt>{en ? 'Choice' : '选路'}</dt><dd>{en ? 'At a junction, can I see another way through?' : '站在岔路口，能看见另一条路吗？'}</dd>
@@ -81,7 +81,7 @@ const mass: Study[] = [
   <div class="pair">
     <div>
       <h3>{en ? 'From street plan to city block' : '从街道平面到立体街区'}</h3>
-      <p>{en ? 'An office and a stadium call for very different spans. We used a Voronoi diagram to divide up the space, starting with the distance between points.' : '一间办公室和一座体育场，大小相差悬殊。我们用 Voronoi 图划分空间，先试着把点拉远、挪近。'}</p>
+      <p>{en ? 'An office and a stadium call for very different spans. We used a Voronoi diagram to divide up the space, starting with the distance between points.' : '一间办公室和一座体育场，尺度相差悬殊。我们用 Voronoi 图划分空间，试着通过调整点距来容纳不同的用途。'}</p>
       <EmergenceStudy {locale} name="massing" legend={en ? 'Massing sequence' : '切换体块推演步骤'} items={mass} ratio="1.23" />
     </div>
     <div id="step-section">

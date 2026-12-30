@@ -62,7 +62,7 @@ const shots = [
     <span class="pw-label">{en ? '04 / Pavilion · Structural studies' : '04 / 亭架 · 结构模拟'}</span>
     <h2 id="analysis-title">{en ? 'Two layers at the base, one overhead' : '底架留两层，顶盖减一层'}</h2>
     <p>{en ? 'We used Team 7’s angled joints to keep the grid in one plane and Team 8’s joints where it folded. For scheme IV, the one we built in Bedford Square, we kept both layers in the bases. A single layer overhead used less timber and made the canopy lighter.'
-      : '木格在一个平面上铺开，用我们第 7 组的斜角榫。两片木格要折出角度，就用第 8 组的接头。广场上搭的是方案 IV。底架保留双层，顶盖只铺一层，省了木料，抬起来也轻些。'}</p>
+      : '木格在同一平面上铺开，用我们第 7 组的斜角榫，转折处则用第 8 组的接头。广场上实搭的方案 IV 保留了双层底架，顶盖只铺一层，既省木料，抬起来也轻些。'}</p>
   </div>
   <div class="models">
     <figure>
@@ -83,7 +83,7 @@ const shots = [
     </figure>
     <div class="legend">
       <span>{en ? 'Compare the timber layouts in the two simulations. These stress plots can’t tell us how much load the pavilion we built can carry.'
-        : '两张模拟图只供对照杆件排布。实搭亭架能承受多大荷载，不能靠这两张图判断。'}</span>
+        : '两张模拟图只供对照杆件排布，无法据此判断实搭亭架的承载力。'}</span>
       <a data-portrait-open href={assetPath('works/hex-i-lience/stress-studies.webp')}>{en ? 'Original stress plots and colour keys' : '看应力图原图与图例'} ↗</a>
     </div>
   </div>
@@ -113,7 +113,7 @@ const shots = [
           )}{note}</p>
           {id === 'square' && (
             <a href={workPath(locale, 'venus')+'#step-trial'}>
-              {en ? 'See the loose strands on the Venus test prints' : '看《维纳斯》试印时散开的料丝'} ↗
+              {en ? 'See the loose strands on the Venus test prints' : '对照前作 Venus 试印时散开的料丝'} ↗
             </a>
           )}
         </figcaption>
@@ -185,7 +185,7 @@ const shots = [
     .photos :is(.mark,.saw,.refit) h3 { margin-top:16px }
     .concept figcaption { top:6px; left:6px; font-size:11px }
   }
-  section:lang(zh) p { font-size:var(--hex-body); line-height:1.95; max-width:37em; text-wrap:balance }
+  section:lang(zh) p { font-size:var(--hex-body); line-height:1.95; max-width:37em; text-wrap:pretty }
   section:lang(zh) :is(.models figcaption,.legend,.concept figcaption) {
     font-size:var(--hex-note); line-height:1.8; letter-spacing:.02em }
   .models:lang(zh) b { margin-right:.4em }

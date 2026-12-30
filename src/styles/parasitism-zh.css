@@ -1,9 +1,7 @@
 /* The title, prose and Q&A sit outside .prison in the shared work template. */
 .pw-work.narrative:lang(zh):has(.prison) {
-  --body-size: clamp(.9375rem, .875rem + .16vw, 1.0625rem);
+  --body-size: var(--zh-body);
   --note-size: clamp(.8125rem, .75rem + .14vw, .875rem);
-  font-family: "IBM Plex Mono", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  line-break: strict;
   letter-spacing: .02em;
 
   & .pw-display {
@@ -33,7 +31,7 @@
     max-width: 34em;
     font-size: var(--body-size);
     line-height: 1.95;
-    text-wrap: balance;
+    text-wrap: pretty;
     overflow-wrap: normal;
   }
   & .pw-prose p:not(:last-child) { margin-bottom: 1em }

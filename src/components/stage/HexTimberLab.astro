@@ -14,7 +14,7 @@ const members = [
   {
     code: '600', part: en ? 'Canopy' : '顶盖件',
     detail: en ? 'No notch' : '下缘平直',
-    alt: en ? 'The highlighted 600s run across the single-layer canopy. The underside is straight at the centre.' : '亮起的是单层顶盖上的 600。看中段，下缘是平的。',
+    alt: en ? 'The highlighted 600s run across the single-layer canopy. The underside is straight at the centre.' : '单层顶盖上的 600 亮起，构件中段的下缘平直。',
   },
   {
     code: '600A', part: en ? 'Base' : '底架件',
@@ -42,7 +42,7 @@ const members = [
     <section class="reader" id="step-cuts" aria-labelledby="cuts-heading">
       <header>
         <h2 id="cuts-heading" class="pw-label">01 / {en ? '600 or 600A?' : '分清 600 和 600A'}</h2>
-        <span>{en ? 'Cutting list' : '加工表'} · 600 mm</span>
+        <span>{en ? 'Cutting list · 600 mm' : '加工表 · 600 毫米'}</span>
       </header>
       <fieldset>
         <legend class="sr-only">{en ? 'Choose a member to compare its profile and position' : '选构件编号，对照切口和安装位置'}</legend>
@@ -71,7 +71,7 @@ const members = [
       </fieldset>
       <p>{en
         ? 'Switch between 600 and 600A and look at the detail at the top left. Only 600A has an angled notch underneath.'
-        : '在 600 和 600A 之间来回切换，留意左上角的放大图。两根料的下缘，只差这一道斜边槽。'}</p>
+        : '切换 600 和 600A，对照左上角的放大图。中段下缘多了一道斜边槽的 600A 用在底架上。'}</p>
       <small>{en ? 'Use the cutting list for fabrication. These drawings are for comparison only.' : '下料以加工表为准，示意图只供对照。'}</small>
     </section>
   </div>
@@ -138,7 +138,7 @@ const members = [
   .reader:lang(zh) label {
     grid-template-columns:16px 44px minmax(0,1fr) 3.5em; font-size:14px; letter-spacing:.04em }
   .reader:lang(zh) label b { font-size:16px; letter-spacing:.025em }
-  .reader:lang(zh) p { font-size:14px; line-height:1.9; margin-top:16px; text-wrap:balance }
+  .reader:lang(zh) p { font-size:14px; line-height:1.9; margin-top:16px; text-wrap:pretty }
   .reader:lang(zh) small { margin-top:8px; line-height:1.75; text-wrap:pretty }
   @media(max-width:370px) {
     .lab:lang(zh) .links { width:100%; justify-content:space-between }

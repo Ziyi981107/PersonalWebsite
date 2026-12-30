@@ -44,7 +44,7 @@ const loopLines = loop.split('\n');
 const hardware = [
   ['01', en ? 'Infrared remote' : '红外遥控器', en
     ? 'I used two buttons. One changes the direction stored in the program. The other requests a turn of the motor.'
-    : '我只用了两个键。一个改程序记住的方向，另一个让电机转动。'],
+    : '我只用两个键，一个设定下次旋转的方向，另一个让电机转动。'],
   ['02', en ? 'IR receiver · D3' : '红外接收器 · D3', en
     ? 'I connected the receiver’s signal lead to D3 and used IRremote to decode the buttons. The receiver can’t tell which way the robot is facing.'
     : '我把接收器的信号线接到 D3，用 IRremote 解出键码。机头朝哪儿，接收器不知道。'],
@@ -59,7 +59,7 @@ const hardware = [
     : '步进电机带着摆臂转，挪动臂上的配重。让 Shot 往前走的还是钢琴丝的回弹。'],
   ['06', en ? 'Breadboards & power' : '面包板与供电', en
     ? 'I wired the components on breadboards. The schematic marks 5 V and ground. The assembly drawing shows the battery under the frame.'
-    : '我把元器件接在面包板上。原理图里标了 5 V 和地线，电池的位置要看装配图，就在机架下面。'],
+    : '我把元器件接在面包板上，原理图标出 5\u00a0V 和地线，装配图则标出电池在机架下方的位置。'],
 ];
 ---
 
@@ -93,7 +93,7 @@ const hardware = [
       </figure>
       <p class="fine">{en
         ? 'These drawings show the signal path. Don’t use them as wiring instructions. The breadboard sketch shows only two motor leads and the schematic omits the power connections to U2.'
-        : '两张图只供追踪信号，别直接照图接线。面包板图只画了两根电机引线，原理图也没画出 U2 的供电连接。'}</p>
+        : '两张图只供追踪信号，不能作为接线依据。面包板图只画了两根电机引线，原理图也没画出 U2 的供电连接。'}</p>
     </div>
     <div class="logic" id="step-code" data-shot-trace>
       <div class="trace" hidden>

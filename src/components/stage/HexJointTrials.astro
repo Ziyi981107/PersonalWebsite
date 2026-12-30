@@ -22,13 +22,13 @@ const trials = [
     version: 'III', minutes: 20, fit: en ? 'Medium' : '适中',
     note: en
       ? 'We lengthened the tongue so it reached further into the seat. It still took 20 minutes to cut and felt much like II.'
-      : '榫头留长一点，就能往槽里多进一截。切起来还是 20 分钟，手感跟第二版差不多。',
+      : '榫头留长一点，就能往槽里多进一截。切割仍需 20\u00a0分钟，手感跟第二版差不多。',
   },
   {
     version: 'IV', minutes: 30, fit: en ? 'Tight' : '紧密',
     note: en
       ? 'This time we extended the cut down the side of the lower timber. We got the tightest fit, but at half an hour it took twice as long as the first cut.'
-      : '这回把槽开到了方木侧面。两根料咬得最紧，切这一件却花了半小时，是第一版的两倍。',
+      : '把槽开到方木侧面，两根料咬得最紧，切割却花了 30\u00a0分钟，是第一版的两倍。',
   },
 ];
 ---
@@ -132,7 +132,6 @@ const trials = [
   .trials:lang(zh) .reading p { margin-top:16px }
   .trials:lang(zh) .conclusion { margin-top:20px }
   @media(max-width:560px) {
-    .trials:lang(zh) p { text-wrap:balance }
     .trials:lang(zh) label b { letter-spacing:0 }
     .trials:lang(zh) .reading { padding-bottom:16px; border-bottom:1px solid var(--line) }
   }

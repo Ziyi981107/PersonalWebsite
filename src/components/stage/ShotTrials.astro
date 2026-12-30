@@ -24,7 +24,7 @@ const trials = [
   { gap: 24, readings: [{ time: '0.21', travel: 1.3 }, { time: '0.26', travel: null }] },
 ] as const;
 const shapes = [1, 2];
-const shapeName = (id: number) => en ? `Shape 0${id}` : `弯法 0${id}`;
+const shapeName = (id: number) => en ? `Shape 0${id}` : `弯法 0${id}`;
 const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
   readings.flatMap(({ travel }) => travel === null ? [] : [travel])));
 ---
@@ -59,7 +59,7 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
       <figcaption>
         <h3>{en ? 'Should the ends meet?' : '钢丝两头要不要接起来？'}</h3>
         <p>{en ? 'We started with the action of a slingshot. Bend the wire slowly to store energy, then let go. We sketched four closed loops and four open bends, drawing each one under tension and again after release.'
-          : '我们想到了弹弓。把钢琴丝慢慢压弯，一松手，它就弹回去。左边四种弯成环，右边四种留着开口。每一行，先画压紧时的样子，再画松手后往哪儿弹。'}</p>
+          : '灵感来自弹弓，慢慢压弯钢琴丝，一松手就能让它回弹。左边四种弯成环，右边四种保留开口，每行先画压紧时的形态，再标出松手后回弹的方向。'}</p>
       </figcaption>
     </figure>
     <figure>
@@ -68,7 +68,7 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
         alt={en ? 'A hand flattens a wire cage in the upper row. Two hands bend a chain of crossed loops below.' : '上排用一只手压扁钢丝笼，下排用双手弯折一串交叉的钢丝环。'} />
       </PortraitImage>
       <figcaption>
-        <h3>{en ? 'Thicker wire sprang back harder' : '粗的那根弹得更猛'}</h3>
+        <h3>{en ? 'Thicker wire sprang back harder' : '钢丝粗细与回弹'}</h3>
         <p>{en ? 'The red marks show where the wire bends under our fingers. We bent two wires of equal length at the same point. The thicker one took more force and sprang back harder.'
           : '手指一捏，跟着红点就能看清钢丝在哪儿弯。两根钢琴丝一样长，弯折的位置也一样，粗的那根压起来更费劲，松手时回弹的力道也大。'}</p>
       </figcaption>
@@ -98,10 +98,11 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
         return (
           <p data-gap={gap}>
             <strong>{gap} cm</strong>
-            <span>{en ? `Shape 01 took ${timeDiff} s less than 02. ` : '弯法 01 比 02 少用'}
-              {distanceDiff === null
-                ? (en ? 'No distance was recorded for 02.' : `${timeDiff} s。弯法 02 这次没记位移。`)
-                : (en ? `It travelled ${distanceDiff} cm farther.` : `${timeDiff} s，多走了 ${distanceDiff} cm。`)}</span>
+            <span>{en
+              ? `Shape 01 took ${timeDiff} s less than 02. ` + (distanceDiff === null
+                ? 'No distance was recorded for 02.' : `It travelled ${distanceDiff} cm farther.`)
+              : `弯法 01 比 02 少用 ${timeDiff}\u00a0s` + (distanceDiff === null
+                ? '。弯法 02 此次未记录位移。' : `，多走了 ${distanceDiff}\u00a0cm。`)}</span>
           </p>
         );
       })}
@@ -119,7 +120,7 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
             <img class="record" data-gap={gap} src={photo(`trial-${id}-${gap}`)}
               width="590" height="314" loading="lazy" decoding="async"
               alt={en ? `Shape ${id}, A–B ${gap} cm. Side view above, overhead view below. Loaded on the left and released on the right.`
-                : `${shapeName(id)}，A、B 相距 ${gap} 厘米。上排侧拍，下排俯拍，左边压紧，右边松开。`} />
+                : `${shapeName(id)}，A、B 相距 ${gap} cm。上排侧拍，下排俯拍，左边压紧，右边松开。`} />
           ))}
         </figure>
       ))}
@@ -156,9 +157,9 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
     </table>
     <div class="spread findings">
       <p>{en ? 'When we increased the spacing from 16 to 24 cm, Shape 01 travelled 4 mm less. Trying a different floor made us notice the grip of the base. A strong jolt forwards could be followed by a slide back.'
-        : '同样是弯法 01，A、B 间距从 16 cm 加到 24 cm，机身反倒少走了 4 mm。换块地面再试，我们才留意到底座抓不抓得住地。往前蹿了一下，还可能滑回去。'}</p>
+        : '同样用弯法 01，A、B 间距从 16\u00a0cm 增至 24\u00a0cm，机身反倒少走了 4\u00a0mm。换了地面再试，我们才注意到底座有时会打滑，抵消一部分向前的位移。'}</p>
       <p>{en ? 'The stopwatch readings in the first pair of photos don’t agree with the printed caption. We’ve used the caption times throughout. A dash means distance wasn’t recorded. It doesn’t mean zero. These six trials were on IA and can’t tell us the speed of IV.'
-        : '第一组照片里，秒表前后两次的读数差和图注对不上。表中用时统一按原图注抄录。「—」表示没记位移，不能当成零。这六次试的都是 IA，算不出 IV 的速度。'}</p>
+        : '第一组照片中，秒表读数之差与图注不符，表中用时均按原图注抄录。「—」表示未记录位移，不能按零计算。六次试验都用 IA，无法据此推算 IV 的速度。'}</p>
     </div>
   </section>
 </section>
@@ -234,10 +235,10 @@ const maxTravel = Math.max(...trials.flatMap(({ readings }) =>
     th,td { padding-inline:2px }
   }
 
-  .iterations:lang(zh) p { font-size:var(--shot-small); line-height:1.8; text-wrap:balance }
+  .iterations:lang(zh) p { font-size:var(--shot-small); line-height:1.8; text-wrap:pretty }
   .matrix:lang(zh) legend { font-size:var(--shot-small); margin-bottom:10px }
   .comparison:lang(zh) p { padding-block:16px }
-  .comparison:lang(zh) span { text-wrap:balance }
+  .comparison:lang(zh) span { text-wrap:pretty }
   .trial:lang(zh) .shape span { font-size:var(--shot-small); white-space:nowrap }
   table:lang(zh) { line-height:1.7; white-space:nowrap }
   .findings:lang(zh) p:last-child { font-size:var(--shot-small); color:var(--muted) }

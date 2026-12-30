@@ -81,7 +81,7 @@ const history: Detail[] = [
   ], '0 50%,14% 38%,29% 0,53% 40%,74% 14%,86% 37%,100% 50%,86% 63%,74% 88%,53% 60%,29% 100%,14% 63%'),
   motif(2, [2933, 1543, 4067, 1741], [
     'Overtime and travel become tests of commitment. Who looks after the family while you’re away?',
-    '能不能加班、出差，成了公司衡量一个人是否敬业的标准。可一个人能随时走开，家里是谁在照料？',
+    '能不能加班、出差，成了公司衡量一个人是否敬业的标准。可他能随时抽身，家里又是谁在照料？',
   ]),
   motif(3, [1063, 1662, 1954, 2050], [
     'The same society that buys sexual services places the stigma on the women selling them.',
@@ -126,7 +126,7 @@ function milestone(hit: Rect, crop: Rect, label: Copy, note: Copy, shape?: strin
 const pioneers: Detail[] = [
   milestone([153,2928,409,3328], [65,2890,432,3508],
     ['1791 · Olympe de Gouges', '1791 · 奥兰普·德·古热'],
-    ['In her declaration, she asks whether the revolution’s promise of rights extends to women.', '她在宣言里追问，革命许诺的权利，女人也有吗？']),
+    ['In her declaration, she asks whether the revolution’s promise of rights extends to women.', '她在宣言里追问，革命许诺的权利是否也属于女人？']),
   milestone([409,2928,708,3328], [390,2890,810,3508],
     ['1792 · Mary Wollstonecraft', '1792 · 玛丽·沃斯通克拉夫特'],
     ['Wollstonecraft argues that women have an equal right to an education.', '她主张男女平等，女子也有受教育的权利。']),
@@ -146,7 +146,7 @@ const pioneers: Detail[] = [
     '0 0,100% 0,100% 27%,69% 27%,69% 100%,0 100%'),
   milestone([2080,2740,2480,3328], [1920,2690,2530,3508],
     ['1949 · Simone de Beauvoir', '1949 · 西蒙娜·德·波伏瓦'],
-    ['In The Second Sex, Beauvoir asks how society shapes a girl into a woman.', '女孩怎样在社会中成为“女人”？波伏瓦在《第二性》里追问。']),
+    ['In The Second Sex, Beauvoir asks how society shapes a girl into a woman.', '波伏瓦在《第二性》里追问，社会是怎样把女孩塑造成「女人」的？']),
   milestone([3270,2540,3625,2850], [3110,2500,3680,3050],
     ['1966 · NOW', '1966 · 美国全国妇女组织'],
     ['Women organise to press for equality in public life.', '女性组织起来，争取平等参与公共生活的权利。']),
@@ -181,7 +181,7 @@ export const timelines: Drawing[] = [
 
 const acts: [name: Copy, beats: Copy][] = [
   [['Detention', '监禁'], ['Arrest → Transfer → Investigation → Deterrence → Imprisonment', '逮捕 → 押送 → 审查 → 威慑 → 囚禁']],
-  [['Residence', '居住'], ['Transition → Security → Monitoring → Supervision → “Freedom”', '过渡 → 设防 → 监测 → 监管 → “自由”']],
+  [['Residence', '居住'], ['Transition → Security → Monitoring → Supervision → “Freedom”', '过渡 → 设防 → 监测 → 监管 → 「自由」']],
   [['Re-education', '思想改造'], ['Denial → Violence → Humiliation → Betrayal → Acceptance', '否认 → 暴力 → 羞辱 → 背叛 → 接受']],
   [['Reproduction', '生育'], ['Preparation → Ritual → Intercourse → Birth → Child-rearing', '准备 → 仪式 → 性交 → 分娩 → 抚育']],
   [['Men’s quarters', '男性活动'], ['Comfort → Openness → Exploitation → Deterrence → Rule', '舒适 → 开放 → 剥削 → 威慑 → 统治']],
@@ -212,7 +212,7 @@ export const functional: Drawing = {
 const blockEdges = [0, 180, 364, 546, 730, 920];
 export const blocks: Drawing = {
   name: 'blocks', trim: [0,0,920,1200], title: ['A1–E5 / Block studies', 'A1–E5 / 体块分析原图'],
-  alt: ['Twenty-five studies, from “Arrest” at A1 to “Rule” at E5.', '五行五列，共 25 个体块。从左上角 A1 的“逮捕”到右下角 E5 的“统治”。'],
+  alt: ['Twenty-five studies, from “Arrest” at A1 to “Rule” at E5.', '从左上角 A1 的「逮捕」到右下角 E5 的「统治」，五行五列共 25 个体块。'],
   details: functional.details.map(({label,note}, i) => ({
     hit: [blockEdges[i], 388, blockEdges[i+1], 1200], label, note,
   })),
