@@ -122,7 +122,9 @@ const chapters = [
     };
     videos.forEach(video => video.addEventListener('play', () => pauseOthers(video)));
     stage.addEventListener('change', () => {
-      videos.forEach(video => { if (!video.getClientRects().length) video.pause(); });
+      videos.forEach(video => {
+        if (!video.paused && (!video.getClientRects().length || getComputedStyle(video).visibility === 'hidden')) video.pause();
+      });
     });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) pauseOthers();
@@ -170,6 +172,8 @@ const chapters = [
   nav span { font-size:12px; color:var(--muted) }
   nav a+a { border-left:1px solid var(--line) }
   nav a[aria-current] { box-shadow:inset 0 -2px var(--ink); background:var(--panel) }
+  nav a:focus-visible { outline-offset:-4px }
+  nav a[aria-current] span { color:var(--ink) }
   a:hover { background:var(--hover) }
   @media(min-height:560px) {
     nav { position:sticky; top:0; z-index:2; background:var(--bg) }

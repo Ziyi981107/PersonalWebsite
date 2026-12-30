@@ -91,7 +91,8 @@ const drawings = [
         <img src={photo(name)} width={w} height={h} loading="lazy"
           alt={en ? `${id} assembly with numbered component leaders.` : `${id} 装配图，图中编号对应零件名称。`} />
         {pins.map(([x,y],i) => (
-          <span class="pin" aria-hidden="true" style={`left:${x/w*100}%;top:${y/h*100}%`}>{i+1}</span>
+          <label class="pin" for={`part-${id}-${i}`} aria-hidden="true" title={parts[i]}
+            style={`left:clamp(16px,${x/w*100}%,100% - 16px);top:${y/h*100}%`}>{i+1}</label>
         ))}
       </div>
       <div class="legend">
@@ -105,7 +106,7 @@ const drawings = [
           <div class:list={['parts', { mounts: id === 'IIIC' }]}>
             {parts.map((part, i) => (
               <label>
-                <input type="radio" class="sr-only" name={`shot-part-${id}`} value={i} />
+                <input type="radio" class="sr-only" id={`part-${id}-${i}`} name={`shot-part-${id}`} value={i} />
                 <b>{i+1}</b>{part}
               </label>
             ))}
@@ -171,7 +172,10 @@ const drawings = [
   legend { font-size:13px; color:var(--muted); margin-bottom:8px }
   fieldset:disabled legend { display:none }
   .parts { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 12px }
-  label { display:flex; gap:9px; align-items:center; font-size:13px; min-height:44px;
+  .pin { cursor:pointer }
+  .pin::after { content:""; position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%); width:32px; height:32px }
+  .pin:hover { outline:1px solid var(--ink); outline-offset:2px }
+  .parts label { display:flex; gap:9px; align-items:center; font-size:13px; min-height:44px;
     padding:6px; border-top:1px solid var(--line); line-height:1.4 }
   b { font-weight:500 }
   fieldset:enabled label { cursor:pointer }

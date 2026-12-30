@@ -5,7 +5,7 @@ import StageRouter from '../stage/StageRouter.astro';
 import VenusGallery from '../stage/VenusGallery.astro';
 import HexTimberGallery from '../stage/HexTimberGallery.astro';
 import ContextualAiSlot from '../ContextualAiSlot.astro';
-import { disciplineMeta, workDate, type WorkEntry } from '../../lib/works';
+import { disciplineMeta, stageLabel, workDate, type WorkEntry } from '../../lib/works';
 import { t, type Locale } from '../../i18n/ui';
 import { localePath, workPath } from '../../i18n/routes';
 
@@ -54,7 +54,7 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
         <dt>{narrative ? (locale === 'en' ? 'Credit' : '署名') : dict.work.role}</dt>
         <dd>{work.data.role}</dd>
         <dt>{emergence ? (locale === 'en' ? 'Project' : '项目') : timberZh ? '实搭' : dict.work.stage}</dt>
-        <dd class="pw-label">{emergence ? (locale === 'en' ? 'Four-person concept study' : '四人合作 · 概念设计') : timberZh ? '第 7 组与第 8 组联建' : useStageCaption ? work.data.stage.caption : work.data.stage.mode.toUpperCase()}</dd>
+        <dd class="pw-label">{emergence ? (locale === 'en' ? 'Four-person concept study' : '四人合作 · 概念设计') : timberZh ? '第 7 组与第 8 组联建' : useStageCaption ? work.data.stage.caption : stageLabel(work.data.stage.mode,locale)}</dd>
       </dl>
       <div class="pw-tagrow pw-mt-5">
         {work.data.tags.map((tag) => (
@@ -86,16 +86,17 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
 
   <nav class="pw-grid pw-mt-8" aria-label={dict.nav.works}>
     <div class="pw-col-full pw-work__nav">
-      {prev ? (
-        <a class="pw-link pw-label" href={workPath(locale, prev.data.slug)}>← {dict.work.prev} · {prev.data.title}</a>
-      ) : (
-        <span />
-      )}
-      {next ? (
-        <a class="pw-link pw-label" href={workPath(locale, next.data.slug)}>{dict.work.next} · {next.data.title} →</a>
-      ) : (
-        <span />
-      )}
+      {[prev,next].map((entry,i) => (
+        <a rel={entry ? (i ? 'next' : 'prev') : undefined}
+          href={entry ? workPath(locale,entry.data.slug) : localePath(locale,'/works/')}>
+          <span class="pw-label">
+            {!i && <span aria-hidden="true">← </span>}
+            {entry ? `${i ? dict.work.next : dict.work.prev} · ${entry.data.number}` : dict.nav.works}
+            {i === 1 && <span aria-hidden="true"> →</span>}
+          </span>
+          <strong>{entry?.data.title ?? dict.palette.worksIndex}</strong>
+        </a>
+      ))}
     </div>
   </nav>
   {!emergence && <WorkImageViewer {locale} />}
@@ -156,7 +157,6 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
     line-height:1.45; margin-bottom:1em }
   .emergence:lang(zh) .pw-prose :global(p:last-child) { margin-bottom:0 }
   .emergence:lang(zh) .pw-prose :global(section:last-child strong) { white-space:nowrap }
-  .emergence:lang(zh) .pw-work__nav a { display:flex; align-items:center; min-height:44px }
   @media(max-width:960px) {
     .emergence:lang(zh) .pw-work__head { gap:16px }
     .emergence:lang(zh) .pw-kv { gap:4px 18px }
@@ -205,7 +205,6 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
     .feature .pw-tagrow { display:none }
     .feature .pw-work__head { margin-bottom:22px; gap:14px }
     .feature .pw-work__title>.pw-label { font-size:11px; letter-spacing:0 }
-    .feature .pw-work__nav { gap:18px }
   }
   .narrative .pw-display { font-size:clamp(30px,5vw,76px); text-wrap:balance }
   .narrative .pw-kv dd { text-transform:none; letter-spacing:0; font-size:inherit }
@@ -298,7 +297,6 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
     .pw-work .pw-work__title > .pw-label {
       grid-area:1/1; font-size:11px; letter-spacing:.025em; line-height:1.5; color:var(--muted);
     }
-    .pw-work__title .pw-link { display:inline-flex; align-items:center; min-height:44px }
     .discipline-long { display:none }
     .discipline-short { display:inline }
     article.pw-work .pw-work__title .pw-display {
@@ -326,7 +324,23 @@ const shot = work.data.slug === 'shot' && work.data.stage.mode === 'hardware-sho
       min-height:44px; min-width:54px; font-size:12px; color:var(--copy);
     }
     .credits-toggle::after { content:'+'; color:var(--ink); font-size:17px }
+    .credits-toggle[aria-expanded=true] { color:var(--ink) }
+    .credits-toggle[aria-expanded=true] + .pw-work__meta { background:var(--panel); padding:14px; border:1px solid var(--edge); border-radius:var(--corner); margin-top:12px }
     .credits-toggle[aria-expanded=true]::after { content:'−' }
     .credits-toggle:not([hidden])[aria-expanded=false] + .pw-work__meta { display:none }
+  }
+  .pw-work__nav {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(8px,1.5vw,22px);
+  }
+  .pw-work__nav a {
+    display:grid; align-content:start; gap:7px; padding:clamp(12px,1.65vw,24px);
+    border-top:1px solid var(--edge); color:var(--copy); min-width:0; text-wrap:balance;
+  }
+  .pw-work__nav a:last-child { text-align:right }
+  .pw-work__nav a:is(:hover,:focus-visible) { background:var(--panel); border-color:var(--ink); color:var(--ink) }
+  .pw-work__nav strong { color:var(--ink); font-weight:500; font-size:clamp(14px,1.45vw,20px); line-height:1.4; overflow-wrap:anywhere }
+  @media(max-width:540px) {
+    .pw-work__nav a { padding-inline:4px }
+    .pw-work__nav .pw-label { font-size:11px; letter-spacing:0 }
   }
 </style>

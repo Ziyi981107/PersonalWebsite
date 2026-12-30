@@ -48,6 +48,7 @@
 @media (orientation:portrait) and (max-width:767px) {
   :root { --header:54px }
   .top :is(a,button) { display:inline-flex; align-items:center; min-height:44px }
+  .top :is(a,button):focus-visible { outline-offset:1px }
   .top .tools :is(a,button) { min-width:36px }
   .top .tools { gap:5px }
   .identity { padding:clamp(18px,3svh,32px) 0 0; row-gap:12px }
@@ -71,15 +72,10 @@
   .archive { padding-top:20px }
   .archive-heading :is(h1,h2) { margin:6px 0 }
   .archive .note { margin-top:8px }
-  .pw-work__nav { flex-wrap:nowrap; align-items:flex-start; gap:14px }
-  .pw-work__nav a { max-width:48%; padding-block:10px; min-height:44px; text-wrap:balance }
-  .pw-work__nav a:last-child { margin-left:auto; text-align:right }
   .pw-mt-8 { margin-top:26px }
   .ai-slot { padding:16px }
-  .pw-palette__input,.pw-palette__item { padding:12px 14px }
-  .pw-palette__item { min-height:44px }
-  .pw-palette__input input { font-size:16px }
-  .pw-palette__list { max-height:min(58dvh,480px) }
+  .pw-palette__item { padding:12px 14px }
+  .card:focus-visible { outline-offset:-3px }
   .contact .pw-lead,.about .pw-lead { font-size:15px; margin-top:12px }
   .chapters .pw-prose { line-height:1.75 }
   .about h1,.missing h1 { font-size:clamp(27px,7vw,38px) }
@@ -87,10 +83,18 @@
 }
 
 @media (orientation:portrait) and (max-width:389px) {
+  .top nav { gap:8px }
+  .top .tools { margin-left:6px; padding-left:5px; gap:4px }
   .story .explore { font-size:0 }
   .story .explore span { font-size:16px }
 }
 
 @media (orientation:portrait) and (max-width:359px) {
-  .top .tools :is(a,button) { min-width:30px }
+  .top .brand,.top nav a { min-width:30px }
+  .top .tools { padding-left:0; margin-left:4px }
+  .top .tools :is(a,button) { min-width:32px }
+}
+
+@media (orientation:portrait) and (min-width:390px) and (max-width:767px) {
+  .top .tools :is(a,button),.top nav a { min-width:40px }
 }

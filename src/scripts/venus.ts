@@ -2,6 +2,7 @@ import { clamp, fit, reduceMotion, scene } from './motion';
 import { closest, contoursText, limit, VenusStack, type Layer, type Study } from '../lib/venus';
 import { drawField, drawStack, fieldView } from './venusDraw';
 import { tracePanel } from './venusTrace';
+import { syncRange } from './instruments';
 
 function mount(root: HTMLElement, trace: HTMLElement) {
   const canvas = root.querySelector('canvas')!;
@@ -16,6 +17,7 @@ function mount(root: HTMLElement, trace: HTMLElement) {
   const studyInputs = controls<HTMLSelectElement>('[data-study]');
   const layerInputs = controls<HTMLInputElement>('[data-layer]');
   const thresholds = controls<HTMLInputElement>('[data-level]');
+  const fields = controls<HTMLInputElement>('[data-edit]');
   const restores = controls<HTMLButtonElement>('[data-restore]');
   const adds = controls<HTMLButtonElement>('[data-add]');
   const grow = root.querySelector<HTMLButtonElement>('[data-grow]')!;
@@ -23,7 +25,7 @@ function mount(root: HTMLElement, trace: HTMLElement) {
   const label = canvas.getAttribute('aria-label')!;
   const panel = tracePanel(trace);
   const stack = new VenusStack();
-  const readouts = ['count','threshold','segments','index','z'].map(key => controls(`[data-${key}]`));
+  const readouts = ['count','segments','index','z'].map(key => controls(`[data-${key}]`));
   let depth = layerInputs[0].valueAsNumber;
   let study: Study = 'twin', operation = 1;
   let yaw = -.56, pitch = .39;
@@ -36,15 +38,17 @@ function mount(root: HTMLElement, trace: HTMLElement) {
   function play(on: boolean) {
     playing = on && !reduceMotion() && depth < limit;
     grow.textContent = playing ? grow.dataset.pause! : playLabel;
+    grow.setAttribute('aria-pressed', String(playing));
     elapsed = 0;
   }
 
   function reflect() {
-    const values = [String(depth).padStart(2, '0'), current.level.toFixed(2), current.segments.length, index + 1, current.z];
+    const values = [String(depth).padStart(2, '0'), current.segments.length, index + 1, current.z];
     readouts.forEach((nodes, i) => nodes.forEach(el => { el.textContent = String(values[i]); }));
     studyInputs.forEach(input => { input.value = study; });
-    layerInputs.forEach(input => { input.valueAsNumber = depth; });
-    thresholds.forEach(input => { input.value = current.level.toFixed(2); });
+    layerInputs.forEach(input => { input.valueAsNumber = depth; syncRange(input); });
+    thresholds.forEach(input => { input.value = current.level.toFixed(2); syncRange(input); });
+    fields.forEach(input => { input.value = input.dataset.edit === 'layer' ? String(depth) : current.level.toFixed(2); });
     restores.forEach(button => {
       button.disabled = current.level === current.threshold;
       button.textContent = button.disabled ? button.dataset.default! : button.dataset.revert!;
@@ -143,6 +147,30 @@ function mount(root: HTMLElement, trace: HTMLElement) {
     stack.edit(depth, input.valueAsNumber);
     pauseAt(depth);
   }));
+  fields.forEach(input => {
+    input.addEventListener('focus', () => { play(false); input.select(); });
+    input.addEventListener('keydown', event => {
+      if (event.isComposing) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        reflect();
+        input.select();
+      } else if (event.key === 'Enter') {
+        event.preventDefault();
+        if (input.reportValidity()) input.blur();
+      }
+    });
+    // A partial number must never replace a valid layer when tabbing away.
+    input.addEventListener('change', () => {
+      if (!input.validity.valid || !Number.isFinite(input.valueAsNumber)) return reflect();
+      if (input.dataset.edit === 'layer') pauseAt(input.valueAsNumber);
+      else {
+        stack.edit(depth, input.valueAsNumber);
+        pauseAt(depth);
+      }
+    });
+    input.addEventListener('blur', () => { if (!input.value) reflect(); });
+  });
   restores.forEach(button => button.addEventListener('click', () => {
     stack.edit(depth);
     pauseAt(depth);
@@ -223,7 +251,8 @@ function mount(root: HTMLElement, trace: HTMLElement) {
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
     const source = event.target;
-    if (!(source instanceof HTMLElement) || source instanceof HTMLSelectElement || source.isContentEditable) return;
+    if (!(source instanceof HTMLElement) || source instanceof HTMLSelectElement ||
+        source.matches('input[type=number]') || source.isContentEditable) return;
     if (source !== document.body && !root.contains(source) && !trace.contains(source)) return;
     const view = trace.contains(source) ? plot : canvas;
     const rect = view.getBoundingClientRect();

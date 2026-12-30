@@ -118,7 +118,7 @@ const steps = en ? [
         </g>
       </svg>
       <div class="controls">
-        <div class="steps" role="group" aria-label={en ? 'Assembly sequence' : '拆装顺序'}>
+        <div class="steps" data-choices role="group" aria-label={en ? 'Assembly sequence' : '拆装顺序'}>
           {steps.map(([label], i) => (
             <button type="button" aria-pressed={i === 0}><span>0{i + 1}</span>{label}</button>
           ))}
@@ -164,6 +164,8 @@ const steps = en ? [
 </section>
 
 <script>
+  import { syncRange } from '../../scripts/instruments';
+
   function initJoint(joint: HTMLElement) {
     const range = joint.querySelector('input')!;
     const buttons = [...joint.querySelectorAll('button')];
@@ -178,7 +180,11 @@ const steps = en ? [
       const changed = pose !== target;
       pose = reduced.matches ? target : pose + Math.sign(target - pose);
       joint.dataset.pose = String(pose);
-      notes.forEach((note, i) => { note.hidden = i !== pose; });
+      notes.forEach((note, i) => { note.inert = i !== pose; });
+      buttons.forEach((button, i) => {
+        if (i === pose) button.setAttribute('aria-current', 'step');
+        else button.removeAttribute('aria-current');
+      });
       // Finish the current movement even when a second input arrives mid-transition.
       if (!changed || reduced.matches) return;
       moving = true;
@@ -191,13 +197,15 @@ const steps = en ? [
     function select(index: number) {
       target = index;
       range.value = String(index);
+      syncRange(range);
       range.setAttribute('aria-valuetext', notes[index]!.querySelector('b')!.textContent!);
       buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-      if (!moving) showPose();
+      if (!moving || reduced.matches) showPose();
     }
 
     buttons.forEach((button, i) => button.addEventListener('click', () => select(i)));
     range.addEventListener('input', () => select(range.valueAsNumber));
+    reduced.addEventListener('change', () => { if (reduced.matches) showPose(); });
     joint.dataset.ready = '';
     select(0);
   }
@@ -227,8 +235,8 @@ const steps = en ? [
   .times div+div b { color:var(--accent) }
   small { font-size:15px; letter-spacing:0 }
   p,li { color:var(--copy); line-height:1.8; font-size:15px }
-  .demo { display:flex; flex-direction:column; justify-content:center; border:1px solid #393939; background:var(--panel); scroll-margin:4vh;
-    padding:clamp(14px,1.65vw,24px); border-radius:4px }
+  .demo { display:flex; flex-direction:column; justify-content:center; border:1px solid var(--edge); background:var(--panel); scroll-margin:4vh;
+    padding:clamp(14px,1.65vw,24px); border-radius:var(--corner) }
   .caption,.steps { display:flex; justify-content:space-between; gap:6px; color:var(--copy) }
   svg { width:100%; margin:auto; background:radial-gradient(ellipse,#ffffff08,transparent 70%) }
   .arm { transform:rotate(60deg) }
@@ -241,11 +249,14 @@ const steps = en ? [
   [data-ready] .controls { display:block }
   button { flex:1; text-align:left; border:1px solid #393939; border-radius:3px; padding:8px 10px; font-size:13px }
   button span { display:block; color:var(--muted); font-size:11px; margin-bottom:3px }
-  button:hover,button[aria-pressed=true] { background:#ffffff0c; border-color:var(--accent) }
+  button:hover,button[aria-pressed=true] { background:var(--hover); border-color:var(--accent) }
+  button[aria-current=step] { box-shadow:inset 0 -2px var(--ink) }
   button[aria-pressed=true],button[aria-pressed=true] span,li b { color:var(--accent); font-weight:500 }
   input { display:block; width:100%; height:36px; cursor:ew-resize; accent-color:var(--accent) }
   li { font-size:14px }
-  [data-ready] ol { min-height:3.6em; font-size:14px }
+  [data-ready] ol { display:grid; font-size:14px }
+  [data-ready] li { grid-area:1/1 }
+  li[inert] { visibility:hidden }
   .footnote { font-size:12px; color:#a6abad; padding-top:12px; border-top:1px solid var(--line); margin-top:12px }
   @media(prefers-reduced-motion:no-preference) {
     .arm,.key { transition:transform .24s ease-in-out }
@@ -260,7 +271,6 @@ const steps = en ? [
     .steps { gap:4px }
     button { text-align:center; padding:7px 1px; font-size:clamp(10px,2.8vw,13px) }
     .caption { font-size:11px }
-    [data-ready] ol { min-height:5.4em }
     p { font-size:14px }
   }
   section:lang(zh) :is(p,summary) {
@@ -272,7 +282,6 @@ const steps = en ? [
   .demo:lang(zh) button { font-size:14px; letter-spacing:.08em; padding-block:10px }
   .demo:lang(zh) button span { font-size:12px; letter-spacing:.035em; margin-bottom:5px }
   .demo:lang(zh) :is(ol,li) { font-size:15px; line-height:1.9 }
-  .demo:lang(zh)[data-ready] ol { min-height:3.8em }
   .demo:lang(zh) li { text-wrap:pretty }
   .demo:lang(zh) .footnote { padding-top:14px; margin-top:14px }
   section:lang(zh) .times b { margin-top:6px; letter-spacing:0 }
@@ -281,12 +290,11 @@ const steps = en ? [
     .demo:lang(zh) :is(li,.footnote) { text-wrap:balance }
   }
   @media(max-width:370px) {
-    .demo:lang(zh)[data-ready] ol { min-height:5.7em }
     .sockets:lang(zh) figcaption { letter-spacing:0 }
   }
   @media (orientation:portrait) and (max-width:680px) {
     .sockets, .demo { margin-inline:var(--bleed) }
-    .demo { width:auto; max-width:none }
+    .demo { width:auto; max-width:none; border-inline:0; border-radius:0 }
     .sockets figcaption { padding-inline:6px }
     .samples .specimen { padding:0; border:0; background:none }
     .samples :global(.pw-photo) { margin-inline:var(--bleed) }

@@ -26,14 +26,16 @@ const escapeHtml = (value: string) =>
 function score(item: Item, query: string): number {
   if (!query) return 1;
   const q = query.toLowerCase();
-  const hay = [item.label, item.hint, ...item.keywords].join(' ').toLowerCase();
+  const hay = [item.label, item.hint, ...item.keywords].map(s => s.toLowerCase());
   if (item.label.toLowerCase().startsWith(q)) return 3;
-  if (hay.includes(q)) return 2;
-  // subsequence match (fuzzy)
-  let qi = 0;
-  for (const ch of hay) {
-    if (ch === q[qi]) qi++;
-    if (qi === q.length) return 1;
+  if (hay.some(s => s.includes(q))) return 2;
+  // A fuzzy match must fit one field. Don't join letters from unrelated tags.
+  for (const word of hay) {
+    let qi = 0;
+    for (const ch of word) {
+      if (ch === q[qi]) qi++;
+      if (qi === q.length) return 1;
+    }
   }
   return 0;
 }
@@ -68,6 +70,14 @@ function init() {
   let visible: Item[] = [];
   let active = 0;
   let opener: HTMLElement | null = null;
+  const count = dialog.querySelector<HTMLElement>('[data-result-count]')!;
+  const language = document.querySelector<HTMLAnchorElement>('[data-switch-locale]');
+  const updateLanguage = () => {
+    if (language) language.hash = location.hash && document.getElementById(location.hash.slice(1)) ? location.hash : '';
+  };
+  updateLanguage();
+  window.addEventListener('hashchange', updateLanguage);
+  language?.addEventListener('click', updateLanguage);
 
   const render = (query: string) => {
     visible = payload.items
@@ -76,16 +86,19 @@ function init() {
       .sort((a, b) => b.s - a.s)
       .map((entry) => entry.item);
 
+    list.scrollTop = 0;
+    count.textContent = `${visible.length} / ${payload.items.length}`;
     if (!visible.length) {
-      list.innerHTML = `<li class="pw-palette__empty pw-label">${escapeHtml(payload.empty)}</li>`;
+      list.innerHTML = `<li class="pw-palette__empty pw-label" role="presentation">${escapeHtml(payload.empty)}</li>`;
       input.removeAttribute('aria-activedescendant');
       return;
     }
 
     let html = '';
+    const grouped = !query;
     let group = '';
     visible.forEach((item, index) => {
-      if (item.group !== group) {
+      if (grouped && item.group !== group) {
         group = item.group;
         html += `<li class="pw-palette__group pw-label" role="presentation">${escapeHtml(payload.groups[group] ?? group)}</li>`;
       }
@@ -100,13 +113,17 @@ function init() {
     syncActive();
   };
 
-  const syncActive = () => {
+  const syncActive = (reveal = true) => {
     const options = Array.from(list.querySelectorAll<HTMLLIElement>('.pw-palette__item'));
     options.forEach((option, index) => option.setAttribute('aria-selected', index === active ? 'true' : 'false'));
     const current = options[active];
     if (current) {
       input.setAttribute('aria-activedescendant', current.id);
-      current.scrollIntoView({ block: 'nearest' });
+      if (!reveal) return;
+      const row = current.getBoundingClientRect(), box = list.getBoundingClientRect();
+      if (!active) list.scrollTop = 0;
+      else if (row.top < box.top) list.scrollTop += row.top - box.top;
+      else if (row.bottom > box.bottom) list.scrollTop += row.bottom - box.bottom;
     }
   };
 
@@ -114,17 +131,30 @@ function init() {
     if (item.disabled) return;
     close();
     if (item.id === 'nav-portal') document.querySelector<HTMLButtonElement>('[data-portal]')?.click();
-    if (item.href) window.location.assign(item.href);
+    if (item.id === 'act-lang' && language) {
+      updateLanguage();
+      window.location.assign(language.href);
+    } else if (item.href) window.location.assign(item.href);
   };
 
+  const fit = () => {
+    const viewport = window.visualViewport;
+    if (!viewport || !dialog.open) return;
+    dialog.style.setProperty('--available', `${viewport.height}px`);
+    dialog.style.setProperty('--offset', `${viewport.offsetTop}px`);
+    syncActive();
+  };
   const open = (trigger: HTMLElement | null) => {
+    if (document.querySelector('dialog[open]')) return;
     opener = trigger;
-    if (dialog.open) return;
-    dialog.showModal();
     input.value = '';
     active = 0;
     render('');
-    input.focus();
+    dialog.showModal();
+    fit();
+    window.visualViewport?.addEventListener('resize', fit);
+    window.visualViewport?.addEventListener('scroll', fit);
+    input.focus({ preventScroll: true });
   };
 
   const close = () => {
@@ -132,8 +162,20 @@ function init() {
   };
 
   dialog.addEventListener('close', () => {
-    opener?.focus();
+    if (dialog.open) return;
+    window.visualViewport?.removeEventListener('resize', fit);
+    window.visualViewport?.removeEventListener('scroll', fit);
+    if (!document.querySelector('dialog[open]')) opener?.focus({ preventScroll: true });
     opener = null;
+  });
+
+  dialog.querySelector('[data-close]')?.addEventListener('click', close);
+  list.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || !(event.target instanceof Element)) return;
+    const row = event.target.closest<HTMLElement>('[data-index]');
+    if (!row || Number(row.dataset.index) === active) return;
+    active = Number(row.dataset.index);
+    syncActive(false);
   });
 
   dialog.addEventListener('click', (event) => {
@@ -155,6 +197,7 @@ function init() {
   });
 
   input.addEventListener('keydown', (event) => {
+    if (event.isComposing || event.key === 'Process') return;
     const enabled = visible.filter((item) => !item.disabled);
     if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
@@ -173,23 +216,29 @@ function init() {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (document.querySelector('#intro[open]')) return;
+    if (event.defaultPrevented || event.isComposing || event.key === 'Process' ||
+        document.querySelector('dialog[open]:not([data-pw-palette])')) return;
     const target = event.target as HTMLElement | null;
     const typing =
       target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target?.isContentEditable;
     if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault();
+      if (event.repeat) return;
       if (dialog.open) close();
       else open(document.activeElement as HTMLElement | null);
       return;
     }
-    if (event.key === '/' && !typing && !dialog.open) {
+    if (event.key === '/' && !typing && !dialog.open && !event.altKey && !event.ctrlKey && !event.metaKey) {
       event.preventDefault();
       open(document.activeElement as HTMLElement | null);
     }
   });
 
   document.querySelectorAll<HTMLElement>('[data-pw-open-palette]').forEach((button) => {
+    if (!/Macintosh|iPhone|iPad/.test(navigator.userAgent)) {
+      const key = button.querySelector('kbd');
+      if (key) key.textContent = 'Ctrl K';
+    }
     button.addEventListener('click', () => open(button));
   });
 }

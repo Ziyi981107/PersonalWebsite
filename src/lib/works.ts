@@ -38,6 +38,13 @@ export function disciplineMeta(locale: Locale, discipline: Discipline) {
 }
 
 /** Stage mode → the meta label shown on cards and detail pages. */
-export function stageLabel(mode: StageMode): string {
-  return mode.toUpperCase().replace('-', '-');
+export function stageLabel(mode: StageMode, locale: Locale): string {
+  const labels = {
+    'immersive-3d': ['3D viewer', '三维视图'],
+    'plate-compare': ['Drawing study', '图纸研读'],
+    'algorithm-lab': ['Algorithm lab', '算法实验室'],
+    'hardware-showcase': ['Hardware study', '实体研究'],
+    'system-blueprint': ['System blueprint', '系统蓝图'],
+  };
+  return labels[mode][locale === 'en' ? 0 : 1];
 }

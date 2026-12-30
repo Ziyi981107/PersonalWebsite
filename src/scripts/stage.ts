@@ -3,6 +3,9 @@
  * Segmented 2D / SPLIT / 3D control, comparison slider, `#step-{key}` linkage, timecode marks.
  */
 import { reduceMotion } from './motion';
+import { choiceKeys } from './instruments';
+
+document.querySelectorAll<HTMLElement>('.pw-work [data-choices]').forEach(choiceKeys);
 
 function initSeg(root: HTMLElement) {
   const seg = root.querySelector<HTMLElement>('[data-stage-seg]');

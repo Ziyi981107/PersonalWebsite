@@ -1,3 +1,5 @@
+import { placeAnnotation } from './annotation';
+
 /** One unscaled canvas crop per open lens. Drawing from the displayed WebP
  * avoids downloading a second copy or encoding hundreds of tiny frames. */
 export function bindBoards(boards: NodeListOf<HTMLElement>) {
@@ -6,6 +8,7 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
   let pinned = false;
   let openScrollY = 0;
   let close = () => {};
+  let position = () => {};
   const dismiss = () => {
     if (current) close();
     current = null;
@@ -19,9 +22,9 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
     const ctx = canvas.getContext('2d');
     if (!ctx) continue;
     const index = board.querySelector<HTMLElement>('[data-index]')!;
+    const exit = board.querySelector<HTMLButtonElement>('[data-dismiss]')!;
     const print = board.querySelector<HTMLElement>('.print')!;
-    const film = !!board.dataset.reel;
-    const section = board.dataset.study === 'perspective';
+    const tools = board.querySelector('figcaption')!;
     const picker = board.querySelector('select');
     const acts = board.dataset.study === 'functional'
       ? Array.from(board.closest('section')!.querySelectorAll<HTMLButtonElement>('[data-act]')) : [];
@@ -30,6 +33,13 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
     let tabStop = targets[0];
     let origin: HTMLElement | null = null;
 
+    function place() {
+      if (origin && !lens.hidden) {
+        const fromTools = origin === picker || origin.hasAttribute('data-move');
+        placeAnnotation(lens, origin, board, fromTools ? tools : undefined);
+      }
+    }
+
     function clear() {
       active?.classList.remove('active');
       active?.setAttribute('aria-pressed', 'false');
@@ -37,6 +47,7 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
       origin = null;
       active = null;
       lens.hidden = true;
+      exit.disabled = true;
       index.textContent = '–';
       if (picker) picker.value = '';
     }
@@ -47,6 +58,7 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
         dismiss();
         current = board;
         close = clear;
+        position = place;
       }
       active?.classList.remove('active');
       active?.setAttribute('aria-pressed', 'false');
@@ -55,6 +67,7 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
       origin.setAttribute('data-reading', '');
       active = button;
       pinned = pin;
+      exit.disabled = !pin;
       openScrollY = window.scrollY;
       button.classList.add('active');
       button.setAttribute('aria-pressed', String(pin));
@@ -89,54 +102,8 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
       lens.querySelector('strong')!.textContent = button.getAttribute('aria-label');
       lens.querySelector('span')!.textContent = button.dataset.note ?? '';
 
-      const vw = document.documentElement.clientWidth;
-      const vh = window.innerHeight;
-      // A pinned image belongs to its drawing, even when opened from the
-      // controls underneath it. Hover previews stay clear of the pointer.
-      const center = (film || section || !!picker) && (pin || button.matches(':focus-visible'));
-      const box = (center ? print : anchor).getBoundingClientRect();
-      // Reserve the whole footer before measuring the translated caption.
-      // On a short screen the controls may be all that remains of the board.
-      let start = 12;
-      let end = vh - 12;
-      if (center && box.bottom < end) {
-        const below = board.getBoundingClientRect().bottom + 8;
-        const needed = picker ? Math.min(132, box.height * .65) : 240;
-        if (box.bottom - start < Math.min(needed, end - below)) start = below;
-        else end = box.bottom + 4;
-      }
-      const onGraph = center && !!picker && box.bottom > start;
-      const mid = (Math.max(0, box.top) + Math.min(vh, box.bottom)) / 2;
-      const axisWidth = Math.min(section ? 680 : 540, vw - 26, center ? box.width : Infinity);
-      const nodeHeight = onGraph ? Math.min(box.height * .86, 2 * (mid - start - 1)) : Infinity;
-      const width = film ? Math.min(496, axisWidth)
-        : picker ? Math.min(380, axisWidth, Math.max(240, nodeHeight * w / h))
-        : Math.min(axisWidth, Math.max(320, w));
-      lens.style.width = `${width + 2}px`;
       lens.hidden = false;
-      const caption = lens.querySelector('div')!.offsetHeight;
-      // The picker repeats the name. At the top edge keep the live label
-      // accessible without pushing the node off the drawing.
-      const nodeOnly = onGraph && mid - nodeHeight / 2 - caption < start;
-      lens.classList.toggle('node-only', nodeOnly);
-      const room = Math.min(nodeHeight, end - start - (nodeOnly ? 0 : caption) - 3);
-      const size = Math.min(width, Math.max(1, room) * w / h);
-      canvas.style.width = `${size}px`;
-
-      const lw = lens.offsetWidth;
-      const lh = lens.offsetHeight;
-      let left = box.left + (box.width - lw) / 2;
-      let top = box.top + (box.height - lh) / 2;
-      if (center) {
-        // Node titles sit above the canvas, leaving the node itself centred
-        // on the definition. Films sit just above the viewport midpoint.
-        const ideal = onGraph ? mid - canvas.offsetTop - canvas.offsetHeight / 2 - 1 : vh * .46 - lh / 2;
-        top = Math.max(start, Math.min(ideal, end - lh));
-      } else if (box.right + lw + 28 <= vw) left = box.right + 16;
-      else if (box.left >= lw + 28) left = box.left - lw - 16;
-      else top = box.top > vh - box.bottom ? box.top - lh - 16 : box.bottom + 16;
-      lens.style.left = `${Math.max(12, Math.min(left, vw - lw - 12))}px`;
-      lens.style.top = `${Math.max(12, Math.min(top, vh - lh - 12))}px`;
+      place();
     }
 
     const next = (from: HTMLButtonElement | null, delta: number) => {
@@ -174,17 +141,24 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
       else if (target) show(target, true);
     });
     board.addEventListener('keydown', event => {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
       const target = targetOf(event);
-      const step = event.key === 'ArrowLeft' ? -1 : 1;
+      const to = event.key === 'Home' ? targets[0] : event.key === 'End' ? targets[targets.length - 1]
+        : next(target ?? active,event.key === 'ArrowLeft' ? -1 : 1);
       if (event.target instanceof HTMLElement && event.target.hasAttribute('data-move')) {
         event.preventDefault();
-        show(next(active, step), true, event.target);
+        show(to, true, event.target);
         return;
       }
       if (!target) return;
       event.preventDefault();
-      next(target, step).focus();
+      to.focus();
+    });
+    exit.addEventListener('click', () => {
+      const from = origin;
+      from?.focus({preventScroll:true});
+      dismiss();
     });
     board.addEventListener('focusout', event => {
       if (current === board && !board.contains(event.relatedTarget as Node | null)
@@ -220,11 +194,14 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
   }
 
   document.addEventListener('pointerdown', event => {
-    const button = (event.target as Element).closest('.target, [data-move], [data-act], [data-parasitism-board] select');
+    const button = (event.target as Element).closest('.target, [data-move], [data-act], [data-dismiss], [data-parasitism-board] select');
     if (!button || (!current?.contains(button) && !button.hasAttribute('data-act'))) dismiss();
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') dismiss();
+    if (event.key === 'Escape' && current && !document.querySelector('dialog[open]')) {
+      event.preventDefault();
+      dismiss();
+    }
   });
   window.addEventListener('resize', dismiss);
   window.addEventListener('scroll', () => {
@@ -234,7 +211,11 @@ export function bindBoards(boards: NodeListOf<HTMLElement>) {
     const focus = document.activeElement;
     if (focus?.matches('[data-reading]:focus-visible')) {
       const box = focus.getBoundingClientRect();
-      if (box.bottom > 0 && box.top < innerHeight) return;
+      if (box.bottom > 0 && box.top < innerHeight) {
+        openScrollY = window.scrollY;
+        position();
+        return;
+      }
     }
     dismiss();
   }, { passive: true });
@@ -318,14 +299,20 @@ export function bindAnatomy(root: HTMLElement) {
     if (delta) window.scrollBy({ top:delta, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
   });
   frame.addEventListener('keydown', event => {
-    if (active < 0 || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+    if (event.metaKey || event.ctrlKey || event.altKey || !['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    const cursor = active < 0 ? hits.indexOf(event.target as HTMLButtonElement) : active;
+    if (cursor < 0) return;
     event.preventDefault();
     const step = event.key === 'ArrowLeft' ? -1 : 1;
-    display((active + step + layers.length) % layers.length);
+    const to = event.key === 'Home' ? 0 : event.key === 'End' ? layers.length - 1 : (cursor + step + layers.length) % layers.length;
+    if (active < 0) return hits[to].focus();
+    display(to);
     if (event.target !== overview) controls[active].focus({ preventScroll: true });
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && active >= 0) reset(frame.contains(document.activeElement));
+    if (event.key === 'Escape' && active >= 0 && !event.defaultPrevented && !document.querySelector('dialog[open]')) {
+      reset(frame.contains(document.activeElement));
+    }
   });
   const observer = new ResizeObserver(connect);
   [frame, paper, card, ...layers].forEach(element => observer.observe(element));

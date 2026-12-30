@@ -24,7 +24,8 @@ const image = (name: string) => assetPath(`works/the-emergence/${name}.webp`);
   </header>
   <div class="cinema" data-emergence-film>
     <div class="titlebar">
-      <span>THE EMERGENCE &nbsp; / &nbsp; 03:00</span>
+      <span>THE EMERGENCE</span>
+      <span class="timer"><span data-time>00:00</span> / 03:00</span>
       <a href={assetPath(src)}>{en ? 'Open film' : '打开原片'} ↗</a>
     </div>
     <video width="1280" height="720" controls playsinline preload="none" {...{loading: 'lazy'}} poster={image('platform')}
@@ -65,34 +66,61 @@ const image = (name: string) => assetPath(`works/the-emergence/${name}.webp`);
 <script>
   document.querySelectorAll<HTMLElement>('[data-emergence-film]').forEach(root => {
     const video = root.querySelector('video')!;
-    const scenes = root.querySelectorAll<HTMLButtonElement>('button');
+    const rail = root.querySelector<HTMLElement>('.chapters-row')!;
+    const scenes = Array.from(rail.querySelectorAll('button'));
+    const clock = root.querySelector<HTMLElement>('[data-time]')!;
+    const reveal = (button: HTMLButtonElement) => {
+      if (rail.scrollWidth <= rail.clientWidth) return;
+      const box = rail.getBoundingClientRect(), item = button.getBoundingClientRect();
+      if (item.left < box.left || item.right > box.right) rail.scrollLeft += item.left - box.left;
+    };
     const highlight = () => {
       const time = video.currentTime;
+      const digits = (n:number) => String(Math.floor(n)).padStart(2,'0');
+      clock.textContent = `${digits(time/60)}:${digits(time%60)}`;
       scenes.forEach((button, i) => {
         const next = scenes[i+1];
         const current = time >= Number(button.value) && (!next || time < Number(next.value));
-        if (current) button.setAttribute('aria-current', 'time');
-        else button.removeAttribute('aria-current');
+        if (current && !button.hasAttribute('aria-current')) {
+          button.setAttribute('aria-current', 'time');
+          if (!rail.matches(':focus-visible, :has(:focus-visible)')) reveal(button);
+        } else if (!current) button.removeAttribute('aria-current');
       });
     };
+    rail.addEventListener('keydown', event => {
+      if (!(event.target instanceof HTMLButtonElement) || event.ctrlKey || event.altKey || event.metaKey) return;
+      const i = scenes.indexOf(event.target);
+      let next = i;
+      if (event.key === 'ArrowLeft') next = Math.max(0, i - 1);
+      else if (event.key === 'ArrowRight') next = Math.min(scenes.length - 1, i + 1);
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = scenes.length - 1;
+      else return;
+      event.preventDefault();
+      scenes[next].focus({preventScroll:true});
+      reveal(scenes[next]);
+    });
     scenes.forEach(button => button.addEventListener('click', () => {
       video.currentTime = Number(button.value);
-      video.play().catch(() => {
+      video.play().catch(error => {
         // Native controls stay available when the browser requires another gesture.
-        video.focus({preventScroll:true});
+        if (error.name !== 'AbortError' && document.activeElement === button) video.focus({preventScroll:true});
       });
     }));
     video.addEventListener('timeupdate', highlight);
     video.addEventListener('seeked', highlight);
-    root.querySelector<HTMLElement>('.chapters-row')!.hidden = false;
+    rail.hidden = false;
+    highlight();
   });
 </script>
 
 <style>
-  .cinema { background:#000; border:1px solid var(--edge) }
+  .cinema { background:#000; border:1px solid var(--edge); border-radius:var(--corner); overflow:clip }
   .titlebar,.links { display:flex; justify-content:space-between; gap:8px 18px; align-items:center; flex-wrap:wrap;
     font-size:13px; color:var(--copy) }
   .titlebar { padding:0 18px; font-variant-numeric:tabular-nums }
+  .timer { margin-right:auto; white-space:nowrap; color:var(--muted) }
+  .timer [data-time] { color:var(--ink) }
   a { min-height:44px; display:flex; align-items:center }
   a:hover { text-decoration:underline; text-underline-offset:4px }
   video { display:block; width:100%; max-height:clamp(60svh,100svh - 266px,76svh); aspect-ratio:16/9; object-fit:contain }
@@ -132,7 +160,7 @@ const image = (name: string) => assetPath(`works/the-emergence/${name}.webp`);
     .titlebar:lang(zh) { padding-inline:10px; letter-spacing:0 }
   }
   @media (orientation:portrait) and (max-width:800px) {
-    .cinema { margin-inline:var(--bleed); border-inline:0 }
+    .cinema { margin-inline:var(--bleed); border-inline:0; border-radius:0 }
     .chapters-row:not([hidden]) {
       grid-template-columns:repeat(6,42%); overflow-x:auto; scroll-snap-type:x proximity;
       overscroll-behavior-inline:contain; scrollbar-width:thin;
@@ -140,4 +168,5 @@ const image = (name: string) => assetPath(`works/the-emergence/${name}.webp`);
     .chapters-row button { scroll-snap-align:start }
     .film-notes { gap:16px }
   }
+  @media(max-width:359px) { .titlebar>span:first-child { display:none } }
 </style>

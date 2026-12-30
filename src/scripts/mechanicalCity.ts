@@ -60,7 +60,8 @@ function lightTextures() {
 export function animateCity(stage: HTMLElement) {
   const canvas = stage.querySelector('canvas')!;
   const image = stage.querySelector('img')!;
-  const button = stage.querySelector('button')!;
+  const button = stage.querySelector<HTMLButtonElement>('[data-play]')!;
+  const transport = stage.querySelector<HTMLElement>('.transport')!;
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const pause = button.textContent;
@@ -232,10 +233,17 @@ export function animateCity(stage: HTMLElement) {
     return !paused;
   });
   image.addEventListener('load', wake);
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    paused = !paused;
+  function update(on: boolean) {
+    paused = !on;
+    button.setAttribute('aria-pressed', String(on));
     button.textContent = paused ? button.dataset.play! : pause;
     wake();
+  }
+  transport.hidden = false;
+  button.addEventListener('click', () => update(paused));
+  stage.querySelector('[data-step]')!.addEventListener('click', () => {
+    t += 1/24;
+    update(false);
   });
+  update(true);
 }

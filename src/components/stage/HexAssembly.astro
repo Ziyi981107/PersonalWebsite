@@ -116,7 +116,7 @@ const targets = [
   label:focus-within { outline:2px solid var(--ink); outline-offset:-4px }
   .credit { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap;
     color:var(--muted); font-size:12px; margin-top:14px; gap:12px; line-height:1.6 }
-  a { color:var(--ink) }
+  .credit a { color:var(--ink); display:inline-flex; align-items:center; min-height:44px }
   a:hover { text-decoration:underline }
   @media(prefers-reduced-motion:no-preference) { .spread img { transition:opacity .24s ease-out } }
   @media(max-width:860px) {

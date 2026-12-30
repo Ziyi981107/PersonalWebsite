@@ -98,23 +98,28 @@ const hardware = [
     <div class="logic" id="step-code" data-shot-trace>
       <div class="trace" hidden>
         <div class="trace-keys" role="group" aria-label={en ? 'Trace a keypress through the Arduino sketch' : '按键查看 Arduino 执行的代码'}>
-          {keys.map(([action, {label, code}]) => (
-            <button type="button" data-action={action}>{label}<code>{code}</code></button>
+          {keys.map(([action, {label, code, statement}]) => (
+            <button type="button" data-action={action} data-statement={statement} aria-controls="remote-result shot-loop">{label}<code>{code}</code></button>
           ))}
         </div>
         <div class="bus" aria-hidden="true">
           <span>IR</span><span>D3</span><span>UNO</span><span>D8–11</span><span>U2</span><span>28BYJ-48</span>
         </div>
-        <p data-trace-result
+        <div class="response">
+          <p data-trace-result
           data-reverse={en ? 'Direction stored. Next command' : '只改了方向，下次旋转'}
           data-rotate={en ? 'Relative motor command' : '这次的电机指令'}>
           {en ? 'Press either key to find its line in the code.' : '按一个键，看下面哪一行亮起来。'}
-        </p>
+          </p>
+          <span>{en ? 'Keys' : '按键'} <b data-count>00</b></span>
+        </div>
+        <a class="return" href="#step-remote">{en ? 'Back to remote' : '回到遥控器'} ↑</a>
       </div>
-      <figure>
+      <figure id="shot-loop">
         <figcaption><span>01</span>{en ? 'Decode the button' : '识别按键'}<small>Arduino / C++</small></figcaption>
         <Code code={loop} lang="cpp" wrap transformers={[{
           line(node, number) {
+            node.properties['data-line'] = String(number).padStart(2, '0');
             const key = keys.find(([, {statement}]) => statement === loopLines[number - 1]?.trim());
             if (key) node.properties['data-branch'] = key[0];
           },
@@ -176,15 +181,27 @@ const hardware = [
   .bus span + span::before { content:''; flex:1; border-top:1px dashed; margin:0 9px }
   [data-key=reverse] .bus span:nth-child(-n+3),[data-key=rotate] .bus span { color:var(--ink) }
   [data-key=reverse] .bus span:nth-child(-n+3)::before,[data-key=rotate] .bus span::before { border-top-style:solid }
-  .logic .trace p { margin:0; font-size:13px; color:var(--ink) }
+  .logic .trace p { margin:0; min-height:2lh; font-size:13px; color:var(--ink) }
+  .response { display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+    padding-top:10px; border-top:1px solid var(--line); font-size:13px }
+  .response span { flex:none; color:var(--muted); font-variant-numeric:tabular-nums }
+  .response b { color:var(--ink); font-weight:500 }
+  .return { display:inline-flex; align-items:center; min-height:44px; color:var(--copy); font-size:13px }
+  .return:hover { text-decoration:underline; text-underline-offset:4px }
+  #shot-loop :global(.line) { display:inline-block; position:relative; width:100%; padding-left:3.75ch; vertical-align:top }
+  #shot-loop :global(.line)::before {
+    content:attr(data-line); position:absolute; left:.65ch; color:var(--muted); user-select:none;
+  }
   [data-key=reverse] :global([data-branch=reverse]),[data-key=rotate] :global([data-branch=rotate]) {
     box-shadow:inset 2px 0 #fff; background:#353535 }
+  [data-key=reverse] :global([data-branch=reverse] span),[data-key=rotate] :global([data-branch=rotate] span) {
+    color:white!important }
   .controller figcaption { display:flex; align-items:center; gap:12px; margin:0; font-size:15px;
-    background:#161616; border-top:1px solid #383838; padding:12px 14px }
+    background:var(--raised); border-top:1px solid var(--edge); padding:12px 14px; border-radius:var(--corner) var(--corner) 0 0 }
   span,code { color:var(--accent) }
   small { color:var(--muted); font-size:12px; margin-left:auto }
   .controller :global(pre) { background:#0e0e0e!important; filter:grayscale(1); font-size:clamp(12px,.96vw,15px);
-    line-height:1.65; padding:16px; border-left:2px solid var(--accent); overflow-wrap:anywhere }
+    line-height:1.65; padding:16px; border:1px solid var(--edge); border-radius:0 0 var(--corner) var(--corner); overflow-wrap:anywhere }
   .logic p,.code-pair p { margin-top:16px; overflow-wrap:anywhere }
   .controller .fine { margin-top:16px; color:#a7afb3; font-size:13px }
   .wiring .fine { margin-top:0 }

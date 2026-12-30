@@ -25,18 +25,24 @@ const choices = {
     </select>
   </label>
 ) : control === 'layer' ? (
-  <label class="track">
-    <span>{en ? 'Layer' : '层号'}</span>
-    <input data-layer type="range" min="1" max={limit} step="1" value="37" />
-    <span class="value"><b data-count>37</b> / {limit}</span>
-  </label>
+  <div class="track">
+    <label><span>{en ? 'Layer' : '层号'}</span>
+      <input data-layer type="range" min="1" max={limit} step="1" value="37" />
+    </label>
+    <span class="value">
+      <input data-edit="layer" type="number" inputmode="numeric" min="1" max={limit} step="1" value="37"
+        aria-label={en ? 'Enter layer number' : '输入层号'} /> / {limit}
+    </span>
+  </div>
 ) : (
   <div class="threshold">
-    <label class="track">
-      <span>{en ? 'Threshold' : '阈值'}</span>
-      <input data-level type="range" min="4" max="20" step="0.01" value="8" />
-      <b class="value" data-threshold></b>
-    </label>
+    <div class="track">
+      <label><span>{en ? 'Threshold' : '阈值'}</span>
+        <input data-level type="range" min="4" max="20" step="0.01" value="8" />
+      </label>
+      <input data-edit="level" type="number" inputmode="decimal" min="4" max="20" step="0.01" value="8.00"
+        aria-label={en ? 'Enter threshold' : '输入阈值'} />
+    </div>
     <button type="button" data-restore disabled
       data-default={en ? 'Auto' : '原值'} data-revert={en ? 'Revert' : '还原'}
       title={en ? 'Use the C++ threshold for this layer' : '恢复原程序为这一层算出的阈值'}>{en ? 'Auto' : '原值'}</button>
@@ -44,30 +50,42 @@ const choices = {
 )}
 
 <style>
-  label,.threshold { display:flex; align-items:center; gap:10px; min-width:0; color:var(--copy); font-size:13px }
+  label,.threshold,.track { display:flex; align-items:center; gap:10px; min-width:0; color:var(--copy); font-size:13px }
   .study { gap:12px; flex-wrap:wrap }
   .study span { color:var(--muted); text-transform:uppercase; font-size:11px; letter-spacing:.06em }
   select { appearance:none; padding:9px 28px 9px 11px; border:1px solid #505050; color:#fafafa; min-height:40px;
     background:linear-gradient(45deg, transparent 50%,#eee 50%) right 14px center / 5px 5px no-repeat,
       linear-gradient(-45deg, transparent 50%,#eee 50%) right 9px center / 5px 5px no-repeat,#141414; cursor:pointer }
   select:hover { border-color:#ddd }
-  .track { flex:1 }
-  .track>span:first-child { min-width:9ch }
+  .track,.track label { flex:1 }
+  .track label span { min-width:9ch }
   .value { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums }
-  b { color:white; font-weight:500 }
-  [data-threshold] { min-width:5ch }
-  input { flex:1; min-width:20px; width:0; height:40px; margin:0; cursor:pointer; accent-color:#eee }
+  input[type=range] { flex:1; min-width:20px; width:0; height:44px; margin:0 }
+  input[type=number] {
+    width:calc(5ch + 14px); height:40px; font-variant-numeric:tabular-nums; text-align:center;
+    background:#050505; border:1px solid var(--edge); border-radius:var(--key-radius);
+    color:var(--ink); appearance:textfield;
+  }
+  input[data-edit=layer] { width:44px }
+  input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button { appearance:none }
+  input[type=number]:hover { border-color:var(--muted) }
+  input[type=number]:focus-visible { outline-offset:1px }
+  input[type=number]:invalid { border-style:dashed; border-color:var(--ink) }
   .threshold { gap:8px }
-  button { color:#fff; padding:6px 5px; border:1px solid #757575; font-size:12px; min-width:8ch; height:36px }
+  button { color:#fff; padding:6px 5px; border:1px solid #757575; font-size:12px; min-width:8ch; min-height:40px }
   button:disabled { color:#aaa; border-color:transparent }
   button:enabled:hover { border-color:white }
-  :lang(zh) .track>span:first-child { min-width:3em }
+  .track:lang(zh) label span { min-width:2.25em }
+  @media(pointer:coarse),(max-width:767px) {
+    input[type=number],select { font-size:16px; height:44px }
+    button { min-height:44px }
+  }
   @media(max-width:640px) {
     .study span { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
     .study { gap:0 }
-    label,.threshold { font-size:12px; gap:7px }
-    .track>span:first-child { min-width:auto }
+    label,.threshold,.track { font-size:12px; gap:7px }
+    .track label span { min-width:auto }
     select { padding-inline:7px 24px; max-width:100% }
-    input { height:36px }
+    .threshold button { min-width:7ch }
   }
 </style>

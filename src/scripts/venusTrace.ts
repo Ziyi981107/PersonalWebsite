@@ -1,4 +1,5 @@
 import { corners, formatRow, gridX, gridY, studies, type Layer } from '../lib/venus';
+import { syncRange } from './instruments';
 
 export function tracePanel(root: HTMLElement) {
   const stages = root.querySelectorAll<HTMLButtonElement>('[data-operation]');
@@ -11,6 +12,28 @@ export function tracePanel(root: HTMLElement) {
   const slider = root.querySelector<HTMLInputElement>('[data-segment]')!;
   const prev = root.querySelector<HTMLButtonElement>('[data-prev-segment]')!;
   const next = root.querySelector<HTMLButtonElement>('[data-next-segment]')!;
+  const copy = root.querySelector<HTMLButtonElement>('[data-copy]')!;
+  const coordinates = root.querySelector<HTMLElement>('[data-coordinates]')!;
+  const copyLabel = copy.textContent!;
+  let feedback = 0;
+  copy.addEventListener('click', async () => {
+    const row = coordinates.textContent!;
+    try {
+      await navigator.clipboard.writeText(row);
+      if (coordinates.textContent !== row) return;
+      copy.textContent = copy.dataset.copied!;
+    } catch {
+      if (coordinates.textContent !== row) return;
+      const range = document.createRange();
+      range.selectNodeContents(coordinates);
+      const selection = getSelection();
+      selection?.removeAllRanges();
+      selection?.addRange(range);
+      copy.textContent = copy.dataset.manual!;
+    }
+    clearTimeout(feedback);
+    feedback = window.setTimeout(() => { copy.textContent = copyLabel; }, 2000);
+  });
   const set = (name: string, value: string | number) => {
     root.querySelector<HTMLElement>(`[data-${name}]`)!.textContent = String(value);
   };
@@ -18,7 +41,7 @@ export function tracePanel(root: HTMLElement) {
   function update(layer: Layer, index: number, before: number, operation: number) {
     const { file, lines } = studies[layer.study];
     stages.forEach((button, i) => button.setAttribute('aria-pressed', String(i === operation)));
-    panels.forEach((panel, i) => { panel.hidden = i !== operation; });
+    panels.forEach((panel, i) => { panel.inert = i !== operation; });
     variants.forEach(v => { v.hidden = v.dataset.variant !== layer.study; });
     set('file', file);
     set('lines', operation === 0 ? '100 × 100' : 'L' + lines[operation - 1]);
@@ -29,11 +52,13 @@ export function tracePanel(root: HTMLElement) {
     set('total', before + layer.segments.length);
     const segment = layer.segments[index];
     const row = formatRow(segment, layer.z);
+    if (row !== coordinates.textContent) copy.textContent = copyLabel;
     const split = row.indexOf(' ') + 1;
     set('xyz0', row.slice(0, split));
     set('xyz1', row.slice(split));
     slider.max = String(layer.segments.length);
     slider.value = String(index + 1);
+    syncRange(slider);
     slider.setAttribute('aria-valuetext', `${index + 1} / ${layer.segments.length} · ${row}`);
     prev.disabled = index === 0;
     next.disabled = index === layer.segments.length - 1;

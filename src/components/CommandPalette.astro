@@ -9,7 +9,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = t(locale);
-const works = await getWorks(locale);
+const [works, translations] = await Promise.all([getWorks(locale), getWorks(locale === 'en' ? 'zh' : 'en')]);
 
 type Item = {
   id: string;
@@ -35,7 +35,8 @@ const items: Item[] = [
       label: work.data.title,
       hint: `#${work.data.number}`,
       href: localePath(locale, `/works/${work.data.slug}/`),
-      keywords: [work.data.slug, meta.name, meta.short, meta.code, ...work.data.tags, work.data.title,
+      keywords: [work.data.slug, meta.name, meta.short, meta.code, ...work.data.tags,
+        translations.find(other => other.data.slug === work.data.slug)?.data.title ?? '',
         ...(work.data.slug === 'venus' ? ['200linescode', '200 Lines of Code', '200 行代码'] : [])],
       disc: work.data.discipline,
     };
@@ -46,11 +47,14 @@ const items: Item[] = [
 const payload = JSON.stringify({ items, groups: dict.palette.groups, empty: dict.palette.empty }).replace(/</g, '\\u003c');
 ---
 
-<dialog class="pw-palette" data-pw-palette aria-label={dict.palette.open}>
+<dialog id="pw-palette" class="pw-palette" data-pw-palette aria-label={dict.palette.open}>
   <div class="pw-palette__input">
     <span class="pw-palette__prompt" aria-hidden="true">&gt;</span>
     <input
       type="text"
+      aria-label={dict.palette.placeholder}
+      enterkeyhint="go"
+      autofocus
       role="combobox"
       aria-expanded="true"
       aria-controls="pw-palette-list"
@@ -60,11 +64,14 @@ const payload = JSON.stringify({ items, groups: dict.palette.groups, empty: dict
       placeholder={dict.palette.placeholder}
       data-pw-palette-input
     />
-    <span class="pw-keycap" aria-hidden="true">{dict.palette.esc}</span>
+    <button type="button" class="pw-palette__close" aria-label={locale === 'en' ? 'Close' : '关闭'} data-close>
+      <kbd aria-hidden="true">{dict.palette.esc}</kbd><span aria-hidden="true">×</span>
+    </button>
   </div>
-  <ul class="pw-palette__list" id="pw-palette-list" role="listbox" data-pw-palette-list></ul>
+  <ul class="pw-palette__list" id="pw-palette-list" role="listbox" aria-label={dict.palette.open} data-pw-palette-list></ul>
   <div class="pw-palette__foot">
     <span class="pw-coord">{dict.palette.foot}</span>
+    <span class="pw-coord" role="status" data-result-count></span>
   </div>
   <script type="application/json" data-pw-palette-data set:html={payload} />
 </dialog>

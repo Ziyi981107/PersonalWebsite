@@ -18,7 +18,7 @@ export function scene(canvas: HTMLCanvasElement, draw: (dt:number, time:number) 
   let id = 0, last = 0, visible = false;
   function frame(time:number) {
     id = 0;
-    if (!visible || document.hidden || document.querySelector('#intro[open]')) {
+    if (!visible || document.hidden || document.querySelector('dialog[open]')) {
       last = 0;
       return;
     }
@@ -41,6 +41,7 @@ export function scene(canvas: HTMLCanvasElement, draw: (dt:number, time:number) 
   for (const name of ['visibilitychange','introchange']) {
     document.addEventListener(name,wake,{ signal: events.signal });
   }
+  document.addEventListener('close', wake, { capture:true, signal:events.signal });
   media.addEventListener('change',wake,{ signal: events.signal });
   window.addEventListener('pagehide', e => {
     cancelAnimationFrame(id);

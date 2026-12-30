@@ -21,12 +21,15 @@ const action = en ? 'Drag to compare' : '拖动分界线比较两图';
   <div class="glass">
     <img src={src} alt={alt} loading="lazy" decoding="async" />
     <img class="second" src={src} alt="" loading="lazy" decoding="async" />
-    <span class="seam" aria-hidden="true"><b>‹ ›</b></span>
+    <span class="seam" aria-hidden="true"></span>
+    <b aria-hidden="true"><span>‹ ›</span><span class="percent"></span></b>
     <input type="range" min="0" max="100" value="50" aria-label={`${action} · ${labels[0]} / ${labels[1]}`} />
   </div>
-  <div class="presets" role="group" aria-label={action}>
+  <div class="presets" data-choices="joined" role="group" aria-label={action}>
     {[labels[0], split, labels[1]].map((label,i) => (
-      <button type="button" value={100 - i * 50} aria-pressed={i === 1}>{label}</button>
+      <button type="button" value={100 - i * 50} aria-pressed={i === 1}>
+        {label}
+      </button>
     ))}
   </div>
   <div class="key"><span>{labels[0]}</span><span>{labels[1]}</span></div>
@@ -36,11 +39,14 @@ const action = en ? 'Drag to compare' : '拖动分界线比较两图';
   document.querySelectorAll<HTMLElement>('[data-emergence-compare]').forEach((root) => {
     const range = root.querySelector<HTMLInputElement>('input')!;
     const buttons = root.querySelectorAll('button');
+    const percent = root.querySelector<HTMLElement>('.percent')!;
     const paint = () => {
       root.style.setProperty('--cut', range.value + '%');
+      percent.textContent = range.value + '%';
+      root.toggleAttribute('data-adjusted', range.valueAsNumber % 50 !== 0);
       buttons.forEach((button) => button.setAttribute('aria-pressed', String(button.value === range.value)));
       range.setAttribute('aria-valuetext',
-        `${buttons[0].textContent} ${range.value}% · ${buttons[2].textContent} ${100 - range.valueAsNumber}%`);
+        `${buttons[0].textContent?.trim()} ${range.value}% · ${buttons[2].textContent?.trim()} ${100 - range.valueAsNumber}%`);
     };
     buttons.forEach((button) => button.addEventListener('click', () => {
       range.value = button.value;
@@ -63,12 +69,13 @@ const action = en ? 'Drag to compare' : '拖动分界线比较两图';
   .section img { filter:brightness(.83) }
   .bridges img:first-child { opacity:.78 }
   .key { display:flex; justify-content:space-around; font-size:13px; margin-top:8px }
-  .presets,input,.seam,[data-ready] .key { display:none }
+  .presets,input,.seam,b,[data-ready] .key { display:none }
   [data-ready] img { position:absolute; inset:0; width:100%; height:100% }
   [data-ready] .second { clip-path:inset(0 0 0 var(--cut)) }
   [data-ready] .seam { display:grid; position:absolute; inset-block:0; left:var(--cut); width:2px;
     transform:translateX(-50%); place-content:center; background:var(--ink); box-shadow:0 0 4px #000 }
-  b { width:36px; line-height:36px; background:var(--ink); color:#111; text-align:center; border-radius:50%;
+  [data-ready] b { display:block; position:absolute; left:clamp(20px,var(--cut),100% - 20px);
+    transform:translateX(-50%); width:36px; line-height:36px; background:var(--ink); color:#111; text-align:center; border-radius:50%;
     box-shadow:0 1px 14px #0008; font-size:17px }
   [data-ready] input { position:absolute; display:block; inset:0; width:100%; height:100%; opacity:0;
     cursor:ew-resize; touch-action:pan-y }
@@ -78,7 +85,10 @@ const action = en ? 'Drag to compare' : '拖动分界线比较两图';
   button+button { margin-left:-1px }
   button:hover { color:var(--ink) }
   button[aria-pressed=true] { color:var(--ink); border-color:var(--ink); background:#1c1e20; position:relative }
-  .comparison:has(button:is(:first-child,:last-child)[aria-pressed=true]) .seam { visibility:hidden }
+  .comparison:has(button:is(:first-child,:last-child)[aria-pressed=true]) :is(.seam,b) { visibility:hidden }
+  .percent { display:none; font-size:12px; font-variant-numeric:tabular-nums }
+  [data-adjusted] b span:first-child { display:none }
+  [data-adjusted] .percent { display:block }
   button:lang(zh),.key:lang(zh) { font-size:var(--em-caption); letter-spacing:.04em }
   [data-ready]:lang(zh) .presets { margin-top:16px }
 </style>

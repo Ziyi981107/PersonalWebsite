@@ -14,8 +14,12 @@ export function bindSheet(sheet: HTMLElement) {
   const source = dialog.querySelector<HTMLButtonElement>('[data-mode="source"]')!;
   const art = dialog.querySelector<HTMLButtonElement>('[data-mode="art"]')!;
   const artLabel = art.textContent;
+  const picker = sheet.querySelector<HTMLSelectElement>('[data-object-picker]')!;
+  const position = dialog.querySelector<HTMLElement>('[data-position]')!;
+  const specimen = dialog.querySelector<HTMLElement>('.specimen')!;
   let current = 0;
   let showWhenReady = false;
+  let opener: SVGAElement | HTMLSelectElement | null = null;
 
   zoom.hidden = false;
   zoom.addEventListener('click', () => {
@@ -52,10 +56,12 @@ export function bindSheet(sheet: HTMLElement) {
   function inspect(index: number) {
     current = (index + links.length) % links.length;
     const link = links[current];
+    position.textContent = String(current + 1).padStart(2, '0');
     title.textContent = link.getAttribute('aria-label');
+    links.forEach(l => l.toggleAttribute('data-selected', l === link));
     drawSource();
     reveal(false);
-    showWhenReady = true;
+    if (!dialog.open) showWhenReady = true;
     // Keep keyboard focus in the dialog when an arrow is pressed from
     // this button. Native disabled would drop it while the next file loads.
     art.setAttribute('aria-disabled', 'true');
@@ -64,6 +70,7 @@ export function bindSheet(sheet: HTMLElement) {
     // A late load (or failure) must never replace a newer selection.
     const detail = new Image();
     detail.alt = '';
+    detail.draggable = false;
     engraving.replaceChildren(detail);
     detail.onload = () => {
       if (!detail.isConnected) return;
@@ -82,11 +89,31 @@ export function bindSheet(sheet: HTMLElement) {
   image.addEventListener('load', () => {
     if (dialog.open) drawSource();
   });
+  picker.hidden = false;
+  picker.addEventListener('change', () => {
+    if (picker.value === '') return;
+    opener = picker;
+    inspect(Number(picker.value));
+  });
   links.forEach((link, index) => {
     link.setAttribute('aria-haspopup', 'dialog');
+    link.tabIndex = index === 0 ? 0 : -1;
+    link.addEventListener('keydown', event => {
+      if (event.altKey || event.metaKey || event.ctrlKey) return;
+      let i = index;
+      if (event.key === 'Home') i = 0;
+      else if (event.key === 'End') i = links.length - 1;
+      else if (event.key === 'ArrowRight') i = (index + 1) % links.length;
+      else if (event.key === 'ArrowLeft') i = (index + links.length - 1) % links.length;
+      else return;
+      event.preventDefault();
+      links.forEach((other,n) => { other.tabIndex = i === n ? 0 : -1; });
+      links[i].focus();
+    });
     link.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
+      opener = link;
       inspect(index);
     });
   });
@@ -96,21 +123,43 @@ export function bindSheet(sheet: HTMLElement) {
     reveal(false);
   });
   art.addEventListener('click', () => {
-    if (!art.hasAttribute('aria-disabled')) reveal(true);
+    if (art.hasAttribute('aria-disabled')) return;
+    showWhenReady = true;
+    reveal(true);
   });
   dialog.querySelectorAll<HTMLButtonElement>('[data-turn]').forEach(button => {
     button.addEventListener('click', () => inspect(current + Number(button.dataset.turn)));
   });
   dialog.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key === 'Home') inspect(0);
+    else if (event.key === 'End') inspect(links.length - 1);
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      inspect(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    } else return;
     event.preventDefault();
-    inspect(current + (event.key === 'ArrowLeft' ? -1 : 1));
+  });
+  let swipe: PointerEvent | undefined;
+  specimen.addEventListener('pointerdown', event => {
+    swipe = event.isPrimary && event.pointerType !== 'mouse' ? event : undefined;
+  });
+  specimen.addEventListener('pointercancel', () => { swipe = undefined; });
+  specimen.addEventListener('pointerup', event => {
+    const start = swipe;
+    swipe = undefined;
+    if (!start || start.pointerId !== event.pointerId) return;
+    const dx = event.clientX - start.clientX, dy = event.clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(36, Math.abs(dy) * 1.5)) inspect(current + (dx < 0 ? 1 : -1));
   });
   dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
     if (event.target === dialog) dialog.close();
   });
   dialog.addEventListener('close', () => {
-    if (!dialog.open) engraving.replaceChildren();
+    if (dialog.open) return;
+    engraving.replaceChildren();
+    picker.value = '';
+    opener?.focus({ preventScroll:true });
+    opener = null;
   });
 }

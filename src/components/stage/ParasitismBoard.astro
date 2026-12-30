@@ -25,7 +25,7 @@ let index = 0;
           const title = `${reel ? reel + '.' : ''}${id} / ${label[lang]}`;
           return (
             <button type="button" class="target" tabindex={index === 1 ? 0 : -1}
-              aria-label={title} aria-pressed="false"
+              aria-label={title} aria-pressed="false" aria-controls={`lens-${study}`}
               data-crop={[cx-left,cy-top,cr-cx,cb-cy].join(' ')} data-note={note?.[lang]}
               style={{
                 left: `${100*(x-left)/(right-left)}%`, top: `${100*(y-top)/(bottom-top)}%`,
@@ -43,6 +43,7 @@ let index = 0;
       {drawings.map(({ name, title }) => <a data-portrait-open href={photo(name)}>{title[lang]} ↗</a>)}
     </div>
     <div class="paging" hidden>
+      <button type="button" data-dismiss disabled aria-label={lang ? '关闭局部放大' : 'Close detail'}>×</button>
       <button type="button" data-move="-1" aria-label={lang ? `上一${unit}` : 'Previous detail'}>←</button>
       <span><span data-index>–</span> / {total}</span>
       <button type="button" data-move="1" aria-label={lang ? `下一${unit}` : 'Next detail'}>→</button>
@@ -55,7 +56,7 @@ let index = 0;
     {drawings[0].details.map(({label}, i) =>
       <option value={i}>{String(i+1).padStart(2,'0')} / {label[lang]}</option>)}
   </select>}
-  <div class:list={['lens', { graph }]} hidden>
+  <div class:list={['lens', 'pw-popover', { graph }]} id={`lens-${study}`} hidden>
     <canvas aria-hidden="true"></canvas>
     <div aria-live="polite" aria-atomic="true">
       <strong></strong>
@@ -75,7 +76,7 @@ let index = 0;
   .print { background:#000 }
   .strip { position:relative }
   .strip img { width:100%; display:block }
-  .target { position:absolute; pointer-events:none; padding:0; display:none; touch-action:manipulation }
+  .target { position:absolute; pointer-events:none; padding:0; display:none; touch-action:manipulation; border-radius:0 }
   .ready .target { display:block }
   .target::after { content:""; position:absolute; inset:0; clip-path:var(--shape,none); pointer-events:auto; cursor:zoom-in }
   .target:focus-visible,.target.active { outline:1px solid var(--trace); outline-offset:1px; box-shadow:0 0 0 1px #000 }
@@ -93,34 +94,56 @@ let index = 0;
   figcaption,.originals,.paging:not([hidden]) { display:flex; align-items:center; flex-wrap:wrap }
   figcaption { justify-content:space-between; gap:4px 16px }
   .originals { gap:0 16px }
-  .originals a { padding:9px 0 }
+  .originals a { padding:9px 0; min-height:44px }
+  .originals a:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px }
   .paging { gap:8px; font-variant-numeric:tabular-nums }
-  .paging button { width:44px; height:44px; font-size:19px; color:var(--ink); border:1px solid var(--line) }
+  .paging button { width:44px; height:44px; font-size:19px; color:var(--ink); border:1px solid var(--edge) }
+  .paging button:disabled { visibility:hidden }
+  .paging>[data-dismiss] { margin-right:4px }
+  .paging>span { min-width:7ch; text-align:center }
+  .paging button:enabled:hover { background:var(--hover) }
   .paging button:hover,.paging button:focus-visible { border-color:var(--trace) }
   .board:has(.active) [data-index] { color:var(--trace) }
-  .board select { width:100%; min-height:44px; color:var(--copy); background:var(--bg); padding:8px; border:1px solid var(--line); font-size:13px; margin-top:8px }
+  .board select { width:100%; min-height:44px; color:var(--copy); background:var(--panel); padding:8px; border:1px solid var(--edge); font-size:14px; margin-top:8px; cursor:pointer }
+  .board select:is(:hover,:focus-visible) { color:var(--ink); border-color:var(--muted) }
   .lens {
-    position:fixed; z-index:8; pointer-events:none; max-width:calc(100vw - 24px); box-sizing:border-box;
-    border:1px solid var(--copy); background:#080a0c; box-shadow:0 12px 42px #000b;
+    position:fixed; z-index:8; pointer-events:none; width:500px; box-sizing:border-box;
     font-size:13px; line-height:1.6; color:var(--copy); text-align:left;
   }
-  .lens canvas { display:block; margin-inline:auto; max-width:100%; height:auto }
+  .lens canvas { display:block; margin-inline:auto; width:100%; height:min(40dvh,360px,var(--media-room,100vh)); object-fit:contain; background:#000 }
+  .lens.graph { width:380px }
+  .lens.graph canvas { height:min(22dvh,200px,var(--media-room,100vh)) }
   .lens.graph:not([hidden]) { display:flex; flex-direction:column-reverse }
   .lens.graph div { border-top:0; border-bottom:1px solid var(--line) }
-  .lens.node-only div { position:absolute; inset:0 0 auto; clip-path:inset(50%) }
-  [data-study="functional"] .lens { background:#000 }
+  [data-study="perspective"] .lens { width:644px }
+  [data-study="perspective"] .lens canvas { height:min(48dvh,480px,var(--media-room,100vh)) }
+  [data-study="functional"] .lens { width:400px; background:#000 }
+  [data-study="functional"] .lens:not([hidden]) {
+    display:grid; grid-template-rows:min(58dvh,var(--media-room,100vh)) auto; align-items:center;
+  }
+  [data-study="functional"] .lens canvas { width:auto; max-width:100%; height:auto; max-height:min(58dvh,var(--media-room,100vh)) }
   .lens div { border-top:1px solid var(--line); padding:10px 13px; text-wrap:pretty; box-shadow:inset 2px 0 var(--trace) }
+  /* Hold the caption's longest line count when paging within the same board. */
+  .lens div:has(span:not(:empty)) { min-height:calc(var(--lines,4) * 1lh + 27px) }
+  .lens:lang(zh) { --lines:3 }
+  @media (max-width:520px) {
+    .lens:lang(en) { --lines:5 }
+  }
+  @media (max-width:365px) {
+    .lens:lang(en) { --lines:6 }
+    .lens:lang(zh) { --lines:4 }
+    [data-study=blocks] .lens:lang(en) div:has(span:not(:empty)) {
+      min-height:calc(4lh + 17px); padding:6px 9px; font-size:12px; line-height:1.4;
+    }
+  }
   .lens strong { display:block; color:var(--ink); font-weight:500 }
   .lens span:not(:empty) { display:block; margin-top:4px }
-  [data-reel] .lens { text-align:center; background:#000 }
+  [data-reel] .lens { text-align:center }
+  [data-reel] .lens canvas { height:min(52vw,38dvh,280px,var(--media-room,100vh)) }
   [data-reel] .lens div { padding:7px 10px }
   @media(max-height:440px) {
     .lens { font-size:12px; line-height:1.35 }
     .lens div { padding:5px 9px }
-  }
-  @media(prefers-reduced-motion:no-preference) {
-    .lens:not([hidden]) { animation:develop .22s cubic-bezier(.18,.85,.32,1.12) both }
-    @keyframes develop { from { opacity:0; transform:scale(.93) } to { opacity:1; transform:scale(1) } }
   }
   @media (orientation:portrait) and (max-width:820px) {
     .print { margin-inline:var(--bleed); overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-width:thin; scrollbar-color:#777 #111 }
@@ -128,6 +151,8 @@ let index = 0;
     .board:is([data-study=gh-wrap],[data-study=gyroid]) .strip { min-width:min(148vw,920px) }
     [data-study=perspective] .strip { min-width:min(132vw,960px) }
     .board figcaption { margin-top:6px; gap:4px 8px }
+    .board select { font-size:16px }
+    .paging { margin-left:auto; gap:5px }
     .originals { gap:0 10px }
     .originals a { min-height:44px; display:inline-flex; align-items:center }
     .board .pan-hint { display:block; color:var(--muted); font-size:12px; line-height:1.55; margin:4px 0 8px }

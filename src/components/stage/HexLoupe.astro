@@ -17,6 +17,8 @@ const src = assetPath(`works/hex-i-lience/drawings/${file}.webp`);
 <div data-hex-loupe>
   <img src={src} width={width} height={height} alt={alt} loading="lazy" decoding="async"/>
   <button type="button" hidden aria-pressed="false"
+    aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight Escape"
+    title={locale === 'en' ? 'Zoom · Drag or use arrow keys to pan · Esc to fit' : '点按放大，拖动或按方向键平移，Esc 还原'}
     aria-label={locale === 'en' ? `Magnify ${title}` : `放大图纸 · ${title}`}>
     <span aria-hidden="true"></span>
   </button>
@@ -28,6 +30,10 @@ const src = assetPath(`works/hex-i-lience/drawings/${file}.webp`);
     const button = root.querySelector('button')!;
     const image = root.querySelector('img')!;
     let x = 50, y = 50;
+    let pan: { id:number; left:number; top:number; x:number; y:number } | null = null;
+    let dragged = false;
+    const scale = 2.25;
+    image.style.setProperty('--scale', String(scale));
     const active = () => button.getAttribute('aria-pressed') === 'true';
 
     function focusAt(left: number, top: number) {
@@ -40,23 +46,42 @@ const src = assetPath(`works/hex-i-lience/drawings/${file}.webp`);
       focusAt((event.clientX - bounds.left) * 100 / bounds.width, (event.clientY - bounds.top) * 100 / bounds.height);
     }
     function reset() {
+      pan = null;
       button.setAttribute('aria-pressed', 'false');
     }
     button.hidden = false;
     button.addEventListener('click', (event) => {
+      if (dragged && event.detail) return;
       if (active()) return reset();
       if (event.detail && event.target === button) atPointer(event);
       else focusAt(50, 50);
       button.setAttribute('aria-pressed', 'true');
     });
-    button.addEventListener('pointermove', (event) => {
-      if (active() && event.pointerType === 'mouse') atPointer(event);
+    button.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      dragged = false;
+      if (!active() || event.pointerType === 'mouse') return;
+      pan = { id:event.pointerId,left:event.clientX,top:event.clientY,x,y };
+      button.setPointerCapture(event.pointerId);
     });
+    button.addEventListener('pointermove', (event) => {
+      if (!active()) return;
+      if (event.pointerType === 'mouse') return atPointer(event);
+      if (pan?.id !== event.pointerId) return;
+      const dx = event.clientX - pan.left, dy = event.clientY - pan.top;
+      if (!dragged && Math.hypot(dx,dy) < 5) return;
+      dragged = true;
+      // Translate the enlarged sheet with the finger, clamping to the print.
+      focusAt(pan.x - 100 * dx / (button.clientWidth * (scale - 1)),
+        pan.y - 100 * dy / (button.clientHeight * (scale - 1)));
+    });
+    button.addEventListener('lostpointercapture', () => { pan = null; });
     button.addEventListener('blur', reset);
     button.addEventListener('keydown', (event) => {
-      if (!active()) return;
+      if (!active() || event.altKey || event.metaKey || event.ctrlKey) return;
       switch (event.key) {
         case 'Escape': reset(); break;
+        case 'Home': focusAt(50,50); break;
         case 'ArrowLeft': focusAt(x - 12, y); break;
         case 'ArrowRight': focusAt(x + 12, y); break;
         case 'ArrowUp': focusAt(x, y - 12); break;
@@ -75,11 +100,13 @@ const src = assetPath(`works/hex-i-lience/drawings/${file}.webp`);
   a { display:grid; align-items:end; justify-items:end; padding:8px }
   button:focus-visible,a:focus-visible { outline-offset:-3px }
   button span { position:absolute; right:6px; bottom:6px; display:grid; place-items:center;
-    color:var(--ink); background:#050505e0; width:28px; height:28px; border:1px solid #777; font-size:18px }
+    color:var(--ink); background:#050505e0; width:30px; height:30px; border:1px solid #777;
+    border-radius:var(--key-radius); font-size:18px; box-shadow:0 2px 8px #0007 }
   button span::after { content:'+' }
-  button[aria-pressed=true] { cursor:zoom-out }
+  button[aria-pressed=true] { cursor:zoom-out; touch-action:pinch-zoom; user-select:none }
+  button[aria-pressed=true] span { background:var(--ink); color:var(--bg) }
   button[aria-pressed=true] span::after { content:'−' }
-  [data-hex-loupe]:has([aria-pressed=true]) img { transform:scale(2.25) }
+  [data-hex-loupe]:has([aria-pressed=true]) img { transform:scale(var(--scale)) }
   @media(prefers-reduced-motion:no-preference) {
     img { transition:transform .22s ease-out }
   }

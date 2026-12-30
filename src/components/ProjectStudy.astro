@@ -13,7 +13,10 @@ const { data: { discipline, cover, title, slug }, compact } = Astro.props;
 <style>
   .cover { width:100%; aspect-ratio:3/2; object-fit:cover; background:#000 }
   .cover.shot { object-fit:contain; object-position:center; background:#090909 }
-  .cover:not(.compact) { border-radius:5px; border:1px solid var(--line) }
+  .cover:not(.compact) { border-radius:var(--corner); border:1px solid var(--edge); transition:border-color .18s }
+  @media(hover:hover) {
+    :global(.chapter a:is(:hover,:focus-visible)) .cover { border-color:var(--muted) }
+  }
   .compact { height:clamp(185px,18vw,270px); object-position:50% 40% }
   .cover.pilgrimage { object-position:center }
   .compact.crown,.compact.pilgrimage { object-fit:contain; object-position:center }

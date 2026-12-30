@@ -34,21 +34,24 @@ const { file, alt, locale } = Astro.props;
 const en = locale === 'en';
 const clip = file in clips ? clips[file as keyof typeof clips] : undefined;
 const [width, height] = clip?.size ?? stills[file as keyof typeof stills];
+const ratio = `--media-ratio:${width}/${height}`;
 const base = assetPath(`works/the-emergence/${file}`);
 const poster = base + '.webp';
 ---
 
 {clip ? (
-  <div class="reel" data-reel={clip.cues.join(',')}>
+  <div class="reel" data-reel={clip.cues.join(',')} style={ratio}>
     <video width={width} height={height} muted playsinline controls loop={!!clip.cues.length} {...{loading: 'lazy'}}
       preload="none" poster={poster} aria-label={alt} src={base + '.mp4'}>
       <a href={base + '.mp4'}>{alt}</a>
     </video>
     {clip.cues.length > 0 && (
-      <div class="transport" hidden>
+      <div class="transport" role="group" aria-label={alt} hidden>
         <button type="button" class="play" data-play={en ? 'Play loop' : '循环播放'} data-pause={en ? 'Pause' : '暂停'}>
           {en ? 'Play loop' : '循环播放'}
         </button>
+        <input type="range" min="1" max={clip.cues.length} step="1" value="1"
+          aria-label={en ? 'Select frame' : '选帧'} />
         <button type="button" value="-1" aria-label={en ? 'Previous frame' : '上一帧'}>←</button>
         <span>{en ? `${clip.cues.length} frames` : `${clip.cues.length} 帧`}</span>
         <button type="button" value="1" aria-label={en ? 'Next frame' : '下一帧'}>→</button>
@@ -56,32 +59,52 @@ const poster = base + '.webp';
     )}
   </div>
 ) : (
-  <a class="plate" data-enlarge href={poster} aria-label={`${en ? 'Enlarge' : '放大查看'} · ${alt}`}>
+  <a class="plate" data-enlarge href={poster} style={ratio} aria-label={`${en ? 'Enlarge' : '放大查看'} · ${alt}`}>
     <img src={poster} width={width} height={height} loading="lazy" decoding="async" alt={alt} />
     <span aria-hidden="true">＋</span>
   </a>
 )}
 
 <script>
+  import { syncRange } from '../../scripts/instruments';
+
   document.querySelectorAll<HTMLElement>('[data-reel]').forEach(root => {
     const controls = root.querySelector<HTMLElement>('.transport');
     if (!controls) return;
     const video = root.querySelector('video')!;
     const play = controls.querySelector<HTMLButtonElement>('[data-play]')!;
+    const scrub = controls.querySelector('input')!;
     const readout = controls.querySelector('span')!;
     const cues = root.dataset.reel!.split(',').map(Number);
     let pending: number | undefined;
 
     const index = () => cues.filter(t => t <= video.currentTime + .001).length - 1;
     const update = () => {
+      const frame = (pending ?? index()) + 1;
       play.textContent = video.paused ? play.dataset.play! : play.dataset.pause!;
       play.classList.toggle('running', !video.paused);
-      readout.textContent = `${index() + 1} / ${cues.length}`;
+      readout.textContent = `${frame} / ${cues.length}`;
+      scrub.valueAsNumber = frame;
+      scrub.setAttribute('aria-valuetext', readout.textContent);
+      syncRange(scrub);
     };
     const step = () => {
       if (pending === undefined) return;
       video.currentTime = cues[pending] + .025;
       pending = undefined;
+      update();
+    };
+    const seek = (frame: number) => {
+      video.pause();
+      pending = (frame + cues.length) % cues.length;
+      if (video.readyState) step();
+      else {
+        update();
+        if (video.preload !== 'auto') {
+          video.preload = 'auto';
+          video.load();
+        }
+      }
     };
     const native = () => {
       controls.hidden = true;
@@ -93,44 +116,53 @@ const poster = base + '.webp';
       });
       else video.pause();
     });
+    scrub.addEventListener('input', () => seek(scrub.valueAsNumber - 1));
+    controls.addEventListener('keydown', event => {
+      if (event.target === scrub || event.ctrlKey || event.metaKey || event.altKey) return;
+      const frame = pending ?? index();
+      if (event.key === 'ArrowLeft') seek(frame - 1);
+      else if (event.key === 'ArrowRight') seek(frame + 1);
+      else if (event.key === 'Home') seek(0);
+      else if (event.key === 'End') seek(cues.length - 1);
+      else return;
+      event.preventDefault();
+    });
     controls.querySelectorAll<HTMLButtonElement>('button[value]').forEach(button => {
-      button.addEventListener('click', () => {
-        video.pause();
-        const direction = Number(button.value);
-        const current = pending ?? (video.readyState ? index() : direction > 0 ? -1 : 0);
-        pending = (current + direction + cues.length) % cues.length;
-        if (video.readyState) step();
-        else if (video.preload !== 'auto') {
-          video.preload = 'auto';
-          video.load();
-        }
-      });
+      button.addEventListener('click', () => seek((pending ?? index()) + Number(button.value)));
     });
     video.addEventListener('loadedmetadata', step);
     for (const event of ['play', 'pause', 'timeupdate', 'seeked']) video.addEventListener(event, update);
     video.addEventListener('error', native);
     video.controls = false;
+    update();
     controls.hidden = false;
   });
 </script>
 
 <style>
   .plate,.reel { position:relative; display:block; background:#000; min-width:0 }
-  img,video { width:100%; height:auto; aspect-ratio:var(--frame,auto); object-fit:contain }
+  img,video { width:100%; height:auto; aspect-ratio:var(--frame,var(--media-ratio)); object-fit:contain }
   .plate { cursor:zoom-in }
-  .plate span { position:absolute; bottom:0; right:0; display:grid; place-items:center; width:40px; height:40px;
-    font-size:18px; background:#000b; color:white }
+  .plate span { position:absolute; bottom:6px; right:6px; display:grid; place-items:center; width:30px; height:30px;
+    font-size:18px; background:#050505e0; color:white; border-radius:var(--key-radius); border:1px solid #777 }
   .plate:is(:focus-visible,:hover) span { background:white; color:black }
   .transport:not([hidden]) { display:flex; align-items:center; border-top:1px solid var(--line);
     background:#101213; color:var(--copy); font-size:12px; font-variant-numeric:tabular-nums }
   button { min-width:44px; min-height:44px; font-size:17px; color:var(--ink) }
-  .play { text-align:left; margin-right:auto; padding:0 14px; font-size:13px }
+  .play { text-align:left; width:14ch; padding:0 10px; font-size:13px; white-space:nowrap }
+  .transport input { flex:1; min-width:30px; width:0; margin-inline:4px 8px }
+  .transport input:focus-visible { outline-offset:-2px }
   .play::before { content:'▶'; display:inline-block; width:1.6em; font-size:11px }
   .play.running::before { content:'Ⅱ' }
   .play::after { content:''; position:absolute; inset:0 0 44px }
-  .transport span { min-width:8ch; text-align:center }
+  .transport span { min-width:5ch; text-align:center }
   button:hover { background:var(--hover) }
   button:focus-visible { outline-offset:-3px }
   .play:lang(zh) { font-size:var(--em-caption); letter-spacing:.04em }
   .transport:lang(zh) span { font-size:var(--em-meta) }
+  .reel { container-type:inline-size }
+  @container (width < 330px) {
+    .transport .play { font-size:12px; width:84px; padding-inline:5px }
+    .play::before { width:1.2em }
+  }
 </style>
